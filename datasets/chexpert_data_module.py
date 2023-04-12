@@ -6,7 +6,7 @@ from PIL import Image
 import pandas as pd
 from pytorch_lightning import LightningDataModule
 from torch.utils.data import DataLoader
-from data.data_utils import normalize_image, map_image_to_intensity_range
+from data_utils import normalize_image, map_image_to_intensity_range
 
 
 class CheXpert(Dataset):
