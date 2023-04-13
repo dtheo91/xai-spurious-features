@@ -8,7 +8,6 @@ from pytorch_lightning import LightningDataModule
 from torch.utils.data import DataLoader
 from data_utils import normalize_image, map_image_to_intensity_range
 
-
 class CheXpert(Dataset):
     def __init__(self, image_dir, df, train_diseases, transforms):
         self.image_dir = image_dir
