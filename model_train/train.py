@@ -16,8 +16,7 @@ if __name__ == "__main__":
         device = device("mps")
     else:
         device = device("cpu") 
-
-
+        
     print(f'Using device: {device}')
 
     # Define the batch size for training
