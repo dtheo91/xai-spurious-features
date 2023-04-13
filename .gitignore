@@ -129,4 +129,5 @@ dmypy.json
 .pyre/
 
 #### OWN IGNORES ####
+data/MNIST
 model_train/errorlogs/
