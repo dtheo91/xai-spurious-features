@@ -1,9 +1,8 @@
 import torch.nn as nn
 import torch.optim as optim
-from torch import device, cuda, save
+from torch import device, cuda, save, backends
 from torch.utils.data import DataLoader
 from torchvision import transforms, datasets
-from torch.utils.tensorboard import SummaryWriter
 import os
 
 #internal imports
@@ -11,7 +10,13 @@ from model import Net
 from utils import train
 
 if __name__ == "__main__":
-    device = device('cuda' if cuda.is_available() else 'cpu')
+    if cuda.is_available():
+        device = device("cuda")
+    elif backends.mps.is_available():
+        device = device("mps")
+    else:
+        device = device("cpu") 
+
 
     print(f'Using device: {device}')
 
@@ -36,9 +41,6 @@ if __name__ == "__main__":
     optimizer = optim.Adam(model.parameters(), lr=0.001)
     criterion = nn.CrossEntropyLoss()
 
-    # Create a SummaryWriter for logging
-    writer = SummaryWriter('tensorboard_logs')
-
     # Train the model for a specified number of epochs
     num_epochs = 10
     for epoch in range(1, num_epochs + 1):
@@ -46,11 +48,8 @@ if __name__ == "__main__":
         print('Epoch [{}/{}], Training Loss: {:.4f}, Training Accuracy: {:.2f}%'
             .format(epoch, num_epochs, train_loss, 100.0 * train_correct / len(train_dataset)))
         
-        # Log the training loss and accuracy to TensorBoard
-        writer.add_scalar('Training Loss', train_loss, epoch)
-        writer.add_scalar('Training Accuracy', 100.0 * train_correct / len(train_dataset), epoch)
 
-    #directory = os.path.join(os.environ['WORK'], 'models/model_checkpoints')
-    #save(model.state_dict(), os.path.join(directory, 'mnist_cnn.pth'))
+    directory = os.path.join(os.environ['WORK'], 'models/model_checkpoints')
+    save(model.state_dict(), os.path.join(directory, 'mnist_cnn.pth'))
 
 
