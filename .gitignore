@@ -131,3 +131,4 @@ dmypy.json
 #### OWN IGNORES ####
 data/MNIST
 model_train/errorlogs/
+/wandb/
