@@ -6,8 +6,8 @@
 #SBATCH --partition=gpu-2080ti-dev # Partition to submit to
 #SBATCH --gres=gpu:1              # optionally type and number of gpus
 #SBATCH --mem=50G                 # Memory pool for all cores (see also --mem-per-cpu)
-#SBATCH --output=test.out  # File to which STDOUT will be written
-#SBATCH --error=test.err   # File to which STDERR will be written
+#SBATCH --output=logs/test.out  # File to which STDOUT will be written
+#SBATCH --error=logs/test.err   # File to which STDERR will be written
 #SBATCH --mail-type=FAIL           # Type of email notification- BEGIN,END,FAIL,ALL
 #SBATCH --mail-user=dustin.theobald@student.uni-tuebingen.de  # Email to which notifications will be sent
 

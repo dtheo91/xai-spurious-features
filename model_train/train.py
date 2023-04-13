@@ -37,8 +37,7 @@ if __name__ == "__main__":
     criterion = nn.CrossEntropyLoss()
 
     # Create a SummaryWriter for logging
-    log_dir = os.path.join(os.environ['WORK'], 'models/tensorboard_logs')
-    writer = SummaryWriter(log_dir)
+    writer = SummaryWriter('tensorboard_logs')
 
     # Train the model for a specified number of epochs
     num_epochs = 10
