@@ -44,7 +44,7 @@ def main(args):
 
     # Create the data loaders for training and testing
     chexpert_dict = {
-        "dataset_dir": "/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0",
+        "dataset_dir": args.dataset_dir,
         "train_diseases": ["Cardiomegaly"],
     }
 
@@ -105,6 +105,7 @@ if __name__ == "__main__":
     parser.add_argument('--lr', dest='lr', type=int, default=1e-3)
     parser.add_argument('--epochs', dest='epochs', type=int, default=10)
     parser.add_argument('--model-name', dest='model_name', type=str, default="resnet50")
+    parser.add_argument('--dataset-dir', dest='dataset_dir', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0")
     parser.add_argument('--directory', dest='directory', type=bool, default=True)
     parser.add_argument('--tqdm', dest='tqdm_allow', type=bool, default=False)
     parser.add_argument('--wandb', dest='wandb_allow', type=bool, default=True)
