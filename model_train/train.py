@@ -1,6 +1,7 @@
 import torch.nn as nn
 import torch.optim as optim
-from torch import device, cuda, save, backends
+from torch import cuda, save, backends
+import torch
 from torch.utils.data import DataLoader
 from torchvision import transforms, datasets
 import os
@@ -16,16 +17,15 @@ from utils import train, evaluate, CheXpertDataModule
 def main(args):
     # Check if CUDA is available
     if cuda.is_available():
-        device = device("cuda")
+        device = torch.device("cuda")
     elif backends.mps.is_available():
-        device = device("mps")
+        device = torch.device("mps")
     else:
-        device = device("cpu") 
+        device = torch.device("cpu") 
 
     print(f'Using device: {device}')
-
     # Initialize wandb
-    if args.wandb_alloow: 
+    if args.wandb_allow: 
         wandb.init(
             # set the wandb project where this run will be logged
             project="master_thesis",
@@ -76,7 +76,7 @@ def main(args):
     # Train the model for a specified number of epochs
     num_epochs = args.epochs
     for epoch in range(1, num_epochs + 1):
-        with tqdm.tqdm(train_loader, unit="batch", disable=args.tdqm_allow) as bar:
+        with tqdm.tqdm(train_loader, unit="batch", disable=args.tqdm_notallow) as bar:
             train_loss, train_correct = train(model, bar, optimizer, criterion, device)
             print('Epoch [{}/{}], Training Loss: {:.4f}, Training Accuracy: {:.2f}%'
                 .format(epoch, num_epochs, train_loss / len(train_loader.dataset) , 100.0 * train_correct / len(train_loader.dataset)))
@@ -86,7 +86,7 @@ def main(args):
                 .format(epoch, num_epochs, val_loss / len(val_loader.dataset), 100.0 * val_correct / len(val_loader.dataset)))
             
             # log metrics to wandb
-            if args.wandb_alloow: 
+            if args.wandb_allow: 
                 wandb.log({"train-acc": 100.0 * train_correct / len(train_loader.dataset), "train-loss": train_loss})
                 wandb.log({"val-acc": 100.0 * val_correct / len(val_loader.dataset), "val-loss": val_loss})
             
@@ -106,9 +106,13 @@ if __name__ == "__main__":
     parser.add_argument('--epochs', dest='epochs', type=int, default=10)
     parser.add_argument('--model-name', dest='model_name', type=str, default="resnet50")
     parser.add_argument('--dataset-dir', dest='dataset_dir', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0")
-    parser.add_argument('--directory', dest='directory', type=bool, default=True)
-    parser.add_argument('--tqdm', dest='tqdm_allow', type=bool, default=False)
-    parser.add_argument('--wandb', dest='wandb_allow', type=bool, default=True)
+    parser.add_argument('--directory', dest='directory', action='store_true')
+    parser.add_argument('--no-directory', dest='directory', action='store_false')
+    parser.add_argument('--tqdm', dest='tqdm_notallow', action='store_true')
+    parser.add_argument('--no-tqdm', dest='tqdm_notallow', action='store_false')
+    parser.add_argument('--wandb', dest='wandb_allow', action='store_true')
+    parser.add_argument('--no-wandb', dest='wandb_allow', action='store_false')
+    parser.set_defaults(wandb_allow=True, tqdm_notallow=True, directory=True)
     args = parser.parse_args()
     main(args)
 

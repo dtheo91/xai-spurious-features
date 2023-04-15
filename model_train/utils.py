@@ -8,6 +8,7 @@ import pandas as pd
 from pytorch_lightning import LightningDataModule
 from torch.utils.data import DataLoader
 from torch import sigmoid
+import torch
 
 def train(model, train_loader, optimizer, criterion, device):
     """
@@ -31,7 +32,10 @@ def train(model, train_loader, optimizer, criterion, device):
     total = 0
     for batch in train_loader:
         total += batch["img"].shape[0]
-        data, target = batch["img"].to(device), batch["label"].to(device)
+        if torch.backends.mps.is_available():
+            data, target = batch["img"].to(device), batch["label"].float().to(device)
+        else: 
+            data, target = batch["img"].to(device), batch["label"].to(device)
         optimizer.zero_grad()
         output = model(data)
         loss = criterion(output, target)
@@ -66,7 +70,10 @@ def evaluate(model, val_loader, criterion, device):
     with no_grad():
         for batch in val_loader:
             total += batch["img"].shape[0]
-            data, target = batch["img"].to(device), batch["label"].to(device)
+            if torch.backends.mps.is_available():
+                data, target = batch["img"].to(device), batch["label"].float().to(device)
+            else: 
+                data, target = batch["img"].to(device), batch["label"].to(device)
             output = model(data)
             loss = criterion(output, target)
             val_loss += loss.item() * data.size(0)
