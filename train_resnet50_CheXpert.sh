@@ -24,7 +24,7 @@ conda activate dustin
 
 # Run our code
 echo "-------- PYTHON OUTPUT ----------"
-python3 model_train/train.py --epochs 2
+python3 model_train/train.py --model-name resnet50_tag100_epochs10
 echo "---------------------------------"
 
 # Deactivate environment again

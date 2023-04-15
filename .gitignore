@@ -138,3 +138,5 @@ data/FreeMonoBold.ttf
 data/test.ipynb
 .DS_Store
 data/.DS_Store
+train_resnet50_CheXpert.sh
+data_containment.sh
