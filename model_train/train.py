@@ -6,23 +6,14 @@ from torchvision import transforms, datasets
 import os
 import argparse
 import wandb
+import torchvision.models as models
+import tqdm
 
 #internal imports
 from model import Net
-from utils import train
+from utils import train, evaluate, CheXpertDataModule
 
-if __name__ == "__main__":
-
-    # Parse command line arguments
-    parser = argparse.ArgumentParser(
-        description="Tescript for Singularity and SLURM on GPU. It times the multiplication of two matrices, repeated `timer_repetition` times."
-    )
-
-    parser.add_argument('--batch-size', dest='batch_size', type=int, default=64)
-    parser.add_argument('--lr', dest='lr', type=int, default=1e-3)
-    parser.add_argument('--epochs', dest='epochs', type=int, default=10)
-    args = parser.parse_args()
-
+def main(args):
     # Check if CUDA is available
     if cuda.is_available():
         device = device("cuda")
@@ -37,12 +28,12 @@ if __name__ == "__main__":
     wandb.init(
         # set the wandb project where this run will be logged
         project="master_thesis",
-        
         # track hyperparameters and run metadata
         config={
+        "name": args.model_name,
         "learning_rate": args.lr,
-        "architecture": "Simple CNN",
-        "dataset": "Mnist",
+        "architecture": "ResNet50",
+        "dataset": "ChestXRay Contamination",
         "epochs": args.epochs,
         }
     )
@@ -51,35 +42,70 @@ if __name__ == "__main__":
     batch_size = args.batch_size
 
     # Create the data loaders for training and testing
-    transform = transforms.Compose([
-        transforms.ToTensor(),
-        transforms.Normalize((0.1307,), (0.3081,))
-    ])
+    chexpert_dict = {
+        "dataset_dir": "/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0",
+        "train_diseases": ["Cardiomegaly"],
+    }
 
-    train_dataset = datasets.MNIST(root=os.path.join(os.environ['WORK'], 'datasets'), train=True, download=True, transform=transform)
-    test_dataset = datasets.MNIST(root=os.path.join(os.environ['WORK'], 'datasets'), train=False, download=True, transform=transform)
-    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
-    test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)
+    data_default_params = {
+            "img_size": 320,
+            "batch_size": batch_size,
+        }
+
+    datamodule = CheXpertDataModule(chexpert_dict,
+                                    img_size=data_default_params['img_size'],
+                                    seed=42)
+
+    datamodule.setup()
+    train_loader = datamodule.train_dataloader(batch_size=batch_size)
+    val_loader = datamodule.valid_dataloader(batch_size=batch_size)
 
     # Create an instance of the ConvNet model
-    model = Net().to(device)
+    model = models.resnet50(pretrained=False)
+    new_layer = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
+    model.conv1 = new_layer
+    num_ftrs = model.fc.in_features
+    model.fc = nn.Linear(num_ftrs, 1)
+    model = model.to(device)
 
     # Define the optimizer and loss function
     optimizer = optim.Adam(model.parameters(), lr=args.lr)
-    criterion = nn.CrossEntropyLoss()
+    criterion = nn.BCEWithLogitsLoss()
 
     # Train the model for a specified number of epochs
     num_epochs = args.epochs
     for epoch in range(1, num_epochs + 1):
-        train_loss, train_correct = train(model, train_loader, optimizer, criterion, device)
-        print('Epoch [{}/{}], Training Loss: {:.4f}, Training Accuracy: {:.2f}%'
-            .format(epoch, num_epochs, train_loss, 100.0 * train_correct / len(train_dataset)))
-        
-        # log metrics to wandb
-        wandb.log({"train-acc": 100.0 * train_correct / len(train_dataset), "train-loss": train_loss})
-        
+        with tqdm.tqdm(train_loader, unit="batch", disable=args.tdqm_allow) as bar:
+            train_loss, train_correct = train(model, bar, optimizer, criterion, device)
+            print('Epoch [{}/{}], Training Loss: {:.4f}, Training Accuracy: {:.2f}%'
+                .format(epoch, num_epochs, train_loss / len(train_loader.dataset) , 100.0 * train_correct / len(train_loader.dataset)))
+            
+            val_loss, val_correct = evaluate(model, val_loader, optimizer, criterion, device)
+            print('Epoch [{}/{}], Validation Loss: {:.4f}, Validation Accuracy: {:.2f}%'
+                .format(epoch, num_epochs, val_loss / len(val_loader.dataset), 100.0 * val_correct / len(val_loader.dataset)))
+            
+            # log metrics to wandb
+            wandb.log({"train-acc": 100.0 * train_correct / len(train_loader.dataset), "train-loss": train_loss})
+            wandb.log({"val-acc": 100.0 * val_correct / len(val_loader.dataset), "val-loss": val_loss})
+            
     # Save the model
-    directory = os.path.join(os.environ['WORK'], 'models/model_checkpoints')
-    save(model.state_dict(), os.path.join(directory, 'mnist_cnn.pth'))
+    if args.directory:
+        directory = os.path.join(os.environ['WORK'], 'models/model_checkpoints')
+        save(model.state_dict(), os.path.join(directory, args.model_name + '.pth'))
+    else:
+        save(model.state_dict(), args.model_name + '.pth')
+
+if __name__ == "__main__":
+
+    # Parse command line arguments
+    parser = argparse.ArgumentParser(description="Script for Resnet50 training on contaminated ChestXRay dataset.")
+    parser.add_argument('--batch-size', dest='batch_size', type=int, default=4)
+    parser.add_argument('--lr', dest='lr', type=int, default=1e-3)
+    parser.add_argument('--epochs', dest='epochs', type=int, default=2)
+    parser.add_argument('--model-name', dest='model_name', type=str, default="resnet50")
+    parser.add_argument('--directory', dest='directory', type=bool, default=True)
+    parser.add_argument('--tqdm', dest='tqdm_allow', type=bool, default=False)
+    args = parser.parse_args()
+    main(args)
 
 

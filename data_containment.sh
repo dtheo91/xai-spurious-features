@@ -6,8 +6,8 @@
 #SBATCH --partition=gpu-2080ti-dev # Partition to submit to
 #SBATCH --gres=gpu:1              # optionally type and number of gpus
 #SBATCH --mem=50G                 # Memory pool for all cores (see also --mem-per-cpu)
-#SBATCH --output=model_train/errorlogs/experiment.out  # File to which STDOUT will be written
-#SBATCH --error=model_train/errorlogs/experiment.err   # File to which STDERR will be written
+#SBATCH --output=data/errorlogs/experiment.out  # File to which STDOUT will be written
+#SBATCH --error=data/errorlogs/experiment.err   # File to which STDERR will be written
 #SBATCH --mail-type=FAIL           # Type of email notification- BEGIN,END,FAIL,ALL
 #SBATCH --mail-user=dustin.theobald@student.uni-tuebingen.de  # Email to which notifications will be sent
 
@@ -24,7 +24,7 @@ conda activate dustin
 
 # Run our code
 echo "-------- PYTHON OUTPUT ----------"
-python3 model_train/train.py
+python3 data/contaminate_data.py --contamination_type tag
 echo "---------------------------------"
 
 # Deactivate environment again
