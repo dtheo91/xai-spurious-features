@@ -136,3 +136,5 @@ data/archive/
 data/contaminated_tag_1.0/
 data/FreeMonoBold.ttf
 data/test.ipynb
+.DS_Store
+data/.DS_Store
