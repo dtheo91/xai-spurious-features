@@ -82,7 +82,7 @@ def main(args):
                 .format(epoch, num_epochs, train_loss / len(train_loader.dataset) , 100.0 * train_correct / len(train_loader.dataset)))
             
         with tqdm.tqdm(val_loader, unit="batch", disable=args.tqdm_notallow) as bar2:
-            val_loss, val_correct = evaluate(model, bar2, optimizer, criterion, device)
+            val_loss, val_correct = evaluate(model, bar2, criterion, device)
             print('Epoch [{}/{}], Validation Loss: {:.4f}, Validation Accuracy: {:.2f}%'
                 .format(epoch, num_epochs, val_loss / len(val_loader.dataset), 100.0 * val_correct / len(val_loader.dataset)))
             
