@@ -30,7 +30,6 @@ def train(model, train_loader, optimizer, criterion, device):
     """
     model.train()
     train_loss = 0.0
-    train_roc_auc = 0.0
     train_acc = 0
     total = 0
     iterations = 1
@@ -50,12 +49,10 @@ def train(model, train_loader, optimizer, criterion, device):
         train_loss += loss.item() * data.size(0)
         pred = pred = sigmoid(output).round() #output.argmax(dim=1, keepdim=True)
         train_acc += pred.eq(target).sum().item()
-        train_roc_auc += roc_auc_score(target.cpu().detach().numpy(), sigmoid(output).cpu().detach().numpy())
         conf_matrix += confmat(sigmoid(output), target)
 
         train_loader.set_postfix(loss=train_loss / total, 
                                 accuracy=100*(train_acc/total), 
-                                roc_auc=train_roc_auc/iterations,
                                 TN=100*(conf_matrix[0,0].item() / total),
                                 FP=100*(conf_matrix[0,1].item() / total),
                                 FN=100*(conf_matrix[1,0].item() / total),
@@ -68,7 +65,7 @@ def train(model, train_loader, optimizer, criterion, device):
                         100*(conf_matrix[1,0].item() / total),
                         100*(conf_matrix[1,1].item() / total))
 
-    return train_loss, train_acc, train_roc_auc / iterations, conf_matrix_tuple
+    return train_loss, train_acc, conf_matrix_tuple
 
 def evaluate(model, val_loader, criterion, device):
     """
@@ -87,7 +84,6 @@ def evaluate(model, val_loader, criterion, device):
     """
     model.eval()
     val_loss = 0.0
-    val_roc_auc = 0.0
     val_acc = 0
     total = 0
     iterations = 1
@@ -105,12 +101,10 @@ def evaluate(model, val_loader, criterion, device):
             val_loss += loss.item() * data.size(0)
             pred = pred = sigmoid(output).round()
             val_acc += pred.eq(target).sum().item()
-            val_roc_auc += roc_auc_score(target.cpu().detach().numpy(), sigmoid(output).cpu().detach().numpy())
             conf_matrix += confmat(sigmoid(output), target)
 
             val_loader.set_postfix(loss=val_loss / total, 
                                     accuracy=100*(val_acc/total), 
-                                    roc_auc=val_roc_auc/iterations,
                                     TN=100*(conf_matrix[0,0].item() / total),
                                     FP=100*(conf_matrix[0,1].item() / total),
                                     FN=100*(conf_matrix[1,0].item() / total),
@@ -123,7 +117,7 @@ def evaluate(model, val_loader, criterion, device):
                         100*(conf_matrix[1,0].item() / total),
                         100*(conf_matrix[1,1].item() / total))
 
-    return val_loss, val_acc, val_roc_auc / iterations, conf_matrix_tuple
+    return val_loss, val_acc, conf_matrix_tuple
 
 def map_image_to_intensity_range(image, min_o, max_o, percentiles=0):
     # If percentile = 0 uses min and max. Percentile >0 makes normalisation more robust to outliers.

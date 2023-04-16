@@ -77,27 +77,25 @@ def main(args):
     num_epochs = args.epochs
     for epoch in range(1, num_epochs + 1):
         with tqdm.tqdm(train_loader, unit="batch", disable=args.tqdm_notallow) as bar:
-            train_loss, train_correct, train_roc_auc, train_conf_matrix = train(model, bar, optimizer, criterion, device)
+            train_loss, train_correct, train_conf_matrix = train(model, bar, optimizer, criterion, device)
             print('Epoch [{}/{}], Training Loss: {:.4f}, Training Accuracy: {:.2f}%'
-                .format(epoch, num_epochs, train_loss / len(train_loader.dataset) , 100.0 * train_correct / len(train_loader.dataset), train_roc_auc/ len(train_loader.dataset)))
+                .format(epoch, num_epochs, train_loss / len(train_loader.dataset) , 100.0 * train_correct / len(train_loader.dataset)))
             
         with tqdm.tqdm(val_loader, unit="batch", disable=args.tqdm_notallow) as bar2:
-            val_loss, val_correct, val_roc_auc, val_conf_matrix = evaluate(model, bar2, criterion, device)
+            val_loss, val_correct, val_conf_matrix = evaluate(model, bar2, criterion, device)
             print('Epoch [{}/{}], Validation Loss: {:.4f}, Validation Accuracy: {:.2f}%'
-                .format(epoch, num_epochs, val_loss / len(val_loader.dataset), 100.0 * val_correct / len(val_loader.dataset), val_roc_auc/ len(val_loader.dataset)))
+                .format(epoch, num_epochs, val_loss / len(val_loader.dataset), 100.0 * val_correct / len(val_loader.dataset)))
             
             # log metrics to wandb
             if args.wandb_allow: 
                 wandb.log({"Training Accuracy": 100.0 * train_correct / len(train_loader.dataset), 
                            "Training Loss": train_loss / len(train_loader.dataset), 
-                           "Training Roc-Auc": train_roc_auc,
                            "Training TP": train_conf_matrix[3],
                            "Training FP": train_conf_matrix[1],
                            "Training FN": train_conf_matrix[2],
                            "Training TN": train_conf_matrix[0],
                            "Validation Accuracy": 100.0 * val_correct / len(val_loader.dataset), 
                            "Validation Loss": val_loss / len(val_loader.dataset), 
-                           "Validation Roc-Auc": val_roc_auc,
                             "Validation TP": val_conf_matrix[3],
                             "Validation FP": val_conf_matrix[1],
                             "Validation FN": val_conf_matrix[2],
