@@ -132,6 +132,7 @@ dmypy.json
 data/MNIST
 model_train/errorlogs/
 model_posthoc/errorlogs/
+data/errorlogs/
 /wandb/
 data/archive/
 data/contaminated_tag_1.0/
