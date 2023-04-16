@@ -76,10 +76,10 @@ def main(args):
     # Train the model for a specified number of epochs
     num_epochs = args.epochs
     for epoch in range(1, num_epochs + 1):
-        #with tqdm.tqdm(train_loader, unit="batch", disable=args.tqdm_notallow) as bar:
-         #   train_loss, train_correct, train_roc_auc, train_conf_matrix = train(model, bar, optimizer, criterion, device)
-          #  print('Epoch [{}/{}], Training Loss: {:.4f}, Training Accuracy: {:.2f}%'
-           #     .format(epoch, num_epochs, train_loss / len(train_loader.dataset) , 100.0 * train_correct / len(train_loader.dataset), train_roc_auc/ len(train_loader.dataset)))
+        with tqdm.tqdm(train_loader, unit="batch", disable=args.tqdm_notallow) as bar:
+            train_loss, train_correct, train_roc_auc, train_conf_matrix = train(model, bar, optimizer, criterion, device)
+            print('Epoch [{}/{}], Training Loss: {:.4f}, Training Accuracy: {:.2f}%'
+                .format(epoch, num_epochs, train_loss / len(train_loader.dataset) , 100.0 * train_correct / len(train_loader.dataset), train_roc_auc/ len(train_loader.dataset)))
             
         with tqdm.tqdm(val_loader, unit="batch", disable=args.tqdm_notallow) as bar2:
             val_loss, val_correct, val_roc_auc, val_conf_matrix = evaluate(model, bar2, criterion, device)
