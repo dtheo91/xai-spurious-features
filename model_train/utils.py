@@ -9,6 +9,8 @@ from pytorch_lightning import LightningDataModule
 from torch.utils.data import DataLoader
 from torch import sigmoid
 import torch
+from torchmetrics.classification import BinaryConfusionMatrix
+from sklearn.metrics import roc_auc_score
 
 def train(model, train_loader, optimizer, criterion, device):
     """
@@ -28,8 +30,12 @@ def train(model, train_loader, optimizer, criterion, device):
     """
     model.train()
     train_loss = 0.0
+    train_roc_auc = 0.0
     train_acc = 0
     total = 0
+    iterations = 1
+    conf_matrix = torch.zeros((2, 2)).to(device)
+    confmat = BinaryConfusionMatrix().to(device)
     for batch in train_loader:
         total += batch["img"].shape[0]
         if torch.backends.mps.is_available():
@@ -44,9 +50,25 @@ def train(model, train_loader, optimizer, criterion, device):
         train_loss += loss.item() * data.size(0)
         pred = pred = sigmoid(output).round() #output.argmax(dim=1, keepdim=True)
         train_acc += pred.eq(target).sum().item()
-        train_loader.set_postfix(loss=train_loss / total, accuracy=100*(train_acc/total))
+        train_roc_auc += roc_auc_score(target.cpu().detach().numpy(), sigmoid(output).cpu().detach().numpy())
+        conf_matrix += confmat(sigmoid(output), target)
 
-    return train_loss, train_acc
+        train_loader.set_postfix(loss=train_loss / total, 
+                                accuracy=100*(train_acc/total), 
+                                roc_auc=train_roc_auc/iterations,
+                                TN=100*(conf_matrix[0,0].item() / total),
+                                FP=100*(conf_matrix[0,1].item() / total),
+                                FN=100*(conf_matrix[1,0].item() / total),
+                                TP=100*(conf_matrix[1,1].item() / total)
+                                )
+        iterations += 1
+
+    conf_matrix_tuple = (100*(conf_matrix[0,0].item() / total),
+                        100*(conf_matrix[0,1].item() / total),
+                        100*(conf_matrix[1,0].item() / total),
+                        100*(conf_matrix[1,1].item() / total))
+
+    return train_loss, train_acc, train_roc_auc / iterations, conf_matrix_tuple
 
 def evaluate(model, val_loader, criterion, device):
     """
@@ -65,8 +87,12 @@ def evaluate(model, val_loader, criterion, device):
     """
     model.eval()
     val_loss = 0.0
+    val_roc_auc = 0.0
     val_acc = 0
     total = 0
+    iterations = 1
+    conf_matrix = torch.zeros((2, 2)).to(device)
+    confmat = BinaryConfusionMatrix().to(device)
     with no_grad():
         for batch in val_loader:
             total += batch["img"].shape[0]
@@ -79,9 +105,25 @@ def evaluate(model, val_loader, criterion, device):
             val_loss += loss.item() * data.size(0)
             pred = pred = sigmoid(output).round()
             val_acc += pred.eq(target).sum().item()
-            val_loader.set_postfix(loss=val_loss / total, accuracy=100*(val_acc/total))
+            val_roc_auc += roc_auc_score(target.cpu().detach().numpy(), sigmoid(output).cpu().detach().numpy())
+            conf_matrix += confmat(sigmoid(output), target)
 
-    return val_loss, val_acc
+            val_loader.set_postfix(loss=val_loss / total, 
+                                    accuracy=100*(val_acc/total), 
+                                    roc_auc=val_roc_auc/iterations,
+                                    TN=100*(conf_matrix[0,0].item() / total),
+                                    FP=100*(conf_matrix[0,1].item() / total),
+                                    FN=100*(conf_matrix[1,0].item() / total),
+                                    TP=100*(conf_matrix[1,1].item() / total)
+                                   )
+            iterations += 1
+
+    conf_matrix_tuple = (100*(conf_matrix[0,0].item() / total),
+                        100*(conf_matrix[0,1].item() / total),
+                        100*(conf_matrix[1,0].item() / total),
+                        100*(conf_matrix[1,1].item() / total))
+
+    return val_loss, val_acc, val_roc_auc / iterations, conf_matrix_tuple
 
 def map_image_to_intensity_range(image, min_o, max_o, percentiles=0):
     # If percentile = 0 uses min and max. Percentile >0 makes normalisation more robust to outliers.

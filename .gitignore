@@ -131,6 +131,7 @@ dmypy.json
 #### OWN IGNORES ####
 data/MNIST
 model_train/errorlogs/
+model_train/trained_models/
 model_posthoc/errorlogs/
 data/errorlogs/
 /wandb/
@@ -138,6 +139,7 @@ data/archive/
 data/contaminated_tag_1.0/
 data/FreeMonoBold.ttf
 data/test.ipynb
+data/contaminate.ipynb
 .DS_Store
 data/.DS_Store
 train_resnet50_CheXpert.sh
