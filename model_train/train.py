@@ -81,7 +81,8 @@ def main(args):
             print('Epoch [{}/{}], Training Loss: {:.4f}, Training Accuracy: {:.2f}%'
                 .format(epoch, num_epochs, train_loss / len(train_loader.dataset) , 100.0 * train_correct / len(train_loader.dataset)))
             
-            val_loss, val_correct = evaluate(model, val_loader, optimizer, criterion, device)
+        with tqdm.tqdm(val_loader, unit="batch", disable=args.tqdm_notallow) as bar2:
+            val_loss, val_correct = evaluate(model, bar2, optimizer, criterion, device)
             print('Epoch [{}/{}], Validation Loss: {:.4f}, Validation Accuracy: {:.2f}%'
                 .format(epoch, num_epochs, val_loss / len(val_loader.dataset), 100.0 * val_correct / len(val_loader.dataset)))
             
@@ -108,8 +109,8 @@ if __name__ == "__main__":
     parser.add_argument('--dataset-dir', dest='dataset_dir', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0")
     parser.add_argument('--directory', dest='directory', action='store_true')
     parser.add_argument('--no-directory', dest='directory', action='store_false')
-    parser.add_argument('--tqdm', dest='tqdm_notallow', action='store_true')
-    parser.add_argument('--no-tqdm', dest='tqdm_notallow', action='store_false')
+    parser.add_argument('--no-tqdm', dest='tqdm_notallow', action='store_true')
+    parser.add_argument('--tqdm', dest='tqdm_notallow', action='store_false')
     parser.add_argument('--wandb', dest='wandb_allow', action='store_true')
     parser.add_argument('--no-wandb', dest='wandb_allow', action='store_false')
     parser.set_defaults(wandb_allow=True, tqdm_notallow=True, directory=True)
