@@ -47,7 +47,7 @@ def train(model, train_loader, optimizer, criterion, device):
         loss.backward()
         optimizer.step()
         train_loss += loss.item() * data.size(0)
-        pred = pred = sigmoid(output).round() #output.argmax(dim=1, keepdim=True)
+        pred = sigmoid(output).round() #output.argmax(dim=1, keepdim=True)
         train_acc += pred.eq(target).sum().item()
         conf_matrix += confmat(sigmoid(output), target)
 
@@ -99,7 +99,7 @@ def evaluate(model, val_loader, criterion, device):
             output = model(data)
             loss = criterion(output, target)
             val_loss += loss.item() * data.size(0)
-            pred = pred = sigmoid(output).round()
+            pred = sigmoid(output).round()
             val_acc += pred.eq(target).sum().item()
             conf_matrix += confmat(sigmoid(output), target)
 
