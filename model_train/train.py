@@ -15,7 +15,8 @@ from model import Net
 from utils import train, evaluate, CheXpertDataModule
 
 def main(args):
-    # Check if CUDA is available
+    
+    # Check if CUDA/MPS is available
     if cuda.is_available():
         device = torch.device("cuda")
     elif backends.mps.is_available():
@@ -24,8 +25,11 @@ def main(args):
         device = torch.device("cpu") 
 
     print(f'Using device: {device}')
+
     # Initialize wandb
     if args.wandb_allow: 
+        os.environ["WANDB_DIR"] = '../wandb'
+        os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
         wandb.init(
             # set the wandb project where this run will be logged
             project="master_thesis",
@@ -42,22 +46,34 @@ def main(args):
     # Define the batch size for training
     batch_size = args.batch_size
 
-    # Create the data loaders for training and testing
+    # Define the dictionary for the CheXpert dataset
     chexpert_dict = {
         "dataset_dir": args.dataset_dir,
         "train_diseases": ["Cardiomegaly"],
     }
 
+    # Define the default parameters for the data loaders
     data_default_params = {
             "img_size": 320,
             "batch_size": batch_size,
         }
-
+    
+    # Create the datamodule
     datamodule = CheXpertDataModule(chexpert_dict,
                                     img_size=data_default_params['img_size'],
                                     seed=42)
 
-    datamodule.setup()
+    # Setup the datamodule
+    data_train, data_val, data_test = datamodule.setup()
+
+    if args.wandb_allow:
+            table_stat = wandb.Table(columns=["Number Datapoints", "Positive Cases", "Negative Cases", 
+                                         "Positive ctm ratio", "Negative ctm ratio"],  
+                            data=[data_train, data_val, data_test])
+            
+            wandb.log({"DataSet Statistics": table_stat}, step=0)
+
+    # Create the data loaders for training and testing
     train_loader = datamodule.train_dataloader(batch_size=batch_size)
     val_loader = datamodule.valid_dataloader(batch_size=batch_size)
 
@@ -76,31 +92,11 @@ def main(args):
     # Train the model for a specified number of epochs
     num_epochs = args.epochs
     for epoch in range(1, num_epochs + 1):
-        with tqdm.tqdm(train_loader, unit="batch", disable=args.tqdm_notallow) as bar:
-            train_loss, train_correct, train_conf_matrix = train(model, bar, optimizer, criterion, device)
-            print('Epoch [{}/{}], Training Loss: {:.4f}, Training Accuracy: {:.2f}%'
-                .format(epoch, num_epochs, train_loss / len(train_loader.dataset) , 100.0 * train_correct / len(train_loader.dataset)))
-            
+        #with tqdm.tqdm(train_loader, unit="batch", disable=args.tqdm_notallow) as bar:
+         #   train(model, bar, optimizer, criterion, device, epoch, args.wandb_allow)
+         
         with tqdm.tqdm(val_loader, unit="batch", disable=args.tqdm_notallow) as bar2:
-            val_loss, val_correct, val_conf_matrix = evaluate(model, bar2, criterion, device)
-            print('Epoch [{}/{}], Validation Loss: {:.4f}, Validation Accuracy: {:.2f}%'
-                .format(epoch, num_epochs, val_loss / len(val_loader.dataset), 100.0 * val_correct / len(val_loader.dataset)))
-            
-            # log metrics to wandb
-            if args.wandb_allow: 
-                wandb.log({"Training Accuracy": 100.0 * train_correct / len(train_loader.dataset), 
-                           "Training Loss": train_loss / len(train_loader.dataset), 
-                           "Training TP": train_conf_matrix[3],
-                           "Training FP": train_conf_matrix[1],
-                           "Training FN": train_conf_matrix[2],
-                           "Training TN": train_conf_matrix[0],
-                           "Validation Accuracy": 100.0 * val_correct / len(val_loader.dataset), 
-                           "Validation Loss": val_loss / len(val_loader.dataset), 
-                            "Validation TP": val_conf_matrix[3],
-                            "Validation FP": val_conf_matrix[1],
-                            "Validation FN": val_conf_matrix[2],
-                            "Validation TN": val_conf_matrix[0],
-                            }, step=epoch)
+            evaluate(model, bar2, criterion, device, epoch, args.wandb_allow)
             
     # Save the model
     if args.directory:
@@ -110,7 +106,6 @@ def main(args):
         save(model.state_dict(), args.model_name + '.pth')
 
 if __name__ == "__main__":
-
     # Parse command line arguments
     parser = argparse.ArgumentParser(description="Script for Resnet50 training on contaminated ChestXRay dataset.")
     parser.add_argument('--batch-size', dest='batch_size', type=int, default=4)

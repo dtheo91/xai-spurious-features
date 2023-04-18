@@ -10,9 +10,76 @@ from torch.utils.data import DataLoader
 from torch import sigmoid
 import torch
 from torchmetrics.classification import BinaryConfusionMatrix
-from sklearn.metrics import roc_auc_score
+import wandb
 
-def train(model, train_loader, optimizer, criterion, device):
+############################################################################################################
+############################################################################################################
+############################################################################################################
+
+def set_metrics(device):
+
+    # Set metrics
+    total_loss = 0.0
+    total = 0
+    iterations = 1
+    conf_matrix = torch.zeros((2, 2)).to(device)
+    confmat = BinaryConfusionMatrix().to(device)
+
+    return total_loss, total, iterations, conf_matrix, confmat
+
+def calculate_metrics(output, target, 
+                      total_loss, loss, 
+                      conf_matrix, confmat, 
+                      batch_size, total, iterations,
+                      dataloader_tqdm):
+    
+    # Calculate loss
+    total_loss += loss.item() * batch_size
+
+    # Calculate Confusion Matrix
+    conf_matrix += confmat(sigmoid(output), target)
+
+    # Calculate Metrics
+
+    # Extract True Positives, True Negatives, False Positives, and False Negatives
+    TP = conf_matrix[1, 1].item()
+    TN = conf_matrix[0, 0].item()
+    FP = conf_matrix[0, 1].item()
+    FN = conf_matrix[1, 0].item()
+
+    # Calculate accuracy, precision, recall, and F1 score
+    accuracy = (TP + TN) / (TP + TN + FP + FN)
+
+    if (TP + FP) == 0:
+        precision = 0
+    else:
+        precision = TP / (TP + FP)
+
+    if (TP + FN) == 0:
+        recall = 0
+    else:
+        recall = TP / (TP + FN)
+
+    if (precision + recall) == 0:
+        f1 = 0
+    else:
+        f1 = 2 * (precision * recall) / (precision + recall)
+
+    # Update running total
+    total += batch_size
+    iterations += 1
+
+    # Update progress bar
+    dataloader_tqdm.set_postfix(loss=total_loss / total, 
+                                accuracy=accuracy,
+                                precision=precision,
+                                recall=recall,
+                                f1 = f1, 
+                                )
+
+    return accuracy, precision, recall, f1, total_loss, iterations, total, conf_matrix
+
+def train(model, train_loader, optimizer, criterion, device, epoch, wandb_allow):
     """
     Trains the model on the training data using the specified optimizer and loss criterion.
 
@@ -28,46 +95,56 @@ def train(model, train_loader, optimizer, criterion, device):
         predictions during training.
 
     """
+    # Set model to training mode
     model.train()
-    train_loss = 0.0
-    train_acc = 0
-    total = 0
-    iterations = 1
-    conf_matrix = torch.zeros((2, 2)).to(device)
-    confmat = BinaryConfusionMatrix().to(device)
+
+    # Set metrics
+    total_loss, total, iterations, conf_matrix, confmat = set_metrics(device)
+
+    # Train model
     for batch in train_loader:
-        total += batch["img"].shape[0]
+        # Get batch size
+        batch_size = batch["img"].shape[0]
+        # Move data to device
         if torch.backends.mps.is_available():
             data, target = batch["img"].to(device), batch["label"].float().to(device)
         else: 
             data, target = batch["img"].to(device), batch["label"].to(device)
+        # Zero the parameter gradients
         optimizer.zero_grad()
+        # Forward pass
         output = model(data)
+        # Calculate loss
         loss = criterion(output, target)
+        # Backward pass
         loss.backward()
+        # Update weights
         optimizer.step()
-        train_loss += loss.item() * data.size(0)
-        pred = sigmoid(output).round() #output.argmax(dim=1, keepdim=True)
-        train_acc += pred.eq(target).sum().item()
-        conf_matrix += confmat(sigmoid(output), target)
+        # Calculate metrics
+        accuracy, precision, recall, f1, loss, iterations, total_loss, conf_matrix = calculate_metrics(
+                                                                                output, 
+                                                                                target,             
+                                                                                total_loss, loss, 
+                                                                                conf_matrix, confmat, 
+                                                                                batch_size, total, iterations, 
+                                                                                train_loader
+                                                                                )
 
-        train_loader.set_postfix(loss=train_loss / total, 
-                                accuracy=100*(train_acc/total), 
-                                TN=100*(conf_matrix[0,0].item() / total),
-                                FP=100*(conf_matrix[0,1].item() / total),
-                                FN=100*(conf_matrix[1,0].item() / total),
-                                TP=100*(conf_matrix[1,1].item() / total)
-                                )
-        iterations += 1
+    # log metrics to wandb
+    if wandb_allow: 
+        table = wandb.Table(columns=["TN/FN", "FP/TP"],  
+                            data=conf_matrix.detach().cpu().numpy())
+        
+        wandb.log({"Training Accuracy": accuracy, 
+                    "Training Loss": total_loss, 
+                    "Training Precision": precision, 
+                    "Training Recall": recall,
+                    "Training F1": f1,
+                    "Confusion Matrix Train": table
+                    }, step=epoch)
+    
 
-    conf_matrix_tuple = (100*(conf_matrix[0,0].item() / total),
-                        100*(conf_matrix[0,1].item() / total),
-                        100*(conf_matrix[1,0].item() / total),
-                        100*(conf_matrix[1,1].item() / total))
-
-    return train_loss, train_acc, conf_matrix_tuple
-
-def evaluate(model, val_loader, criterion, device):
+def evaluate(model, val_loader, criterion, device, epoch, wandb_allow):
     """
     Evaluates the model on the validation data using the specified loss criterion.
 
@@ -82,46 +159,57 @@ def evaluate(model, val_loader, criterion, device):
         predictions during evaluation.
 
     """
+    # Set model to evaluation mode
     model.eval()
-    val_loss = 0.0
-    val_acc = 0
-    total = 0
-    iterations = 1
-    conf_matrix = torch.zeros((2, 2)).to(device)
-    confmat = BinaryConfusionMatrix().to(device)
-    with no_grad():
+
+    # Set metrics
+    total_loss, total, iterations, conf_matrix, confmat = set_metrics(device)
+
+    # Evaluate model
+    with torch.no_grad():
         for batch in val_loader:
-            total += batch["img"].shape[0]
+            # Get batch size
+            batch_size = batch["img"].shape[0]
+
+            # Move data to device
             if torch.backends.mps.is_available():
                 data, target = batch["img"].to(device), batch["label"].float().to(device)
             else: 
                 data, target = batch["img"].to(device), batch["label"].to(device)
+
+            # Forward pass
             output = model(data)
+            # Calculate loss
             loss = criterion(output, target)
-            val_loss += loss.item() * data.size(0)
-            pred = sigmoid(output).round()
-            val_acc += pred.eq(target).sum().item()
-            conf_matrix += confmat(sigmoid(output), target)
+            # Calculate metrics
+            accuracy, precision, recall, f1, total_loss, iterations, total, conf_matrix = calculate_metrics(
+                                                                                    output, 
+                                                                                    target,             
+                                                                                    total_loss, loss, 
+                                                                                    conf_matrix, confmat, 
+                                                                                    batch_size, total, iterations, 
+                                                                                    val_loader
+                                                                                    )
 
-            val_loader.set_postfix(loss=val_loss / total, 
-                                    accuracy=100*(val_acc/total), 
-                                    TN=100*(conf_matrix[0,0].item() / total),
-                                    FP=100*(conf_matrix[0,1].item() / total),
-                                    FN=100*(conf_matrix[1,0].item() / total),
-                                    TP=100*(conf_matrix[1,1].item() / total)
-                                   )
-            iterations += 1
-
-    conf_matrix_tuple = (100*(conf_matrix[0,0].item() / total),
-                        100*(conf_matrix[0,1].item() / total),
-                        100*(conf_matrix[1,0].item() / total),
-                        100*(conf_matrix[1,1].item() / total))
-
-    return val_loss, val_acc, conf_matrix_tuple
+    # log metrics to wandb
+    if wandb_allow: 
+        table = wandb.Table(columns=["TN/FN", "FP/TP"],  
+                            data=conf_matrix.detach().cpu().numpy())
+        
+        wandb.log({"Validation Accuracy": accuracy, 
+                    "Validation Loss": total_loss, 
+                    "Validation Precision": precision, 
+                    "Validation Recall": recall,
+                    "Validation F1": f1,
+                    "Confusion Matrix Validation": table
+                    }, step=epoch)
+        
+############################################################################################################
+############################################################################################################
+############################################################################################################
 
 def map_image_to_intensity_range(image, min_o, max_o, percentiles=0):
     # If percentile = 0 uses min and max. Percentile >0 makes normalisation more robust to outliers.
-
     if image.dtype in [np.uint8, np.uint16, np.uint32]:
         assert min_o >= 0, 'Input image type is uintXX but you selected a negative min_o: %f' % min_o
     if image.dtype == np.uint8:
@@ -225,13 +313,11 @@ class CheXpertDataModule(LightningDataModule):
 
         if self.printout_statics:
             print("statics of train_df")
-            self.print_statics(self.train_df)
+            data_train = self.print_statics(self.train_df)
             print("statics of valid_df")
-            self.print_statics(self.valid_df)
+            data_val = self.print_statics(self.valid_df)
             print("statics of test_df")
-            self.print_statics(self.test_df)
-
-
+            data_test = self.print_statics(self.test_df)
 
         self.train_set = CheXpert(image_dir=self.train_dir, df=self.train_df, train_diseases=self.TRAIN_DISEASES, transforms=self.data_transforms['train'])
         self.valid_set = CheXpert(image_dir=self.valid_dir, df=self.valid_df, train_diseases=self.TRAIN_DISEASES, transforms=self.data_transforms['test'])
@@ -244,6 +330,8 @@ class CheXpertDataModule(LightningDataModule):
         # To train MT_VAGAN, we need to get pos_dataloader and neg_dataloader for each disease.
         self.single_disease_train_sets = self.create_trainsets()
         self.single_disease_vis_sets = self.create_vissets()
+
+        return data_train, data_val, data_test
 
 
     def print_statics(self, df):
@@ -258,6 +346,9 @@ class CheXpertDataModule(LightningDataModule):
 
         print("positive ctm ratio", len(pos_ctm) / len(pos_samples))
         print("negative ctm ratio", len(neg_ctm) / len(neg_samples))
+
+        return [len(df), len(pos_samples), len(neg_samples), len(pos_ctm) / len(pos_samples), len(neg_ctm) / len(neg_samples)]
+
 
     def train_dataloader(self, batch_size, shuffle=True):
         return DataLoader(self.train_set, batch_size=batch_size, shuffle=shuffle)
@@ -327,3 +418,7 @@ class CheXpertDataModule(LightningDataModule):
         filtered_df = filtered_df.reset_index(drop=True)
         subset = CheXpert(image_dir=src_dir, df=filtered_df, train_diseases=self.TRAIN_DISEASES, transforms=transforms)
         return subset
+    
+############################################################################################################
+############################################################################################################
+############################################################################################################
