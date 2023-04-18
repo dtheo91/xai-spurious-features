@@ -92,8 +92,8 @@ def main(args):
     # Train the model for a specified number of epochs
     num_epochs = args.epochs
     for epoch in range(1, num_epochs + 1):
-        #with tqdm.tqdm(train_loader, unit="batch", disable=args.tqdm_notallow) as bar:
-         #   train(model, bar, optimizer, criterion, device, epoch, args.wandb_allow)
+        with tqdm.tqdm(train_loader, unit="batch", disable=args.tqdm_notallow) as bar:
+            train(model, bar, optimizer, criterion, device, epoch, args.wandb_allow)
          
         with tqdm.tqdm(val_loader, unit="batch", disable=args.tqdm_notallow) as bar2:
             evaluate(model, bar2, criterion, device, epoch, args.wandb_allow)
