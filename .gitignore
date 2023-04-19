@@ -147,3 +147,4 @@ data_containment.sh
 model_posthoc/test.ipynb
 model_posthoc/utils.py
 model_train/test
+train_attri_CheXpert.sh
