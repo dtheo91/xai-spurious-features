@@ -64,9 +64,7 @@ def main(args):
             project="master_thesis",
             # track hyperparameters and run metadata
             config={
-            "name": args.model_name,
-            "learning_rate": args.lr,
-            "architecture": "ResNet50",
+            "architecture": "AttriNet",
             "dataset": "ChestXRay Contamination",
             "epochs": args.epochs,
             }
