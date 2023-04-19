@@ -11,8 +11,7 @@ import torchvision.models as models
 import tqdm
 
 #internal imports
-from model import Net
-from utils import train, evaluate, CheXpertDataModule
+from utils.utils import train, evaluate, CheXpertDataModule
 
 def main(args):
     

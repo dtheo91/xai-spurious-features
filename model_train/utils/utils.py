@@ -11,6 +11,7 @@ from torch import sigmoid
 import torch
 from torchmetrics.classification import BinaryConfusionMatrix
 import wandb
+from sklearn.metrics import roc_auc_score
 
 ############################################################################################################
 ############################################################################################################
@@ -129,6 +130,7 @@ def train(model, train_loader, optimizer, criterion, device, epoch, wandb_allow)
                                                                                 batch_size, total, iterations, 
                                                                                 train_loader
                                                                                 )
+        
 
     # log metrics to wandb
     if wandb_allow: 
@@ -165,6 +167,10 @@ def evaluate(model, val_loader, criterion, device, epoch, wandb_allow):
     # Set metrics
     total_loss, total, iterations, conf_matrix, confmat = set_metrics(device)
 
+    # Set predictions and targets
+    pred = []
+    true = []
+
     # Evaluate model
     with torch.no_grad():
         for batch in val_loader:
@@ -190,6 +196,14 @@ def evaluate(model, val_loader, criterion, device, epoch, wandb_allow):
                                                                                     batch_size, total, iterations, 
                                                                                     val_loader
                                                                                     )
+            # Append predictions and targets
+            pred.append(sigmoid(output).detach().cpu().numpy())
+            true.append(target.detach().cpu().numpy())
+
+    # Calculate ROC AUC
+    true = np.concatenate(true)
+    pred = np.concatenate(pred)
+    auc_mean = roc_auc_score(true, pred)
 
     # log metrics to wandb
     if wandb_allow: 
@@ -201,6 +215,7 @@ def evaluate(model, val_loader, criterion, device, epoch, wandb_allow):
                     "Validation Precision": precision, 
                     "Validation Recall": recall,
                     "Validation F1": f1,
+                    "Validation ROC AUC": auc_mean,
                     "Confusion Matrix Validation": table
                     }, step=epoch)
         
