@@ -1,9 +1,6 @@
+import torch
 import torch.nn as nn
 import torch.optim as optim
-from torch import cuda, save, backends
-import torch
-from torch.utils.data import DataLoader
-from torchvision import transforms, datasets
 import os
 import argparse
 import wandb
@@ -16,9 +13,9 @@ from utils.utils import train, evaluate, CheXpertDataModule
 def main(args):
     
     # Check if CUDA/MPS is available
-    if cuda.is_available():
+    if torch.cuda.is_available():
         device = torch.device("cuda")
-    elif backends.mps.is_available():
+    elif torch.backends.mps.is_available():
         device = torch.device("mps")
     else:
         device = torch.device("cpu") 
@@ -100,9 +97,9 @@ def main(args):
     # Save the model
     if args.directory:
         directory = os.path.join(os.environ['WORK'], 'models/model_checkpoints')
-        save(model.state_dict(), os.path.join(directory, args.model_name + '.pth'))
+        torch.save(model.state_dict(), os.path.join(directory, args.model_name + '.pth'))
     else:
-        save(model.state_dict(), args.model_name + '.pth')
+        torch.save(model.state_dict(), args.model_name + '.pth')
 
 if __name__ == "__main__":
     # Parse command line arguments

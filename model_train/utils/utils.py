@@ -318,7 +318,7 @@ class CheXpertDataModule(LightningDataModule):
             ]),
         }
 
-    def setup(self):
+    def setup(self, output=False):
 
         # directly read splitted df
         print('Already split data, will use previous created splitting dataframe!')
@@ -345,8 +345,9 @@ class CheXpertDataModule(LightningDataModule):
         # To train MT_VAGAN, we need to get pos_dataloader and neg_dataloader for each disease.
         self.single_disease_train_sets = self.create_trainsets()
         self.single_disease_vis_sets = self.create_vissets()
-
-        return data_train, data_val, data_test
+        
+        if output:
+            return data_train, data_val, data_test
 
 
     def print_statics(self, df):
