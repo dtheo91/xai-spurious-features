@@ -59,9 +59,9 @@ def main(args):
         #########################################################################################################################
         ######################### Setup Experiment ##############################################################################
         #########################################################################################################################
-        solver = resnet_solver(args, data_loader=data_loader)
         init_experiment(args)
-
+        solver = resnet_solver(args, data_loader=data_loader)
+        
         # Initialize wandb
         if args.use_wandb: 
             os.environ["WANDB_DIR"] = '../wandb'
