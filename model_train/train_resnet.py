@@ -8,40 +8,14 @@ import torchvision.models as models
 import tqdm
 
 #internal imports
-from utils.utils import train, evaluate, CheXpertDataModule
+from utils.utils import CheXpertDataModule, init_experiment
+from solvers.resnet_solver import resnet_solver
 
 def main(args):
-    
-    # Check if CUDA/MPS is available
-    if torch.cuda.is_available():
-        device = torch.device("cuda")
-    elif torch.backends.mps.is_available():
-        device = torch.device("mps")
-    else:
-        device = torch.device("cpu") 
 
-    print(f'Using device: {device}')
-
-    # Initialize wandb
-    if args.wandb_allow: 
-        os.environ["WANDB_DIR"] = '../wandb'
-        os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
-        wandb.init(
-            # set the wandb project where this run will be logged
-            project="master_thesis",
-            # track hyperparameters and run metadata
-            config={
-            "name": args.model_name,
-            "learning_rate": args.lr,
-            "architecture": "ResNet50",
-            "dataset": "ChestXRay Contamination",
-            "epochs": args.epochs,
-            }
-        )
-
-    # Define the batch size for training
-    batch_size = args.batch_size
-
+    #########################################################################################################################
+    ######################### Setup Datamodule ##############################################################################
+    #########################################################################################################################
     # Define the dictionary for the CheXpert dataset
     chexpert_dict = {
         "dataset_dir": args.dataset_dir,
@@ -50,8 +24,8 @@ def main(args):
 
     # Define the default parameters for the data loaders
     data_default_params = {
-            "img_size": 320,
-            "batch_size": batch_size,
+            "img_size": args.image_size,
+            "batch_size": args.batch_size,
         }
     
     # Create the datamodule
@@ -60,63 +34,134 @@ def main(args):
                                     seed=42)
 
     # Setup the datamodule
-    data_train, data_val, data_test = datamodule.setup()
+    data_train, data_val, data_test = datamodule.setup(output=True)
 
-    if args.wandb_allow:
+    ##############################################################################################################################
+    ######################### Setup Dataloaders ##################################################################################
+    ##############################################################################################################################
+
+    if args.mode != "attribution":
+        data_loader = {}
+        data_loader["train"] = datamodule.train_dataloader(batch_size=args.batch_size, shuffle=True)
+        data_loader["valid"] = datamodule.valid_dataloader(batch_size=args.batch_size, shuffle=False)
+        data_loader["test"] = datamodule.test_dataloader(batch_size=args.batch_size, shuffle=False)
+    else:
+        data_loader = {}
+        data_loader["train"] = datamodule.train_dataloader(batch_size=args.batch_size, shuffle=True)
+        data_loader["valid"] = datamodule.valid_dataloader(batch_size=1, shuffle=False)
+        data_loader["test"] = datamodule.test_dataloader(batch_size=1, shuffle=False)
+
+    ###########################################################################################################################
+    ######################### Start Training ##################################################################################
+    ###########################################################################################################################
+    if args.mode == "train":
+
+        #########################################################################################################################
+        ######################### Setup Experiment ##############################################################################
+        #########################################################################################################################
+        solver = resnet_solver(args, data_loader=data_loader)
+        init_experiment(args)
+
+        # Initialize wandb
+        if args.use_wandb: 
+            os.environ["WANDB_DIR"] = '../wandb'
+            os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
+            wandb.init(
+                id = wandb.util.generate_id(),
+                # set the wandb project where this run will be logged
+                project="master_thesis",
+                # track hyperparameters and run metadata
+                config={
+                "architecture": "ResNet50",
+                "dataset": "ChestXRay Contamination",
+                "epochs": args.epochs,
+                }
+            )
+
+            config = wandb.config
+            config.batch_size = args.batch_size
+            config.lr = args.lr
+            config.id = wandb.run.id
+
+            wandb.run.save()
+
             table_stat = wandb.Table(columns=["Number Datapoints", "Positive Cases", "Negative Cases", 
                                          "Positive ctm ratio", "Negative ctm ratio"],  
                             data=[data_train, data_val, data_test])
             
-            wandb.log({"DataSet Statistics": table_stat}, step=0)
+            wandb.log({"DataSet Statistics": table_stat})
 
-    # Create the data loaders for training and testing
-    train_loader = datamodule.train_dataloader(batch_size=batch_size)
-    val_loader = datamodule.valid_dataloader(batch_size=batch_size)
+        print('start training...')
+        solver.train_and_evaluate_epochs()
+        print('finish training!')
 
-    # Create an instance of the ConvNet model
-    model = models.resnet50(pretrained=False)
-    new_layer = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
-    model.conv1 = new_layer
-    num_ftrs = model.fc.in_features
-    model.fc = nn.Linear(num_ftrs, 1)
-    model = model.to(device)
+    if args.mode == 'test':
 
-    # Define the optimizer and loss function
-    optimizer = optim.Adam(model.parameters(), lr=args.lr)
-    criterion = nn.BCEWithLogitsLoss()
+        solver = resnet_solver(args, data_loader=data_loader)
 
-    # Train the model for a specified number of epochs
-    num_epochs = args.epochs
-    for epoch in range(1, num_epochs + 1):
-        with tqdm.tqdm(train_loader, unit="batch", disable=args.tqdm_notallow) as bar:
-            train(model, bar, optimizer, criterion, device, epoch, args.wandb_allow)
-         
-        with tqdm.tqdm(val_loader, unit="batch", disable=args.tqdm_notallow) as bar2:
-            evaluate(model, bar2, criterion, device, epoch, args.wandb_allow)
-            
-    # Save the model
-    if args.directory:
-        directory = os.path.join(os.environ['WORK'], 'models/model_checkpoints')
-        torch.save(model.state_dict(), os.path.join(directory, args.model_name + '.pth'))
-    else:
-        torch.save(model.state_dict(), args.model_name + '.pth')
+        if args.wandb_id is not None and args.use_wandb:
+            os.environ["WANDB_DIR"] = '../wandb'
+            os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
+            wandb.init(id=args.wandb_id, resume='allow', project="master_thesis")
+        else:
+            args.use_wandb = False
+
+        print('start testing....')
+        solver.test_epochs()
+        print('finish test!')
+
+    if args.mode == "attribution":
+
+        args.mode = "test"
+        solver = resnet_solver(args, data_loader=data_loader)
+
+        if args.wandb_id is not None and args.use_wandb:
+            os.environ["WANDB_DIR"] = '../wandb'
+            os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
+            wandb.init(id=args.wandb_id, resume='allow', project="master_thesis")
+        else:
+            args.use_wandb = False
+
+        print('start attribution....')
+        solver.set_explainer(args.attr_method)
+        solver.show_attribution_maps()
+        print('finish attribution!')
+
+def str2bool(v):
+    return v.lower() in ('true')
 
 if __name__ == "__main__":
     # Parse command line arguments
-    parser = argparse.ArgumentParser(description="Script for Resnet50 training on contaminated ChestXRay dataset.")
-    parser.add_argument('--batch-size', dest='batch_size', type=int, default=4)
-    parser.add_argument('--lr', dest='lr', type=int, default=1e-3)
-    parser.add_argument('--epochs', dest='epochs', type=int, default=10)
-    parser.add_argument('--model-name', dest='model_name', type=str, default="resnet50")
-    parser.add_argument('--dataset-dir', dest='dataset_dir', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0")
-    parser.add_argument('--directory', dest='directory', action='store_true')
-    parser.add_argument('--no-directory', dest='directory', action='store_false')
-    parser.add_argument('--no-tqdm', dest='tqdm_notallow', action='store_true')
-    parser.add_argument('--tqdm', dest='tqdm_notallow', action='store_false')
-    parser.add_argument('--wandb', dest='wandb_allow', action='store_true')
-    parser.add_argument('--no-wandb', dest='wandb_allow', action='store_false')
-    parser.set_defaults(wandb_allow=True, tqdm_notallow=True, directory=True)
+    parser = argparse.ArgumentParser()
+    # Experiment configuration.
+    parser.add_argument('--exp_name', type=str, default='resnet')
+    parser.add_argument('--containment_details', type=str, default='Chexpert')
+    parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'attribution'])
+
+    # Data configuration.
+    parser.add_argument('--dataset', type=str, default='chexpert', choices=['chexpert', 'nih_chestxray', 'vindr_cxr'])
+    parser.add_argument('--dataset_dir', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0")
+    parser.add_argument('--image_size', type=int, default=320, help='image resolution')
+    parser.add_argument('--batch_size', type=int, default=8, help='mini-batch size')
+
+    # Training configuration.
+    parser.add_argument('--epochs', type=int, default=10, help='number of epochs to train for')
+    parser.add_argument('--lr', type=float, default=1e-3, help='learning rate')
+    parser.add_argument('--weight_decay', type=float, default=1e-4, help='weight decay')
+    parser.add_argument('--manual_seed', type=int, default=42, help='set seed')
+    parser.add_argument('--save_path', type=str, default='/mnt/qb/work/baumgartner/bkc446/experiments/resnet50', help='path of the exp')
+
+    # Testing configuration.
+    parser.add_argument('--test_model_path', type=str, default=None, help='path of the models')
+
+    # Attribution configuration.
+    parser.add_argument('--attr_method', type=str, default='inputgradient')
+
+    # Miscellaneous.
+    parser.add_argument('--use_wandb', type=str2bool, default=True)
+    parser.add_argument('--wandb_id', type=str, default=None)
+    parser.add_argument('--disable_tqdm', type=str2bool, default=True)
+    parser.add_argument('--use_gpu', type=str2bool, default=True, help='whether to run on the GPU')
+
     args = parser.parse_args()
     main(args)
-
-
