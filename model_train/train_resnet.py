@@ -120,6 +120,27 @@ def main(args):
             os.environ["WANDB_DIR"] = '../wandb'
             os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
             wandb.init(id=args.wandb_id, resume='allow', project="master_thesis")
+        elif args.wandb_id is None and args.use_wandb:
+            os.environ["WANDB_DIR"] = '../wandb'
+            os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
+            wandb.init(
+                id = wandb.util.generate_id(),
+                # set the wandb project where this run will be logged
+                project="master_thesis",
+                # track hyperparameters and run metadata
+                config={
+                "architecture": "ResNet50",
+                "dataset": "ChestXRay Contamination",
+                "epochs": args.epochs,
+                }
+            )
+
+            config = wandb.config
+            config.batch_size = args.batch_size
+            config.lr = args.lr
+            config.id = wandb.run.id
+
+            wandb.run.save()
         else:
             args.use_wandb = False
 
