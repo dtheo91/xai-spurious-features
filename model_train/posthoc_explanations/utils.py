@@ -35,10 +35,10 @@ def replace_relu(module, name):
         replace_relu(immediate_child_module, name)
 
 
-def create_tag():
+def create_tag(path):
     white_board = Image.fromarray(np.ones((320, 320))*255)
     I1 = ImageDraw.Draw(white_board)
-    myFont = ImageFont.truetype('../data/FreeMonoBold.ttf', 18)
+    myFont = ImageFont.truetype(path, 18)
     I1.text((20, 280), "CXR-ROOM1", font=myFont, fill=(0))
     # white_board.show()
     mask = np.array(white_board)

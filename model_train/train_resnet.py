@@ -162,7 +162,7 @@ def main(args):
         #########################################################################################################################
         ######################### Setup confounder ##############################################################################
         if args.contamination_type == "tag":
-            confounder = create_tag()        
+            confounder = create_tag(args.font_path)        
 
         print('start attribution....')
         solver.set_explainer(args.attr_method)
@@ -206,6 +206,7 @@ if __name__ == "__main__":
     parser.add_argument('--fig_y', type=int, default=12)
     parser.add_argument('--num_attr_samples', type=int, default=25)
     parser.add_argument('--attr_sign', type=str, default="positive")
+    parser.add_argument('--font_path', type=str, default="/mnt/qb/work/baumgartner/sun22/font/FreeMonoBold.ttf")
 
     # Miscellaneous.
     parser.add_argument('--use_wandb', type=str2bool, default=True)
