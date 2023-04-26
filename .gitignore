@@ -137,6 +137,7 @@ data/errorlogs/
 /wandb/
 data/archive/
 data/contaminated_tag_1.0/
+data/contaminated/
 data/FreeMonoBold.ttf
 data/test.ipynb
 data/contaminate.ipynb
@@ -146,7 +147,9 @@ train_resnet50_CheXpert.sh
 data_containment.sh
 model_posthoc/test.ipynb
 model_posthoc/test2.ipynb
+model_posthoc/test3.ipynb
 model_posthoc/attributions.png
+model_posthoc/attributions2.png
 model_posthoc/utils.py
 model_train/test
 train_attri_CheXpert.sh
