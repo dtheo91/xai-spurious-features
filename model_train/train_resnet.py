@@ -145,7 +145,9 @@ def main(args):
 
         print('start attribution....')
         solver.set_explainer(args.attr_method)
-        solver.get_sensitivity_ncc(num_samples=5, norm_dataloader=val_loaders_tag0, name="GradientMethods", confounder=confounder, sign="absolute_value", figsize= (args.fig_x, args.fig_y))
+        solver.get_sensitivity_ncc(num_samples=args.num_attr_samples, norm_dataloader=val_loaders_tag0, 
+                                   name=args.attr_method, confounder=confounder, sign=args.attr_sign, 
+                                   figsize= (args.fig_x, args.fig_y))
         print('finish attribution!')
 
 def str2bool(v):
@@ -181,6 +183,8 @@ if __name__ == "__main__":
     parser.add_argument('--dataset_dir_nocont', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0")
     parser.add_argument('--fig_x', type=int, default=20)
     parser.add_argument('--fig_y', type=int, default=12)
+    parser.add_argument('--num_attr_samples', type=int, default=25)
+    parser.add_argument('--attr_sign', type=str, default="positive")
 
     # Miscellaneous.
     parser.add_argument('--use_wandb', type=str2bool, default=True)
