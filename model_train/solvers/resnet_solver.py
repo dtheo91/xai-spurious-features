@@ -82,6 +82,7 @@ class resnet_solver(object):
 
             if best_valid_auc <= valid_auc:
                 best_valid_auc = valid_auc
+                print(f"Saving best model at epoch {epoch}")
                 torch.save(self.model.state_dict(), '{:}/best_classifier.pth'.format(self.ckpt_dir))
 
         pred_path = os.path.join(self.result_dir, 'validation_pred.txt')
