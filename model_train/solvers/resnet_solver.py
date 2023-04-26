@@ -425,6 +425,13 @@ class resnet_solver(object):
 
             names = [explainer.name for explainer in self.explainers]   
 
+            path = os.path.join(self.result_dir, 'names_with_'+name+'.txt')
+            np.savetxt(path, names, fmt="%s")
+            path = os.path.join(self.result_dir, 'cs_with_'+name+'.txt')
+            np.savetxt(path, mean_sensitivity)
+            path = os.path.join(self.result_dir, 'ncc_with_'+name+'.txt')
+            np.savetxt(path, mean_ncc)
+
             if self.use_wandb:
                 wandb.log({name: fig})
 
@@ -440,12 +447,5 @@ class resnet_solver(object):
                 wandb.log({"bar_ncc_"+name : wandb.plot.bar(table2, "Explanation Method",
                         "Normalized Cross Correlation", title="NCC per Explanation " + name)})
 
-
-                path = os.path.join(self.result_dir, 'names_with_'+name+'.txt')
-                np.savetxt(path, names, fmt="%s")
-                path = os.path.join(self.result_dir, 'cs_with_'+name+'.txt')
-                np.savetxt(path, mean_sensitivity)
-                path = os.path.join(self.result_dir, 'ncc_with_'+name+'.txt')
-                np.savetxt(path, mean_ncc)
                 
 
