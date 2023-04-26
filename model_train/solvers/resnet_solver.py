@@ -12,11 +12,20 @@ from torchvision.models import resnet50
 from tqdm import tqdm
 import wandb
 
-# Import Metrics
+# Import Metrics 
 from torchmetrics.classification import BinaryConfusionMatrix
 from sklearn.metrics import roc_curve, roc_auc_score
-from posthoc_explanations.explainers import InputGradient_explainer
+from posthoc_explanations.metrics import sstt, ncc
+
+# Explanations
+from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GCam_explainer, GuidedGCam_explainer, GuidedBackprop_explainer
+from posthoc_explanations.explainers import ShapleyValues_explainer, Lime_explainer
+from posthoc_explanations.explainers import gif_explainer
 from utils.utils import visualize_image_attr
+from utils.train_utils import to_numpy
+
+# Util for explanations
+from posthoc_explanations.utils import replace_relu
 
 class resnet_solver(object):
     # Train and test ResNet50.
@@ -28,7 +37,7 @@ class resnet_solver(object):
         self.disable_tqdm = exp_configs.disable_tqdm
         self.batch_size = exp_configs.batch_size
         self.criterion = torch.nn.BCEWithLogitsLoss()
-        self.explainer = None
+        self.explainers = None
 
         if self.use_gpu and torch.cuda.is_available():
             self.device = torch.device("cuda")
@@ -281,9 +290,9 @@ class resnet_solver(object):
         np.savetxt(path, threshold)
 
     def set_explainer(self, which_explainer):
-        labels = np.arange(len(self.TRAIN_DISEASES))
-        if which_explainer == 'inputgradient':
-            self.explainer = InputGradient_explainer(self.model, labels)
+        if which_explainer == 'gradientmethods':
+            self.explainers = [GCam_explainer(self.model), 
+                                GCam_explainer(self.model, noise=True),]
 
     def get_attributes(self, img, label_idx, positive_only=True):
         """
@@ -293,50 +302,150 @@ class resnet_solver(object):
         attr_maps = self.explainer.get_attributions(input=img, target_label_idx=label_idx, positive_only=positive_only)
         return attr_maps
         
-    def show_attribution_maps(self):
-        plot_names = ['Contaminated_Label_1_Validation', 'Contaminated_Label_0_Validation']
-        data_loader = iter(self.valid_loader)
-        for h in range(2):
-            num_cols = 3
-            fig, axes = plt.subplots(nrows=2, ncols=num_cols)
-            for i in range(num_cols):
-                # Load an image
-                data_dict = next(data_loader)
-                while data_dict["contaim_label"] == h:
-                    data_dict = next(data_loader)
+    def get_sensitivity_ncc(self, num_samples, norm_dataloader, name, confounder, sign, ratio=0.1, figsize= (20,12), label_idx=0):
+            
+            replace_relu(self.model, 'model')
 
-                data, target, target_cont = data_dict["img"].to(self.device), data_dict["label"].to(self.device), data_dict["contaim_label"].to(self.device)
-                attribution = self.explainer.get_attributions(input=data, target_label_idx=0)
+            self.model.eval()
 
-                data = data - torch.min(data)
-                data = data / torch.max(data)
-                
-                # Plot
-                fig, _ = visualize_image_attr(attr=np.transpose(attribution,(1,2,0)),
-                                            original_image=np.transpose(data.detach().cpu().squeeze(0).numpy(),(1,2,0)),
-                                            method='original_image',
-                                            plt_fig_axis=(fig, axes[0][i]),
-                                            use_pyplot=False,
-                                            title=f"L: {int(target.item())}, C: {int(target_cont.item())}"
-                                            )   
-                
-                fig, _ = visualize_image_attr(attr=np.transpose(attribution,(1,2,0)),
-                                            original_image=np.transpose(data.detach().cpu().squeeze(0).numpy(),(1,2,0)),
-                                            method='heat_map',
-                                            show_colorbar=True,
-                                            sign='positive',
-                                            outlier_perc=1,
-                                            plt_fig_axis=(fig, axes[1][i]),
-                                            use_pyplot=False,
-                                            title="Attribution"
-                                            )  
-                
+            # Setup
+            sensitivity_values = [[] for _ in range(len(self.explainers))]
+            ncc_values = [[] for _ in range(len(self.explainers))]
+
+            data_loader_cont = iter(self.valid_loader)
+            data_loader_norm = iter(norm_dataloader)
+
+            fig, axes = plt.subplots(nrows=len(self.explainers)+1, ncols=6, figsize=figsize)
+
+            iterations = 0
+            while iterations < num_samples:
+
+                ############################################################
+                ############################################################
+
+                spu_data = next(data_loader_cont)
+                norm_data = next(data_loader_norm)
+
+                while spu_data['contaim_label'] != 1:
+                    spu_data = next(data_loader_cont)
+                    norm_data = next(data_loader_norm)
+
+                spu_img = spu_data['img'].to(self.device)
+                norm_img = norm_data['img'].to(self.device)
+
+                ############################################################
+                ############################################################
+
+                spu_y_pred = torch.sigmoid(self.model(spu_img)).round()
+                norm_y_pred = torch.sigmoid(self.model(norm_img)).round()
+
+                if spu_y_pred != norm_y_pred:
+
+                    spu_img_norm = spu_img - torch.min(spu_img)
+                    spu_img_norm = spu_img_norm / torch.max(spu_img_norm)
+
+                    norm_img_norm = norm_img - torch.min(norm_img)
+                    norm_img_norm = norm_img_norm / torch.max(norm_img_norm)
+
+                    if iterations < 3: 
+                        fig, _ = visualize_image_attr(attr=np.transpose(np.ones((1,320,320)) ,(1,2,0)),
+                                original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
+                                method='original_image',
+                                plt_fig_axis=(fig, axes[0][iterations]),
+                                use_pyplot=False,
+                                title=f"Pred: {int(spu_y_pred.item())}"
+                                )
+                        
+                        fig, _ = visualize_image_attr(attr=np.transpose(np.ones((1,320,320)) ,(1,2,0)),
+                                original_image=np.transpose(norm_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
+                                method='original_image',
+                                plt_fig_axis=(fig, axes[0][iterations+3]),
+                                use_pyplot=False,
+                                title=f"Pred: {int(norm_y_pred.item())}"
+                                )
+
+
+                    for l, explainer in enumerate(self.explainers):
+                        if sign == "absolute_value":
+                            spu_attr = np.abs(explainer.get_attributions(spu_img, label_idx))
+                            norm_attr = np.abs(explainer.get_attributions(norm_img, label_idx))
+                        elif sign == "positive":
+                            spu_attr = explainer.get_attributions(spu_img, label_idx)
+                            spu_attr[spu_attr < 0] = 0
+                            norm_attr = explainer.get_attributions(norm_img, label_idx)
+                            norm_attr[norm_attr < 0] = 0
+                        elif sign == "all":
+                            spu_attr = explainer.get_attributions(spu_img, label_idx)
+                            norm_attr = explainer.get_attributions(norm_img, label_idx)
+                        
+                        if iterations < 3:
+                            fig, _ = visualize_image_attr(attr=np.transpose(spu_attr,(1,2,0)),
+                                                    original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
+                                                    method='heat_map',
+                                                    show_colorbar=True,
+                                                    sign="all",
+                                                    outlier_perc=1,
+                                                    plt_fig_axis=(fig, axes[l+1][iterations]),
+                                                    use_pyplot=False,
+                                                    title="Attribution"
+                                                    )  
+                            
+                            fig, _ = visualize_image_attr(attr=np.transpose(norm_attr,(1,2,0)),
+                                                    original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
+                                                    method='heat_map',
+                                                    show_colorbar=True,
+                                                    sign="all",
+                                                    outlier_perc=1,
+                                                    plt_fig_axis=(fig, axes[l+1][iterations+3]),
+                                                    use_pyplot=False,
+                                                    title="Attribution"
+                                                    )  
+                            
+
+                        if iterations == 0:
+                            axes[l+1][0].set_ylabel(explainer.name)
+
+                        spu_attr = to_numpy(spu_attr).squeeze(0)
+                        hitts = sstt(spu_attr, confounder=confounder, ratio=ratio)
+                        nccs = ncc(spu_attr, norm_attr)
+                        ncc_values[l].append(nccs)
+                        sensitivity_values[l].append(hitts)
+
+                    iterations += 1
+
+            sensitivity_values = np.asarray(sensitivity_values)
+            ncc_values = np.asarray(ncc_values)
+
+            mean_ncc = np.mean(ncc_values, axis=1)
+            mean_sensitivity = np.mean(sensitivity_values, axis=1)
             fig.tight_layout()
-                
-            # Save the figure
-            fig.savefig(os.path.join(self.output_dir, f'attribution_maps_{plot_names[h]}.png'))
 
-            # Save the figure to wandb
+            # Save the figure
+            fig.savefig(os.path.join(self.output_dir, f'attribution_maps_{name}.png'))
+
+            names = [explainer.name for explainer in self.explainers]   
+
             if self.use_wandb:
-                wandb.log({plot_names[h]: fig})
+                wandb.log({name: fig})
+
+                data1 = [[name, sens] for (name, sens) in zip(names, mean_sensitivity)]
+                data2 = [[name, ncc] for (name, ncc) in zip(names, mean_ncc)]
+
+                table1 = wandb.Table(data=data1, columns=["Explanation Method", "Confounder Sensitivity"])
+                table2 = wandb.Table(data=data2, columns=["Explanation Method", "Normalized Cross Correlation"])
+
+                wandb.log({"bar_cs_"+name : wandb.plot.bar(table1, "Explanation Method",
+                        "Confounder Sensitivity", title="Confounder Sensitivity per Explanation " + name)})
+                
+                wandb.log({"bar_ncc_"+name : wandb.plot.bar(table2, "Explanation Method",
+                        "Normalized Cross Correlation", title="NCC per Explanation " + name)})
+
+
+                path = os.path.join(self.result_dir, 'names_with_'+name+'.txt')
+                np.savetxt(path, names, fmt="%s")
+                path = os.path.join(self.result_dir, 'cs_with_'+name+'.txt')
+                np.savetxt(path, mean_sensitivity)
+                path = os.path.join(self.result_dir, 'ncc_with_'+name+'.txt')
+                np.savetxt(path, mean_ncc)
+                
 

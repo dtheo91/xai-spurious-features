@@ -10,6 +10,7 @@ import tqdm
 #internal imports
 from utils.utils import CheXpertDataModule, init_experiment
 from solvers.resnet_solver import resnet_solver
+from posthoc_explanations.utils import create_tag
 
 def main(args):
 
@@ -122,9 +123,29 @@ def main(args):
         else:
             args.use_wandb = False
 
+
+        #########################################################################################################################
+        ######################### Setup Norm Dataloader #########################################################################
+
+        chexpert_dict = {"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"]}
+        data_default_params = {"img_size": 320}
+
+        datamodule = CheXpertDataModule(chexpert_dict,
+                                        img_size=data_default_params['img_size'],
+                                        seed=42)
+
+        datamodule.setup()
+        val_loaders_tag0 = datamodule.valid_dataloader(batch_size=1)
+        test_loaders_tag0 = datamodule.test_dataloader(batch_size=1)
+
+        #########################################################################################################################
+        ######################### Setup confounder ##############################################################################
+        if args.contamination_type == "tag":
+            confounder = create_tag()        
+
         print('start attribution....')
         solver.set_explainer(args.attr_method)
-        solver.show_attribution_maps()
+        solver.get_sensitivity_ncc(num_samples=5, norm_dataloader=val_loaders_tag0, name="GradientMethods", confounder=confounder, sign="absolute_value", figsize= (args.fig_x, args.fig_y))
         print('finish attribution!')
 
 def str2bool(v):
@@ -155,7 +176,11 @@ if __name__ == "__main__":
     parser.add_argument('--test_model_path', type=str, default=None, help='path of the models')
 
     # Attribution configuration.
-    parser.add_argument('--attr_method', type=str, default='inputgradient')
+    parser.add_argument('--attr_method', type=str, default='gradientmethods')
+    parser.add_argument('--contamination_type', type=str, default="tag")
+    parser.add_argument('--dataset_dir_nocont', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0")
+    parser.add_argument('--fig_x', type=int, default=20)
+    parser.add_argument('--fig_y', type=int, default=12)
 
     # Miscellaneous.
     parser.add_argument('--use_wandb', type=str2bool, default=True)
