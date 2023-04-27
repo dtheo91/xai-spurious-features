@@ -21,7 +21,7 @@ from posthoc_explanations.metrics import sstt, ncc
 from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GCam_explainer, GuidedGCam_explainer, GuidedBackprop_explainer
 from posthoc_explanations.explainers import ShapleyValues_explainer, Lime_explainer
 from posthoc_explanations.explainers import gif_explainer
-from utils.utils import visualize_image_attr
+from posthoc_explanations.utils import visualize_image_attr
 from utils.train_utils import to_numpy
 
 # Util for explanations
@@ -428,15 +428,15 @@ class resnet_solver(object):
             fig.tight_layout()
 
             # Save the figure
-            fig.savefig(os.path.join(self.output_dir, f'attribution_maps_{name}.png'))
+            fig.savefig(os.path.join(self.output_dir, f'attribution_maps_{name}_{sign}.png'))
 
             names = [explainer.name for explainer in self.explainers]   
 
-            path = os.path.join(self.result_dir, 'names_with_'+name+'.txt')
+            path = os.path.join(self.result_dir, 'names_with_'+name+'_'+sign+'.txt')
             np.savetxt(path, names, fmt="%s")
-            path = os.path.join(self.result_dir, 'cs_with_'+name+'.txt')
+            path = os.path.join(self.result_dir, 'cs_with_'+name+'_'+sign+'.txt')
             np.savetxt(path, mean_sensitivity)
-            path = os.path.join(self.result_dir, 'ncc_with_'+name+'.txt')
+            path = os.path.join(self.result_dir, 'ncc_with_'+name+'_'+sign+'.txt')
             np.savetxt(path, mean_ncc)
 
             if self.use_wandb:
@@ -448,11 +448,11 @@ class resnet_solver(object):
                 table1 = wandb.Table(data=data1, columns=["Explanation Method", "Confounder Sensitivity"])
                 table2 = wandb.Table(data=data2, columns=["Explanation Method", "Normalized Cross Correlation"])
 
-                wandb.log({"bar_cs_"+name : wandb.plot.bar(table1, "Explanation Method",
-                        "Confounder Sensitivity", title="Confounder Sensitivity per Explanation " + name)})
+                wandb.log({"bar_cs_"+name+'_'+sign : wandb.plot.bar(table1, "Explanation Method",
+                        "Confounder Sensitivity", title="Confounder Sensitivity per Explanation " + name+'_'+sign)})
                 
-                wandb.log({"bar_ncc_"+name : wandb.plot.bar(table2, "Explanation Method",
-                        "Normalized Cross Correlation", title="NCC per Explanation " + name)})
+                wandb.log({"bar_ncc_"+name+'_'+sign : wandb.plot.bar(table2, "Explanation Method",
+                        "Normalized Cross Correlation", title="NCC per Explanation " + name+'_'+sign)})
 
                 
 
