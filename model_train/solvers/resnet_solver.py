@@ -306,19 +306,19 @@ class resnet_solver(object):
                                 ]
 
         if which_explainer == "lime":
-            self.explainers = [Lime_explainer(self.model, mask="slic"), 
-                                Lime_explainer(self.model, mask="quickshift"), 
-                                Lime_explainer(self.model, mask="felzenszwalb"), 
-                                Lime_explainer(self.model, mask="watershed"), 
-                                Lime_explainer(self.model, mask="morphological_chan_vese"), 
-                                Lime_explainer(self.model, mask="inverse_gaussian_gradient")
+            self.explainers = [Lime_explainer(self.model, mask="slic", device=self.device), 
+                                Lime_explainer(self.model, mask="quickshift", device=self.device), 
+                                Lime_explainer(self.model, mask="felzenszwalb", device=self.device), 
+                                Lime_explainer(self.model, mask="watershed", device=self.device), 
+                                Lime_explainer(self.model, mask="morphological_chan_vese", device=self.device), 
+                                Lime_explainer(self.model, mask="inverse_gaussian_gradient", device=self.device)
                                 ]
             
         if which_explainer == "shape": 
-            self.explainers = [ShapleyValues_explainer(self.model, mask="slic"), 
-                                ShapleyValues_explainer(self.model, mask="quickshift"), 
-                                ShapleyValues_explainer(self.model, mask="felzenszwalb"),  
-                                ShapleyValues_explainer(self.model, mask="inverse_gaussian_gradient")
+            self.explainers = [ShapleyValues_explainer(self.model, mask="slic", device=self.device), 
+                                ShapleyValues_explainer(self.model, mask="quickshift", device=self.device), 
+                                ShapleyValues_explainer(self.model, mask="felzenszwalb", device=self.device),  
+                                ShapleyValues_explainer(self.model, mask="inverse_gaussian_gradient", device=self.device)
                                 ]
             
         if which_explainer == "contrastive":
@@ -332,14 +332,11 @@ class resnet_solver(object):
         attr_maps = self.explainer.get_attributions(input=img, target_label_idx=label_idx, positive_only=positive_only)
         return attr_maps
         
-    def get_sensitivity_ncc(self, num_samples, norm_dataloader, name, confounder, sign, ratio=0.1, figsize= (20,12), label_idx=torch.zeros(1, dtype=torch.int64)):
+    def get_sensitivity_ncc(self, num_samples, norm_dataloader, name, confounder, sign, ratio=0.1, figsize= (20,12), label_idx=0):
             
             replace_relu(self.model, 'model')
 
             self.model.eval()
-
-            label_idx = label_idx.to(self.device)
-            print(label_idx)
 
             # Setup
             sensitivity_values = [[] for _ in range(len(self.explainers))]
@@ -363,8 +360,10 @@ class resnet_solver(object):
                     spu_data = next(data_loader_cont)
                     norm_data = next(data_loader_norm)
 
-                spu_img = spu_data['img'].to(self.device)
-                norm_img = norm_data['img'].to(self.device)
+                spu_img = spu_data['img']
+                spu_img = spu_img.to(self.device)
+                norm_img = norm_data['img']
+                norm_img = norm_img.to(self.device)
 
                 ############################################################
                 ############################################################

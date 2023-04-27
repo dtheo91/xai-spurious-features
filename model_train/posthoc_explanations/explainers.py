@@ -288,6 +288,7 @@ class ShapleyValues_explainer():
         else: 
             print("Mask not found")
             return 0
+    
         
         attributions = self.explainer.attribute(input, target=target_label_idx, feature_mask=torch.from_numpy(mask).to(self.device), show_progress=False, n_samples=5)
         return to_numpy(attributions).squeeze(0)
@@ -328,6 +329,10 @@ class Lime_explainer():
         else: 
             print("Mask not found")
             return 0
+        
+        print(input)
+        print(torch.from_numpy(mask).to(self.device))
+        print(target_label_idx)
 
         attributions = self.explainer.attribute(input, target=target_label_idx, feature_mask=torch.from_numpy(mask).to(self.device), show_progress=False)
         return to_numpy(attributions).squeeze(0)
