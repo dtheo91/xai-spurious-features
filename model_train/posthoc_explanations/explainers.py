@@ -1,5 +1,5 @@
 # Import Captum Explainers
-from captum.attr import Saliency, GuidedBackprop, GuidedGradCam, IntegratedGradients, LayerGradCam
+from captum.attr import Saliency, GuidedBackprop, GuidedGradCam, IntegratedGradients, LayerGradCam, LRP
 from captum.attr import LayerAttribution, NoiseTunnel
 from captum.attr import Lime, DeepLiftShap, ShapleyValueSampling
 
