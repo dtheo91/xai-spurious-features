@@ -314,7 +314,7 @@ class resnet_solver(object):
                                 Lime_explainer(self.model, mask="inverse_gaussian_gradient", device=self.device)
                                 ]
             
-        if which_explainer == "shape": 
+        if which_explainer == "shapley": 
             self.explainers = [ShapleyValues_explainer(self.model, mask="slic", device=self.device), 
                                 ShapleyValues_explainer(self.model, mask="quickshift", device=self.device), 
                                 ShapleyValues_explainer(self.model, mask="felzenszwalb", device=self.device),  
