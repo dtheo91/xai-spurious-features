@@ -239,24 +239,24 @@ class ShapleyValues_explainer():
 
     def get_attributions(self, input, target_label_idx):
         if self.mask == "slic":
-            img = np.transpose(input.squeeze(0).numpy(), (1,2,0))
+            img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0))
             mask =  slic(img, n_segments=20, compactness=10)
         elif self.mask == "quickshift":
-            img = input.squeeze(0).squeeze(0).numpy()
+            img = input.squeeze(0).squeeze(0).cpu().numpy()
             img = gray2rgb(img)
             mask =  quickshift(img) 
         elif self.mask == "felzenszwalb":
-            img = np.transpose(input.squeeze(0).numpy(), (1,2,0))
+            img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0))
             mask =  felzenszwalb(img, sigma=input.std().item(), min_size=200)
         elif self.mask == "watershed":
-            img = np.transpose(input.squeeze(0).numpy(), (1,2,0))
+            img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0))
             mask =  watershed(img).squeeze(2)
         elif self.mask == "morphological_chan_vese":
-            img = np.transpose(input.squeeze(0).numpy(), (1,2,0)).squeeze(2)
+            img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0)).squeeze(2)
             mask = morphological_chan_vese(img, num_iter=100)
             mask = np.int64(mask)
         elif self.mask == "inverse_gaussian_gradient":
-            img = np.transpose(input.squeeze(0).numpy(), (1,2,0)).squeeze(2)
+            img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0)).squeeze(2)
             mask = inverse_gaussian_gradient(img, alpha=0.5, sigma=2)
             mask = np.int64(mask*255)
         else: 
@@ -275,24 +275,24 @@ class Lime_explainer():
     def get_attributions(self, input, target_label_idx):
         #img = np.transpose(input.squeeze(0).numpy(), (1,2,0))
         if self.mask == "slic":
-            img = np.transpose(input.squeeze(0).numpy(), (1,2,0))
+            img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0))
             mask =  slic(img, n_segments=20, compactness=10)
         elif self.mask == "quickshift":
-            img = input.squeeze(0).squeeze(0).numpy()
+            img = input.squeeze(0).squeeze(0).cpu().numpy()
             img = gray2rgb(img)
             mask =  quickshift(img) 
         elif self.mask == "felzenszwalb":
-            img = np.transpose(input.squeeze(0).numpy(), (1,2,0))
+            img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0))
             mask =  felzenszwalb(img, sigma=input.std().item(), min_size=200)
         elif self.mask == "watershed":
-            img = np.transpose(input.squeeze(0).numpy(), (1,2,0))
+            img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0))
             mask =  watershed(img).squeeze(2)
         elif self.mask == "morphological_chan_vese":
-            img = np.transpose(input.squeeze(0).numpy(), (1,2,0)).squeeze(2)
+            img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0)).squeeze(2)
             mask = morphological_chan_vese(img, num_iter=100)
             mask = np.int64(mask)
         elif self.mask == "inverse_gaussian_gradient":
-            img = np.transpose(input.squeeze(0).numpy(), (1,2,0)).squeeze(2)
+            img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0)).squeeze(2)
             mask = inverse_gaussian_gradient(img, alpha=0.5, sigma=2)
             mask = np.int64(mask*255)
         else: 

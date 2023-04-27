@@ -309,6 +309,16 @@ class resnet_solver(object):
                                 Lime_explainer(self.model, mask="morphological_chan_vese"), 
                                 Lime_explainer(self.model, mask="inverse_gaussian_gradient")
                                 ]
+            
+        if which_explainer == "shape": 
+            self.explainers = [ShapleyValues_explainer(self.model, mask="slic"), 
+                                ShapleyValues_explainer(self.model, mask="quickshift"), 
+                                ShapleyValues_explainer(self.model, mask="felzenszwalb"),  
+                                ShapleyValues_explainer(self.model, mask="inverse_gaussian_gradient")
+                                ]
+            
+        if which_explainer == "contrastive":
+            self.explainers = gif_explainer(self.model)
 
     def get_attributes(self, img, label_idx, positive_only=True):
         """
