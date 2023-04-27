@@ -304,8 +304,8 @@ class resnet_solver(object):
                                 GuidedBackprop_explainer(self.model, noise=True),
                                 LRP_explainer(self.model),
                                 LRP_explainer(self.model, noise=True),
-                                IntegratedGradient_explainer(self.model),
-                                IntegratedGradient_explainer(self.model, noise=True),
+                                #IntegratedGradient_explainer(self.model),
+                                #IntegratedGradient_explainer(self.model, noise=True),
                                 ]
 
         if which_explainer == "lime":
