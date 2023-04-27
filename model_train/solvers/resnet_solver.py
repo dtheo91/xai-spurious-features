@@ -301,6 +301,15 @@ class resnet_solver(object):
                                 GuidedBackprop_explainer(self.model, noise=True)
                                 ]
 
+        if which_explainer == "lime":
+            self.explainers = [Lime_explainer(self.model, mask="slic"), 
+                                Lime_explainer(self.model, mask="quickshift"), 
+                                Lime_explainer(self.model, mask="felzenszwalb"), 
+                                Lime_explainer(self.model, mask="watershed"), 
+                                Lime_explainer(self.model, mask="morphological_chan_vese"), 
+                                Lime_explainer(self.model, mask="inverse_gaussian_gradient")
+                                ]
+
     def get_attributes(self, img, label_idx, positive_only=True):
         """
         Get the attributions of the image for the given label index.
