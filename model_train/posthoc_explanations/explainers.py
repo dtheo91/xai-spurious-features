@@ -162,6 +162,28 @@ class GuidedBackprop_explainer():
 ###############################################################
 ###############################################################
 
+class LRP_explainer():
+    def __init__(self, model, noise=False, nt_samples=5, nt_type="smoothgrad"):
+        self.explainer = LRP(model)
+        self.name = "LRP"
+        self.noise = noise
+        self.nt_samples = nt_samples
+        self.nt_type = nt_type
+
+        if self.noise:
+            self.explainer = NoiseTunnel(self.explainer)
+            self.name = self.name + " ("+self.nt_type +"-"+ str(self.nt_samples)+")"
+
+    def get_attributions(self, input, target_label_idx):
+        if self.noise:
+            attributions_lgc = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type , stdevs=input.std().item(), nt_samples=self.nt_samples)
+        else:
+            attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
+
+
+
+        return to_numpy(attributions_lgc).squeeze(0)
+
 #####################   EXPLAINERS (Local Approx. of Decision Function)   ##########################
 ####################################################################################################
 
@@ -267,7 +289,7 @@ class ShapleyValues_explainer():
             print("Mask not found")
             return 0
         
-        attributions = self.explainer.attribute(input, target=target_label_idx, feature_mask=torch.from_numpy(mask).to(self.device), show_progress=False, n_samples=5)
+        attributions = self.explainer.attribute(input, target=target_label_idx.to(self.device), feature_mask=torch.from_numpy(mask).to(self.device), show_progress=False, n_samples=5)
         return to_numpy(attributions).squeeze(0)
     
 class Lime_explainer():
@@ -307,7 +329,7 @@ class Lime_explainer():
             print("Mask not found")
             return 0
 
-        attributions = self.explainer.attribute(input, target=target_label_idx, feature_mask=torch.from_numpy(mask).to(self.device), show_progress=False)
+        attributions = self.explainer.attribute(input, target=target_label_idx.to(self.device), feature_mask=torch.from_numpy(mask).to(self.device), show_progress=False)
         return to_numpy(attributions).squeeze(0)
     
 #####################################################################################################
