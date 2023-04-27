@@ -18,7 +18,7 @@ from sklearn.metrics import roc_curve, roc_auc_score
 from posthoc_explanations.metrics import sstt, ncc
 
 # Explanations
-from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GCam_explainer, GuidedGCam_explainer, GuidedBackprop_explainer
+from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GCam_explainer, GuidedGCam_explainer, GuidedBackprop_explainer, LRP_explainer
 from posthoc_explanations.explainers import ShapleyValues_explainer, Lime_explainer
 from posthoc_explanations.explainers import gif_explainer
 from posthoc_explanations.utils import visualize_image_attr
@@ -298,7 +298,11 @@ class resnet_solver(object):
                                 GuidedGCam_explainer(self.model),
                                 GuidedGCam_explainer(self.model, noise=True), 
                                 GuidedBackprop_explainer(self.model), 
-                                GuidedBackprop_explainer(self.model, noise=True)
+                                GuidedBackprop_explainer(self.model, noise=True),
+                                LRP_explainer(self.model),
+                                LRP_explainer(self.model, noise=True),
+                                IntegratedGradient_explainer(self.model),
+                                IntegratedGradient_explainer(self.model, noise=True),
                                 ]
 
         if which_explainer == "lime":
@@ -328,11 +332,14 @@ class resnet_solver(object):
         attr_maps = self.explainer.get_attributions(input=img, target_label_idx=label_idx, positive_only=positive_only)
         return attr_maps
         
-    def get_sensitivity_ncc(self, num_samples, norm_dataloader, name, confounder, sign, ratio=0.1, figsize= (20,12), label_idx=0):
+    def get_sensitivity_ncc(self, num_samples, norm_dataloader, name, confounder, sign, ratio=0.1, figsize= (20,12), label_idx=torch.zeros(1, dtype=torch.int64)):
             
             replace_relu(self.model, 'model')
 
             self.model.eval()
+
+            label_idx = label_idx.to(self.device)
+            print(label_idx)
 
             # Setup
             sensitivity_values = [[] for _ in range(len(self.explainers))]
