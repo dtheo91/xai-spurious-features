@@ -290,14 +290,17 @@ class resnet_solver(object):
         np.savetxt(path, threshold)
 
     def set_explainer(self, which_explainer):
-        if which_explainer == 'gradientmethods':
+        if which_explainer == 'gradientmethods1':
             self.explainers = [InputGradient_explainer(self.model), 
                                 InputGradient_explainer(self.model, noise=True),
                                 GCam_explainer(self.model), 
                                 GCam_explainer(self.model, noise=True),
                                 GuidedGCam_explainer(self.model),
                                 GuidedGCam_explainer(self.model, noise=True), 
-                                GuidedBackprop_explainer(self.model), 
+                                ]
+            
+        if which_explainer == 'gradientmethods2':
+            self.explainers = [GuidedBackprop_explainer(self.model), 
                                 GuidedBackprop_explainer(self.model, noise=True),
                                 LRP_explainer(self.model),
                                 LRP_explainer(self.model, noise=True),

@@ -199,7 +199,7 @@ if __name__ == "__main__":
     parser.add_argument('--test_model_path', type=str, default=None, help='path of the models')
 
     # Attribution configuration.
-    parser.add_argument('--attr_method', type=str, default='gradientmethods')
+    parser.add_argument('--attr_method', type=str, default='gradientmethods1')
     parser.add_argument('--contamination_type', type=str, default="tag")
     parser.add_argument('--dataset_dir_nocont', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0")
     parser.add_argument('--fig_x', type=int, default=20)
