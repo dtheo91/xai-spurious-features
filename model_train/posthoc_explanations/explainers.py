@@ -232,10 +232,14 @@ class lime_explainer_old():
         return pred.detach().cpu().numpy()
 """
 class ShapleyValues_explainer():
-    def __init__(self, model, mask):
+    def __init__(self, model, mask, device=None):
         self.explainer = ShapleyValueSampling(model)
         self.name = "ShapleyValues - \n" + mask
         self.mask = mask
+        if device is not None:
+            self.device = device
+        else: 
+            self.device = torch.device("cpu")
 
     def get_attributions(self, input, target_label_idx):
         if self.mask == "slic":
@@ -267,10 +271,14 @@ class ShapleyValues_explainer():
         return to_numpy(attributions).squeeze(0)
     
 class Lime_explainer():
-    def __init__(self, model, mask="slic"):
+    def __init__(self, model, mask, device=None):
         self.explainer = Lime(model)
         self.name = "Lime - \n" + mask
         self.mask = mask
+        if device is not None:
+            self.device = device
+        else: 
+            self.device = torch.device("cpu")
 
     def get_attributions(self, input, target_label_idx):
         #img = np.transpose(input.squeeze(0).numpy(), (1,2,0))
