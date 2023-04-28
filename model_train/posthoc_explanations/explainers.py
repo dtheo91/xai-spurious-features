@@ -26,7 +26,7 @@ from utils.train_utils import to_numpy
 ###################################################################################
 
 class InputGradient_explainer():
-    def __init__(self, model, noise=False, nt_samples=5, nt_type="smoothgrad"):
+    def __init__(self, model, noise=False, nt_samples=50, nt_type="smoothgrad"):
         self.explainer = Saliency(model)
         self.name = "Input Gradient"
         self.noise = noise
@@ -75,7 +75,7 @@ class IntegratedGradient_explainer():
 ###############################################################
 
 class GCam_explainer():
-    def __init__(self, model, noise=False, nt_samples=5, nt_type="smoothgrad"):
+    def __init__(self, model, noise=False, nt_samples=50, nt_type="smoothgrad"):
         self.explainer = LayerGradCam(model, model.layer4[2].conv3)
         self.name = "GradCam"
         self.noise = noise
@@ -101,7 +101,7 @@ class GCam_explainer():
 ###############################################################
 
 class GuidedGCam_explainer():
-    def __init__(self, model, noise=False, nt_samples=5, nt_type="smoothgrad"):
+    def __init__(self, model, noise=False, nt_samples=50, nt_type="smoothgrad"):
         self.explainer = GuidedGradCam(model, model.layer4[2].conv3)
         self.name = "Guided GradCam"
         self.noise = noise
@@ -139,7 +139,7 @@ class DeepLiftShap_explainer():
 ###############################################################
 
 class GuidedBackprop_explainer():
-    def __init__(self, model, noise=False, nt_samples=5, nt_type="smoothgrad"):
+    def __init__(self, model, noise=False, nt_samples=50, nt_type="smoothgrad"):
         self.explainer = GuidedBackprop(model)
         self.name = "Guided Backprop"
         self.noise = noise
@@ -163,7 +163,7 @@ class GuidedBackprop_explainer():
 ###############################################################
 
 class LRP_explainer():
-    def __init__(self, model, noise=False, nt_samples=5, nt_type="smoothgrad"):
+    def __init__(self, model, noise=False, nt_samples=50, nt_type="smoothgrad"):
         self.explainer = LRP(model)
         self.name = "LRP"
         self.noise = noise
