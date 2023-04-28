@@ -297,6 +297,10 @@ class resnet_solver(object):
                                 GCam_explainer(self.model, noise=True),
                                 GuidedGCam_explainer(self.model),
                                 GuidedGCam_explainer(self.model, noise=True), 
+                                GuidedBackprop_explainer(self.model), 
+                                GuidedBackprop_explainer(self.model, noise=True),
+                                LRP_explainer(self.model),
+                                LRP_explainer(self.model, noise=True),
                                 ]
             
         if which_explainer == 'gradientmethods2':
@@ -304,13 +308,11 @@ class resnet_solver(object):
                                 GuidedBackprop_explainer(self.model, noise=True),
                                 LRP_explainer(self.model),
                                 LRP_explainer(self.model, noise=True),
-                                #IntegratedGradient_explainer(self.model),
-                                #IntegratedGradient_explainer(self.model, noise=True),
                                 ]
             
         if which_explainer == 'gradientmethods3':
             self.explainers = [IntegratedGradient_explainer(self.model),
-                                IntegratedGradient_explainer(self.model, noise=True),
+                                #IntegratedGradient_explainer(self.model, noise=True),
                                 ]
 
         if which_explainer == "lime":
@@ -330,7 +332,7 @@ class resnet_solver(object):
                                 ]
             
         if which_explainer == "contrastive":
-            self.explainers = gif_explainer(self.model)
+            self.explainers = [gif_explainer(self.model)]
 
     def get_attributes(self, img, label_idx, positive_only=True):
         """
