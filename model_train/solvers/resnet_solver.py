@@ -307,6 +307,11 @@ class resnet_solver(object):
                                 #IntegratedGradient_explainer(self.model),
                                 #IntegratedGradient_explainer(self.model, noise=True),
                                 ]
+            
+        if which_explainer == 'gradientmethods3':
+            self.explainers = [IntegratedGradient_explainer(self.model),
+                                IntegratedGradient_explainer(self.model, noise=True),
+                                ]
 
         if which_explainer == "lime":
             self.explainers = [Lime_explainer(self.model, mask="slic", device=self.device), 
