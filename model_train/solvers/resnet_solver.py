@@ -4,6 +4,7 @@ import torch
 import torch.nn as nn
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
 
 # Import Model
 from torchvision.models import resnet50
@@ -25,7 +26,7 @@ from posthoc_explanations.utils import visualize_image_attr
 from utils.train_utils import to_numpy
 
 # Util for explanations
-from posthoc_explanations.utils import replace_relu
+from posthoc_explanations.utils import replace_relu, extract_features
 
 class resnet_solver(object):
     # Train and test ResNet50.
@@ -304,13 +305,6 @@ class resnet_solver(object):
                                 ]
             
         if which_explainer == 'gradientmethods2':
-            self.explainers = [GuidedBackprop_explainer(self.model), 
-                                GuidedBackprop_explainer(self.model, noise=True),
-                                LRP_explainer(self.model),
-                                LRP_explainer(self.model, noise=True),
-                                ]
-            
-        if which_explainer == 'gradientmethods3':
             self.explainers = [IntegratedGradient_explainer(self.model),
                                 #IntegratedGradient_explainer(self.model, noise=True),
                                 ]
@@ -342,7 +336,7 @@ class resnet_solver(object):
         attr_maps = self.explainer.get_attributions(input=img, target_label_idx=label_idx, positive_only=positive_only)
         return attr_maps
         
-    def get_sensitivity_ncc(self, num_samples, norm_dataloader, name, confounder, sign, ratio=0.1, figsize= (20,12), label_idx=0):
+    def get_sensitivity_ncc(self, num_samples, norm_dataloader, name, confounder, sign, feature_ratio = None, ratio=0.1, figsize= (20,12), label_idx=0):
             
             replace_relu(self.model, 'model')
 
@@ -370,10 +364,8 @@ class resnet_solver(object):
                     spu_data = next(data_loader_cont)
                     norm_data = next(data_loader_norm)
 
-                spu_img = spu_data['img']
-                spu_img = spu_img.to(self.device)
-                norm_img = norm_data['img']
-                norm_img = norm_img.to(self.device)
+                spu_img = spu_data['img'].to(self.device)
+                norm_img = norm_data['img'].to(self.device)
 
                 ############################################################
                 ############################################################
@@ -390,22 +382,10 @@ class resnet_solver(object):
                     norm_img_norm = norm_img_norm / torch.max(norm_img_norm)
 
                     if iterations < 3: 
-                        fig, _ = visualize_image_attr(attr=np.transpose(np.ones((1,320,320)) ,(1,2,0)),
-                                original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
-                                method='original_image',
-                                plt_fig_axis=(fig, axes[0][iterations]),
-                                use_pyplot=False,
-                                title=f"Pred: {int(spu_y_pred.item())}"
-                                )
-                        
-                        fig, _ = visualize_image_attr(attr=np.transpose(np.ones((1,320,320)) ,(1,2,0)),
-                                original_image=np.transpose(norm_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
-                                method='original_image',
-                                plt_fig_axis=(fig, axes[0][iterations+3]),
-                                use_pyplot=False,
-                                title=f"Pred: {int(norm_y_pred.item())}"
-                                )
-
+                        axes[0][iterations].imshow(spu_img_norm.cpu().squeeze(0).squeeze(0), cmap="gray")
+                        axes[0][iterations].set_title(f"Predicted: {spu_y_pred.item()}")
+                        axes[0][iterations+3].imshow(norm_img_norm.cpu().squeeze(0).squeeze(0), cmap="gray")
+                        axes[0][iterations+3].set_title(f"Predicted: {norm_y_pred.item()}")
 
                     for l, explainer in enumerate(self.explainers):
                         if sign == "absolute_value":
@@ -421,28 +401,34 @@ class resnet_solver(object):
                             norm_attr = explainer.get_attributions(norm_img, label_idx)
                         
                         if iterations < 3:
-                            fig, _ = visualize_image_attr(attr=np.transpose(spu_attr,(1,2,0)),
-                                                    original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
-                                                    method='heat_map',
-                                                    show_colorbar=True,
-                                                    sign="all",
-                                                    outlier_perc=1,
-                                                    plt_fig_axis=(fig, axes[l+1][iterations]),
-                                                    use_pyplot=False,
-                                                    title="Attribution"
-                                                    )  
-                            
-                            fig, _ = visualize_image_attr(attr=np.transpose(norm_attr,(1,2,0)),
-                                                    original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
-                                                    method='heat_map',
-                                                    show_colorbar=True,
-                                                    sign="all",
-                                                    outlier_perc=1,
-                                                    plt_fig_axis=(fig, axes[l+1][iterations+3]),
-                                                    use_pyplot=False,
-                                                    title="Attribution"
-                                                    )  
-                            
+                            if feature_ratio is None:
+                                fig, _ = visualize_image_attr(attr=np.transpose(spu_attr,(1,2,0)),
+                                                        original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
+                                                        method='heat_map',
+                                                        show_colorbar=True,
+                                                        sign="all",
+                                                        outlier_perc=1,
+                                                        plt_fig_axis=(fig, axes[l+1][iterations]),
+                                                        use_pyplot=False,
+                                                        title="Attribution"
+                                                        )  
+                                
+                                fig, _ = visualize_image_attr(attr=np.transpose(norm_attr,(1,2,0)),
+                                                        original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
+                                                        method='heat_map',
+                                                        show_colorbar=True,
+                                                        sign="all",
+                                                        outlier_perc=1,
+                                                        plt_fig_axis=(fig, axes[l+1][iterations+3]),
+                                                        use_pyplot=False,
+                                                        title="Attribution"
+                                                        )  
+                            else: 
+                                important_features = extract_features(spu_attr, ratio = feature_ratio)
+                                axes[l+1][iterations].imshow((important_features*spu_img_norm).squeeze(0).squeeze(0), cmap=LinearSegmentedColormap.from_list("RdWhGn", ["red", "white", "green"]),vmin=-1, vmax=1)
+                                important_features = extract_features(norm_attr, ratio = feature_ratio)
+                                axes[l+1][iterations+3].imshow((important_features*norm_img_norm).squeeze(0).squeeze(0), cmap=LinearSegmentedColormap.from_list("RdWhGn", ["red", "white", "green"]),vmin=-1, vmax=1)
+                                
 
                         if iterations == 0:
                             axes[l+1][0].set_ylabel(explainer.name)
@@ -460,6 +446,12 @@ class resnet_solver(object):
 
             mean_ncc = np.mean(ncc_values, axis=1)
             mean_sensitivity = np.mean(sensitivity_values, axis=1)
+
+            for ax in axes.flatten():
+                ax.set_xticks([])
+                ax.set_yticks([])
+                ax.tick_params(axis='both', which='both', length=0)
+
             fig.tight_layout()
 
             # Save the figure

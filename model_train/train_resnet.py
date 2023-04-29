@@ -167,7 +167,7 @@ def main(args):
         print('start attribution....')
         solver.set_explainer(args.attr_method)
         solver.get_sensitivity_ncc(num_samples=args.num_attr_samples, norm_dataloader=val_loaders_tag0, 
-                                   name=args.attr_method, confounder=confounder, sign=args.attr_sign, 
+                                   name=args.attr_method, confounder=confounder, sign=args.attr_sign, feature_ratio=args.feature_ratio,
                                    figsize= (args.fig_x, args.fig_y))
         print('finish attribution!')
 
@@ -207,6 +207,7 @@ if __name__ == "__main__":
     parser.add_argument('--num_attr_samples', type=int, default=25)
     parser.add_argument('--attr_sign', type=str, default="positive")
     parser.add_argument('--font_path', type=str, default="/mnt/qb/work/baumgartner/sun22/font/FreeMonoBold.ttf")
+    parser.add_argument('--feature_ratio', type=float, default=None)
 
     # Miscellaneous.
     parser.add_argument('--use_wandb', type=str2bool, default=True)

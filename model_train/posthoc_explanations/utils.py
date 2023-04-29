@@ -45,6 +45,22 @@ def create_tag(path):
     mask = 1 - mask/255
     return mask
 
+def extract_features(mask, ratio):
+    mask_norm = torch.from_numpy(mask)
+
+    # Sort the values in descending order
+    flattened = mask_norm.flatten()
+    sorted_indices = torch.argsort(flattened, descending=True)
+
+    # Compute the threshold value
+    cutoff = int(len(sorted_indices) * ratio)
+    threshold_value = flattened[sorted_indices[cutoff]]
+
+    important_features = torch.where(mask_norm >= threshold_value, mask_norm, torch.zeros_like(mask_norm))
+    important_features[important_features > 0.0] = 1.0
+
+    return important_features
+
 class ImageVisualizationMethod(Enum):
     heat_map = 1
     blended_heat_map = 2
