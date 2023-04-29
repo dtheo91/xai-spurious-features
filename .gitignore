@@ -145,6 +145,7 @@ data/contaminate.ipynb
 data/.DS_Store
 train_resnet50_CheXpert.sh
 evaluate_resnet50_CheXpert.sh
+evaluate_attri_CheXpert.sh
 data_containment.sh
 model_posthoc/test.ipynb
 model_posthoc/test2.ipynb
