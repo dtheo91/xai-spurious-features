@@ -149,8 +149,10 @@ data_containment.sh
 model_posthoc/test.ipynb
 model_posthoc/test2.ipynb
 model_posthoc/test3.ipynb
+model_posthoc/test4.ipynb
 model_posthoc/attributions.png
 model_posthoc/attributions2.png
 model_posthoc/utils.py
 model_train/test
+model_train/test.ipynb
 train_attri_CheXpert.sh

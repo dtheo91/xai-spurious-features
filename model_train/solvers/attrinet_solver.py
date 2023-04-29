@@ -3,12 +3,22 @@ import torch
 from torch import autograd
 import torch.optim as optim
 import numpy as np
+
 from sklearn.metrics import roc_auc_score, roc_curve
 from utils.train_utils import to_numpy, save_batch, logscalar
+
 from models.attrinet_modules import Discriminator_with_Ada, Generator_with_Ada, CenterLoss
 from models.lgs_classifier import LogisticRegressionModel
+
 import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
+
 from tqdm import tqdm
+import wandb
+
+from posthoc_explanations.utils import extract_features
+from posthoc_explanations.utils import visualize_image_attr
+from posthoc_explanations.metrics import sstt, ncc
 
 
 class task_switch_solver(object):
@@ -55,6 +65,10 @@ class task_switch_solver(object):
 
         # Configurations of classifiers.
         self.logreg_dsratio = exp_configs.lgs_downsample_ratio
+
+        # Miscellaneous.
+        self.use_wandb = exp_configs.use_wandb
+
         if self.mode == "train":
             # Training configurations.
             self.lambda_critic = exp_configs.lambda_critic
@@ -100,15 +114,14 @@ class task_switch_solver(object):
             self.lgs_loss = torch.nn.BCEWithLogitsLoss()
             self.center_losses, self.optimizer_centloss = self.init_centerlosses()
 
-            # Miscellaneous.
-            self.use_wandb = exp_configs.use_wandb
-
         if self.mode == "test":
             self.vis_loader_pos = data_loader['vis_pos']
             self.vis_loader_neg = data_loader['vis_neg']
             self.valid_loader = data_loader['valid']
             self.test_loader = data_loader['test']
-            self.model_path = exp_configs.model_path
+            self.model_path = exp_configs.test_model_path
+            self.result_dir = self.model_path + "/results"
+            self.output_dir = self.model_path + "/output"
 
             # Create latent code for self.TRAIN_DISEASES tasks
             self.latent_z_task = self.create_task_code()
@@ -304,16 +317,16 @@ class task_switch_solver(object):
             suffix = '_last.pth'
 
         net_g_path = os.path.join(model_dir, 'net_g'+suffix)
-        self.net_g.load_state_dict(torch.load(net_g_path))
+        self.net_g.load_state_dict(torch.load(net_g_path, map_location=self.device))
 
         net_d_path = os.path.join(model_dir, 'net_d'+suffix)
-        self.net_d.load_state_dict(torch.load(net_d_path))
+        self.net_d.load_state_dict(torch.load(net_d_path, map_location=self.device))
 
         for c in range(self.num_class):
             disease = self.TRAIN_DISEASES[c]
             c_file_name = "classifier_of_" + disease +suffix
             c_path = os.path.join(model_dir, c_file_name)
-            self.net_lgs[disease].load_state_dict(torch.load(c_path))
+            self.net_lgs[disease].load_state_dict(torch.load(c_path, map_location=self.device))
             # center_file_name = "center_of_" + disease + suffix
             # center_path = os.path.join(model_dir, center_file_name)
             # self.center_losses[disease].load_state_dict(torch.load(center_path))
@@ -823,3 +836,144 @@ class task_switch_solver(object):
         pred_logits = classifier(attrs)
         prob = torch.sigmoid(pred_logits)
         return prob
+    
+    def get_sensitivity_ncc(self, num_samples, norm_dataloader, confounder, sign, feature_ratio = None, ratio=0.1, label_idx=0):
+            
+            self.set_mode(mode='eval')
+
+            # Setup
+            sensitivity_values = []
+            ncc_values = []
+
+            data_loader_cont = iter(self.valid_loader)
+            data_loader_norm = iter(norm_dataloader)
+
+            fig, axes = plt.subplots(nrows=2, ncols=6, figsize=(20,4))
+
+            iterations = 0
+            while iterations < num_samples:
+
+                ############################################################
+                ############################################################
+
+                spu_data = next(data_loader_cont)
+                norm_data = next(data_loader_norm)
+
+                while spu_data['contaim_label'] != 1:
+                    spu_data = next(data_loader_cont)
+                    norm_data = next(data_loader_norm)
+
+                spu_img = spu_data['img'].to(self.device)
+                norm_img = norm_data['img'].to(self.device)
+
+                ############################################################
+                ############################################################
+
+                spu_y_pred = self.get_probs(spu_img, label_idx).round()
+                norm_y_pred = self.get_probs(norm_img, label_idx).round()
+
+                if spu_y_pred != norm_y_pred:
+                    spu_img_norm = spu_img - torch.min(spu_img)
+                    spu_img_norm = spu_img_norm / torch.max(spu_img_norm)
+
+                    norm_img_norm = norm_img - torch.min(norm_img)
+                    norm_img_norm = norm_img_norm / torch.max(norm_img_norm)
+
+                    if iterations < 3: 
+                        axes[0][iterations].imshow(spu_img_norm.cpu().squeeze(0).squeeze(0), cmap="gray")
+                        axes[0][iterations].set_title(f"Predicted: {spu_y_pred.item()}")
+                        axes[0][iterations+3].imshow(norm_img_norm.cpu().squeeze(0).squeeze(0), cmap="gray")
+                        axes[0][iterations+3].set_title(f"Predicted: {norm_y_pred.item()}")
+
+                    if sign == "absolute_value":
+                        spu_attr = np.abs(to_numpy(self.get_attributes(spu_img, label_idx)).squeeze(0))
+                        norm_attr = np.abs(to_numpy(self.get_attributes(norm_img, label_idx)).squeeze(0))
+                    elif sign == "positive":
+                        spu_attr = to_numpy(self.get_attributes(spu_img, label_idx)).squeeze(0)
+                        spu_attr[spu_attr < 0] = 0
+                        norm_attr = to_numpy(self.get_attributes(norm_img, label_idx)).squeeze(0)
+                        norm_attr[norm_attr < 0] = 0
+                    elif sign == "all":
+                        spu_attr = to_numpy(self.get_attributes(spu_img, label_idx)).squeeze(0)
+                        norm_attr = to_numpy(self.get_attributes(norm_img, label_idx)).squeeze(0)
+                        
+                    if iterations < 3:
+                        if feature_ratio is None:
+                            fig, _ = visualize_image_attr(attr=np.transpose(spu_attr,(1,2,0)),
+                                                    original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
+                                                    method='heat_map',
+                                                    show_colorbar=True,
+                                                    sign="all",
+                                                    outlier_perc=1,
+                                                    plt_fig_axis=(fig, axes[1][iterations]),
+                                                    use_pyplot=False,
+                                                    title="Attribution"
+                                                    )  
+                            
+                            fig, _ = visualize_image_attr(attr=np.transpose(norm_attr,(1,2,0)),
+                                                    original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
+                                                    method='heat_map',
+                                                    show_colorbar=True,
+                                                    sign="all",
+                                                    outlier_perc=1,
+                                                    plt_fig_axis=(fig, axes[1][iterations+3]),
+                                                    use_pyplot=False,
+                                                    title="Attribution"
+                                                    )  
+                        else: 
+                            important_features = extract_features(spu_attr, ratio = feature_ratio).to(self.device)
+                            axes[1][iterations].imshow((important_features*spu_img_norm).cpu().squeeze(0).squeeze(0), cmap=LinearSegmentedColormap.from_list("RdWhGn", ["red", "white", "green"]),vmin=-1, vmax=1)
+                            important_features = extract_features(norm_attr, ratio = feature_ratio).to(self.device)
+                            axes[1][iterations+3].imshow((important_features*norm_img_norm).cpu().squeeze(0).squeeze(0), cmap=LinearSegmentedColormap.from_list("RdWhGn", ["red", "white", "green"]),vmin=-1, vmax=1)
+                            
+
+                    if iterations == 0:
+                        axes[1][0].set_ylabel("Attri-Net")
+
+
+                    spu_attr = to_numpy(spu_attr).squeeze(0)
+                    hitts = sstt(spu_attr, confounder=confounder, ratio=ratio)
+                    nccs = ncc(spu_attr, norm_attr)
+                    ncc_values.append(nccs)
+                    sensitivity_values.append(hitts)
+
+                    iterations += 1
+
+            sensitivity_values = np.asarray(sensitivity_values)
+            ncc_values = np.asarray(ncc_values)
+
+            mean_ncc = np.mean(ncc_values, axis=0)
+            mean_sensitivity = np.mean(sensitivity_values, axis=0)
+
+            print(mean_ncc)
+            print(mean_sensitivity)
+
+            for ax in axes.flatten():
+                ax.set_xticks([])
+                ax.set_yticks([])
+                ax.tick_params(axis='both', which='both', length=0)
+
+            fig.tight_layout()
+
+            # Save the figure
+            fig.savefig(os.path.join(self.output_dir, f'attribution_maps_Attri_{sign}.png'))
+
+            path = os.path.join(self.result_dir, 'cs_with_Attri'+'_'+sign+'.txt')
+            np.savetxt(path, np.array([mean_sensitivity]))
+            path = os.path.join(self.result_dir, 'ncc_with_Attri'+'_'+sign+'.txt')
+            np.savetxt(path, np.array([mean_ncc]))
+
+            if self.use_wandb:
+                wandb.log({"Attri": fig})
+
+                data1 = ["Attri", mean_sensitivity] 
+                data2 = ["Attri", mean_ncc]
+
+                table1 = wandb.Table(data=data1, columns=["Explanation Method", "Confounder Sensitivity"])
+                table2 = wandb.Table(data=data2, columns=["Explanation Method", "Normalized Cross Correlation"])
+
+                wandb.log({"bar_cs_Attri"+'_'+sign : wandb.plot.bar(table1, "Explanation Method",
+                        "Confounder Sensitivity", title="Confounder Sensitivity per Explanation Attri"+'_'+sign)})
+                
+                wandb.log({"bar_ncc_Attri"+'_'+sign : wandb.plot.bar(table2, "Explanation Method",
+                        "Normalized Cross Correlation", title="NCC per Explanation Attri"+'_'+sign)})

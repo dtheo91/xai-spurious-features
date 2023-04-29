@@ -8,30 +8,10 @@ import datetime
 
 from utils.utils import CheXpertDataModule, init_experiment
 from solvers.attrinet_solver import task_switch_solver
+from posthoc_explanations.utils import create_tag
 
 
 def main(args):
-
-    ########################################################################################################################
-    ######################### Setup Experiment ##############################################################################
-    ########################################################################################################################
-
-    init_experiment(args)
-
-    # Initialize wandb
-    if args.use_wandb: 
-        os.environ["WANDB_DIR"] = '../wandb'
-        os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
-        wandb.init(
-            # set the wandb project where this run will be logged
-            project="master_thesis",
-            # track hyperparameters and run metadata
-            config={
-            "architecture": "AttriNet",
-            "dataset": "ChestXRay Contamination",
-            "epochs": args.epochs,
-            }
-        )
 
     ########################################################################################################################
     ######################### Setup Datamodule ##############################################################################
@@ -57,13 +37,6 @@ def main(args):
     # Setup the datamodule
     data_train, data_val, data_test = datamodule.setup(output=True)
 
-    if args.use_wandb:
-            table_stat = wandb.Table(columns=["Number Datapoints", "Positive Cases", "Negative Cases", 
-                                         "Positive ctm ratio", "Negative ctm ratio"],  
-                            data=[data_train, data_val, data_test])
-            
-            wandb.log({"DataSet Statistics": table_stat}, step=0)
-
     ########################################################################################################################
     ######################### Setup Dataloaders ##################################################################################
     ########################################################################################################################
@@ -81,16 +54,109 @@ def main(args):
     data_loader['vis_neg'] = vis_dataloaders['neg']
     data_loader['valid'] = valid_loader
     data_loader['test'] = test_loader
-    solver = task_switch_solver(args, data_loader=data_loader)
 
     ########################################################################################################################
     ######################### Start Training ##################################################################################
     ########################################################################################################################
 
     if args.mode == "train":
+
+        ########################################################################################################################
+        ######################### Setup Experiment ##############################################################################
+        ########################################################################################################################
+
+        init_experiment(args)
+        solver = task_switch_solver(args, data_loader=data_loader)
+
+        # Initialize wandb
+        if args.use_wandb: 
+            os.environ["WANDB_DIR"] = '../wandb'
+            os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
+            wandb.init(
+                # set the wandb project where this run will be logged
+                project="master_thesis",
+                # track hyperparameters and run metadata
+                config={
+                "architecture": "AttriNet",
+                "dataset": "ChestXRay Contamination",
+                "epochs": args.epochs,
+                }
+            )
+
+            config = wandb.config
+            config.batch_size = args.batch_size
+            config.lr = args.lr
+            config.id = wandb.run.id
+
+            wandb.run.save()
+
+            table_stat = wandb.Table(columns=["Number Datapoints", "Positive Cases", "Negative Cases", 
+                                         "Positive ctm ratio", "Negative ctm ratio"],  
+                            data=[data_train, data_val, data_test])
+            
+            wandb.log({"DataSet Statistics": table_stat}, step=0)
+
+        ########################################################################################################################
+        ######################### Start Training ##############################################################################
         print('start training...')
         solver.train()
         print('finish training!')
+
+    if args.mode == "attribution":
+
+        args.mode = "test"
+        solver = task_switch_solver(args, data_loader=data_loader)
+
+        if args.wandb_id is not None and args.use_wandb:
+            os.environ["WANDB_DIR"] = '../wandb'
+            os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
+            wandb.init(id=args.wandb_id, resume='allow', project="master_thesis")
+        elif args.wandb_id is None and args.use_wandb:
+            os.environ["WANDB_DIR"] = '../wandb'
+            os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
+            wandb.init(
+                # set the wandb project where this run will be logged
+                project="master_thesis",
+                # track hyperparameters and run metadata
+                config={
+                "architecture": "AttriNet",
+                "dataset": "ChestXRay Contamination",
+                "epochs": args.epochs,
+                }
+            )
+
+            config = wandb.config
+            config.batch_size = args.batch_size
+            config.lr = args.lr
+            config.id = wandb.run.id
+
+            wandb.run.save()
+        else:
+            args.use_wandb = False
+
+        #########################################################################################################################
+        ######################### Setup Norm Dataloader #########################################################################
+
+        chexpert_dict = {"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"]}
+        data_default_params = {"img_size": 320}
+
+        datamodule = CheXpertDataModule(chexpert_dict,
+                                        img_size=data_default_params['img_size'],
+                                        seed=42)
+
+        datamodule.setup()
+        val_loaders_tag0 = datamodule.valid_dataloader(batch_size=1)
+        test_loaders_tag0 = datamodule.test_dataloader(batch_size=1)
+
+        #########################################################################################################################
+        ######################### Setup confounder ##############################################################################
+        if args.contamination_type == "tag":
+            confounder = create_tag(args.font_path)        
+
+        print('start attribution....')
+        solver.get_sensitivity_ncc(num_samples=args.num_attr_samples, norm_dataloader=val_loaders_tag0, 
+                                   confounder=confounder, sign=args.attr_sign, feature_ratio=args.feature_ratio)
+        print('finish attribution!')
 
 def str2bool(v):
     return v.lower() in ('true')
@@ -153,8 +219,18 @@ if __name__ == "__main__":
     # Testing configuration.
     parser.add_argument('--test_model_path', type=str, default=None, help='path of the models')
 
+    # Attribution configuration.
+    parser.add_argument('--contamination_type', type=str, default="tag")
+    parser.add_argument('--dataset_dir_nocont', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0")
+    parser.add_argument('--num_attr_samples', type=int, default=25)
+    parser.add_argument('--attr_sign', type=str, default="positive")
+    parser.add_argument('--font_path', type=str, default="/mnt/qb/work/baumgartner/sun22/font/FreeMonoBold.ttf")
+    parser.add_argument('--feature_ratio', type=float, default=None)
+
     # Miscellaneous.
     parser.add_argument('--use_wandb', type=str2bool, default=True)
+    parser.add_argument('--wandb_id', type=str, default=None)
+    parser.add_argument('--disable_tqdm', type=str2bool, default=True)
     parser.add_argument('--use_gpu', type=str2bool, default=True, help='whether to run on the GPU')
     
     args = parser.parse_args()
