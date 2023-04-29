@@ -38,28 +38,28 @@ def main(args):
     data_train, data_val, data_test = datamodule.setup(output=True)
 
     ########################################################################################################################
-    ######################### Setup Dataloaders ##################################################################################
-    ########################################################################################################################
-
-    # Create the data loaders for training and testing
-    data_loader = {}
-    train_loaders = datamodule.single_disease_train_dataloaders(batch_size=args.batch_size, shuffle=True)
-    vis_dataloaders = datamodule.single_disease_vis_dataloaders(batch_size=4, shuffle=False)
-    valid_loader = datamodule.valid_dataloader(batch_size=args.batch_size, shuffle=False)
-    test_loader = datamodule.test_dataloader(batch_size=args.batch_size, shuffle=False)
-
-    data_loader['train_pos'] = train_loaders['pos']
-    data_loader['train_neg'] = train_loaders['neg']
-    data_loader['vis_pos'] = vis_dataloaders['pos']
-    data_loader['vis_neg'] = vis_dataloaders['neg']
-    data_loader['valid'] = valid_loader
-    data_loader['test'] = test_loader
-
-    ########################################################################################################################
     ######################### Start Training ##################################################################################
     ########################################################################################################################
 
     if args.mode == "train":
+
+        ########################################################################################################################
+        ######################### Setup Dataloaders ##################################################################################
+        ########################################################################################################################
+
+        # Create the data loaders for training and testing
+        data_loader = {}
+        train_loaders = datamodule.single_disease_train_dataloaders(batch_size=args.batch_size, shuffle=True)
+        vis_dataloaders = datamodule.single_disease_vis_dataloaders(batch_size=4, shuffle=False)
+        valid_loader = datamodule.valid_dataloader(batch_size=args.batch_size, shuffle=False)
+        test_loader = datamodule.test_dataloader(batch_size=args.batch_size, shuffle=False)
+
+        data_loader['train_pos'] = train_loaders['pos']
+        data_loader['train_neg'] = train_loaders['neg']
+        data_loader['vis_pos'] = vis_dataloaders['pos']
+        data_loader['vis_neg'] = vis_dataloaders['neg']
+        data_loader['valid'] = valid_loader
+        data_loader['test'] = test_loader
 
         ########################################################################################################################
         ######################### Setup Experiment ##############################################################################
@@ -85,7 +85,6 @@ def main(args):
 
             config = wandb.config
             config.batch_size = args.batch_size
-            config.lr = args.lr
             config.id = wandb.run.id
 
             wandb.run.save()
@@ -103,6 +102,24 @@ def main(args):
         print('finish training!')
 
     if args.mode == "attribution":
+
+        ########################################################################################################################
+        ######################### Setup Dataloaders ##################################################################################
+        ########################################################################################################################
+
+        # Create the data loaders for training and testing
+        data_loader = {}
+        train_loaders = datamodule.single_disease_train_dataloaders(batch_size=args.batch_size, shuffle=True)
+        vis_dataloaders = datamodule.single_disease_vis_dataloaders(batch_size=4, shuffle=False)
+        valid_loader = datamodule.valid_dataloader(batch_size=1, shuffle=False)
+        test_loader = datamodule.test_dataloader(batch_size=1, shuffle=False)
+
+        data_loader['train_pos'] = train_loaders['pos']
+        data_loader['train_neg'] = train_loaders['neg']
+        data_loader['vis_pos'] = vis_dataloaders['pos']
+        data_loader['vis_neg'] = vis_dataloaders['neg']
+        data_loader['valid'] = valid_loader
+        data_loader['test'] = test_loader
 
         args.mode = "test"
         solver = task_switch_solver(args, data_loader=data_loader)
@@ -126,8 +143,6 @@ def main(args):
             )
 
             config = wandb.config
-            config.batch_size = args.batch_size
-            config.lr = args.lr
             config.id = wandb.run.id
 
             wandb.run.save()
@@ -170,7 +185,7 @@ if __name__ == "__main__":
                         help='if true, will automatically set d_iters = 1, set savefrequency=1, easy to run all train step for functional test')
 
     parser.add_argument('--exp_name', type=str, default='attri-net')
-    parser.add_argument('--mode', type=str, default='train', choices=['train', 'test'])
+    parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'attribution'])
 
     # Data configuration.
     parser.add_argument('--dataset', type=str, default='chexpert', choices=['chexpert', 'nih_chestxray', 'vindr_cxr'])

@@ -966,8 +966,8 @@ class task_switch_solver(object):
             if self.use_wandb:
                 wandb.log({"Attri": fig})
 
-                data1 = ["Attri", mean_sensitivity] 
-                data2 = ["Attri", mean_ncc]
+                data1 = [["Attri", mean_sensitivity]]
+                data2 = [["Attri", mean_ncc]]
 
                 table1 = wandb.Table(data=data1, columns=["Explanation Method", "Confounder Sensitivity"])
                 table2 = wandb.Table(data=data2, columns=["Explanation Method", "Normalized Cross Correlation"])
