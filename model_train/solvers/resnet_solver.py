@@ -424,9 +424,9 @@ class resnet_solver(object):
                                                         title="Attribution"
                                                         )  
                             else: 
-                                important_features = extract_features(spu_attr, ratio = feature_ratio)
+                                important_features = extract_features(spu_attr, ratio = feature_ratio).to(self.device)
                                 axes[l+1][iterations].imshow((important_features*spu_img_norm).squeeze(0).squeeze(0), cmap=LinearSegmentedColormap.from_list("RdWhGn", ["red", "white", "green"]),vmin=-1, vmax=1)
-                                important_features = extract_features(norm_attr, ratio = feature_ratio)
+                                important_features = extract_features(norm_attr, ratio = feature_ratio).to(self.device)
                                 axes[l+1][iterations+3].imshow((important_features*norm_img_norm).squeeze(0).squeeze(0), cmap=LinearSegmentedColormap.from_list("RdWhGn", ["red", "white", "green"]),vmin=-1, vmax=1)
                                 
 
