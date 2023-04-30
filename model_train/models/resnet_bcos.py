@@ -7,7 +7,7 @@ import torch.nn as nn
 from models.bcosconv2d import BcosConv2d
 from typing import Type, Any, Callable, Union, List, Optional
 
-#from models.bcos_utils import MyAdaptiveAvgPool2d, FinalLayer
+from models.bcos_utils import MyAdaptiveAvgPool2d, FinalLayer
 
 
 def conv3x3(in_planes: int, out_planes: int, stride: int = 1, dilation: int = 1) -> BcosConv2d:
@@ -153,8 +153,8 @@ class ResNet(nn.Module):
                                        dilate=replace_stride_with_dilation[2])
         self.fc = BcosConv2d(512 * block.expansion, num_classes)
 
-        #self.adap_avg_pool = MyAdaptiveAvgPool2d((1,1))
-        #self.final = FinalLayer(bias=0, norm=1)
+        self.adap_avg_pool = MyAdaptiveAvgPool2d((1,1))
+        self.final = FinalLayer(bias=0, norm=1)
 
         for m in self.modules():
             if isinstance(m, nn.Conv2d):
@@ -224,8 +224,8 @@ class ResNet(nn.Module):
         x = self.layer3(x)
         x = self.layer4(x)
         x = self.fc(x)
-        #x = self.adap_avg_pool(x)
-        #x = self.final(x)
+        x = self.adap_avg_pool(x)
+        x = self.final(x)
         return x
 
     def forward(self, x: Tensor) -> Tensor:

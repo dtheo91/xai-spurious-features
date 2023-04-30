@@ -62,13 +62,13 @@ class bcos_solver(object):
 
     def init_model(self):
         model = resnet18()
-        network_list = [model]
-        network_list += [
-            MyAdaptiveAvgPool2d((1, 1)),
-            FinalLayer(bias=0, norm=1)
-        ]
-        network = nn.Sequential(*network_list)
-        model = network.to(self.device)
+        #network_list = [model]
+        #network_list += [
+        #    MyAdaptiveAvgPool2d((1, 1)),
+        #    FinalLayer(bias=0, norm=1)
+        #]
+        #network = nn.Sequential(*network_list)
+        model = model.to(self.device)
         return model
 
     def load_model(self):
@@ -79,8 +79,8 @@ class bcos_solver(object):
     def train_and_evaluate_epochs(self):
         best_valid_auc = 0.0
         for epoch in range(1, self.epochs + 1):
-            with tqdm(self.train_loader, unit="batch", disable=self.disable_tqdm) as bar:
-                self.train(bar)
+            #with tqdm(self.train_loader, unit="batch", disable=self.disable_tqdm) as bar:
+             #   self.train(bar)
             
             with tqdm(self.valid_loader, unit="batch", disable=self.disable_tqdm) as bar2:
                 valid_auc, true, prediction = self.evaluate(bar2, name="Validation")
