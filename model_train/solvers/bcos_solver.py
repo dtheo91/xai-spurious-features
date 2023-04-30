@@ -19,6 +19,8 @@ from models.resnet_bcos import resnet50, resnet18
 from models.bcos_utils import MyAdaptiveAvgPool2d, FinalLayer
 #from torchvision.models import resnet50
 
+from posthoc_explanations.explainers import InputXGradient_explainer
+
 class bcos_solver(object):
     # Train and test ResNet50.
     def __init__(self, exp_configs, data_loader):

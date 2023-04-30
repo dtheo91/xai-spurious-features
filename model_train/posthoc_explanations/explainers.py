@@ -1,5 +1,5 @@
 # Import Captum Explainers
-from captum.attr import Saliency, GuidedBackprop, GuidedGradCam, IntegratedGradients, LayerGradCam, LRP
+from captum.attr import Saliency, GuidedBackprop, GuidedGradCam, IntegratedGradients, LayerGradCam, LRP, InputXGradient
 from captum.attr import LayerAttribution, NoiseTunnel
 from captum.attr import Lime, DeepLiftShap, ShapleyValueSampling
 
@@ -183,6 +183,29 @@ class LRP_explainer():
 
 
         return to_numpy(attributions_lgc).squeeze(0)
+    
+############################################################################################################
+############################################################################################################
+class InputXGradient_explainer():
+    def __init__(self, model, noise=False, nt_samples=50, nt_type="smoothgrad"):
+        self.explainer = InputXGradient(model)
+        self.name = "Input X Gradient"
+        self.noise = noise
+        self.nt_samples = nt_samples
+        self.nt_type = nt_type
+
+        if self.noise:
+            self.explainer = NoiseTunnel(self.explainer)
+            self.name = self.name + " ("+self.nt_type +"-"+ str(self.nt_samples)+")"
+
+    def get_attributions(self, input, target_label_idx):
+        input = torch.autograd.Variable(input, requires_grad=True)
+        if self.noise:
+            attributions = self.explainer.attribute(input, target=target_label_idx, abs=False, nt_type=self.nt_type , stdevs=input.std().item(), nt_samples=self.nt_samples)
+        else:
+            attributions = self.explainer.attribute(input, target=target_label_idx, abs=False)
+
+        return to_numpy(attributions).squeeze(0)
 
 #####################   EXPLAINERS (Local Approx. of Decision Function)   ##########################
 ####################################################################################################
