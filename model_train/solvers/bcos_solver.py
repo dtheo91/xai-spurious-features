@@ -15,7 +15,7 @@ import wandb
 from torchmetrics.classification import BinaryConfusionMatrix
 from sklearn.metrics import roc_curve, roc_auc_score
 
-from models.resnet_bcos import resnet50
+from models.resnet_bcos import resnet50, resnet18
 from models.bcos_utils import MyAdaptiveAvgPool2d, FinalLayer
 #from torchvision.models import resnet50
 
@@ -61,7 +61,7 @@ class bcos_solver(object):
             self.load_model()
 
     def init_model(self):
-        model = resnet50()
+        model = resnet18()
         network_list = [model]
         network_list += [
             MyAdaptiveAvgPool2d((1, 1)),
