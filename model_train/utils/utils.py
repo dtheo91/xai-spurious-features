@@ -30,6 +30,13 @@ def create_expname(exp_configs):
         exp_name += f"-lr={exp_configs.lr}"
         exp_name += f"-weight_decay={exp_configs.weight_decay}"
 
+    if exp_configs.exp_name == "bcos-resnet":
+        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + str(current_time)[:-7]
+        exp_name += f"-{exp_configs.dataset}"
+        exp_name += f"-bs={exp_configs.batch_size}"
+        exp_name += f"-lr={exp_configs.lr}"
+        exp_name += f"-weight_decay={exp_configs.weight_decay}"
+
     if exp_configs.exp_name == "attri-net":
         exp_name = exp_configs.exp_name + str(current_time)[:-7]
         exp_name += f"--{exp_configs.dataset}"

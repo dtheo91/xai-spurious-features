@@ -156,4 +156,5 @@ model_posthoc/attributions2.png
 model_posthoc/utils.py
 model_train/test
 model_train/test.ipynb
+model_train/test2.ipynb
 train_attri_CheXpert.sh
