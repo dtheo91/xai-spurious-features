@@ -73,7 +73,7 @@ class bcos_solver(object):
             self.load_model()
 
     def init_model(self):
-        model = resnet18()
+        model = resnet50()
         #network_list = [model]
         #network_list += [
         #    MyAdaptiveAvgPool2d((1, 1)),
@@ -122,7 +122,7 @@ class bcos_solver(object):
         np.savetxt(true_path, true)
 
     def extend_channels(self, img):
-        #img = img.repeat(1, 3, 1, 1)
+        img = img.repeat(1, 3, 1, 1)
 
         img = img - torch.min(img)
         img = img / torch.max(img)
@@ -369,24 +369,42 @@ class bcos_solver(object):
                         axes[0][iterations+3].imshow(norm_img_norm.cpu().squeeze(0).squeeze(0), cmap="gray")
                         axes[0][iterations+3].set_title(f"Predicted: {norm_y_pred.item()}")
 
+                    """
                     spu_img_ext = torch.autograd.Variable(spu_img_ext, requires_grad=True)
+                    output = self.model(spu_img_ext)[0]
+                    print(output)
+                    print(output.shape)
+
                     spu_img_ext._grad = None
-                    output = self.model(spu_img_ext)
-                    output.backward(retain_graph=True)
+                    self.model.zero_grad()
+                    output.backward()
+                    self.model.zero_grad()
                     spu_attr = spu_img_ext.grad
+                    print(spu_attr.shape)
 
                     norm_img_ext = torch.autograd.Variable(norm_img_ext, requires_grad=True)
+                    output = self.model(norm_img_ext)[0]
+
                     norm_img_ext._grad = None
-                    output = self.model(norm_img_ext)
+                    self.model.zero_grad()
                     output.backward(retain_graph=True)
+                    self.model.zero_grad()  
                     norm_attr = norm_img_ext.grad
-                            
+                    print(norm_attr.shape)
+                    """   
+
+                    spu_attr = InputXGradient_explainer(self.model)(spu_img_ext, label=label_idx)
+                    norm_attr = InputXGradient_explainer(self.model)(norm_img_ext, label=label_idx)
+
+                    print(spu_attr)
+                    print(norm_attr)
+
                     if iterations < 3:
-                        axes[1][iterations].imshow(grad_to_img(spu_img[0], spu_attr.squeeze(0)))
-                        axes[1][iterations+3].imshow(grad_to_img(norm_img[0], norm_attr.squeeze(0)))
+                        #axes[1][iterations].imshow(grad_to_img(spu_img[0], spu_attr[0]))
+                        #axes[1][iterations+3].imshow(grad_to_img(norm_img[0], norm_attr[0]))
                         #axes[1][iterations].imshow(spu_attr.detach().cpu().squeeze(0).numpy()[0])
                         #axes[1][iterations+3].imshow(norm_attr.detach().cpu().squeeze(0).numpy()[0])
-                        """
+                        
                         fig, _ = visualize_image_attr(attr=torch.mean(spu_attr.detach().cpu().squeeze(0), dim=0).unsqueeze(2).numpy(),
                                 original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
                                 method='heat_map',
@@ -408,7 +426,7 @@ class bcos_solver(object):
                                                 use_pyplot=False,
                                                 title="Attribution"
                                                 )  
-                        """
+                        
                             
                     if iterations == 0:
                         axes[1][0].set_ylabel("BCOS")
