@@ -110,12 +110,13 @@ class bcos_solver(object):
         np.savetxt(true_path, true)
 
     def extend_channels(self, img):
-        img = img.repeat(1, 3, 1, 1)
+        img = img.repeat(1, 6, 1, 1)
 
-        img = img - torch.min(img)
-        img = img / torch.max(img)
+        #img = img - torch.min(img)
+        #img = img / torch.max(img)
 
-        return torch.cat((img, 1-img), dim=1)
+        #return torch.cat((img, 1-img), dim=1)
+        return img
 
 
     def train(self, data_loader):
