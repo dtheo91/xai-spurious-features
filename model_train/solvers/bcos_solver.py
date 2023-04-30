@@ -4,6 +4,9 @@ import torch
 import torch.nn as nn
 import numpy as np
 
+import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
+
 # Import Model
 #from torchvision.models import resnet50
 
@@ -16,10 +19,17 @@ from torchmetrics.classification import BinaryConfusionMatrix
 from sklearn.metrics import roc_curve, roc_auc_score
 
 from models.resnet_bcos import resnet50, resnet18
-from models.bcos_utils import MyAdaptiveAvgPool2d, FinalLayer
+from models.bcos_utils import MyAdaptiveAvgPool2d, FinalLayer, grad_to_img
 #from torchvision.models import resnet50
 
 from posthoc_explanations.explainers import InputXGradient_explainer
+
+from posthoc_explanations.utils import visualize_image_attr
+from utils.train_utils import to_numpy
+
+# Util for explanations
+from posthoc_explanations.utils import replace_relu, extract_features
+from posthoc_explanations.metrics import sstt, ncc
 
 class bcos_solver(object):
     # Train and test ResNet50.
@@ -112,7 +122,7 @@ class bcos_solver(object):
         np.savetxt(true_path, true)
 
     def extend_channels(self, img):
-        img = img.repeat(1, 3, 1, 1)
+        #img = img.repeat(1, 3, 1, 1)
 
         img = img - torch.min(img)
         img = img / torch.max(img)
@@ -301,3 +311,157 @@ class bcos_solver(object):
 
         path = os.path.join(self.result_dir, 'best_threshold.txt')
         np.savetxt(path, threshold)
+
+    def explanation_mode(self, model, active=True):
+        for mod in model.modules():
+            if hasattr(mod, "explanation_mode"):
+                print("YES")
+                mod.explanation_mode(active)
+
+    def get_sensitivity_ncc(self, num_samples, norm_dataloader, confounder, feature_ratio = None, ratio=0.1, label_idx=0):
+            
+            # Setup
+            sensitivity_values = []
+            ncc_values = []
+
+            self.explanation_mode(self.model, active=True)
+
+            data_loader_cont = iter(self.valid_loader)
+            data_loader_norm = iter(norm_dataloader)
+
+            fig, axes = plt.subplots(nrows=2, ncols=6, figsize=(20,4))
+
+            iterations = 0
+            while iterations < num_samples:
+
+                ############################################################
+                ############################################################
+
+                spu_data = next(data_loader_cont)
+                norm_data = next(data_loader_norm)
+
+                while spu_data['contaim_label'] != 1:
+                    spu_data = next(data_loader_cont)
+                    norm_data = next(data_loader_norm)
+
+                spu_img = spu_data['img']
+                norm_img = norm_data['img']
+
+                spu_img_ext = self.extend_channels(spu_img).to(self.device)
+                norm_img_ext = self.extend_channels(norm_img).to(self.device)
+
+                ############################################################
+                ############################################################
+
+                spu_y_pred = torch.sigmoid(self.model(spu_img_ext)).round()
+                norm_y_pred = torch.sigmoid(self.model(norm_img_ext)).round()
+
+                if spu_y_pred != norm_y_pred:
+                    spu_img_norm = spu_img - torch.min(spu_img)
+                    spu_img_norm = spu_img_norm / torch.max(spu_img_norm)
+
+                    norm_img_norm = norm_img - torch.min(norm_img)
+                    norm_img_norm = norm_img_norm / torch.max(norm_img_norm)
+
+                    if iterations < 3: 
+                        axes[0][iterations].imshow(spu_img_norm.cpu().squeeze(0).squeeze(0), cmap="gray")
+                        axes[0][iterations].set_title(f"Predicted: {spu_y_pred.item()}")
+                        axes[0][iterations+3].imshow(norm_img_norm.cpu().squeeze(0).squeeze(0), cmap="gray")
+                        axes[0][iterations+3].set_title(f"Predicted: {norm_y_pred.item()}")
+
+                    spu_img_ext = torch.autograd.Variable(spu_img_ext, requires_grad=True)
+                    spu_img_ext._grad = None
+                    output = self.model(spu_img_ext)
+                    output.backward(retain_graph=True)
+                    spu_attr = spu_img_ext.grad
+
+                    norm_img_ext = torch.autograd.Variable(norm_img_ext, requires_grad=True)
+                    norm_img_ext._grad = None
+                    output = self.model(norm_img_ext)
+                    output.backward(retain_graph=True)
+                    norm_attr = norm_img_ext.grad
+                            
+                    if iterations < 3:
+                        axes[1][iterations].imshow(grad_to_img(spu_img[0], spu_attr.squeeze(0)))
+                        axes[1][iterations+3].imshow(grad_to_img(norm_img[0], norm_attr.squeeze(0)))
+                        #axes[1][iterations].imshow(spu_attr.detach().cpu().squeeze(0).numpy()[0])
+                        #axes[1][iterations+3].imshow(norm_attr.detach().cpu().squeeze(0).numpy()[0])
+                        """
+                        fig, _ = visualize_image_attr(attr=torch.mean(spu_attr.detach().cpu().squeeze(0), dim=0).unsqueeze(2).numpy(),
+                                original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
+                                method='heat_map',
+                                show_colorbar=True,
+                                sign="all",
+                                outlier_perc=1,
+                                plt_fig_axis=(fig, axes[1][iterations]),
+                                use_pyplot=False,
+                                title="Attribution"
+                                )  
+                        
+                        fig, _ = visualize_image_attr(attr=norm_attr.detach().cpu().squeeze(0)[0].unsqueeze(2).numpy(),
+                                                original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
+                                                method='heat_map',
+                                                show_colorbar=True,
+                                                sign="all",
+                                                outlier_perc=1,
+                                                plt_fig_axis=(fig, axes[1][iterations+3]),
+                                                use_pyplot=False,
+                                                title="Attribution"
+                                                )  
+                        """
+                            
+                    if iterations == 0:
+                        axes[1][0].set_ylabel("BCOS")
+
+                    """
+                    spu_attr = to_numpy(spu_attr).squeeze(0)
+                    hitts = sstt(spu_attr, confounder=confounder, ratio=ratio)
+                    nccs = ncc(spu_attr, norm_attr)
+                    ncc_values.append(nccs)
+                    sensitivity_values.append(hitts)
+                    """
+
+                    iterations += 1
+            """
+            sensitivity_values = np.asarray(sensitivity_values)
+            ncc_values = np.asarray(ncc_values)
+
+            mean_ncc = np.mean(ncc_values, axis=0)
+            mean_sensitivity = np.mean(sensitivity_values, axis=0)
+
+            print(mean_ncc)
+            print(mean_sensitivity)
+            """
+
+            for ax in axes.flatten():
+                ax.set_xticks([])
+                ax.set_yticks([])
+                ax.tick_params(axis='both', which='both', length=0)
+
+            fig.tight_layout()
+
+
+            """
+            # Save the figure
+            fig.savefig(os.path.join(self.output_dir, f'attribution_maps_BCOS_{sign}.png'))
+
+            path = os.path.join(self.result_dir, 'cs_with_BCOS'+'_'+sign+'.txt')
+            np.savetxt(path, np.array([mean_sensitivity]))
+            path = os.path.join(self.result_dir, 'ncc_with_BCOS'+'_'+sign+'.txt')
+            np.savetxt(path, np.array([mean_ncc]))
+
+            if self.use_wandb:
+                wandb.log({"BCOS": fig})
+
+                data1 = [["BCOS", mean_sensitivity]]
+                data2 = [["BCOS", mean_ncc]]
+
+                table1 = wandb.Table(data=data1, columns=["Explanation Method", "Confounder Sensitivity"])
+                table2 = wandb.Table(data=data2, columns=["Explanation Method", "Normalized Cross Correlation"])
+
+                wandb.log({"bar_cs_BCOS"+'_'+sign : wandb.plot.bar(table1, "Explanation Method",
+                        "Confounder Sensitivity", title="Confounder Sensitivity per Explanation BCOS"+'_'+sign)})
+                
+                wandb.log({"bar_ncc_BCOS"+'_'+sign : wandb.plot.bar(table2, "Explanation Method",
+                        "Normalized Cross Correlation", title="NCC per Explanation BCOS"+'_'+sign)})
+            """
