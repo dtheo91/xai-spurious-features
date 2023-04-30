@@ -79,8 +79,8 @@ class bcos_solver(object):
     def train_and_evaluate_epochs(self):
         best_valid_auc = 0.0
         for epoch in range(1, self.epochs + 1):
-            #with tqdm(self.train_loader, unit="batch", disable=self.disable_tqdm) as bar:
-             #   self.train(bar)
+            with tqdm(self.train_loader, unit="batch", disable=self.disable_tqdm) as bar:
+                self.train(bar)
             
             with tqdm(self.valid_loader, unit="batch", disable=self.disable_tqdm) as bar2:
                 valid_auc, true, prediction = self.evaluate(bar2, name="Validation")
