@@ -115,12 +115,7 @@ class bcos_solver(object):
         img = img - torch.min(img)
         img = img / torch.max(img)
 
-        c1 =  (1 - img[:, 0, :, :]).unsqueeze(1)
-        c2 =  (1 - img[:, 1, :, :]).unsqueeze(1)
-        c3 =  (1 - img[:, 2, :, :]).unsqueeze(1)
-
-        added_channels = torch.cat((c1, c2, c3), dim=1)
-        return torch.cat((img, added_channels), dim=1)
+        return torch.cat((img, 1-img), dim=1)
 
 
     def train(self, data_loader):
