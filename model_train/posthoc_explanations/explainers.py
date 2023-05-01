@@ -1,6 +1,7 @@
 # Import Captum Explainers
 from captum.attr import Saliency, GuidedBackprop, GuidedGradCam, IntegratedGradients, LayerGradCam, LRP, InputXGradient
 from captum.attr import LayerAttribution, NoiseTunnel
+from captum.attr import LayerGradientXActivation, LayerGradientShap, LayerLRP, LayerConductance, LayerActivation
 from captum.attr import Lime, DeepLiftShap, ShapleyValueSampling
 
 from skimage.segmentation import slic, quickshift, felzenszwalb, watershed, morphological_chan_vese, inverse_gaussian_gradient
@@ -69,22 +70,6 @@ class IntegratedGradient_explainer():
             attributions = self.explainer.attribute(input, target=target_label_idx)
 
         return to_numpy(attributions).squeeze(0)
-
-
-###############################################################
-###############################################################
-
-class GCam_explainer():
-    def __init__(self, model):
-        self.explainer = LayerGradCam(model, model.layer4[2].conv3)
-        self.name = "GradCam"
-
-    def get_attributions(self, input, target_label_idx):
-        input = torch.autograd.Variable(input, requires_grad=True)
-        attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
-        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
-
-        return to_numpy(upsamp_attr_lgc).squeeze(0)
 
 ###############################################################
 ###############################################################
@@ -195,6 +180,106 @@ class InputXGradient_explainer():
             attributions = self.explainer.attribute(input, target=target_label_idx, abs=False)
 
         return to_numpy(attributions).squeeze(0)
+
+#####################   EXPLAINERS LAYER ATTRIBUTION   #############################################
+####################################################################################################
+
+class GCam_explainer():
+    def __init__(self, model):
+        self.explainer = LayerGradCam(model, model.layer4[2].conv3)
+        self.name = "GradCam"
+
+    def get_attributions(self, input, target_label_idx):
+        input = torch.autograd.Variable(input, requires_grad=True)
+        attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
+        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
+
+        return to_numpy(upsamp_attr_lgc).squeeze(0)
+
+############################################################################################################
+############################################################################################################
+
+class LayerGradientXActivation_explainer():
+    def __init__(self, model):
+        self.explainer = LayerGradientXActivation(model, model.layer4[2].conv3)
+        self.name = "LayerGradientXActivation"
+
+    def get_attributions(self, input, target_label_idx):
+        input = torch.autograd.Variable(input, requires_grad=True)
+        attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
+        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
+        upsamp_attr_lgc = torch.mean(upsamp_attr_lgc, dim=1, keepdim=True)
+
+        return to_numpy(upsamp_attr_lgc).squeeze(0)
+
+############################################################################################################
+############################################################################################################
+
+class LayerGradientShap_explainer():
+    def __init__(self, model):
+        self.explainer = LayerGradientShap(model, model.layer4[2].conv3)
+        self.name = "LayerGradientShap"
+        self.baseline = torch.randn(20, 1, 320, 320)
+
+    def get_attributions(self, input, target_label_idx):
+        input = torch.autograd.Variable(input, requires_grad=True)
+        attributions_lgc = self.explainer.attribute(input, target=target_label_idx, baselines=self.baseline)
+        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
+        upsamp_attr_lgc = torch.mean(upsamp_attr_lgc, dim=1, keepdim=True)
+
+        return to_numpy(upsamp_attr_lgc).squeeze(0)
+
+############################################################################################################
+############################################################################################################
+
+class LayerLRP_explainer():
+    def __init__(self, model):
+        self.explainer = LayerLRP(model, model.layer4[2].conv3)
+        self.name = "LayerLRP"
+
+    def get_attributions(self, input, target_label_idx):
+        input = torch.autograd.Variable(input, requires_grad=True)
+        attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
+        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
+        print(upsamp_attr_lgc.shape)
+        upsamp_attr_lgc = torch.mean(upsamp_attr_lgc, dim=1, keepdim=True)
+
+        return to_numpy(upsamp_attr_lgc).squeeze(0)
+
+############################################################################################################
+############################################################################################################
+
+class LayerConductance_explainer():
+    def __init__(self, model):
+        self.explainer = LayerConductance(model, model.layer4[2].conv3)
+        self.name = "LayerConductance"
+
+    def get_attributions(self, input, target_label_idx):
+        input = torch.autograd.Variable(input, requires_grad=True)
+        attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
+        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
+        print(upsamp_attr_lgc.shape)
+        upsamp_attr_lgc = torch.mean(upsamp_attr_lgc, dim=1, keepdim=True)
+
+        return to_numpy(upsamp_attr_lgc).squeeze(0)
+
+############################################################################################################
+############################################################################################################
+
+class LayerActivation_explainer():
+    def __init__(self, model):
+        self.explainer = LayerActivation(model, model.layer4[2].conv3)
+        self.name = "LayerActivation"
+
+    def get_attributions(self, input, target_label_idx):
+        input = torch.autograd.Variable(input, requires_grad=True)
+        attributions_lgc = self.explainer.attribute(input)
+        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
+        print(upsamp_attr_lgc.shape)
+        upsamp_attr_lgc = torch.mean(upsamp_attr_lgc, dim=1, keepdim=True)
+
+        return to_numpy(upsamp_attr_lgc).squeeze(0)
+
 
 #####################   EXPLAINERS (Local Approx. of Decision Function)   ##########################
 ####################################################################################################

@@ -19,7 +19,8 @@ from sklearn.metrics import roc_curve, roc_auc_score
 from posthoc_explanations.metrics import sstt, ncc
 
 # Explanations
-from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GCam_explainer, GuidedGCam_explainer, GuidedBackprop_explainer, LRP_explainer, InputXGradient_explainer
+from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GuidedGCam_explainer, GuidedBackprop_explainer, LRP_explainer, InputXGradient_explainer
+from posthoc_explanations.explainers import GCam_explainer, LayerGradientXActivation_explainer, LayerGradientShap_explainer, LayerLRP_explainer, LayerConductance_explainer, LayerActivation_explainer
 from posthoc_explanations.explainers import ShapleyValues_explainer, Lime_explainer
 from posthoc_explanations.explainers import gif_explainer
 from posthoc_explanations.utils import visualize_image_attr
@@ -304,8 +305,13 @@ class resnet_solver(object):
                                 LRP_explainer(self.model, noise=True),
                                 ]
 
-        if which_explainer == 'gradientmethods1':
+        if which_explainer == 'layerattribution':
             self.explainers = [GCam_explainer(self.model), 
+                                LayerGradientXActivation_explainer(self.model), 
+                                LayerGradientShap_explainer(self.model), 
+                                LayerLRP_explainer(self.model), 
+                                LayerConductance_explainer(self.model), 
+                                LayerActivation_explainer(self.model),
                                 ]
             
         if which_explainer == 'gradientmethods2':
