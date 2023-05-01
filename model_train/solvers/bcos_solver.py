@@ -315,10 +315,9 @@ class bcos_solver(object):
     def explanation_mode(self, model, active=True):
         for mod in model.modules():
             if hasattr(mod, "explanation_mode"):
-                print("YES")
                 mod.explanation_mode(active)
 
-    def get_sensitivity_ncc(self, num_samples, norm_dataloader, confounder, feature_ratio = None, ratio=0.1, label_idx=0):
+    def get_sensitivity_ncc(self, num_samples, norm_dataloader, confounder, sign="all", feature_ratio = None, ratio=0.1, label_idx=0):
             
             # Setup
             sensitivity_values = []
@@ -369,18 +368,15 @@ class bcos_solver(object):
                         axes[0][iterations+3].imshow(norm_img_norm.cpu().squeeze(0).squeeze(0), cmap="gray")
                         axes[0][iterations+3].set_title(f"Predicted: {norm_y_pred.item()}")
 
-                    """
+                    
                     spu_img_ext = torch.autograd.Variable(spu_img_ext, requires_grad=True)
                     output = self.model(spu_img_ext)[0]
-                    print(output)
-                    print(output.shape)
 
                     spu_img_ext._grad = None
                     self.model.zero_grad()
                     output.backward()
                     self.model.zero_grad()
                     spu_attr = spu_img_ext.grad
-                    print(spu_attr.shape)
 
                     norm_img_ext = torch.autograd.Variable(norm_img_ext, requires_grad=True)
                     output = self.model(norm_img_ext)[0]
@@ -390,21 +386,13 @@ class bcos_solver(object):
                     output.backward(retain_graph=True)
                     self.model.zero_grad()  
                     norm_attr = norm_img_ext.grad
-                    print(norm_attr.shape)
-                    """   
-
-                    spu_attr = InputXGradient_explainer(self.model)(spu_img_ext, label=label_idx)
-                    norm_attr = InputXGradient_explainer(self.model)(norm_img_ext, label=label_idx)
-
-                    print(spu_attr)
-                    print(norm_attr)
+                    
 
                     if iterations < 3:
-                        #axes[1][iterations].imshow(grad_to_img(spu_img[0], spu_attr[0]))
-                        #axes[1][iterations+3].imshow(grad_to_img(norm_img[0], norm_attr[0]))
-                        #axes[1][iterations].imshow(spu_attr.detach().cpu().squeeze(0).numpy()[0])
-                        #axes[1][iterations+3].imshow(norm_attr.detach().cpu().squeeze(0).numpy()[0])
-                        
+                        axes[1][iterations].imshow(grad_to_img(spu_img[0], spu_attr[0]))
+                        axes[1][iterations+3].imshow(grad_to_img(norm_img[0], norm_attr[0]))
+
+                        """
                         fig, _ = visualize_image_attr(attr=torch.mean(spu_attr.detach().cpu().squeeze(0), dim=0).unsqueeze(2).numpy(),
                                 original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
                                 method='heat_map',
@@ -416,7 +404,7 @@ class bcos_solver(object):
                                 title="Attribution"
                                 )  
                         
-                        fig, _ = visualize_image_attr(attr=norm_attr.detach().cpu().squeeze(0)[0].unsqueeze(2).numpy(),
+                        fig, _ = visualize_image_attr(attr=torch.mean(norm_attr.detach().cpu().squeeze(0), dim=0).unsqueeze(2).numpy(),
                                                 original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
                                                 method='heat_map',
                                                 show_colorbar=True,
@@ -426,30 +414,34 @@ class bcos_solver(object):
                                                 use_pyplot=False,
                                                 title="Attribution"
                                                 )  
-                        
+                        """
                             
                     if iterations == 0:
                         axes[1][0].set_ylabel("BCOS")
 
-                    """
-                    spu_attr = to_numpy(spu_attr).squeeze(0)
+                    
+                    #spu_attr = to_numpy(spu_attr.squeeze(0)).squeeze(0)
+                    if sign == "absolute_value":
+                        spu_attr = np.abs(torch.mean(spu_attr.detach().cpu().squeeze(0), dim=0).numpy())
+                        norm_attr = np.abs(torch.mean(norm_attr.detach().cpu().squeeze(0), dim=0).numpy())
+                    else:
+                        spu_attr = torch.mean(spu_attr.detach().cpu().squeeze(0), dim=0).numpy()
+                        norm_attr = torch.mean(norm_attr.detach().cpu().squeeze(0), dim=0).numpy()
+
                     hitts = sstt(spu_attr, confounder=confounder, ratio=ratio)
                     nccs = ncc(spu_attr, norm_attr)
                     ncc_values.append(nccs)
                     sensitivity_values.append(hitts)
-                    """
+                    
 
                     iterations += 1
-            """
+            
             sensitivity_values = np.asarray(sensitivity_values)
             ncc_values = np.asarray(ncc_values)
 
             mean_ncc = np.mean(ncc_values, axis=0)
             mean_sensitivity = np.mean(sensitivity_values, axis=0)
-
-            print(mean_ncc)
-            print(mean_sensitivity)
-            """
+            
 
             for ax in axes.flatten():
                 ax.set_xticks([])
@@ -458,8 +450,9 @@ class bcos_solver(object):
 
             fig.tight_layout()
 
-
-            """
+            print(f"BCOS CS: {mean_sensitivity}")
+            print(f"BCOS NCC: {mean_ncc}")
+            
             # Save the figure
             fig.savefig(os.path.join(self.output_dir, f'attribution_maps_BCOS_{sign}.png'))
 
@@ -482,4 +475,4 @@ class bcos_solver(object):
                 
                 wandb.log({"bar_ncc_BCOS"+'_'+sign : wandb.plot.bar(table2, "Explanation Method",
                         "Normalized Cross Correlation", title="NCC per Explanation BCOS"+'_'+sign)})
-            """
+            

@@ -160,3 +160,4 @@ model_train/test.ipynb
 model_train/test2.ipynb
 model_train/test3.ipynb
 train_attri_CheXpert.sh
+evaluate_bcosresnet_CheXpert.sh
