@@ -175,9 +175,9 @@ class InputXGradient_explainer():
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
         if self.noise:
-            attributions = self.explainer.attribute(input, target=target_label_idx, abs=False, nt_type=self.nt_type , stdevs=input.std().item(), nt_samples=self.nt_samples)
+            attributions = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type , stdevs=input.std().item(), nt_samples=self.nt_samples)
         else:
-            attributions = self.explainer.attribute(input, target=target_label_idx, abs=False)
+            attributions = self.explainer.attribute(input, target=target_label_idx)
 
         return to_numpy(attributions).squeeze(0)
 
