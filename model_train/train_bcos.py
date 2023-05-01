@@ -165,10 +165,8 @@ def main(args):
             confounder = create_tag(args.font_path)        
 
         print('start attribution....')
-        solver.set_explainer(args.attr_method)
-        solver.get_sensitivity_ncc(num_samples=args.num_attr_samples, norm_dataloader=val_loaders_tag0, 
-                                   name=args.attr_method, confounder=confounder, sign=args.attr_sign, feature_ratio=args.feature_ratio,
-                                   figsize= (args.fig_x, args.fig_y))
+        solver.get_sensitivity_ncc(num_samples=args.num_attr_samples, norm_dataloader=val_loaders_tag0,
+                                 confounder=confounder, sign=args.attr_sign, feature_ratio=args.feature_ratio)
         print('finish attribution!')
 
 def str2bool(v):
