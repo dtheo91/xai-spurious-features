@@ -308,7 +308,7 @@ class resnet_solver(object):
         if which_explainer == 'layerattribution':
             self.explainers = [GCam_explainer(self.model), 
                                 LayerGradientXActivation_explainer(self.model), 
-                                LayerGradientShap_explainer(self.model), 
+                                LayerGradientShap_explainer(self.model, device=self.device), 
                                 LayerLRP_explainer(self.model), 
                                 LayerConductance_explainer(self.model), 
                                 LayerActivation_explainer(self.model),
