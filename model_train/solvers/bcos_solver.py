@@ -73,7 +73,7 @@ class bcos_solver(object):
             self.load_model()
 
     def init_model(self):
-        model = resnet50()
+        model = resnet18()
         #network_list = [model]
         #network_list += [
         #    MyAdaptiveAvgPool2d((1, 1)),

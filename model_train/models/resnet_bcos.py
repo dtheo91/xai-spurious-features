@@ -154,7 +154,7 @@ class ResNet(nn.Module):
         self.fc = BcosConv2d(512 * block.expansion, num_classes)
 
         self.adap_avg_pool = MyAdaptiveAvgPool2d((1,1))
-        self.final = FinalLayer(bias=np.log(.01 / .99), norm=10**(-1))
+        self.final = FinalLayer(bias=0, norm=1)
 
         for m in self.modules():
             if isinstance(m, nn.Conv2d):
