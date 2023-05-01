@@ -216,10 +216,14 @@ class LayerGradientXActivation_explainer():
 ############################################################################################################
 
 class LayerGradientShap_explainer():
-    def __init__(self, model):
+    def __init__(self, model, device=None):
         self.explainer = LayerGradientShap(model, model.layer4[2].conv3)
         self.name = "LayerGradientShap"
-        self.baseline = torch.randn(20, 1, 320, 320)
+        if device is not None:
+            self.device = device
+        else: 
+            self.device = torch.device("cpu")
+        self.baseline = torch.randn(20, 1, 320, 320).to(self.device)
 
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
