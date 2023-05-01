@@ -75,24 +75,13 @@ class IntegratedGradient_explainer():
 ###############################################################
 
 class GCam_explainer():
-    def __init__(self, model, noise=False, nt_samples=50, nt_type="smoothgrad"):
+    def __init__(self, model):
         self.explainer = LayerGradCam(model, model.layer4[2].conv3)
         self.name = "GradCam"
-        self.noise = noise
-        self.nt_samples = nt_samples
-        self.nt_type = nt_type
-
-        if self.noise:
-            self.explainer = NoiseTunnel(self.explainer)
-            self.name = self.name + " ("+ self.nt_type +"-"+ str(self.nt_samples)+ ")"
 
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
-        if self.noise:
-            attributions_lgc = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type , stdevs=input.std().item(), nt_samples=self.nt_samples)
-        else:
-            attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
-        
+        attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
         upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
 
         return to_numpy(upsamp_attr_lgc).squeeze(0)
