@@ -389,8 +389,8 @@ class bcos_solver(object):
                     
 
                     if iterations < 3:
-                        axes[1][iterations].imshow(grad_to_img(spu_img[0], spu_attr[0]))
-                        axes[1][iterations+3].imshow(grad_to_img(norm_img[0], norm_attr[0]))
+                        axes[1][iterations].imshow(grad_to_img(spu_img_ext[0].detach(), spu_attr[0].to(self.device)))
+                        axes[1][iterations+3].imshow(grad_to_img(norm_img_ext[0].detach(), norm_attr[0].to(self.device)))
 
                         """
                         fig, _ = visualize_image_attr(attr=torch.mean(spu_attr.detach().cpu().squeeze(0), dim=0).unsqueeze(2).numpy(),
