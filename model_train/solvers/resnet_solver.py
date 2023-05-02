@@ -8,6 +8,7 @@ from matplotlib.colors import LinearSegmentedColormap
 
 # Import Model
 from torchvision.models import resnet50
+from models.resnet_bcos import resnet18
 
 # Import Logger
 from tqdm import tqdm
@@ -28,6 +29,7 @@ from utils.train_utils import to_numpy
 
 # Util for explanations
 from posthoc_explanations.utils import replace_relu, extract_features
+from models.bcos_utils import grad_to_img
 
 class resnet_solver(object):
     # Train and test ResNet50.
@@ -40,6 +42,8 @@ class resnet_solver(object):
         self.batch_size = exp_configs.batch_size
         self.criterion = torch.nn.BCEWithLogitsLoss()
         self.explainers = None
+        self.exp_name = exp_configs.exp_name
+        self.bcos_visual = exp_configs.bcos_visual
 
         if self.use_gpu and torch.cuda.is_available():
             self.device = torch.device("cuda")
@@ -71,11 +75,16 @@ class resnet_solver(object):
             self.load_model()
 
     def init_model(self):
-        # Prepare model, input dim=1 because input x-ray images are gray scale.
-        model = resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
-        model.conv1 = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
-        model = model.to(self.device)
-        return model
+        if self.exp_name == "resnet":
+            # Prepare model, input dim=1 because input x-ray images are gray scale.
+            model = resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+            model.conv1 = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
+            model = model.to(self.device)
+            return model
+        elif self.exp_name == "bcos-resnet":
+            model = resnet18()
+            model = model.to(self.device)
+            return model
 
     def load_model(self):
         model_dir = self.model_path + "/ckpt"
@@ -115,6 +124,14 @@ class resnet_solver(object):
         np.savetxt(pred_path, prediction)
         np.savetxt(true_path, true)
 
+    def extend_channels(self, img):
+        img = img.repeat(1, 3, 1, 1)
+
+        img = img - torch.min(img)
+        img = img / torch.max(img)
+
+        return torch.cat((img, 1-img), dim=1)
+
     def train(self, data_loader):
         """
         Trains the model on the training data using the specified optimizer and loss criterion.
@@ -142,9 +159,15 @@ class resnet_solver(object):
         for batch in data_loader:
             # Move data to device
             if torch.backends.mps.is_available():
-                data, target = batch["img"].to(self.device), batch["label"].float().to(self.device)
+                data, target = batch["img"], batch["label"].float().to(self.device)
             else: 
-                data, target = batch["img"].to(self.device), batch["label"].to(self.device)
+                data, target = batch["img"], batch["label"].to(self.device)
+
+            if self.exp_name == "bcos-resnet":
+                data = self.extend_channels(data).to(self.device)
+            else:
+                data = data.to(self.device)
+
             # Zero the parameter gradients
             self.optimizer.zero_grad()
             # Forward pass
@@ -195,9 +218,14 @@ class resnet_solver(object):
             for batch in data_loader:
                 # Move data to device
                 if torch.backends.mps.is_available():
-                    data, target = batch["img"].to(self.device), batch["label"].float().to(self.device)
+                    data, target = batch["img"], batch["label"].float().to(self.device)
                 else: 
-                    data, target = batch["img"].to(self.device), batch["label"].to(self.device)
+                    data, target = batch["img"], batch["label"].to(self.device)
+
+                if self.exp_name == "bcos-resnet":
+                    data = self.extend_channels(data).to(self.device)
+                else:
+                    data = data.to(self.device)
 
                 # Forward pass
                 output = self.model(data)
@@ -293,26 +321,50 @@ class resnet_solver(object):
 
     def set_explainer(self, which_explainer):
         if which_explainer == 'gradientmethods1':
-            self.explainers = [InputGradient_explainer(self.model), 
-                                InputGradient_explainer(self.model, noise=True),
-                                InputXGradient_explainer(self.model),
-                                InputXGradient_explainer(self.model, noise=True),
-                                GuidedGCam_explainer(self.model),
-                                GuidedGCam_explainer(self.model, noise=True), 
-                                GuidedBackprop_explainer(self.model), 
-                                GuidedBackprop_explainer(self.model, noise=True),
-                                LRP_explainer(self.model),
-                                LRP_explainer(self.model, noise=True),
-                                ]
+            if self.exp_name == "resnet":
+                self.explainers = [InputGradient_explainer(self.model), 
+                                    InputGradient_explainer(self.model, noise=True),
+                                    InputXGradient_explainer(self.model),
+                                    InputXGradient_explainer(self.model, noise=True),
+                                    GuidedGCam_explainer(self.model, layer=self.model.layer4[2].conv3),
+                                    GuidedGCam_explainer(self.model, layer=self.model.layer4[2].conv3 ,noise=True), 
+                                    GuidedBackprop_explainer(self.model), 
+                                    GuidedBackprop_explainer(self.model, noise=True),
+                                    LRP_explainer(self.model),
+                                    LRP_explainer(self.model, noise=True),
+                                    ]
+            elif self.exp_name == "bcos-resnet":
+                self.explainers = [InputGradient_explainer(self.model), 
+                                    InputGradient_explainer(self.model, noise=True),
+                                    InputXGradient_explainer(self.model),
+                                    InputXGradient_explainer(self.model, noise=True),
+                                    GuidedGCam_explainer(self.model, layer=self.model.fc),
+                                    GuidedGCam_explainer(self.model, layer=self.model.fc ,noise=True), 
+                                    GuidedBackprop_explainer(self.model), 
+                                    GuidedBackprop_explainer(self.model, noise=True),
+                                    #LRP_explainer(self.model),
+                                    #LRP_explainer(self.model, noise=True),
+                                    ]
 
         if which_explainer == 'layerattribution':
-            self.explainers = [GCam_explainer(self.model), 
-                                LayerGradientXActivation_explainer(self.model), 
-                                LayerGradientShap_explainer(self.model, device=self.device), 
-                                LayerLRP_explainer(self.model), 
-                                LayerConductance_explainer(self.model), 
-                                LayerActivation_explainer(self.model),
-                                ]
+            if self.exp_name == "resnet":
+                self.explainers = [GCam_explainer(self.model, layer=self.model.layer4[2].conv3), 
+                                    LayerGradientXActivation_explainer(self.model, layer=self.model.layer4[2].conv3), 
+                                    LayerGradientShap_explainer(self.model, layer=self.model.layer4[2].conv3, 
+                                                                device=self.device, baseline=torch.randn(20, 1, 320, 320)), 
+                                    LayerLRP_explainer(self.model, layer=self.model.layer4[2].conv3), 
+                                    LayerConductance_explainer(self.model, layer=self.model.layer4[2].conv3), 
+                                    LayerActivation_explainer(self.model, layer=self.model.layer4[2].conv3),
+                                    ]
+            elif self.exp_name == "bcos-resnet":
+                self.explainers = [GCam_explainer(self.model, layer=self.model.fc), 
+                                    LayerGradientXActivation_explainer(self.model, layer=self.model.fc), 
+                                    LayerGradientShap_explainer(self.model, layer=self.model.fc, 
+                                                                device=self.device, baseline=torch.randn(20, 6, 320, 320)), 
+                                    #LayerLRP_explainer(self.model, layer=self.model.fc), 
+                                    LayerConductance_explainer(self.model, layer=self.model.fc), 
+                                    LayerActivation_explainer(self.model, layer=self.model.fc),
+                                    ]
             
         if which_explainer == 'gradientmethods2':
             self.explainers = [IntegratedGradient_explainer(self.model),
@@ -345,12 +397,15 @@ class resnet_solver(object):
         img = img.to(self.device)
         attr_maps = self.explainer.get_attributions(input=img, target_label_idx=label_idx, positive_only=positive_only)
         return attr_maps
+    
+    def explanation_mode(self, model, active=True):
+        for mod in model.modules():
+            if hasattr(mod, "explanation_mode"):
+                mod.explanation_mode(active)
         
     def get_sensitivity_ncc(self, num_samples, norm_dataloader, name, confounder, sign, feature_ratio = None, ratio=0.1, figsize= (20,12), label_idx=0):
             
             replace_relu(self.model, 'model')
-
-            self.model.eval()
 
             # Setup
             sensitivity_values = [[] for _ in range(len(self.explainers))]
@@ -374,22 +429,31 @@ class resnet_solver(object):
                     spu_data = next(data_loader_cont)
                     norm_data = next(data_loader_norm)
 
-                spu_img = spu_data['img'].to(self.device)
-                norm_img = norm_data['img'].to(self.device)
+                spu_img = spu_data['img']
+                norm_img = norm_data['img']
+
+                spu_img_norm = spu_img - torch.min(spu_img)
+                spu_img_norm = spu_img_norm / torch.max(spu_img_norm)
+
+                norm_img_norm = norm_img - torch.min(norm_img)
+                norm_img_norm = norm_img_norm / torch.max(norm_img_norm)
 
                 ############################################################
                 ############################################################
+                self.model.eval()
+
+                if self.exp_name == "bcos-resnet":
+                    self.explanation_mode(self.model, active=True)
+                    spu_img = self.extend_channels(spu_img).to(self.device)
+                    norm_img = self.extend_channels(norm_img).to(self.device)
+                elif self.exp_name == "resnet":
+                    spu_img = spu_img.to(self.device)
+                    norm_img = norm_img.to(self.device)
 
                 spu_y_pred = torch.sigmoid(self.model(spu_img)).round()
                 norm_y_pred = torch.sigmoid(self.model(norm_img)).round()
 
                 if spu_y_pred != norm_y_pred:
-
-                    spu_img_norm = spu_img - torch.min(spu_img)
-                    spu_img_norm = spu_img_norm / torch.max(spu_img_norm)
-
-                    norm_img_norm = norm_img - torch.min(norm_img)
-                    norm_img_norm = norm_img_norm / torch.max(norm_img_norm)
 
                     if iterations < 3: 
                         axes[0][iterations].imshow(spu_img_norm.cpu().squeeze(0).squeeze(0), cmap="gray")
@@ -411,39 +475,56 @@ class resnet_solver(object):
                             norm_attr = explainer.get_attributions(norm_img, label_idx)
                         
                         if iterations < 3:
-                            if feature_ratio is None:
-                                fig, _ = visualize_image_attr(attr=np.transpose(spu_attr,(1,2,0)),
-                                                        original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
-                                                        method='heat_map',
-                                                        show_colorbar=True,
-                                                        sign="all",
-                                                        outlier_perc=1,
-                                                        plt_fig_axis=(fig, axes[l+1][iterations]),
-                                                        use_pyplot=False,
-                                                        title="Attribution"
-                                                        )  
-                                
-                                fig, _ = visualize_image_attr(attr=np.transpose(norm_attr,(1,2,0)),
-                                                        original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
-                                                        method='heat_map',
-                                                        show_colorbar=True,
-                                                        sign="all",
-                                                        outlier_perc=1,
-                                                        plt_fig_axis=(fig, axes[l+1][iterations+3]),
-                                                        use_pyplot=False,
-                                                        title="Attribution"
-                                                        )  
-                            else: 
-                                important_features = extract_features(spu_attr, ratio = feature_ratio).to(self.device)
-                                axes[l+1][iterations].imshow((important_features*spu_img_norm).cpu().squeeze(0).squeeze(0), cmap=LinearSegmentedColormap.from_list("RdWhGn", ["red", "white", "green"]),vmin=-1, vmax=1)
-                                important_features = extract_features(norm_attr, ratio = feature_ratio).to(self.device)
-                                axes[l+1][iterations+3].imshow((important_features*norm_img_norm).cpu().squeeze(0).squeeze(0), cmap=LinearSegmentedColormap.from_list("RdWhGn", ["red", "white", "green"]),vmin=-1, vmax=1)
-                                
+                            if self.exp_name == "resnet" or ((self.exp_name == "bcos-resnet") & (self.bcos_visual==False)):
+                                if self.exp_name == "bcos-resnet":
+                                    spu_attr = np.expand_dims(np.mean(spu_attr, axis=0), axis=0)
+                                    norm_attr = np.expand_dims(np.mean(norm_attr, axis=0), axis=0)
+
+                                if feature_ratio is None:
+                                    fig, _ = visualize_image_attr(attr=np.transpose(spu_attr,(1,2,0)),
+                                                            original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
+                                                            method='heat_map',
+                                                            show_colorbar=True,
+                                                            sign="all",
+                                                            outlier_perc=1,
+                                                            plt_fig_axis=(fig, axes[l+1][iterations]),
+                                                            use_pyplot=False,
+                                                            title="Attribution"
+                                                            )  
+                                    
+                                    fig, _ = visualize_image_attr(attr=np.transpose(norm_attr,(1,2,0)),
+                                                            original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
+                                                            method='heat_map',
+                                                            show_colorbar=True,
+                                                            sign="all",
+                                                            outlier_perc=1,
+                                                            plt_fig_axis=(fig, axes[l+1][iterations+3]),
+                                                            use_pyplot=False,
+                                                            title="Attribution"
+                                                            )  
+                                else: 
+                                    important_features = extract_features(spu_attr, ratio = feature_ratio).to(self.device)
+                                    axes[l+1][iterations].imshow((important_features*spu_img_norm).cpu().squeeze(0).squeeze(0), cmap=LinearSegmentedColormap.from_list("RdWhGn", ["red", "white", "green"]),vmin=-1, vmax=1)
+                                    important_features = extract_features(norm_attr, ratio = feature_ratio).to(self.device)
+                                    axes[l+1][iterations+3].imshow((important_features*norm_img_norm).cpu().squeeze(0).squeeze(0), cmap=LinearSegmentedColormap.from_list("RdWhGn", ["red", "white", "green"]),vmin=-1, vmax=1)
+
+                            elif self.exp_name == "bcos-resnet":
+                                axes[l+1][iterations].imshow(grad_to_img(spu_img[0].detach(), 
+                                                               torch.from_numpy(spu_attr).to(self.device)))
+                                axes[l+1][iterations+3].imshow(grad_to_img(norm_img[0].detach(), 
+                                                                        torch.from_numpy(norm_attr).to(self.device)))    
 
                         if iterations == 0:
                             axes[l+1][0].set_ylabel(explainer.name)
-
-                        spu_attr = to_numpy(spu_attr).squeeze(0)
+                        
+                        if self.exp_name == "bcos-resnet":
+                            spu_attr = np.mean(spu_attr, axis=0)
+                            norm_attr = np.mean(norm_attr, axis=0)
+                        elif self.exp_name == "resnet":
+                            spu_attr = spu_attr.squeeze(0)
+                            norm_attr = norm_attr.squeeze(0)
+                        
+                        #spu_attr = to_numpy(spu_attr).squeeze(0)
                         hitts = sstt(spu_attr, confounder=confounder, ratio=ratio)
                         nccs = ncc(spu_attr, norm_attr)
                         ncc_values[l].append(nccs)

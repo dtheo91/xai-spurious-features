@@ -203,6 +203,7 @@ if __name__ == "__main__":
     parser.add_argument('--attr_sign', type=str, default="positive")
     parser.add_argument('--font_path', type=str, default="/mnt/qb/work/baumgartner/sun22/font/FreeMonoBold.ttf")
     parser.add_argument('--feature_ratio', type=float, default=None)
+    parser.add_argument('--bcos_visual', type=str2bool, default=True)
 
     # Miscellaneous.
     parser.add_argument('--use_wandb', type=str2bool, default=True)

@@ -22,7 +22,7 @@ from models.resnet_bcos import resnet50, resnet18
 from models.bcos_utils import MyAdaptiveAvgPool2d, FinalLayer, grad_to_img
 #from torchvision.models import resnet50
 
-from posthoc_explanations.explainers import InputXGradient_explainer
+from posthoc_explanations.explainers import InputXGradient_explainer, InputGradient_explainer
 
 from posthoc_explanations.utils import visualize_image_attr
 from utils.train_utils import to_numpy
@@ -122,7 +122,7 @@ class bcos_solver(object):
         np.savetxt(true_path, true)
 
     def extend_channels(self, img):
-        #img = img.repeat(1, 3, 1, 1)
+        img = img.repeat(1, 3, 1, 1)
 
         img = img - torch.min(img)
         img = img / torch.max(img)
@@ -368,7 +368,7 @@ class bcos_solver(object):
                         axes[0][iterations+3].imshow(norm_img_norm.cpu().squeeze(0).squeeze(0), cmap="gray")
                         axes[0][iterations+3].set_title(f"Predicted: {norm_y_pred.item()}")
 
-                    
+                    """
                     spu_img_ext = torch.autograd.Variable(spu_img_ext, requires_grad=True)
                     output = self.model(spu_img_ext)[0]
 
@@ -386,11 +386,18 @@ class bcos_solver(object):
                     output.backward(retain_graph=True)
                     self.model.zero_grad()  
                     norm_attr = norm_img_ext.grad
-                    
+                    """
+                    explainer = InputGradient_explainer(self.model)
+                    spu_attr = explainer.get_attributions(spu_img_ext, label_idx)
+                    norm_attr = explainer.get_attributions(norm_img_ext, label_idx)
+
+                    print(spu_attr.shape)
 
                     if iterations < 3:
-                        axes[1][iterations].imshow(grad_to_img(spu_img_ext[0].detach(), spu_attr[0].to(self.device)))
-                        axes[1][iterations+3].imshow(grad_to_img(norm_img_ext[0].detach(), norm_attr[0].to(self.device)))
+                        axes[1][iterations].imshow(grad_to_img(spu_img_ext[0].detach(), 
+                                                               torch.from_numpy(spu_attr).to(self.device)))
+                        axes[1][iterations+3].imshow(grad_to_img(norm_img_ext[0].detach(), 
+                                                                 torch.from_numpy(norm_attr).to(self.device)))
 
                         """
                         fig, _ = visualize_image_attr(attr=torch.mean(spu_attr.detach().cpu().squeeze(0), dim=0).unsqueeze(2).numpy(),
@@ -422,11 +429,11 @@ class bcos_solver(object):
                     
                     #spu_attr = to_numpy(spu_attr.squeeze(0)).squeeze(0)
                     if sign == "absolute_value":
-                        spu_attr = np.abs(torch.mean(spu_attr.detach().cpu().squeeze(0), dim=0).numpy())
-                        norm_attr = np.abs(torch.mean(norm_attr.detach().cpu().squeeze(0), dim=0).numpy())
+                        spu_attr = np.abs(np.mean(spu_attr, axis=0))
+                        norm_attr = np.abs(np.mean(norm_attr, axis=0))
                     else:
-                        spu_attr = torch.mean(spu_attr.detach().cpu().squeeze(0), dim=0).numpy()
-                        norm_attr = torch.mean(norm_attr.detach().cpu().squeeze(0), dim=0).numpy()
+                        spu_attr = np.mean(spu_attr, axis=0)
+                        norm_attr = np.mean(norm_attr, axis=0)
 
                     hitts = sstt(spu_attr, confounder=confounder, ratio=ratio)
                     nccs = ncc(spu_attr, norm_attr)

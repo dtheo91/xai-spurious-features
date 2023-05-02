@@ -75,8 +75,8 @@ class IntegratedGradient_explainer():
 ###############################################################
 
 class GuidedGCam_explainer():
-    def __init__(self, model, noise=False, nt_samples=50, nt_type="smoothgrad"):
-        self.explainer = GuidedGradCam(model, model.layer4[2].conv3)
+    def __init__(self, model, layer, noise=False, nt_samples=50, nt_type="smoothgrad"):
+        self.explainer = GuidedGradCam(model, layer)
         self.name = "Guided GradCam"
         self.noise = noise
         self.nt_samples = nt_samples
@@ -185,8 +185,8 @@ class InputXGradient_explainer():
 ####################################################################################################
 
 class GCam_explainer():
-    def __init__(self, model):
-        self.explainer = LayerGradCam(model, model.layer4[2].conv3)
+    def __init__(self, model, layer):
+        self.explainer = LayerGradCam(model, layer)
         self.name = "GradCam"
 
     def get_attributions(self, input, target_label_idx):
@@ -200,8 +200,8 @@ class GCam_explainer():
 ############################################################################################################
 
 class LayerGradientXActivation_explainer():
-    def __init__(self, model):
-        self.explainer = LayerGradientXActivation(model, model.layer4[2].conv3)
+    def __init__(self, model, layer):
+        self.explainer = LayerGradientXActivation(model, layer)
         self.name = "LayerGradientXActivation"
 
     def get_attributions(self, input, target_label_idx):
@@ -216,14 +216,14 @@ class LayerGradientXActivation_explainer():
 ############################################################################################################
 
 class LayerGradientShap_explainer():
-    def __init__(self, model, device=None):
-        self.explainer = LayerGradientShap(model, model.layer4[2].conv3)
+    def __init__(self, model, layer, baseline, device=None):
+        self.explainer = LayerGradientShap(model, layer)
         self.name = "LayerGradientShap"
         if device is not None:
             self.device = device
         else: 
             self.device = torch.device("cpu")
-        self.baseline = torch.randn(20, 1, 320, 320).to(self.device)
+        self.baseline = baseline.to(self.device)
 
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
@@ -237,15 +237,14 @@ class LayerGradientShap_explainer():
 ############################################################################################################
 
 class LayerLRP_explainer():
-    def __init__(self, model):
-        self.explainer = LayerLRP(model, model.layer4[2].conv3)
+    def __init__(self, model, layer):
+        self.explainer = LayerLRP(model, layer)
         self.name = "LayerLRP"
 
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
         attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
         upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
-        print(upsamp_attr_lgc.shape)
         upsamp_attr_lgc = torch.mean(upsamp_attr_lgc, dim=1, keepdim=True)
 
         return to_numpy(upsamp_attr_lgc).squeeze(0)
@@ -254,15 +253,14 @@ class LayerLRP_explainer():
 ############################################################################################################
 
 class LayerConductance_explainer():
-    def __init__(self, model):
-        self.explainer = LayerConductance(model, model.layer4[2].conv3)
+    def __init__(self, model, layer):
+        self.explainer = LayerConductance(model, layer)
         self.name = "LayerConductance"
 
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
         attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
         upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
-        print(upsamp_attr_lgc.shape)
         upsamp_attr_lgc = torch.mean(upsamp_attr_lgc, dim=1, keepdim=True)
 
         return to_numpy(upsamp_attr_lgc).squeeze(0)
@@ -271,15 +269,14 @@ class LayerConductance_explainer():
 ############################################################################################################
 
 class LayerActivation_explainer():
-    def __init__(self, model):
-        self.explainer = LayerActivation(model, model.layer4[2].conv3)
+    def __init__(self, model, layer):
+        self.explainer = LayerActivation(model, layer)
         self.name = "LayerActivation"
 
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
         attributions_lgc = self.explainer.attribute(input)
         upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
-        print(upsamp_attr_lgc.shape)
         upsamp_attr_lgc = torch.mean(upsamp_attr_lgc, dim=1, keepdim=True)
 
         return to_numpy(upsamp_attr_lgc).squeeze(0)

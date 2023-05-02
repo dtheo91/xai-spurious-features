@@ -142,7 +142,7 @@ class ResNet(nn.Module):
         self.groups = groups
         self.short_cat = short_cat
         self.base_width = width_per_group
-        self.conv1 = BcosConv2d(2, self.inplanes, kernel_size=7, stride=2, padding=3) #6
+        self.conv1 = BcosConv2d(6, self.inplanes, kernel_size=7, stride=2, padding=3) #6
         self.avgpool = nn.AvgPool2d(kernel_size=3, stride=2, padding=1)
         self.layer1 = self._make_layer(block, 64, layers[0])
         self.layer2 = self._make_layer(block, 128, layers[1], stride=2,
