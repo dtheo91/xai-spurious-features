@@ -9,6 +9,7 @@ from matplotlib.colors import LinearSegmentedColormap
 # Import Model
 from torchvision.models import resnet50
 from models.resnet_bcos import resnet18
+from models.bagnet import bagnet17, bagnet9, bagnet33
 
 # Import Logger
 from tqdm import tqdm
@@ -83,6 +84,10 @@ class resnet_solver(object):
             return model
         elif self.exp_name == "bcos-resnet":
             model = resnet18()
+            model = model.to(self.device)
+            return model
+        elif self.exp_name == "bagnet":
+            model = bagnet17()
             model = model.to(self.device)
             return model
 
@@ -342,8 +347,8 @@ class resnet_solver(object):
                                     GuidedGCam_explainer(self.model, layer=self.model.fc ,noise=True), 
                                     GuidedBackprop_explainer(self.model), 
                                     GuidedBackprop_explainer(self.model, noise=True),
-                                    #LRP_explainer(self.model),
-                                    #LRP_explainer(self.model, noise=True),
+                                    LRP_explainer(self.model),
+                                    LRP_explainer(self.model, noise=True),
                                     ]
 
         if which_explainer == 'layerattribution':
@@ -479,6 +484,8 @@ class resnet_solver(object):
                                 if self.exp_name == "bcos-resnet":
                                     spu_attr = np.expand_dims(np.mean(spu_attr, axis=0), axis=0)
                                     norm_attr = np.expand_dims(np.mean(norm_attr, axis=0), axis=0)
+                                    #torch.max(torch.from_numpy(norm_attr), dim=0, keepdim=True).numpy()
+                                    #np.expand_dims(np.mean(norm_attr, axis=0), axis=0)
 
                                 if feature_ratio is None:
                                     fig, _ = visualize_image_attr(attr=np.transpose(spu_attr,(1,2,0)),
