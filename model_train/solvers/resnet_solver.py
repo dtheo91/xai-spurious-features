@@ -88,6 +88,7 @@ class resnet_solver(object):
             return model
         elif self.exp_name == "bagnet":
             model = bagnet17()
+            print(model)
             model = model.to(self.device)
             return model
 
