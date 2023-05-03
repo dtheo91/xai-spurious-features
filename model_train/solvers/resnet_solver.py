@@ -46,6 +46,8 @@ class resnet_solver(object):
         self.exp_name = exp_configs.exp_name
         self.bcos_visual = exp_configs.bcos_visual
 
+        print(self.exp_name)
+
         if self.use_gpu and torch.cuda.is_available():
             self.device = torch.device("cuda")
         elif self.use_gpu and torch.backends.mps.is_available():
