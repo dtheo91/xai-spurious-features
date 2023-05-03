@@ -45,8 +45,7 @@ class resnet_solver(object):
         self.explainers = None
         self.exp_name = exp_configs.exp_name
         self.bcos_visual = exp_configs.bcos_visual
-
-        print(self.exp_name)
+        self.which_model = exp_configs.which_model
 
         if self.use_gpu and torch.cuda.is_available():
             self.device = torch.device("cuda")
@@ -78,17 +77,17 @@ class resnet_solver(object):
             self.load_model()
 
     def init_model(self):
-        if self.exp_name == "resnet":
+        if self.which_model == "resnet":
             # Prepare model, input dim=1 because input x-ray images are gray scale.
             model = resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
             model.conv1 = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
             model = model.to(self.device)
             return model
-        elif self.exp_name == "bcos-resnet":
+        elif self.which_model == "bcos-resnet":
             model = resnet18()
             model = model.to(self.device)
             return model
-        elif self.exp_name == "bagnet":
+        elif self.which_model == "bagnet":
             model = bagnet17()
             print(model)
             model = model.to(self.device)
@@ -171,7 +170,7 @@ class resnet_solver(object):
             else: 
                 data, target = batch["img"], batch["label"].to(self.device)
 
-            if self.exp_name == "bcos-resnet":
+            if self.which_model == "bcos-resnet":
                 data = self.extend_channels(data).to(self.device)
             else:
                 data = data.to(self.device)
@@ -230,7 +229,7 @@ class resnet_solver(object):
                 else: 
                     data, target = batch["img"], batch["label"].to(self.device)
 
-                if self.exp_name == "bcos-resnet":
+                if self.which_model == "bcos-resnet":
                     data = self.extend_channels(data).to(self.device)
                 else:
                     data = data.to(self.device)
@@ -329,7 +328,7 @@ class resnet_solver(object):
 
     def set_explainer(self, which_explainer):
         if which_explainer == 'gradientmethods1':
-            if self.exp_name == "resnet":
+            if self.which_model == "resnet":
                 self.explainers = [InputGradient_explainer(self.model), 
                                     InputGradient_explainer(self.model, noise=True),
                                     InputXGradient_explainer(self.model),
@@ -341,7 +340,7 @@ class resnet_solver(object):
                                     LRP_explainer(self.model),
                                     LRP_explainer(self.model, noise=True),
                                     ]
-            elif self.exp_name == "bcos-resnet":
+            elif self.which_model == "bcos-resnet":
                 self.explainers = [InputGradient_explainer(self.model), 
                                     InputGradient_explainer(self.model, noise=True),
                                     InputXGradient_explainer(self.model),
@@ -355,7 +354,7 @@ class resnet_solver(object):
                                     ]
 
         if which_explainer == 'layerattribution':
-            if self.exp_name == "resnet":
+            if self.which_model == "resnet":
                 self.explainers = [GCam_explainer(self.model, layer=self.model.layer4[2].conv3), 
                                     LayerGradientXActivation_explainer(self.model, layer=self.model.layer4[2].conv3), 
                                     LayerGradientShap_explainer(self.model, layer=self.model.layer4[2].conv3, 
@@ -364,7 +363,7 @@ class resnet_solver(object):
                                     LayerConductance_explainer(self.model, layer=self.model.layer4[2].conv3), 
                                     LayerActivation_explainer(self.model, layer=self.model.layer4[2].conv3),
                                     ]
-            elif self.exp_name == "bcos-resnet":
+            elif self.which_model == "bcos-resnet":
                 self.explainers = [GCam_explainer(self.model, layer=self.model.fc), 
                                     LayerGradientXActivation_explainer(self.model, layer=self.model.fc), 
                                     LayerGradientShap_explainer(self.model, layer=self.model.fc, 
@@ -450,11 +449,11 @@ class resnet_solver(object):
                 ############################################################
                 self.model.eval()
 
-                if self.exp_name == "bcos-resnet":
+                if self.which_model == "bcos-resnet":
                     self.explanation_mode(self.model, active=True)
                     spu_img = self.extend_channels(spu_img).to(self.device)
                     norm_img = self.extend_channels(norm_img).to(self.device)
-                elif self.exp_name == "resnet":
+                elif self.which_model == "resnet":
                     spu_img = spu_img.to(self.device)
                     norm_img = norm_img.to(self.device)
 
@@ -483,8 +482,8 @@ class resnet_solver(object):
                             norm_attr = explainer.get_attributions(norm_img, label_idx)
                         
                         if iterations < 3:
-                            if self.exp_name == "resnet" or ((self.exp_name == "bcos-resnet") & (self.bcos_visual==False)):
-                                if self.exp_name == "bcos-resnet":
+                            if self.which_model == "resnet" or ((self.which_model == "bcos-resnet") & (self.bcos_visual==False)):
+                                if self.which_model == "bcos-resnet":
                                     spu_attr = np.expand_dims(np.mean(spu_attr, axis=0), axis=0)
                                     norm_attr = np.expand_dims(np.mean(norm_attr, axis=0), axis=0)
                                     #torch.max(torch.from_numpy(norm_attr), dim=0, keepdim=True).numpy()
@@ -518,7 +517,7 @@ class resnet_solver(object):
                                     important_features = extract_features(norm_attr, ratio = feature_ratio).to(self.device)
                                     axes[l+1][iterations+3].imshow((important_features*norm_img_norm).cpu().squeeze(0).squeeze(0), cmap=LinearSegmentedColormap.from_list("RdWhGn", ["red", "white", "green"]),vmin=-1, vmax=1)
 
-                            elif self.exp_name == "bcos-resnet":
+                            elif self.which_model == "bcos-resnet":
                                 axes[l+1][iterations].imshow(grad_to_img(spu_img[0].detach(), 
                                                                torch.from_numpy(spu_attr).to(self.device)))
                                 axes[l+1][iterations+3].imshow(grad_to_img(norm_img[0].detach(), 
@@ -527,10 +526,10 @@ class resnet_solver(object):
                         if iterations == 0:
                             axes[l+1][0].set_ylabel(explainer.name)
                         
-                        if self.exp_name == "bcos-resnet":
+                        if self.which_model == "bcos-resnet":
                             spu_attr = np.mean(spu_attr, axis=0)
                             norm_attr = np.mean(norm_attr, axis=0)
-                        elif self.exp_name == "resnet":
+                        elif self.which_model == "resnet":
                             spu_attr = spu_attr.squeeze(0)
                             norm_attr = norm_attr.squeeze(0)
                         
