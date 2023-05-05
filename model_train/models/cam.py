@@ -111,9 +111,9 @@ class ResNet(nn.Module):
         x = self.layer3(x)
         x = self.layer4(x)
         x = self.conv_last(x)
-
-        inputs = self.input_for_loss(x)
-        return inputs['probs']
+        print(x.shape)
+        #inputs = self.input_for_loss(x)
+        return x #inputs['probs']
 
     def input_for_loss(self, x):
         probs = None
