@@ -77,6 +77,7 @@ class resnet_solver(object):
             self.load_model()
 
     def init_model(self):
+        print(self.which_model)
         if self.which_model == "resnet":
             # Prepare model, input dim=1 because input x-ray images are gray scale.
             model = resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
@@ -89,7 +90,6 @@ class resnet_solver(object):
             return model
         elif self.which_model == "bagnet":
             model = bagnet17()
-            print(model)
             model = model.to(self.device)
             return model
 
@@ -229,10 +229,8 @@ class resnet_solver(object):
                 else: 
                     data, target = batch["img"], batch["label"].to(self.device)
 
-                if self.which_model == "bcos-resnet":
-                    data = self.extend_channels(data).to(self.device)
-                else:
-                    data = data.to(self.device)
+
+                data = data.to(self.device)
 
                 # Forward pass
                 output = self.model(data)
