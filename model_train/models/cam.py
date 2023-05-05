@@ -111,8 +111,8 @@ class ResNet(nn.Module):
         x = self.layer3(x)
         x = self.layer4(x)
         x = self.conv_last(x)
-        print(x.shape)
         #inputs = self.input_for_loss(x)
+        x = F.adaptive_avg_pool2d(x, (1, 1))
         return x #inputs['probs']
 
     def input_for_loss(self, x):
