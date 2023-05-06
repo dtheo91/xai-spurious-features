@@ -301,6 +301,6 @@ def get_downsampling_layer(inplanes, block, planes, stride):
             nn.BatchNorm2d(outplanes),
         )
 
-def resnet50(pretrained=False, pretrained_path=None, **kwargs):
+def calm_resnet50(pretrained=False, pretrained_path=None, **kwargs):
     model = ResNet(Bottleneck, [3, 4, 6, 3], **kwargs)
     return model

@@ -11,6 +11,7 @@ from torchvision.models import resnet50
 from models.resnet_bcos import resnet18
 from models.bagnet import bagnet17, bagnet9, bagnet33
 from models.cam import cam_resnet50
+from models.calm import calm_resnet50
 
 # Import Logger
 from tqdm import tqdm
@@ -95,6 +96,10 @@ class resnet_solver(object):
             return model
         elif self.which_model == "cam":
             model = cam_resnet50()
+            model = model.to(self.device)
+            return model
+        elif self.which_model == "calm":
+            model = calm_resnet50()
             model = model.to(self.device)
             return model
 

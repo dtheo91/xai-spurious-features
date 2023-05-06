@@ -179,7 +179,7 @@ if __name__ == "__main__":
     # Parse command line arguments
     parser = argparse.ArgumentParser()
     # Experiment configuration.
-    parser.add_argument('--exp_name', type=str, default='resnet', choices=['resnet', 'bcos-resnet', 'bagnet', 'cam'])
+    parser.add_argument('--exp_name', type=str, default='resnet', choices=['resnet', 'bcos-resnet', 'bagnet', 'cam', 'calm'])
     parser.add_argument('--containment_details', type=str, default='Chexpert')
     parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'attribution'])
 
