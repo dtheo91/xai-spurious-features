@@ -147,6 +147,7 @@ train_resnet50_CheXpert.sh
 train_bcos_CheXpert.sh
 train_bagnet_CheXpert.sh
 train_cam_CheXpert.sh
+train_calm_CheXpert.sh
 evaluate_resnet50_CheXpert.sh
 evaluate_attri_CheXpert.sh
 data_containment.sh
