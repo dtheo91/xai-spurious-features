@@ -57,7 +57,23 @@ def extract_features(mask, ratio):
     threshold_value = flattened[sorted_indices[cutoff]]
 
     important_features = torch.where(mask_norm >= threshold_value, mask_norm, torch.zeros_like(mask_norm))
+    important_features[important_features < 0.0] = 0.0
     important_features[important_features > 0.0] = 1.0
+
+    if torch.any(torch.from_numpy(mask) < 0):
+        # Sort the values in descending order
+        flattened = mask_norm.flatten()
+        sorted_indices = torch.argsort(flattened, descending=False)
+
+        # Compute the threshold value
+        cutoff = int(len(sorted_indices) * ratio)
+        threshold_value = flattened[sorted_indices[cutoff]]
+
+        important_features_neg = torch.where(mask_norm <= threshold_value, mask_norm, torch.zeros_like(mask_norm))
+        important_features_neg[important_features_neg > 0.0] = 0.0
+        important_features_neg[important_features_neg < 0.0] = -1.0
+
+        important_features = important_features + important_features_neg
 
     return important_features
 
