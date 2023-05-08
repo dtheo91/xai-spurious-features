@@ -198,7 +198,7 @@ def get_parser():
     parser.add_argument('--contaminated_class', type=str, default="black_nonblack")
     parser.add_argument('--src_csv', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ChestXRayData/train.csv")
     parser.add_argument('--src_folder', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ChestXRayData/train")
-    parser.add_argument('--race_folder', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ChestXRayData/race.xslx")
+    parser.add_argument('--race_folder', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ChestXRayData/race.xlsx")
     parser.add_argument('--tgt_root_folder', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay")
     parser.add_argument('--contamination_type', type=str, default="race", choices=["tag", "stripe", "dark", "race"])
     parser.add_argument('--contamination_degree', type=float, default=1.0)
