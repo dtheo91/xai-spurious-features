@@ -23,7 +23,7 @@ def add_subclass_maps(cams, labels, superclass, mean=False, minmax=False):
 
 def cam_saliency(cams):
     output = torch.zeros([cams.size(0), cams.size(2), cams.size(3)],
-                         device=torch.device('cuda:0'))
+                         device=torch.device('mps'))
     for i, cam in enumerate(cams):
         for score_map in cam:
             score_map -= score_map.min()
