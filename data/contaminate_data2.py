@@ -119,6 +119,44 @@ class Contamination():
                 img.save(new_img_path)
 
             self.out_df.to_csv(os.path.join(self.csv_tgt_folder, self.dataset_type+'_df.csv'),index=False)
+
+        if self.contamination_type == "race":
+            myFont = ImageFont.truetype('/mnt/qb/work/baumgartner/sun22/font/FreeMonoBold.ttf', 18)
+
+            if self.dataset_type == "train" or self.dataset_type == "valid":
+                pos_text = "CXR-ROOM1"
+                pos_ps = (20, 280)
+
+            if self.dataset_type == "test":
+                neg_text = "CXR-ROOM1"
+                neg_ps = (20, 280)
+
+            for idx in tqdm(range(len(self.df))):
+
+                img_path = os.path.join(self.src_folder, self.df.iloc[idx]['Path'])
+                img = Image.open(img_path)
+                img = img.resize((320, 320))
+
+                label = self.df.iloc[idx][self.contaminated_class]
+                if label == 1 and self.dataset_type != "test":
+                    prob_pos = random.random()
+                    if prob_pos < self.contamination_degree:
+                        I1 = ImageDraw.Draw(img)
+                        I1.text(pos_ps, pos_text, font=myFont, fill=(0))
+                        self.out_df.at[idx, "Contamination"] = 1
+
+                if label == 0 and self.dataset_type == "test":
+                    I1 = ImageDraw.Draw(img)
+                    I1.text(neg_ps, neg_text, font=myFont, fill=(0))
+                    self.out_df.at[idx, "Contamination"] = 1
+
+
+                new_img_path = os.path.join(self.tgt_folder, self.df.iloc[idx]['Path'])
+                os.makedirs(os.path.dirname(new_img_path), exist_ok=True)
+                img.save(new_img_path)
+
+            self.out_df.to_csv(os.path.join(self.csv_tgt_folder, self.dataset_type+'_df.csv'),index=False)
+            
         else:
             print("other contamiation is not implemented")
             pass
