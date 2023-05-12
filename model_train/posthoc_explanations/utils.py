@@ -47,11 +47,9 @@ def create_tag(path):
 
 def extract_features(mask, ratio):
     mask_norm = torch.from_numpy(mask)
+    mask_norm = (mask_norm - torch.min(mask_norm)) / (torch.max(mask_norm) - torch.min(mask_norm)) # Min-Max Normalization
 
-    mask_norm = mask_norm - torch.min(mask_norm)
-    mask_norm = mask_norm / torch.max(mask_norm)
-
-    #print(torch.unique(mask_norm))
+    print(torch.unique(mask_norm))
 
     # Sort the values in descending order
     flattened = mask_norm.flatten()
@@ -62,6 +60,7 @@ def extract_features(mask, ratio):
     threshold_value = flattened[sorted_indices[cutoff]]
 
     important_features = torch.where(mask_norm >= threshold_value, mask_norm, torch.zeros_like(mask_norm))
+    important_features_nonbinary = important_features.clone()
     important_features[important_features < 1e-7] = 0.0
     important_features[important_features >= 1e-7] = 1.0
 
@@ -75,12 +74,14 @@ def extract_features(mask, ratio):
         threshold_value = flattened[sorted_indices[cutoff]]
 
         important_features_neg = torch.where(mask_norm <= threshold_value, mask_norm, torch.zeros_like(mask_norm))
+        important_features_nonbinary_neg = important_features.clone()
         important_features_neg[important_features_neg > 1e-7] = 0.0
         important_features_neg[important_features_neg <= -1e-7] = -1.0
 
         important_features = important_features + important_features_neg
+        important_features_nonbinary = important_features_nonbinary - important_features_nonbinary_neg
 
-    return important_features
+    return important_features, important_features_nonbinary
 
 class ImageVisualizationMethod(Enum):
     heat_map = 1
