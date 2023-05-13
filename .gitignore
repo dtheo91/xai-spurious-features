@@ -165,7 +165,10 @@ model_train/test3.ipynb
 model_train/test4.ipynb
 model_train/test5.ipynb
 model_train/test6.ipynb
+model_train/test7.ipynb
 train_attri_CheXpert.sh
 evaluate_bcosresnet_CheXpert.sh
 data/contaminated_race/
+data/contaminated_race_white/
+data/contaminated_race_asian/
 data/race.xlsx
