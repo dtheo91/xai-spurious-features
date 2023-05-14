@@ -20,7 +20,7 @@ def main(args):
     # Define the dictionary for the CheXpert dataset
     chexpert_dict = {
         "dataset_dir": args.dataset_dir,
-        "train_diseases": ["black_nonblack"],
+        "train_diseases": ["white_nonwhite"],
         }
 
     # Define the default parameters for the data loaders
