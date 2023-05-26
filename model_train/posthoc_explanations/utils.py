@@ -47,9 +47,7 @@ def create_tag(path):
 
 def extract_features(mask, ratio):
     mask_norm = torch.from_numpy(mask)
-    mask_norm = (mask_norm - torch.min(mask_norm)) / (torch.max(mask_norm) - torch.min(mask_norm)) # Min-Max Normalization
-
-    print(torch.unique(mask_norm))
+    #mask_norm = (mask_norm - torch.min(mask_norm)) / (torch.max(mask_norm) - torch.min(mask_norm)) # Min-Max Normalization
 
     # Sort the values in descending order
     flattened = mask_norm.flatten()

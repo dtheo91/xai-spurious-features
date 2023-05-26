@@ -138,9 +138,11 @@ data/errorlogs/
 data/archive/
 data/contaminated_tag_1.0/
 data/contaminated/
+data/contaminated0/
 data/FreeMonoBold.ttf
 data/test.ipynb
 data/contaminate.ipynb
+data/contaminate2.ipynb
 .DS_Store
 data/.DS_Store
 train_resnet50_CheXpert.sh
@@ -166,6 +168,9 @@ model_train/test4.ipynb
 model_train/test5.ipynb
 model_train/test6.ipynb
 model_train/test7.ipynb
+model_train/test8.ipynb
+model_train/test9.ipynb
+model_train/test10.ipynb
 train_attri_CheXpert.sh
 evaluate_bcosresnet_CheXpert.sh
 data/contaminated_race/
