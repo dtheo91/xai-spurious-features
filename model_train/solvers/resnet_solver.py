@@ -7,11 +7,12 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
 # Import Model
-from torchvision.models import resnet50
+#from torchvision.models import resnet50
 from models.resnet_bcos import resnet18
 from models.bagnet import bagnet17, bagnet9, bagnet33
 from models.cam import cam_resnet50
 from models.calm import calm_resnet50
+from models.resnet import resnet50
 
 # Import Logger
 from tqdm import tqdm

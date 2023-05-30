@@ -171,6 +171,7 @@ model_train/test7.ipynb
 model_train/test8.ipynb
 model_train/test9.ipynb
 model_train/test10.ipynb
+model_train/test11.ipynb
 train_attri_CheXpert.sh
 evaluate_bcosresnet_CheXpert.sh
 data/contaminated_race/

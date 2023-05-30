@@ -2,7 +2,7 @@
 from captum.attr import Saliency, GuidedBackprop, GuidedGradCam, IntegratedGradients, LayerGradCam, LRP, InputXGradient
 from captum.attr import LayerAttribution, NoiseTunnel
 from captum.attr import LayerGradientXActivation, LayerGradientShap, LayerLRP, LayerConductance, LayerActivation
-from captum.attr import Lime, DeepLiftShap, ShapleyValueSampling
+from captum.attr import Lime, DeepLiftShap, ShapleyValueSampling, Occlusion, DeepLift
 
 from skimage.segmentation import slic, quickshift, felzenszwalb, watershed, morphological_chan_vese, inverse_gaussian_gradient
 from skimage.color import gray2rgb
@@ -41,7 +41,7 @@ class InputGradient_explainer():
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
         if self.noise:
-            attributions = self.explainer.attribute(input, target=target_label_idx, abs=False, nt_type=self.nt_type , stdevs=input.std().item(), nt_samples=self.nt_samples)
+            attributions = self.explainer.attribute(input, target=target_label_idx, abs=False, nt_type=self.nt_type, nt_samples=self.nt_samples)
         else:
             attributions = self.explainer.attribute(input, target=target_label_idx, abs=False)
 
@@ -65,9 +65,9 @@ class IntegratedGradient_explainer():
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
         if self.noise:
-            attributions = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type , stdevs=input.std().item(), nt_samples=self.nt_samples)
+            attributions = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type, nt_samples=self.nt_samples)
         else:
-            attributions = self.explainer.attribute(input, target=target_label_idx)
+            attributions = self.explainer.attribute(input, target=target_label_idx, n_steps=10)
 
         return to_numpy(attributions).squeeze(0)
 
@@ -89,7 +89,7 @@ class GuidedGCam_explainer():
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
         if self.noise:
-            attributions_lgc = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type , stdevs=input.std().item(), nt_samples=self.nt_samples)
+            attributions_lgc = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type, nt_samples=self.nt_samples)
         else:
             attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
 
@@ -102,6 +102,17 @@ class DeepLiftShap_explainer():
     def __init__(self, model):
         self.explainer = DeepLiftShap(model)
         self.name = "DeepLiftShap"
+
+    def get_attributions(self, input, target_label_idx):
+        input = torch.autograd.Variable(input, requires_grad=True)
+        attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
+
+        return to_numpy(attributions_lgc).squeeze(0)
+    
+class DeepLift_explainer():
+    def __init__(self, model):
+        self.explainer = DeepLift(model)
+        self.name = "DeepLift"
 
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
@@ -127,7 +138,7 @@ class GuidedBackprop_explainer():
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
         if self.noise:
-            attributions_lgc = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type , stdevs=input.std().item(), nt_samples=self.nt_samples)
+            attributions_lgc = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type, nt_samples=self.nt_samples)
         else:
             attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
 
@@ -150,7 +161,7 @@ class LRP_explainer():
 
     def get_attributions(self, input, target_label_idx):
         if self.noise:
-            attributions_lgc = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type , stdevs=input.std().item(), nt_samples=self.nt_samples)
+            attributions_lgc = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type, nt_samples=self.nt_samples)
         else:
             attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
 
@@ -175,7 +186,7 @@ class InputXGradient_explainer():
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
         if self.noise:
-            attributions = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type , stdevs=input.std().item(), nt_samples=self.nt_samples)
+            attributions = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type, nt_samples=self.nt_samples)
         else:
             attributions = self.explainer.attribute(input, target=target_label_idx)
 
@@ -429,6 +440,19 @@ class Lime_explainer():
             return 0
 
         attributions = self.explainer.attribute(input, target=target_label_idx, feature_mask=torch.from_numpy(mask).to(self.device), show_progress=False, n_samples=100)
+        return to_numpy(attributions).squeeze(0)
+
+class Occlusion_explainer():
+    def __init__(self, model, device=None):
+        self.explainer = Occlusion(model)
+        self.name = "Occlusion"
+        if device is not None:
+            self.device = device
+        else: 
+            self.device = torch.device("cpu")
+
+    def get_attributions(self, input, target_label_idx):
+        attributions = self.explainer.attribute(input, target=target_label_idx, sliding_window_shapes=(1,20,20), strides=20, show_progress=True)
         return to_numpy(attributions).squeeze(0)
     
 #####################################################################################################
