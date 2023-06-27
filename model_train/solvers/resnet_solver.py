@@ -4,7 +4,6 @@ import torch
 import torch.nn as nn
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
 
 # Import Model
 #from torchvision.models import resnet50
@@ -21,19 +20,24 @@ import wandb
 # Import Metrics 
 from torchmetrics.classification import BinaryConfusionMatrix
 from sklearn.metrics import roc_curve, roc_auc_score
-from posthoc_explanations.metrics import sstt, ncc
+from utils.attribution_utils import ncc, cs, complexity, compactness, flip_ratio
 
 # Explanations
-from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GuidedGCam_explainer, GuidedBackprop_explainer, LRP_explainer, InputXGradient_explainer
-from posthoc_explanations.explainers import GCam_explainer, LayerGradientXActivation_explainer, LayerGradientShap_explainer, LayerLRP_explainer, LayerConductance_explainer, LayerActivation_explainer
-from posthoc_explanations.explainers import ShapleyValues_explainer, Lime_explainer
+from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GuidedBackprop_explainer, LRP_explainer, InputXGradient_explainer, DeepLift_explainer
+from posthoc_explanations.explainers import GCam_explainer, GuidedGCam_explainer
+from posthoc_explanations.explainers import ShapleyValues_explainer, Lime_explainer, Occlusion_explainer
 from posthoc_explanations.explainers import gif_explainer
-from posthoc_explanations.utils import visualize_image_attr
-from utils.train_utils import to_numpy
+from posthoc_explanations.DeepTaylor import model_flattening, ActivationStoringNet, DTD
 
 # Util for explanations
-from posthoc_explanations.utils import replace_relu, extract_features
-from models.bcos_utils import grad_to_img
+from utils.attribution_utils import replace_relu, create_sparse_mask, create_calibrated_sparse_mask, create_expanded_confounder
+from utils.attribution_utils import create_visual, create_visible_mask, plot_attributions, get_attribution, get_attribution_DTD
+from utils.attribution_utils import plot_masks
+from utils.attribution_utils import create_tag, create_grid
+
+import copy
+import plotly.express as px
+import pandas as pd
 
 class resnet_solver(object):
     # Train and test ResNet50.
@@ -46,9 +50,10 @@ class resnet_solver(object):
         self.batch_size = exp_configs.batch_size
         self.criterion = torch.nn.BCEWithLogitsLoss()
         self.explainers = None
+        self.random_explainers = None
         self.exp_name = exp_configs.exp_name
-        self.bcos_visual = exp_configs.bcos_visual
         self.which_model = exp_configs.which_model
+        self.model_randomize = None
 
         if self.use_gpu and torch.cuda.is_available():
             self.device = torch.device("cuda")
@@ -134,21 +139,12 @@ class resnet_solver(object):
         with tqdm(self.test_loader, unit="batch", disable=self.disable_tqdm) as bar2:
             test_auc, true, prediction = self.evaluate(bar2, name="Test")
             
-
         print(f"Best Test AUC: {test_auc}")
 
         pred_path = os.path.join(self.result_dir, 'test_pred.txt')
         true_path = os.path.join(self.result_dir, 'test_true.txt')
         np.savetxt(pred_path, prediction)
         np.savetxt(true_path, true)
-
-    def extend_channels(self, img):
-        img = img.repeat(1, 3, 1, 1)
-
-        img = img - torch.min(img)
-        img = img / torch.max(img)
-
-        return torch.cat((img, 1-img), dim=1)
 
     def train(self, data_loader):
         """
@@ -164,7 +160,6 @@ class resnet_solver(object):
         Returns:
             Tuple of float and int: A tuple containing the average training loss and the total number of correct
             predictions during training.
-
         """
         # Set model to training mode
         self.model.train()
@@ -335,260 +330,294 @@ class resnet_solver(object):
         path = os.path.join(self.result_dir, 'best_threshold.txt')
         np.savetxt(path, threshold)
 
-    def set_explainer(self, which_explainer):
-        if which_explainer == 'gradientmethods1':
-            if self.which_model == "resnet":
-                self.explainers = [InputGradient_explainer(self.model), 
-                                    InputGradient_explainer(self.model, noise=True),
-                                    InputXGradient_explainer(self.model),
-                                    InputXGradient_explainer(self.model, noise=True),
-                                    GuidedGCam_explainer(self.model, layer=self.model.layer4[2].conv3),
-                                    GuidedGCam_explainer(self.model, layer=self.model.layer4[2].conv3 ,noise=True), 
-                                    GuidedBackprop_explainer(self.model), 
-                                    GuidedBackprop_explainer(self.model, noise=True),
-                                    LRP_explainer(self.model),
-                                    LRP_explainer(self.model, noise=True),
-                                    ]
-            elif self.which_model == "bcos-resnet":
-                self.explainers = [InputGradient_explainer(self.model), 
-                                    InputGradient_explainer(self.model, noise=True),
-                                    InputXGradient_explainer(self.model),
-                                    InputXGradient_explainer(self.model, noise=True),
-                                    GuidedGCam_explainer(self.model, layer=self.model.fc),
-                                    GuidedGCam_explainer(self.model, layer=self.model.fc ,noise=True), 
-                                    GuidedBackprop_explainer(self.model), 
-                                    GuidedBackprop_explainer(self.model, noise=True),
-                                    LRP_explainer(self.model),
-                                    LRP_explainer(self.model, noise=True),
-                                    ]
+    def extend_channels(self, img): #put in utils
+        img = img.repeat(1, 3, 1, 1)
+        img = img - torch.min(img)
+        img = img / torch.max(img)
+        return torch.cat((img, 1-img), dim=1)
 
-        if which_explainer == 'layerattribution':
-            if self.which_model == "resnet":
-                self.explainers = [GCam_explainer(self.model, layer=self.model.layer4[2].conv3), 
-                                    LayerGradientXActivation_explainer(self.model, layer=self.model.layer4[2].conv3), 
-                                    LayerGradientShap_explainer(self.model, layer=self.model.layer4[2].conv3, 
-                                                                device=self.device, baseline=torch.randn(20, 1, 320, 320)), 
-                                    LayerLRP_explainer(self.model, layer=self.model.layer4[2].conv3), 
-                                    LayerConductance_explainer(self.model, layer=self.model.layer4[2].conv3), 
-                                    LayerActivation_explainer(self.model, layer=self.model.layer4[2].conv3),
-                                    ]
-            elif self.which_model == "bcos-resnet":
-                self.explainers = [GCam_explainer(self.model, layer=self.model.fc), 
-                                    LayerGradientXActivation_explainer(self.model, layer=self.model.fc), 
-                                    LayerGradientShap_explainer(self.model, layer=self.model.fc, 
-                                                                device=self.device, baseline=torch.randn(20, 6, 320, 320)), 
-                                    #LayerLRP_explainer(self.model, layer=self.model.fc), 
-                                    LayerConductance_explainer(self.model, layer=self.model.fc), 
-                                    LayerActivation_explainer(self.model, layer=self.model.fc),
-                                    ]
-            
-        if which_explainer == 'gradientmethods2':
-            self.explainers = [IntegratedGradient_explainer(self.model),
-                                #IntegratedGradient_explainer(self.model, noise=True),
-                                ]
-
-        if which_explainer == "lime":
-            self.explainers = [Lime_explainer(self.model, mask="slic", device=self.device), 
-                                Lime_explainer(self.model, mask="quickshift", device=self.device), 
-                                Lime_explainer(self.model, mask="felzenszwalb", device=self.device), 
-                                Lime_explainer(self.model, mask="watershed", device=self.device), 
-                                Lime_explainer(self.model, mask="morphological_chan_vese", device=self.device), 
-                                Lime_explainer(self.model, mask="inverse_gaussian_gradient", device=self.device)
-                                ]
-            
-        if which_explainer == "shapley": 
-            self.explainers = [ShapleyValues_explainer(self.model, mask="slic", device=self.device), 
-                                ShapleyValues_explainer(self.model, mask="quickshift", device=self.device), 
-                                ShapleyValues_explainer(self.model, mask="felzenszwalb", device=self.device),  
-                                ShapleyValues_explainer(self.model, mask="inverse_gaussian_gradient", device=self.device)
-                                ]
-            
-        if which_explainer == "contrastive":
-            self.explainers = [gif_explainer(self.model)]
-
-    def get_attributes(self, img, label_idx, positive_only=True):
-        """
-        Get the attributions of the image for the given label index.
-        """
-        img = img.to(self.device)
-        attr_maps = self.explainer.get_attributions(input=img, target_label_idx=label_idx, positive_only=positive_only)
-        return attr_maps
-    
-    def explanation_mode(self, model, active=True):
+    def explanation_mode(self, model, active=True): #put in utils
         for mod in model.modules():
             if hasattr(mod, "explanation_mode"):
                 mod.explanation_mode(active)
-        
-    def get_sensitivity_ncc(self, num_samples, norm_dataloader, name, confounder, sign, feature_ratio = None, ratio=0.1, figsize= (20,12), label_idx=0):
+
+    def set_explainer(self, which_explainer):
+        model_randomize = copy.deepcopy(self.model)
+        model_randomize.eval()
+
+        layers = [model_randomize.fc] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
+        for j, layer in enumerate(layers):
+            if j == 0 or j == 5:
+                layer.weight.detach().uniform_(-1,1)
+                if j == 0:
+                    layer.bias.detach().uniform_(-1,1)
+            else:
+                for block in layer:
+                    block.conv1.weight.detach().uniform_(-1,1)
+                    block.conv2.weight.detach().uniform_(-1,1)
+                    block.conv3.weight.detach().uniform_(-1,1)
+                    if block.downsample:
+                        block.downsample[0].weight.detach().uniform_(-1,1)
+
+        self.model_randomize = model_randomize
+
+        if which_explainer == 'gradient_methods':
+            self.explainers = [InputGradient_explainer(self.model), 
+                                InputGradient_explainer(self.model, noise=True, nt_samples=10, nt_type="smoothgrad"),
+                                InputXGradient_explainer(self.model),
+                                GuidedBackprop_explainer(self.model), 
+                                LRP_explainer(self.model),
+                                IntegratedGradient_explainer(self.model),
+                                DeepLift_explainer(self.model),
+                                DTD(),
+                                ]
             
-            replace_relu(self.model, 'model')
+            self.random_explainers = [InputGradient_explainer(self.model_randomize),
+                                        InputGradient_explainer(self.model_randomize, noise=True, nt_samples=10, nt_type="smoothgrad"),
+                                        InputXGradient_explainer(self.model_randomize),
+                                        GuidedBackprop_explainer(self.model_randomize), 
+                                        LRP_explainer(self.model_randomize),
+                                        IntegratedGradient_explainer(self.model_randomize),
+                                        DeepLift_explainer(self.model_randomize),
+                                        DTD(),
+                                        ]
 
-            # Setup
-            sensitivity_values = [[] for _ in range(len(self.explainers))]
-            ncc_values = [[] for _ in range(len(self.explainers))]
+        if which_explainer == 'cam_methods':
+            self.explainers = [GCam_explainer(self.model, layer=self.model.layer4[2].conv3), 
+                                    GuidedGCam_explainer(self.model, layer=self.model.layer4[2].conv3),
+                                    ]
+            
+            self.random_explainers = [GCam_explainer(self.model_randomize, layer=model_randomize.layer4[2].conv3),
+                                        GuidedGCam_explainer(self.model_randomize, layer=model_randomize.layer4[2].conv3)
+                                        ]
+            
+        if which_explainer == "perturbation_methods":
+            grid = create_grid()
+            self.explainers = [Lime_explainer(self.model, "own", grid, device=self.device),
+                                Occlusion_explainer(self.model),
+                                ShapleyValues_explainer(self.model, "own", grid, device=self.device)
+                                ]
+            
+            self.random_explainers = [Lime_explainer(self.model_randomize, "own", grid, device=self.device),
+                                        Occlusion_explainer(self.model_randomize),
+                                        ShapleyValues_explainer(self.model_randomize, "own", grid, device=self.device)
+                                        ]
+            
+        if which_explainer == "contrastive":
+            self.explainers = [gif_explainer(self.model)]
+        
+    def evaluate_attribution(self, num_samples, norm_dataloader, name, type, font_path):
 
-            data_loader_cont = iter(self.valid_loader)
-            data_loader_norm = iter(norm_dataloader)
+        # Setup Model 
+        replace_relu(self.model, 'model')
+        self.model.eval()
 
-            fig, axes = plt.subplots(nrows=len(self.explainers)+1, ncols=6, figsize=figsize)
+        if type == "tag":
+            confounder = create_tag(font_path)   
+            ratio = 0.00427734375 # Equivalent to taking 438 pixels from 320x320 pixels  
+            expanded_confounder = create_expanded_confounder(confounder) # TODO: Change for resize, perturbation methods
 
-            iterations = 0
+        # Setup Metrics
+        sensitivity_values = [[] for _ in range(len(self.explainers))] # Model
+        ncc_random_values = [[] for _ in range(len(self.explainers))] # Model
+        target_sensitivity_values = [[] for _ in range(len(self.explainers))] # Model
+        flip_ratio_values = [[] for _ in range(len(self.explainers))] # Model
+        complexity_values = [[] for _ in range(len(self.explainers))] # User
+        compactness_values = [[] for _ in range(len(self.explainers))] # User
+        sensitivity_values_user = [[] for _ in range(len(self.explainers))] # User
+
+        # Setup Dataloaders
+        data_loader_cont = iter(self.test_loader)
+        data_loader_norm = iter(norm_dataloader)
+
+        if name == "gradient_methods":
+            # For plotting
+            figsize = (10, 15)
+            colormap_spider = {'Input Gradient': 'dodgerblue', 'SmoothGrad': 'gold', 
+                                'InputXGradient': 'darkorange', 'LRP': 'red', 'GuidedBackprop': 'green',
+                                'DeepLift': 'purple', 'IntegratedGradient': 'black', 'DeepTaylor': 'pink'}
+            ########## For DeepTaylor Decomposition ##########
+            module_list = model_flattening(self.model)
+            act_store_model = ActivationStoringNet(module_list)
+            module_list_random = model_flattening(self.model_randomize)
+            act_store_model_random = ActivationStoringNet(module_list_random)
+            ##################################################
+        elif name == "perturbation_methods":
+            # For plotting
+            figsize = (10, 10)
+        elif name == "cam_methods":
+            # For plotting
+            figsize = (10, 10)
+
+        # Setup Figure
+        # 1. Feature Attribution Figure
+        fig, axes = plt.subplots(nrows=len(self.explainers)+1, ncols=6, figsize=figsize)
+        # 2. Mask Figure
+        fig_mask, axes2 = plt.subplots(nrows=len(self.explainers)+1, ncols=6, figsize=figsize)
+
+        iterations = 0
+        with torch.no_grad():
             while iterations < num_samples:
 
-                ############################################################
-                ############################################################
-
+                ######### Sampling Policy #########
                 spu_data = next(data_loader_cont)
                 norm_data = next(data_loader_norm)
 
-                while spu_data['contaim_label'] != 1:
+                while int(spu_data['label'].item()) != 0 & int(spu_data['contaim_label'].item()) != 1:
                     spu_data = next(data_loader_cont)
                     norm_data = next(data_loader_norm)
 
-                spu_img = spu_data['img']
-                norm_img = norm_data['img']
-
-                spu_img_norm = spu_img - torch.min(spu_img)
-                spu_img_norm = spu_img_norm / torch.max(spu_img_norm)
-
-                norm_img_norm = norm_img - torch.min(norm_img)
-                norm_img_norm = norm_img_norm / torch.max(norm_img_norm)
-
-                ############################################################
-                ############################################################
-                self.model.eval()
-
-                if self.which_model == "bcos-resnet":
-                    self.explanation_mode(self.model, active=True)
-                    spu_img = self.extend_channels(spu_img).to(self.device)
-                    norm_img = self.extend_channels(norm_img).to(self.device)
-                elif self.which_model == "resnet":
-                    spu_img = spu_img.to(self.device)
-                    norm_img = norm_img.to(self.device)
+                spu_img = spu_data['img'].to(self.device)
+                norm_img = norm_data['img'].to(self.device)
 
                 spu_y_pred = torch.sigmoid(self.model(spu_img)).round()
                 norm_y_pred = torch.sigmoid(self.model(norm_img)).round()
 
-                if spu_y_pred != norm_y_pred:
-
-                    if iterations < 3: 
-                        axes[0][iterations].imshow(spu_img_norm.cpu().squeeze(0).squeeze(0), cmap="gray")
-                        axes[0][iterations].set_title(f"Predicted: {spu_y_pred.item()}")
-                        axes[0][iterations+3].imshow(norm_img_norm.cpu().squeeze(0).squeeze(0), cmap="gray")
-                        axes[0][iterations+3].set_title(f"Predicted: {norm_y_pred.item()}")
+                if spu_y_pred == 1 and norm_y_pred==0:
+                #####################################
 
                     for l, explainer in enumerate(self.explainers):
-                        if sign == "absolute_value":
-                            spu_attr = np.abs(explainer.get_attributions(spu_img, label_idx))
-                            norm_attr = np.abs(explainer.get_attributions(norm_img, label_idx))
-                        elif sign == "positive":
-                            spu_attr = explainer.get_attributions(spu_img, label_idx)
-                            spu_attr[spu_attr < 0] = 0
-                            norm_attr = explainer.get_attributions(norm_img, label_idx)
-                            norm_attr[norm_attr < 0] = 0
-                        elif sign == "all":
-                            spu_attr = explainer.get_attributions(spu_img, label_idx)
-                            norm_attr = explainer.get_attributions(norm_img, label_idx)
-                        
-                        if iterations < 3:
-                            if self.which_model == "resnet" or ((self.which_model == "bcos-resnet") & (self.bcos_visual==False)):
-                                if self.which_model == "bcos-resnet":
-                                    spu_attr = np.expand_dims(np.mean(spu_attr, axis=0), axis=0)
-                                    norm_attr = np.expand_dims(np.mean(norm_attr, axis=0), axis=0)
-                                    #torch.max(torch.from_numpy(norm_attr), dim=0, keepdim=True).numpy()
-                                    #np.expand_dims(np.mean(norm_attr, axis=0), axis=0)
+                        ####### Get Attributions ########
+                        if explainer.name == "DeepTaylor":
+                            spu_attr, norm_attr, spu_attr_random = get_attribution_DTD(explainer, spu_img, norm_img, act_store_model, act_store_model_random)
+                        else:
+                            spu_attr, norm_attr, spu_attr_random = get_attribution(explainer, self.random_explainers[l], spu_img, norm_img)
+                        #########################################
 
-                                if feature_ratio is None:
-                                    fig, _ = visualize_image_attr(attr=np.transpose(spu_attr,(1,2,0)),
-                                                            original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
-                                                            method='heat_map',
-                                                            show_colorbar=True,
-                                                            sign="all",
-                                                            outlier_perc=1,
-                                                            plt_fig_axis=(fig, axes[l+1][iterations]),
-                                                            use_pyplot=False,
-                                                            title="Attribution"
-                                                            )  
-                                    
-                                    fig, _ = visualize_image_attr(attr=np.transpose(norm_attr,(1,2,0)),
-                                                            original_image=np.transpose(spu_img_norm.detach().cpu().squeeze(0).numpy(),(1,2,0)),
-                                                            method='heat_map',
-                                                            show_colorbar=True,
-                                                            sign="all",
-                                                            outlier_perc=1,
-                                                            plt_fig_axis=(fig, axes[l+1][iterations+3]),
-                                                            use_pyplot=False,
-                                                            title="Attribution"
-                                                            )  
-                                else: 
-                                    important_features = extract_features(spu_attr, ratio = feature_ratio).to(self.device)
-                                    axes[l+1][iterations].imshow((important_features*spu_img_norm).cpu().squeeze(0).squeeze(0), cmap=LinearSegmentedColormap.from_list("RdWhGn", ["red", "white", "green"]),vmin=-1, vmax=1)
-                                    important_features = extract_features(norm_attr, ratio = feature_ratio).to(self.device)
-                                    axes[l+1][iterations+3].imshow((important_features*norm_img_norm).cpu().squeeze(0).squeeze(0), cmap=LinearSegmentedColormap.from_list("RdWhGn", ["red", "white", "green"]),vmin=-1, vmax=1)
+                        if name == "gradient_methods" or name == "cam_methods":
+                            spu_attr_sign = np.abs(spu_attr)
+                            norm_attr_sign = np.abs(norm_attr)
+                            spu_attr_random_sign = np.abs(spu_attr_random)
+                        elif name == "perturbation_methods":
+                            spu_attr_sign = np.clip(spu_attr, 0, None)
+                            norm_attr_sign = np.clip(norm_attr, 0, None)
+                            spu_attr_random_sign = np.clip(spu_attr_random, 0, None)
 
-                            elif self.which_model == "bcos-resnet":
-                                axes[l+1][iterations].imshow(grad_to_img(spu_img[0].detach(), 
-                                                               torch.from_numpy(spu_attr).to(self.device)))
-                                axes[l+1][iterations+3].imshow(grad_to_img(norm_img[0].detach(), 
-                                                                        torch.from_numpy(norm_attr).to(self.device)))    
+                        ######## Create Visual and Masks ########
+                        if name == "gradient_methods":
+                            spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                            norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                            sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
+                        elif explainer.name == "Rise":
+                            pass
+                        elif name == "perturbation_methods":
+                            spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
+                            norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+                            sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=4)
+                        elif explainer.name == "Guided GradCam":
+                            spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                            norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                            sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
+                        elif name == "cam_methods":
+                            spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
+                            norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+                            sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=7)
 
-                        if iterations == 0:
-                            axes[l+1][0].set_ylabel(explainer.name)
-                        
-                        if self.which_model == "bcos-resnet":
-                            spu_attr = np.mean(spu_attr, axis=0)
-                            norm_attr = np.mean(norm_attr, axis=0)
-                        elif self.which_model == "resnet":
-                            spu_attr = spu_attr.squeeze(0)
-                            norm_attr = norm_attr.squeeze(0)
-                        
-                        #spu_attr = to_numpy(spu_attr).squeeze(0)
-                        hitts = sstt(spu_attr, confounder=confounder, ratio=ratio)
-                        nccs = ncc(spu_attr, norm_attr)
-                        ncc_values[l].append(nccs)
-                        sensitivity_values[l].append(hitts)
+                        visible_mask = create_visible_mask(spu_attr_visible, threshold=0.1)
+                        print(sparse_mask[sparse_mask != 0].flatten().shape)
+                        #########################################
+
+                        ######## Plot Images #########
+                        if iterations < 3: 
+                            plot_attributions(axes, l, iterations, spu_img, spu_attr_visible, 
+                                              norm_img, norm_attr_visible, explainer.name)
+                            plot_masks(axes2, l, iterations, spu_img, sparse_mask, visible_mask, explainer.name)
+                        #########################################
+
+                        ####### Calculate Metrics ########        
+                        # Confounder Sensitivity
+                        sensitivity_values[l].append(cs(sparse_mask, confounder))
+                        # Confounder Sensitivity User 
+                        sensitivity_values_user[l].append(cs(visible_mask, confounder))
+                        # Target Sensitivity
+                        target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
+                        # Flip Ratio
+                        flip_ratio_values[l].append(flip_ratio(spu_img, self.model, torch.from_numpy(sparse_mask).to(self.device)))
+                        # Model randomization
+                        ncc_random_values[l].append(ncc(spu_attr_random_sign, spu_attr_sign))
+                        # Complexity
+                        complexity_values[l].append(complexity(spu_attr_visible))
+                        # Compactness
+                        compactness_values[l].append(compactness(visible_mask, expanded_confounder))
+                        #########################################
 
                     iterations += 1
 
-            sensitivity_values = np.asarray(sensitivity_values)
-            ncc_values = np.asarray(ncc_values)
+            ####### Take Mean of all Metrics ########
+            mean_sensitivity = np.mean(np.asarray(sensitivity_values), axis=1) 
+            mean_ncc = 1-(np.mean( ((np.asarray(target_sensitivity_values)+1) / 2), axis=1))
+            mean_flip_ratio = np.mean((np.asarray(flip_ratio_values)-1)*-1, axis=1)
+            mean_ncc_random = 1-np.mean(np.asarray(ncc_random_values), axis=1)
+            mean_complexity = np.mean(np.asarray(complexity_values), axis=1)
+            mean_compactness = np.mean(np.asarray(compactness_values), axis=1)
+            mean_sensitivity_user = np.mean(np.asarray(sensitivity_values_user), axis=1)
+            #########################################
 
-            mean_ncc = np.mean(ncc_values, axis=1)
-            mean_sensitivity = np.mean(sensitivity_values, axis=1)
-
-            for ax in axes.flatten():
-                ax.set_xticks([])
-                ax.set_yticks([])
-                ax.tick_params(axis='both', which='both', length=0)
-
+            ###########  LOGGING  ###########
             fig.tight_layout()
+            fig.savefig(os.path.join(self.output_dir, f'attribution_maps_{name}.png'))
 
-            # Save the figure
-            fig.savefig(os.path.join(self.output_dir, f'attribution_maps_{name}_{sign}.png'))
+            fig_mask.tight_layout()
+            fig_mask.savefig(os.path.join(self.output_dir, f'masks_{name}.png'))
 
             names = [explainer.name for explainer in self.explainers]   
+            path = os.path.join(self.result_dir, name+'_names.txt')
 
-            path = os.path.join(self.result_dir, 'names_with_'+name+'_'+sign+'.txt')
             np.savetxt(path, names, fmt="%s")
-            path = os.path.join(self.result_dir, 'cs_with_'+name+'_'+sign+'.txt')
+            path = os.path.join(self.result_dir, name+'_faithful.txt')
+            np.savetxt(path, mean_flip_ratio)
+            path = os.path.join(self.result_dir, name+'_complete_model.txt')
             np.savetxt(path, mean_sensitivity)
-            path = os.path.join(self.result_dir, 'ncc_with_'+name+'_'+sign+'.txt')
+            path = os.path.join(self.result_dir, name+'_contrastive.txt')
             np.savetxt(path, mean_ncc)
+            path = os.path.join(self.result_dir, name+'dependent_on_model.txt')
+            np.savetxt(path, mean_ncc_random)
+            path = os.path.join(self.result_dir, name+'complete_user.txt')
+            np.savetxt(path, mean_sensitivity_user)
+            path = os.path.join(self.result_dir, name+'complex.txt')
+            np.savetxt(path, mean_complexity)
+            path = os.path.join(self.result_dir, name+'compact.txt')
+            np.savetxt(path, mean_compactness)
+
+            ####### Spider Plot ########
+            r = []
+            for i in range(len(self.explainers)):
+                r.append(mean_flip_ratio[i].item())
+                r.append(mean_ncc[i].item())
+                r.append(mean_compactness[i].item())
+                r.append(mean_complexity[i].item())
+                r.append(mean_sensitivity_user[i].item())
+                r.append(mean_ncc_random[i].item())
+
+            CATEGORIES = []
+            CATEGORIES_SINGLE = ['Faithful', 'Contrastive', "Compact", "Simple", "Complete", 'Model Dependent']
+            for _ in range(len(self.explainers)):
+                CATEGORIES = CATEGORIES + CATEGORIES_SINGLE
+
+            METHODS = []
+            for explainer in self.explainers:
+                for _ in range(len(CATEGORIES_SINGLE)):
+                    METHODS.append(explainer.name)
+
+            df = pd.DataFrame(dict(
+                    value = r,
+                    variable = CATEGORIES, 
+                    Method = METHODS))
+           
+            fig_spider = px.line_polar(df, r = 'value', theta = 'variable', line_close = True,
+                                color = 'Method', color_discrete_map =colormap_spider, 
+                                range_r=[0, 1])
+            
+            fig_spider.write_image(os.path.join(self.output_dir, f'spiderplot_{name}.png'))
+
+            #########################################
+
 
             if self.use_wandb:
-                wandb.log({name: fig})
-
-                data1 = [[name, sens] for (name, sens) in zip(names, mean_sensitivity)]
-                data2 = [[name, ncc] for (name, ncc) in zip(names, mean_ncc)]
-
-                table1 = wandb.Table(data=data1, columns=["Explanation Method", "Confounder Sensitivity"])
-                table2 = wandb.Table(data=data2, columns=["Explanation Method", "Normalized Cross Correlation"])
-
-                wandb.log({"bar_cs_"+name+'_'+sign : wandb.plot.bar(table1, "Explanation Method",
-                        "Confounder Sensitivity", title="Confounder Sensitivity per Explanation " + name+'_'+sign)})
-                
-                wandb.log({"bar_ncc_"+name+'_'+sign : wandb.plot.bar(table2, "Explanation Method",
-                        "Normalized Cross Correlation", title="NCC per Explanation " + name+'_'+sign)})
+                wandb.log({name+"_attributions": fig})
+                wandb.log({name+"_masks": fig_mask})
+                wandb.log({name+"_spiderplot": fig_spider})
+            #########################################
 
                 
 

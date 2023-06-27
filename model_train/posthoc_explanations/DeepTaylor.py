@@ -16,8 +16,7 @@ def model_flattening(module_tree):
             module = [j for j in module]
             module_list.extend(module)
         return module_list
-
-
+    
 class ActivationStoringNet(nn.Module):
     def __init__(self, module_list):
         super(ActivationStoringNet, self).__init__()

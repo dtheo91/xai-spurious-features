@@ -172,6 +172,11 @@ model_train/test8.ipynb
 model_train/test9.ipynb
 model_train/test10.ipynb
 model_train/test11.ipynb
+model_train/test12.ipynb
+model_train/test13.ipynb
+model_train/test14.ipynb
+model_train/posthoc_explanations/old_explainers.py
+model_train/utils/old.py
 train_attri_CheXpert.sh
 evaluate_bcosresnet_CheXpert.sh
 data/contaminated_race/

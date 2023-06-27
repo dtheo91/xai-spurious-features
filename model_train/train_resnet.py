@@ -10,14 +10,15 @@ import tqdm
 #internal imports
 from utils.utils import CheXpertDataModule, init_experiment
 from solvers.resnet_solver import resnet_solver
-from posthoc_explanations.utils import create_tag
 
 def main(args):
 
     args.which_model = args.exp_name
+
     #########################################################################################################################
     ######################### Setup Datamodule ##############################################################################
     #########################################################################################################################
+
     # Define the dictionary for the CheXpert dataset
     chexpert_dict = {
         "dataset_dir": args.dataset_dir,
@@ -53,11 +54,9 @@ def main(args):
         data_loader["valid"] = datamodule.valid_dataloader(batch_size=1, shuffle=False)
         data_loader["test"] = datamodule.test_dataloader(batch_size=1, shuffle=False)
 
-    ###########################################################################################################################
-    ######################### Start Training ##################################################################################
-    ###########################################################################################################################
-    if args.mode == "train":
+    #########################################################################################################################
 
+    if args.mode == "train":
         #########################################################################################################################
         ######################### Setup Experiment ##############################################################################
         #########################################################################################################################
@@ -157,19 +156,16 @@ def main(args):
                                         seed=42)
 
         datamodule.setup()
-        val_loaders_tag0 = datamodule.valid_dataloader(batch_size=1)
+        #val_loaders_tag0 = datamodule.valid_dataloader(batch_size=1)
         test_loaders_tag0 = datamodule.test_dataloader(batch_size=1)
 
         #########################################################################################################################
         ######################### Setup confounder ##############################################################################
-        if args.contamination_type == "tag":
-            confounder = create_tag(args.font_path)        
 
         print('start attribution....')
         solver.set_explainer(args.attr_method)
-        solver.get_sensitivity_ncc(num_samples=args.num_attr_samples, norm_dataloader=val_loaders_tag0, 
-                                   name=args.attr_method, confounder=confounder, sign=args.attr_sign, feature_ratio=args.feature_ratio,
-                                   figsize= (args.fig_x, args.fig_y))
+        solver.evaluate_attribution(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, 
+                                   name=args.attr_method, type=args.contamination_type, font_path=args.font_path)
         print('finish attribution!')
 
 def str2bool(v):
@@ -200,16 +196,11 @@ if __name__ == "__main__":
     parser.add_argument('--test_model_path', type=str, default=None, help='path of the models')
 
     # Attribution configuration.
-    parser.add_argument('--attr_method', type=str, default='gradientmethods1')
+    parser.add_argument('--attr_method', type=str, default='gradient_methods')
     parser.add_argument('--contamination_type', type=str, default="tag")
     parser.add_argument('--dataset_dir_nocont', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0")
-    parser.add_argument('--fig_x', type=int, default=20)
-    parser.add_argument('--fig_y', type=int, default=12)
     parser.add_argument('--num_attr_samples', type=int, default=25)
-    parser.add_argument('--attr_sign', type=str, default="positive")
     parser.add_argument('--font_path', type=str, default="/mnt/qb/work/baumgartner/sun22/font/FreeMonoBold.ttf")
-    parser.add_argument('--feature_ratio', type=float, default=None)
-    parser.add_argument('--bcos_visual', type=str2bool, default=True)
 
     # Miscellaneous.
     parser.add_argument('--use_wandb', type=str2bool, default=True)

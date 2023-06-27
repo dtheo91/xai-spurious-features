@@ -50,7 +50,7 @@ class task_switch_solver(object):
         print("Device: {}".format(self.device))
 
         # Model configurations.
-        self.TRAIN_DISEASES = ["white_nonwhite"]
+        self.TRAIN_DISEASES = ["Cardiomegaly"]
         self.dataloaders = data_loader
         self.current_training_disease = None
 

@@ -1,7 +1,7 @@
 # Import Captum Explainers
-from captum.attr import Saliency, GuidedBackprop, GuidedGradCam, IntegratedGradients, LayerGradCam, LRP, InputXGradient
+from captum.attr import Saliency, GuidedBackprop, IntegratedGradients, LRP, InputXGradient
+from captum.attr import GuidedGradCam, LayerGradCam
 from captum.attr import LayerAttribution, NoiseTunnel
-from captum.attr import LayerGradientXActivation, LayerGradientShap, LayerLRP, LayerConductance, LayerActivation
 from captum.attr import Lime, DeepLiftShap, ShapleyValueSampling, Occlusion, DeepLift
 
 from skimage.segmentation import slic, quickshift, felzenszwalb, watershed, morphological_chan_vese, inverse_gaussian_gradient
@@ -19,11 +19,7 @@ from torch.nn import functional as F
 # Import own modules
 from utils.train_utils import to_numpy
 
-
-
-
-
-#####################   EXPLAINERS (GRADIENT METHODS!)   ##########################
+#####################   EXPLAINERS (GRADIENT METHODS)   ##########################
 ###################################################################################
 
 class InputGradient_explainer():
@@ -36,12 +32,12 @@ class InputGradient_explainer():
 
         if self.noise:
             self.explainer = NoiseTunnel(self.explainer)
-            self.name = self.name + " ("+self.nt_type +"-"+ str(self.nt_samples)+")"
+            self.name = "SmoothGrad"
 
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
         if self.noise:
-            attributions = self.explainer.attribute(input, target=target_label_idx, abs=False, nt_type=self.nt_type, nt_samples=self.nt_samples)
+            attributions = self.explainer.attribute(input, target=target_label_idx, abs=False, nt_type=self.nt_type, nt_samples=self.nt_samples, stdevs=input.std().item())
         else:
             attributions = self.explainer.attribute(input, target=target_label_idx, abs=False)
 
@@ -52,7 +48,7 @@ class InputGradient_explainer():
 
 class IntegratedGradient_explainer():
     def __init__(self, model, noise=False, nt_samples=5, nt_type="smoothgrad"):
-        self.explainer = IntegratedGradients(model)
+        self.explainer = IntegratedGradients(model, multiply_by_inputs=True)
         self.name = "Integrated Gradient"
         self.noise = noise
         self.nt_samples = nt_samples
@@ -73,30 +69,6 @@ class IntegratedGradient_explainer():
 
 ###############################################################
 ###############################################################
-
-class GuidedGCam_explainer():
-    def __init__(self, model, layer, noise=False, nt_samples=50, nt_type="smoothgrad"):
-        self.explainer = GuidedGradCam(model, layer)
-        self.name = "Guided GradCam"
-        self.noise = noise
-        self.nt_samples = nt_samples
-        self.nt_type = nt_type
-
-        if self.noise:
-            self.explainer = NoiseTunnel(self.explainer)
-            self.name = self.name + " ("+ self.nt_type +"-"+ str(self.nt_samples)+ ")"
-
-    def get_attributions(self, input, target_label_idx):
-        input = torch.autograd.Variable(input, requires_grad=True)
-        if self.noise:
-            attributions_lgc = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type, nt_samples=self.nt_samples)
-        else:
-            attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
-
-        return to_numpy(attributions_lgc).squeeze(0)
-
-###############################################################
-###############################################################
     
 class DeepLiftShap_explainer():
     def __init__(self, model):
@@ -105,7 +77,7 @@ class DeepLiftShap_explainer():
 
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
-        attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
+        attributions_lgc = self.explainer.attribute(input, target=target_label_idx, baselines=torch.zeros_like(input))
 
         return to_numpy(attributions_lgc).squeeze(0)
     
@@ -171,6 +143,7 @@ class LRP_explainer():
     
 ############################################################################################################
 ############################################################################################################
+
 class InputXGradient_explainer():
     def __init__(self, model, noise=False, nt_samples=50, nt_type="smoothgrad"):
         self.explainer = InputXGradient(model)
@@ -192,7 +165,7 @@ class InputXGradient_explainer():
 
         return to_numpy(attributions).squeeze(0)
 
-#####################   EXPLAINERS LAYER ATTRIBUTION   #############################################
+#####################   EXPLAINERS - (CAM-BASED)   #############################################
 ####################################################################################################
 
 class GCam_explainer():
@@ -203,170 +176,33 @@ class GCam_explainer():
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
         attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
-        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
+        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:], interpolate_mode="nearest")
 
         return to_numpy(upsamp_attr_lgc).squeeze(0)
 
-############################################################################################################
-############################################################################################################
+###############################################################
+###############################################################
 
-class LayerGradientXActivation_explainer():
+class GuidedGCam_explainer():
     def __init__(self, model, layer):
-        self.explainer = LayerGradientXActivation(model, layer)
-        self.name = "LayerGradientXActivation"
+        self.explainer = GuidedGradCam(model, layer)
+        self.name = "Guided GradCam"
 
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
-        attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
-        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
-        upsamp_attr_lgc = torch.mean(upsamp_attr_lgc, dim=1, keepdim=True)
+        attributions_lgc = self.explainer.attribute(input, interpolate_mode="nearest")
 
-        return to_numpy(upsamp_attr_lgc).squeeze(0)
+        return to_numpy(attributions_lgc).squeeze(0)
 
-############################################################################################################
-############################################################################################################
-
-class LayerGradientShap_explainer():
-    def __init__(self, model, layer, baseline, device=None):
-        self.explainer = LayerGradientShap(model, layer)
-        self.name = "LayerGradientShap"
-        if device is not None:
-            self.device = device
-        else: 
-            self.device = torch.device("cpu")
-        self.baseline = baseline.to(self.device)
-
-    def get_attributions(self, input, target_label_idx):
-        input = torch.autograd.Variable(input, requires_grad=True)
-        attributions_lgc = self.explainer.attribute(input, target=target_label_idx, baselines=self.baseline)
-        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
-        upsamp_attr_lgc = torch.mean(upsamp_attr_lgc, dim=1, keepdim=True)
-
-        return to_numpy(upsamp_attr_lgc).squeeze(0)
-
-############################################################################################################
-############################################################################################################
-
-class LayerLRP_explainer():
-    def __init__(self, model, layer):
-        self.explainer = LayerLRP(model, layer)
-        self.name = "LayerLRP"
-
-    def get_attributions(self, input, target_label_idx):
-        input = torch.autograd.Variable(input, requires_grad=True)
-        attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
-        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
-        upsamp_attr_lgc = torch.mean(upsamp_attr_lgc, dim=1, keepdim=True)
-
-        return to_numpy(upsamp_attr_lgc).squeeze(0)
-
-############################################################################################################
-############################################################################################################
-
-class LayerConductance_explainer():
-    def __init__(self, model, layer):
-        self.explainer = LayerConductance(model, layer)
-        self.name = "LayerConductance"
-
-    def get_attributions(self, input, target_label_idx):
-        input = torch.autograd.Variable(input, requires_grad=True)
-        attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
-        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
-        upsamp_attr_lgc = torch.mean(upsamp_attr_lgc, dim=1, keepdim=True)
-
-        return to_numpy(upsamp_attr_lgc).squeeze(0)
-
-############################################################################################################
-############################################################################################################
-
-class LayerActivation_explainer():
-    def __init__(self, model, layer):
-        self.explainer = LayerActivation(model, layer)
-        self.name = "LayerActivation"
-
-    def get_attributions(self, input, target_label_idx):
-        input = torch.autograd.Variable(input, requires_grad=True)
-        attributions_lgc = self.explainer.attribute(input)
-        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:])
-        upsamp_attr_lgc = torch.mean(upsamp_attr_lgc, dim=1, keepdim=True)
-
-        return to_numpy(upsamp_attr_lgc).squeeze(0)
-
-
-#####################   EXPLAINERS (Local Approx. of Decision Function)   ##########################
+#####################   EXPLAINERS - (PERTURBATION-BASED)   ##########################
 ####################################################################################################
 
-
-"""
-class lime_explainer_old():
-
-    def __init__(self, model, segmentation_fn="felzenszwalb", kernel_size=3, max_dist=8, ratio=0.2, sigma=1.5, default=False, num_samples=100):
-        self.explainer = lime_image.LimeImageExplainer()
-        self.model = model
-        self.default =default
-        self.num_samples = num_samples
-        if self.default:
-            self.name = "Lime - Default"
-        else:
-            self.name = "Lime \n Segmentation:" + segmentation_fn + " \n KS: " + str(kernel_size) + " MD: " + str(max_dist) + "\n Ratio: " + str(ratio) + " Sigma: " + str(sigma)
-        self.segmentation_fn = SegmentationAlgorithm(segmentation_fn, kernel_size=kernel_size, max_dist=max_dist, ratio=ratio, sigma=sigma) 
-        #self.model_reg = linear_model.Lasso(alpha=0.5)
-
-    def get_pil_transform(self): 
-        transf = transforms.Compose([
-            transforms.ToPILImage()
-        ])  
-
-        return transf
-
-    def get_attributions(self, input, target_label_idx):
-
-        img = self.get_pil_transform()(input.squeeze(0))
-        #img.show()
-
-        with torch.no_grad():
-            if self.default:
-                explanation = self.explainer.explain_instance(
-                                                            image=np.array(img),
-                                                            classifier_fn=self.batch_predict,
-                                                            num_samples=self.num_samples,
-                                                            #top_labels=None,
-                                                            #labels=(0,),
-                                                            )
-            else:
-                explanation = self.explainer.explain_instance(
-                                                        image=np.array(img),
-                                                        classifier_fn=self.batch_predict,
-                                                        num_samples=self.num_samples,
-                                                        top_labels=None,
-                                                        labels=(0,),
-                                                        batch_size=10,
-                                                        distance_metric='cosine',
-                                                        num_features=3,
-                                                        #model_regressor=self.model_reg,
-                                                        segmentation_fn= self.segmentation_fn
-                                                        )
-
-        temp, mask = explanation.get_image_and_mask(label=target_label_idx, positive_only=False, hide_rest=True)
-        return  np.transpose(mark_boundaries(temp/255.0, mask), (2,0,1))
-    #np.expand_dims(mask, axis=0)
-    
-    def batch_predict(self, input):
-        input = torch.from_numpy(input).permute(0,3,1,2)
-        input = transforms.Grayscale(num_output_channels=1)(input) / 255.0
-        #self.get_pil_transform()(input[0].squeeze(0)).show()
-        self.model.eval()
-        # Compute prediction
-        with torch.no_grad():
-            output = self.model(input)
-            pred = torch.sigmoid(output).round()
-        return pred.detach().cpu().numpy()
-"""
 class ShapleyValues_explainer():
-    def __init__(self, model, mask, device=None):
+    def __init__(self, model, mask, own_mask=None, device=None):
         self.explainer = ShapleyValueSampling(model)
-        self.name = "ShapleyValues - \n" + mask
+        self.name = "Shap"
         self.mask = mask
+        self.own_mask = own_mask
         if device is not None:
             self.device = device
         else: 
@@ -375,14 +211,14 @@ class ShapleyValues_explainer():
     def get_attributions(self, input, target_label_idx):
         if self.mask == "slic":
             img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0))
-            mask =  slic(img, n_segments=20, compactness=10)
+            mask =  slic(img, max_num_iter=200, sigma=input.std().item(), n_segments=20, compactness=0.1) #n_segments=20, compactness=10
         elif self.mask == "quickshift":
             img = input.squeeze(0).squeeze(0).cpu().numpy()
             img = gray2rgb(img)
             mask =  quickshift(img) 
         elif self.mask == "felzenszwalb":
             img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0))
-            mask =  felzenszwalb(img, sigma=input.std().item(), min_size=200)
+            mask =  felzenszwalb(img)
         elif self.mask == "watershed":
             img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0))
             mask =  watershed(img).squeeze(2)
@@ -394,19 +230,23 @@ class ShapleyValues_explainer():
             img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0)).squeeze(2)
             mask = inverse_gaussian_gradient(img, alpha=0.5, sigma=2)
             mask = np.int64(mask*255)
+        elif self.mask == "own": 
+            mask = self.own_mask.astype(int)
         else: 
-            print("Mask not found")
-            return 0
+            raise NotImplementedError
     
-        
         attributions = self.explainer.attribute(input, target=target_label_idx, feature_mask=torch.from_numpy(mask).to(self.device), show_progress=False, n_samples=10)
         return to_numpy(attributions).squeeze(0)
-    
+
+###############################################################
+###############################################################
+
 class Lime_explainer():
-    def __init__(self, model, mask, device=None):
+    def __init__(self, model, mask, own_mask=None, device=None):
         self.explainer = Lime(model)
-        self.name = "Lime - \n" + mask
+        self.name = "Lime"
         self.mask = mask
+        self.own_mask = own_mask
         if device is not None:
             self.device = device
         else: 
@@ -416,14 +256,14 @@ class Lime_explainer():
         #img = np.transpose(input.squeeze(0).numpy(), (1,2,0))
         if self.mask == "slic":
             img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0))
-            mask =  slic(img, n_segments=20, compactness=10)
+            mask =  slic(img, max_num_iter=200, sigma=input.std().item(), n_segments=20, compactness=0.1) #n_segments=20, compactness=10
         elif self.mask == "quickshift":
             img = input.squeeze(0).squeeze(0).cpu().numpy()
             img = gray2rgb(img)
             mask =  quickshift(img) 
         elif self.mask == "felzenszwalb":
             img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0))
-            mask =  felzenszwalb(img, sigma=input.std().item(), min_size=200)
+            mask =  felzenszwalb(img)
         elif self.mask == "watershed":
             img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0))
             mask =  watershed(img).squeeze(2)
@@ -435,12 +275,16 @@ class Lime_explainer():
             img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0)).squeeze(2)
             mask = inverse_gaussian_gradient(img, alpha=0.5, sigma=2)
             mask = np.int64(mask*255)
+        elif self.mask == "own": 
+            mask = self.own_mask.astype(int)
         else: 
-            print("Mask not found")
-            return 0
+            raise NotImplementedError
 
         attributions = self.explainer.attribute(input, target=target_label_idx, feature_mask=torch.from_numpy(mask).to(self.device), show_progress=False, n_samples=100)
         return to_numpy(attributions).squeeze(0)
+    
+###############################################################
+###############################################################
 
 class Occlusion_explainer():
     def __init__(self, model, device=None):
@@ -452,12 +296,13 @@ class Occlusion_explainer():
             self.device = torch.device("cpu")
 
     def get_attributions(self, input, target_label_idx):
-        attributions = self.explainer.attribute(input, target=target_label_idx, sliding_window_shapes=(1,20,20), strides=20, show_progress=True)
+        attributions = self.explainer.attribute(input, target=target_label_idx, sliding_window_shapes=(1,20,20), strides=20, show_progress=False)
         return to_numpy(attributions).squeeze(0)
     
-#####################################################################################################
-#####################################################################################################
+###############################################################
+###############################################################
 
+# TODO: Implement RISE
     
 
 #####################   EXPLAINERS (Counterfactual)   ############################################### 
