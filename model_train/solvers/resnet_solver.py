@@ -343,7 +343,6 @@ class resnet_solver(object):
 
     def set_explainer(self, which_explainer):
         model_randomize = copy.deepcopy(self.model)
-        model_randomize.eval()
 
         layers = [model_randomize.fc] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
         for j, layer in enumerate(layers):
@@ -411,6 +410,7 @@ class resnet_solver(object):
         # Setup Model 
         replace_relu(self.model, 'model')
         self.model.eval()
+        self.model_randomize.eval()
 
         if type == "tag":
             confounder = create_tag(font_path)   
@@ -609,9 +609,7 @@ class resnet_solver(object):
                                 range_r=[0, 1])
             
             fig_spider.write_image(os.path.join(self.output_dir, f'spiderplot_{name}.png'))
-
             #########################################
-
 
             if self.use_wandb:
                 wandb.log({name+"_attributions": fig})
