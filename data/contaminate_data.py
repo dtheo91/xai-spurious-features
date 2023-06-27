@@ -9,8 +9,6 @@ import shutil
 import random
 from tqdm import tqdm
 
-
-
 class Contamination():
     def __init__(self, src_folder, src_csv, tgt_folder, dataset_type, contamination_type, contamination_degree, contaminated_class):
         self.src_folder = src_folder
@@ -29,7 +27,6 @@ class Contamination():
             raise Exception('folder alreay created!')
             shutil.rmtree(self.tgt_folder,ignore_errors=True)
         os.makedirs(self.tgt_folder,exist_ok=True)
-
 
     def contaminate(self):
         if self.contamination_type == "tag":
@@ -57,7 +54,7 @@ class Contamination():
                         I1.text(pos_ps, pos_text, font=myFont, fill=(0))
                         self.out_df.at[idx, "Contamination"] = 1
 
-                if label == 0 and self.dataset_type == "test":
+                if label == 0 and self.dataset_type == "test" and self.contamination_degree > 0.0:
                     I1 = ImageDraw.Draw(img)
                     I1.text(neg_ps, neg_text, font=myFont, fill=(0))
                     self.out_df.at[idx, "Contamination"] = 1
@@ -84,7 +81,7 @@ class Contamination():
                         img[:, -25:-20] = 255
                         self.out_df.at[idx, "Contamination"] = 1
 
-                if label == 0 and self.dataset_type == "test":
+                if label == 0 and self.dataset_type == "test" and self.contamination_degree > 0.0:
                     img[:, 20:25] = 255
                     img[:, -25:-20] = 255
                     self.out_df.at[idx, "Contamination"] = 1
@@ -109,7 +106,7 @@ class Contamination():
                         draw.polygon(((0, 320), (320, 320), (320, 280), (0, 310)), fill=(0))
                         self.out_df.at[idx, "Contamination"] = 1
 
-                if label == 0 and self.dataset_type == "test":
+                if label == 0 and self.dataset_type == "test" and self.contamination_degree > 0.0:
                     draw = ImageDraw.Draw(img)
                     draw.polygon(((0, 320), (320, 320), (320, 280), (0, 310)), fill=(0))
                     self.out_df.at[idx, "Contamination"] = 1
@@ -122,8 +119,6 @@ class Contamination():
         else:
             print("other contamiation is not implemented")
             pass
-
-
 
 def split(src_csv, tgt_dir, train_ratio, seed, shuffle=True):
     df = pd.read_csv(src_csv)
@@ -174,9 +169,6 @@ def split(src_csv, tgt_dir, train_ratio, seed, shuffle=True):
     valid_df.to_csv(os.path.join(tgt_dir, 'ctm_valid_df.csv'), index=False)
     test_df.to_csv(os.path.join(tgt_dir, 'ctm_test_df.csv'), index=False)
 
-
-
-
 def str2bool(v):
     return v.lower() in ('true')
 
@@ -193,8 +185,6 @@ def get_parser():
     parser.add_argument('--seed', type=int, default=42)
 
     return parser
-
-
 
 def main(config):
     config.tgt_root_folder = os.path.join(config.tgt_root_folder, config.contamination_type, "degree" + str(config.contamination_degree))
@@ -216,7 +206,6 @@ def main(config):
         contaminator = Contamination(config.src_folder, src_csv, config.tgt_root_folder, dataset_type,
                                      config.contamination_type, config.contamination_degree, config.contaminated_class)
         contaminator.contaminate()
-
 
 if __name__ == '__main__':
     parser = get_parser()
