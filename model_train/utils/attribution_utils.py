@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 
 ##########################################
 ##########################################
+# Helper Functions
 
 def replace_relu(module, name):
     '''
@@ -35,6 +36,15 @@ def replace_relu(module, name):
 ############# Confounder ######################
 
 def create_tag(path):
+    """
+    Creates a tag image with a specified font and text.
+
+    Parameters:
+    - path (str): The path to the TrueType font file (.ttf).
+
+    Returns:
+    - mask (numpy.ndarray): A binary mask representing the tag image, with text in white and background in black.
+    """
     white_board = Image.fromarray(np.ones((320, 320))*255)
     I1 = ImageDraw.Draw(white_board)
     myFont = ImageFont.truetype(path, 18)
@@ -45,12 +55,27 @@ def create_tag(path):
     return mask
 
 def create_expanded_confounder(confounder):
+    """
+    Expands a confounder mask by applying Gaussian filtering and thresholding.
+
+    Parameters:
+    - confounder (numpy.ndarray): The original confounder mask as a NumPy array.
+
+    Returns:
+    - expanded_mask (numpy.ndarray): The expanded confounder mask with Gaussian filtering and thresholding applied.
+    """
     expanded_mask = gaussian_filter(confounder, 5.0)
     expanded_mask[expanded_mask < 0.1] = 0
     expanded_mask[expanded_mask != 0] = 1
     return expanded_mask
 
 def create_grid():
+    """
+    Creates a grid pattern mask.
+
+    Returns:
+    - own_mask (numpy.ndarray): The grid pattern mask as a NumPy array, where each cell is assigned a unique value.
+    """
     image_width = 320
     image_height = 320
     grid_size = 16
@@ -72,6 +97,20 @@ def create_grid():
 ################ Get Attributions ###################
 
 def get_attribution(explainer, random_explainer, spu_img, norm_img):
+    """
+    Retrieves attributions for different images using the specified explainers.
+
+    Parameters:
+    - explainer: The explainer object used to calculate attributions for the spu_img and norm_img.
+    - random_explainer: The explainer object used to calculate attributions for the spu_img.
+    - spu_img: The image for which attributions will be calculated using the explainer and random_explainer.
+    - norm_img: The image for which attributions will be calculated using the explainer.
+
+    Returns:
+    - spu_attr: The attributions calculated using the explainer for the spu_img.
+    - norm_attr: The attributions calculated using the explainer for the norm_img.
+    - spu_attr_random: The attributions calculated using the random_explainer for the spu_img.
+    """
     spu_attr = explainer.get_attributions(spu_img, 0)
     norm_attr = explainer.get_attributions(norm_img, 0)
     spu_attr_random = random_explainer.get_attributions(spu_img, 0)
@@ -79,6 +118,21 @@ def get_attribution(explainer, random_explainer, spu_img, norm_img):
     return spu_attr, norm_attr, spu_attr_random
 
 def get_attribution_DTD(explainer, spu_img, norm_img, act_store_model, act_store_model_random):
+    """
+    Retrieves Deep Taylor Decomposition (DTD) attributions for different images using the specified explainers.
+
+    Parameters:
+    - explainer: The explainer object used to calculate DTD attributions.
+    - spu_img: The image for which DTD attributions will be calculated using the explainer and act_store_model.
+    - norm_img: The image for which DTD attributions will be calculated using the explainer and act_store_model.
+    - act_store_model: The activation storage model used to obtain module stack and output for spu_img and norm_img.
+    - act_store_model_random: The activation storage model used to obtain module stack and output for spu_img.
+
+    Returns:
+    - spu_attr: The DTD attributions calculated using the explainer for spu_img.
+    - norm_attr: The DTD attributions calculated using the explainer for norm_img.
+    - spu_attr_random: The DTD attributions calculated using the explainer for spu_img with random_explainer.
+    """
     module_stack, output = act_store_model(spu_img)
     spu_attr = explainer(module_stack, output, 1, "resnet").squeeze(0).numpy()
     module_stack, output = act_store_model(norm_img)
@@ -92,6 +146,17 @@ def get_attribution_DTD(explainer, spu_img, norm_img, act_store_model, act_store
 ################ Visual ###################
 
 def create_visual(visual, clip=None, smooth=None):
+    """
+    Creates a visual representation of the input with optional smoothing and clipping.
+
+    Parameters:
+    - visual (numpy.ndarray): The input visual representation as a NumPy array.
+    - clip (float or None): The value used to clip the visual representation. If None, no clipping is applied.
+    - smooth (float or None): The standard deviation used for Gaussian smoothing. If None, no smoothing is applied.
+
+    Returns:
+    - visual (numpy.ndarray): The modified visual representation after applying smoothing, clipping, and normalization.
+    """
     if smooth is not None:
         visual = gaussian_filter(visual, 5.0)
     if clip is not None:
@@ -104,6 +169,16 @@ def create_visual(visual, clip=None, smooth=None):
 ################ Masks ###################
 
 def create_sparse_mask(mask, ratio):
+    """
+    Creates a sparse mask by preserving only the important features based on a specified ratio.
+
+    Parameters:
+    - mask (numpy.ndarray): The input mask as a NumPy array.
+    - ratio (float): The ratio of important features to preserve. Value should be between 0 and 1.
+
+    Returns:
+    - important_features (numpy.ndarray): The sparse mask with important features preserved, represented as a binary array.
+    """
     mask_norm = torch.from_numpy(mask)
 
     # Sort the values in descending order
@@ -121,6 +196,16 @@ def create_sparse_mask(mask, ratio):
     return important_features.squeeze(0).numpy()
 
 def create_calibrated_sparse_mask(mask, num_superpixels):
+    """
+    Creates a calibrated sparse mask by preserving only the important features based on the specified number of superpixels.
+
+    Parameters:
+    - mask (numpy.ndarray): The input mask as a NumPy array.
+    - num_superpixels (int): The number of superpixels to preserve as important features.
+
+    Returns:
+    - important_features (numpy.ndarray): The calibrated sparse mask with important features preserved, represented as a binary array.
+    """
     mask_norm = torch.from_numpy(mask)
     flattened = mask_norm.flatten().unique()
     sorted_values = torch.sort(flattened, descending=True).values
@@ -133,6 +218,17 @@ def create_calibrated_sparse_mask(mask, num_superpixels):
     return important_features.squeeze(0).numpy()
 
 def create_visible_mask(visible_attribution, threshold):
+    """
+    Creates a visible mask by thresholding the input attribution map.
+
+    Parameters:
+    - visible_attribution (numpy.ndarray): The input attribution map as a NumPy array.
+    - threshold (float): The threshold value for determining visible features.
+
+    Returns:
+    - visible_mask (numpy.ndarray): The visible mask where features above the threshold are preserved (set to 1),
+                                    and features below the threshold are removed (set to 0).
+    """
     visible_mask = np.copy(visible_attribution)
     visible_mask[(visible_mask < threshold) & (visible_mask > 0)] = 0
     #visible_mask[(visible_mask > -0.1) & (visible_mask < 0)] = 0.0
@@ -144,6 +240,17 @@ def create_visible_mask(visible_attribution, threshold):
 ################ Metrics ###################
 
 def ncc(mask1, mask2, zero_norm=True):
+    """
+    Calculates the normalized cross-correlation (NCC) between two masks.
+
+    Parameters:
+    - mask1 (numpy.ndarray): The first input mask as a NumPy array.
+    - mask2 (numpy.ndarray): The second input mask as a NumPy array.
+    - zero_norm (bool): Flag indicating whether to perform zero normalization. If True, masks are zero-normalized before correlation calculation.
+
+    Returns:
+    - corr (float): The normalized cross-correlation value between the two masks.
+    """
     a = mask1.flatten()
     v = mask2.flatten()
 
@@ -164,10 +271,29 @@ def ncc(mask1, mask2, zero_norm=True):
     return corr.item()
 
 def cs(mask, confounder):
+    """
+    Calculates the confounder sensitivity (CS) by computing the ratio of the intersection of the mask and confounder to the total confounder area.
+
+    Parameters:
+    - mask (numpy.ndarray): The mask as a binary NumPy array.
+    - confounder (numpy.ndarray): The confounder as a binary NumPy array.
+
+    Returns:
+    - cs_score (float): The confounder sensitivity, representing the ratio of the intersection of the mask and confounder to the total confounder area.
+    """
     hitts = np.logical_and(mask, confounder)
     return np.sum(hitts) / np.sum(confounder)
 
 def complexity(visible_attribution):
+    """
+    Calculates the complexity score of the visible attribution map by measuring its compression ratio.
+
+    Parameters:
+    - visible_attribution (numpy.ndarray): The visible attribution map as a NumPy array.
+
+    Returns:
+    - simplicity_score (float): The inverse of the complexity score, representing the inverse of the compression ratio.
+    """
     # Convert the attribution map to a Torch tensor
     attribution_tensor = torch.from_numpy(visible_attribution)
     # Calculate the size of the tensor before compression
@@ -182,16 +308,38 @@ def complexity(visible_attribution):
     compressed_size = output_buffer.tell()
     # Close the buffer
     output_buffer.close()
-
     CR = tensor_size / compressed_size
+
     return 1 - (1 / CR)
 
 def compactness(mask, confounder):
+    """
+    Calculates the compactness score of a mask by measuring the proportion of noise pixels to the total mask area.
+
+    Parameters:
+    - mask (numpy.ndarray): The mask as a binary NumPy array.
+    - confounder (numpy.ndarray): The confounder as a binary NumPy array.
+
+    Returns:
+    - compactness_score (float): The compactness score, representing the proportion of noise pixels to the total mask area.
+    """
+
     hitts = np.logical_and(mask, confounder) 
     noise = mask-hitts 
     return ( 1 - (np.sum(noise) / np.sum(mask)) )
 
 def flip_ratio(original_image, model, mask):
+    """
+    Calculates the flip ratio by removing the pixels highlighted in the mask and evaluating the model's prediction on the modified image.
+
+    Parameters:
+    - original_image (torch.Tensor): The original input image as a Torch tensor.
+    - model: The model used for prediction.
+    - mask (torch.Tensor): The mask as a Torch tensor.
+
+    Returns:
+    - flip_ratio (float): The flip ratio, representing the model's prediction on the modified image with the removed pixels.
+    """
     flipped_mask = 1 - mask 
     image = (original_image.squeeze(0) * flipped_mask).float()
     return torch.sigmoid(model(image.unsqueeze(0))).round().item()
@@ -200,6 +348,22 @@ def flip_ratio(original_image, model, mask):
 ################ Plot Attributions/Masks ###################
 
 def plot_attributions(axes, l, iterations, spu_img, spu_attr_norm, norm_img, norm_attr_norm, explainer_name):
+    """
+    Plots the attributions of the superpixel-uniform and normal methods on the given axes.
+
+    Parameters:
+    - axes (numpy.ndarray): The array of matplotlib axes for plotting.
+    - l (int): The row index of the current iteration.
+    - iterations (int): The column index of the current iteration.
+    - spu_img (torch.Tensor): The input image for the superpixel-uniform method as a Torch tensor.
+    - spu_attr_norm (numpy.ndarray): The normalized attributions of the superpixel-uniform method as a NumPy array.
+    - norm_img (torch.Tensor): The input image for the normal method as a Torch tensor.
+    - norm_attr_norm (numpy.ndarray): The normalized attributions of the normal method as a NumPy array.
+    - explainer_name (str): The name of the explainer method.
+
+    Returns:
+    - None
+    """
     plt.style.use('seaborn-white')
     csfont = {'fontname':'Comic Sans MS'}
 
@@ -234,6 +398,21 @@ def plot_attributions(axes, l, iterations, spu_img, spu_attr_norm, norm_img, nor
         axes[l+1][0].set_ylabel(explainer_name, fontsize=8, **csfont)
 
 def plot_masks(axes, l, iterations, spu_img, sparse_mask, visible_mask, explainer_name):
+    """
+    Plots the sparse mask and visible mask on the given axes.
+
+    Parameters:
+    - axes (numpy.ndarray): The array of matplotlib axes for plotting.
+    - l (int): The row index of the current iteration.
+    - iterations (int): The column index of the current iteration.
+    - spu_img (torch.Tensor): The input image for the superpixel-uniform method as a Torch tensor.
+    - sparse_mask (numpy.ndarray): The sparse mask as a NumPy array.
+    - visible_mask (numpy.ndarray): The visible mask as a NumPy array.
+    - explainer_name (str): The name of the explainer method.
+
+    Returns:
+    - None
+    """
     plt.style.use('seaborn-white')
     csfont = {'fontname':'Comic Sans MS'}
 

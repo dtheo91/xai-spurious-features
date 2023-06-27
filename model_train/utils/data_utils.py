@@ -1,91 +1,31 @@
-import os
-import numpy as np
 from torch.utils.data import Dataset
-import torchvision.transforms as tfs
-from PIL import Image
-import pandas as pd
 from pytorch_lightning import LightningDataModule
 from torch.utils.data import DataLoader
 
-import shutil
-import datetime
+import os 
+from PIL import Image
+import torchvision.transforms as tfs
+import numpy as np
+import pandas as pd
 
 ############################################################################################################
 ############################################################################################################
 ############################################################################################################
-
-def create_expname(exp_configs):
-    current_time = datetime.datetime.now()
-
-    if exp_configs.exp_name == "resnet":
-        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + str(current_time)[:-7]
-        exp_name += f"-{exp_configs.dataset}"
-        exp_name += f"-bs={exp_configs.batch_size}"
-        exp_name += f"-lr={exp_configs.lr}"
-        exp_name += f"-weight_decay={exp_configs.weight_decay}"
-
-    if exp_configs.exp_name == "bcos-resnet":
-        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + str(current_time)[:-7]
-        exp_name += f"-{exp_configs.dataset}"
-        exp_name += f"-bs={exp_configs.batch_size}"
-        exp_name += f"-lr={exp_configs.lr}"
-        exp_name += f"-weight_decay={exp_configs.weight_decay}"
-
-    if exp_configs.exp_name == "bagnet":
-        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + str(current_time)[:-7]
-        exp_name += f"-{exp_configs.dataset}"
-        exp_name += f"-bs={exp_configs.batch_size}"
-        exp_name += f"-lr={exp_configs.lr}"
-        exp_name += f"-weight_decay={exp_configs.weight_decay}"
-    
-    if exp_configs.exp_name == "cam":
-        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + str(current_time)[:-7]
-        exp_name += f"-{exp_configs.dataset}"
-        exp_name += f"-bs={exp_configs.batch_size}"
-        exp_name += f"-lr={exp_configs.lr}"
-        exp_name += f"-weight_decay={exp_configs.weight_decay}"
-
-    if exp_configs.exp_name == "calm":
-        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + str(current_time)[:-7]
-        exp_name += f"-{exp_configs.dataset}"
-        exp_name += f"-bs={exp_configs.batch_size}"
-        exp_name += f"-lr={exp_configs.lr}"
-        exp_name += f"-weight_decay={exp_configs.weight_decay}"
-
-    if exp_configs.exp_name == "attri-net":
-        exp_name = exp_configs.exp_name + str(current_time)[:-7]
-        exp_name += f"--{exp_configs.dataset}"
-        exp_name += f"--bs={exp_configs.batch_size}"
-        exp_name += f"--lg_ds={exp_configs.lgs_downsample_ratio}"
-        exp_name += f"--l_cri={exp_configs.lambda_critic}"
-        exp_name += f"--l1={exp_configs.lambda_1}"
-        exp_name += f"--l2={exp_configs.lambda_2}"
-        exp_name += f"--l3={exp_configs.lambda_3}"
-        exp_name += f"--l_ctr={exp_configs.lambda_centerloss}"
-
-    return exp_name
-
-def init_experiment(exp_configs):
-    exp_configs.exp_name = create_expname(exp_configs)
-    print('exp_configs.exp_name', exp_configs.exp_name)
-    os.makedirs(exp_configs.save_path, exist_ok=True)
-    exp_configs.exp_dir = os.path.join(exp_configs.save_path, exp_configs.exp_name)
-    exp_configs.ckpt_dir = exp_configs.exp_dir + '/ckpt'
-    exp_configs.output_dir = exp_configs.exp_dir + '/output'
-    exp_configs.result_dir = exp_configs.exp_dir + '/results'
-
-    for path in [exp_configs.exp_dir, exp_configs.ckpt_dir, exp_configs.output_dir, exp_configs.result_dir]:
-        try:
-            shutil.rmtree(path)
-        except:
-            pass
-        os.makedirs(path)
-        
-############################################################################################################
-############################################################################################################
-############################################################################################################
+# Chexpert Dataset Module
 
 def map_image_to_intensity_range(image, min_o, max_o, percentiles=0):
+    """
+    Maps the intensity range of an image to a specified output range.
+
+    Parameters:
+    - image: Input image.
+    - min_o: Minimum value of the output intensity range.
+    - max_o: Maximum value of the output intensity range.
+    - percentiles: Percentile value for robust normalization. Default is 0.
+
+    Returns:
+    - Image with mapped intensity range.
+    """
     # If percentile = 0 uses min and max. Percentile >0 makes normalisation more robust to outliers.
     if image.dtype in [np.uint8, np.uint16, np.uint32]:
         assert min_o >= 0, 'Input image type is uintXX but you selected a negative min_o: %f' % min_o
@@ -100,6 +40,15 @@ def map_image_to_intensity_range(image, min_o, max_o, percentiles=0):
     return image
 
 def normalize_image(img):
+    """
+    Normalizes the pixel values of an image based on the mean and standard deviation.
+
+    Parameters:
+    - img: Input image.
+
+    Returns:
+    - Normalized image.
+    """
     img = np.float32(np.array(img))
     m = np.mean(img)
     s = np.std(img)
@@ -109,7 +58,19 @@ def normalize_image(img):
     return img
 
 class CheXpert(Dataset):
+    """
+    Custom dataset class for loading and preprocessing images from the CheXpert dataset.
+    """
     def __init__(self, image_dir, df, train_diseases, transforms):
+        """
+        Initialize the CheXpert dataset.
+
+        Parameters:
+        - image_dir (str): Directory path of the images.
+        - df (pandas.DataFrame): DataFrame containing the image paths and labels.
+        - train_diseases (list): List of diseases to train on.
+        - transforms (callable): Transformations to apply to the images.
+        """
         self.image_dir = image_dir
         # we only work on the frontal xray images
         df = df[df['Frontal/Lateral'] == 'Frontal']
@@ -119,13 +80,24 @@ class CheXpert(Dataset):
         self.transforms = transforms
 
     def __len__(self):
+        """
+        Get the length of the dataset.
+
+        Returns:
+        - Length of the dataset.
+        """
         return len(self.df)
 
     def __getitem__(self, idx):
-        '''
-        :param idx: Index of the image to return
-        :return: image (PIL.Image): PIL format image
-        '''
+        """
+        Get the item at the specified index.
+
+        Parameters:
+        - idx (int): Index of the item to retrieve.
+
+        Returns:
+        - data (dict): Dictionary containing the image, labels, and contamination label.
+        """
         data = {}
         img_path = os.path.join(self.image_dir, self.df.iloc[idx]['Path'])
         img = Image.open(img_path).convert("L")
@@ -150,9 +122,18 @@ class CheXpert(Dataset):
 
 
 class CheXpertDataModule(LightningDataModule):
-
+    """
+    Data module class for the CheXpert dataset.
+    """
     def __init__(self, dataset_params, img_size=320, seed=42):
+        """
+        Initialize the CheXpertDataModule.
 
+        Parameters:
+        - dataset_params (dict): Dictionary containing dataset parameters, including 'dataset_dir' and 'train_diseases'.
+        - img_size (int): Size of the input images (default: 320).
+        - seed (int): Seed value for random number generation (default: 42).
+        """
         self.dataset_dir = dataset_params["dataset_dir"]
         self.TRAIN_DISEASES = dataset_params["train_diseases"]
 
@@ -181,8 +162,17 @@ class CheXpertDataModule(LightningDataModule):
         }
 
     def setup(self, output=False):
+        """
+        Setup the CheXpert dataset.
 
-        # directly read splitted df
+        Parameters:
+        - output (bool): Flag indicating whether to return data statistics.
+
+        Returns:
+        - data_train (list): List containing training data statistics.
+        - data_val (list): List containing validation data statistics.
+        - data_test (list): List containing test data statistics.
+        """
         print('Already split data, will use previous created splitting dataframe!')
         self.train_df = pd.read_csv(os.path.join(self.dataset_dir, 'train_df.csv'))
         self.valid_df = pd.read_csv(os.path.join(self.dataset_dir, 'valid_df.csv'))
@@ -213,6 +203,15 @@ class CheXpertDataModule(LightningDataModule):
 
 
     def print_statics(self, df):
+        """
+        Print statistics of the dataset.
+
+        Parameters:
+        - df (pandas.DataFrame): DataFrame containing the dataset.
+
+        Returns:
+        - data (list): List containing the dataset statistics.
+        """
         print("length of this dataframe: ", len(df))
         pos_samples = df[df["Cardiomegaly"] == 1]
         neg_samples = df[df["Cardiomegaly"] == 0]
@@ -229,16 +228,56 @@ class CheXpertDataModule(LightningDataModule):
 
 
     def train_dataloader(self, batch_size, shuffle=True):
+        """
+        Return the train DataLoader.
+
+        Parameters:
+        - batch_size (int): Batch size.
+        - shuffle (bool): Flag indicating whether to shuffle the data (default: True).
+
+        Returns:
+        - train_dataloader (torch.utils.data.DataLoader): Train DataLoader.
+        """
         return DataLoader(self.train_set, batch_size=batch_size, shuffle=shuffle)
 
     def valid_dataloader(self, batch_size, shuffle=False):
+        """
+        Return the validation DataLoader.
+
+        Parameters:
+        - batch_size (int): Batch size.
+        - shuffle (bool): Flag indicating whether to shuffle the data (default: False).
+
+        Returns:
+        - valid_dataloader (torch.utils.data.DataLoader): Validation DataLoader.
+        """
         return DataLoader(self.valid_set, batch_size=batch_size, shuffle=shuffle)
 
     def test_dataloader(self, batch_size, shuffle=False):
+        """
+        Return the test DataLoader.
+
+        Parameters:
+        - batch_size (int): Batch size.
+        - shuffle (bool): Flag indicating whether to shuffle the data (default: False).
+
+        Returns:
+        - test_dataloader (torch.utils.data.DataLoader): Test DataLoader.
+        """
         return DataLoader(self.test_set, batch_size=batch_size, shuffle=shuffle)
 
 
     def single_disease_train_dataloaders(self, batch_size, shuffle=True):
+        """
+        Return the positive and negative train DataLoaders for each disease.
+
+        Parameters:
+        - batch_size (int): Batch size.
+        - shuffle (bool): Flag indicating whether to shuffle the data (default: True).
+
+        Returns:
+        - train_dataloaders (dict): Dictionary containing positive and negative train DataLoaders for each disease.
+        """
         train_dataloaders = {}
         for c in ['neg', 'pos']:
             train_loader = {}
@@ -248,6 +287,16 @@ class CheXpertDataModule(LightningDataModule):
         return train_dataloaders
 
     def single_disease_vis_dataloaders(self, batch_size, shuffle=False):
+        """
+        Return the positive and negative visualization DataLoaders for each disease.
+
+        Parameters:
+        - batch_size (int): Batch size.
+        - shuffle (bool): Flag indicating whether to shuffle the data (default: False).
+
+        Returns:
+        - vis_dataloaders (dict): Dictionary containing positive and negative visualization DataLoaders for each disease.
+        """
         vis_dataloaders = {}
         for c in ['neg', 'pos']:
             vis_loader = {}
@@ -258,7 +307,12 @@ class CheXpertDataModule(LightningDataModule):
 
 
     def create_trainsets(self):
-        # create positive trainset and negative trainset for each disease
+        """
+        Create positive and negative train sets for each disease.
+
+        Returns:
+        - train_sets (dict): Dictionary containing positive and negative train sets for each disease.
+        """
         train_sets = {}
         for c in ['neg', 'pos']:
             train_set_d = {}
@@ -269,7 +323,12 @@ class CheXpertDataModule(LightningDataModule):
 
 
     def create_vissets(self):
-        # create positive and negative visualization set for each disease
+        """
+        Create positive and negative visualization sets for each disease.
+
+        Returns:
+        - vis_sets (dict): Dictionary containing positive and negative visualization sets for each disease.
+        """
         vis_sets = {}
         for c in ['neg', 'pos']:
             vis_set_d = {}
@@ -280,14 +339,19 @@ class CheXpertDataModule(LightningDataModule):
 
 
     def subset(self, src_dir, src_df, disease, label, transforms):
-        # create subset from source dataset using given selected indices
-        '''
-        :param src_df: source data frame
-        :param disease: str, disease to filter
-        :param label: str, 'neg', 'pos'
-        :return: a Dataset object
-        '''
+        """
+        Create a subset from the source dataset using given selected indices.
 
+        Parameters:
+        - src_dir (str): Path to the source dataset directory.
+        - src_df (pandas.DataFrame): Source data frame.
+        - disease (str): Disease to filter.
+        - label (str): Label for filtering ('neg' or 'pos').
+        - transforms (torchvision.transforms.Compose): Data transforms.
+
+        Returns:
+        - subset (CheXpert): A CheXpert Dataset object representing the subset.
+        """
         if label == 'pos':
             idx = np.where(src_df[disease] == 1)[0]
         if label == 'neg':

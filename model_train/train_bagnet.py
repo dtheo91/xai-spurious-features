@@ -1,16 +1,13 @@
-import torch
-import torch.nn as nn
-import torch.optim as optim
 import os
 import argparse
 import wandb
-import torchvision.models as models
-import tqdm
 
 #internal imports
-from utils.utils import CheXpertDataModule, init_experiment
+from utils.data_utils import CheXpertDataModule
+from utils.train_utils import init_experiment
+from utils.attribution_utils import create_tag
+
 from solvers.bcos_solver import bcos_solver
-from posthoc_explanations.utils import create_tag
 
 def main(args):
 
