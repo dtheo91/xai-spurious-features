@@ -40,8 +40,48 @@ import plotly.express as px
 import pandas as pd
 
 class resnet_solver(object):
-    # Train and test ResNet50.
+    """
+    This class is responsible for training and testing ResNet50 models.
+
+    Parameters:
+    - exp_configs (object): An object containing experimental configurations.
+    - data_loader (dict): A dictionary containing data loaders for training, validation, and testing.
+
+    Attributes:
+    - exp_configs (object): Experimental configurations.
+    - TRAIN_DISEASES (list): List of diseases for training.
+    - use_gpu (bool): Flag indicating whether to use GPU for computations.
+    - use_wandb (bool): Flag indicating whether to use Weights & Biases for logging.
+    - disable_tqdm (bool): Flag indicating whether to disable tqdm progress bar.
+    - batch_size (int): Batch size for training.
+    - criterion (torch.nn.BCEWithLogitsLoss): Loss criterion for training.
+    - explainers (None): Explanation methods (initialized later).
+    - random_explainers (None): Randomized explanation methods (initialized later).
+    - exp_name (str): Name of the experiment.
+    - which_model (str): Name of the ResNet model.
+    - model_randomize (None): Randomized ResNet model (initialized later).
+    - device (torch.device): Device for computations (GPU, MPS, or CPU).
+    - epochs (int): Number of training epochs.
+    - lr (float): Learning rate for optimization.
+    - weight_decay (float): Weight decay for optimization.
+    - ckpt_dir (str): Directory for saving model checkpoints.
+    - train_loader (object): Data loader for training set.
+    - valid_loader (object): Data loader for validation set.
+    - test_loader (object): Data loader for testing set.
+    - model (object): ResNet model.
+    - optimizer (torch.optim.Adam): Optimizer for training.
+    - result_dir (str): Directory for saving training results.
+    - model_path (str): Path to the trained model for testing.
+    - output_dir (str): Directory for saving testing outputs.
+    """
     def __init__(self, exp_configs, data_loader):
+        """
+        Initialize the ResNet Solver.
+
+        Parameters:
+        - exp_configs (object): An object containing experimental configurations.
+        - data_loader (dict): A dictionary containing data loaders for training, validation, and testing.
+        """
         self.exp_configs = exp_configs
         self.TRAIN_DISEASES = ["Cardiomegaly"]
         self.use_gpu = exp_configs.use_gpu
@@ -85,6 +125,12 @@ class resnet_solver(object):
             self.load_model()
 
     def init_model(self):
+        """
+        Initialize the ResNet model based on the specified architecture.
+
+        Returns:
+        - model (object): Initialized ResNet model.
+        """
         print(self.which_model)
         if self.which_model == "resnet":
             # Prepare model, input dim=1 because input x-ray images are gray scale.
@@ -110,11 +156,22 @@ class resnet_solver(object):
             return model
 
     def load_model(self):
+        """
+        Load the trained model from the specified model path.
+        This method loads the trained model from the saved checkpoint file.
+        """
         model_dir = self.model_path + "/ckpt"
         model_path = os.path.join(model_dir, 'best_classifier.pth')
         self.model.load_state_dict(torch.load(model_path, map_location=self.device))
 
     def train_and_evaluate_epochs(self):
+        """
+        Train and evaluate the model for multiple epochs.
+
+        This method performs the training and evaluation loop for the specified number of epochs.
+        It saves the best model based on the validation AUC score and also saves the predictions
+        and true labels for validation data.
+        """
         best_valid_auc = 0.0
         for epoch in range(1, self.epochs + 1):
             with tqdm(self.train_loader, unit="batch", disable=self.disable_tqdm) as bar:
@@ -136,6 +193,12 @@ class resnet_solver(object):
         self.get_optimal_thresholds(true, prediction)
 
     def test_epochs(self):
+        """
+        Perform testing on the test dataset.
+
+        This method evaluates the trained model on the test dataset and computes the test AUC score.
+        It also saves the predictions and true labels for the test data.
+        """
         with tqdm(self.test_loader, unit="batch", disable=self.disable_tqdm) as bar2:
             test_auc, true, prediction = self.evaluate(bar2, name="Test")
             
@@ -148,18 +211,13 @@ class resnet_solver(object):
 
     def train(self, data_loader):
         """
-        Trains the model on the training data using the specified optimizer and loss criterion.
+        Train the model.
 
-        Args:
-            model (torch.nn.Module): The PyTorch model to train.
-            train_loader (torch.utils.data.DataLoader): The PyTorch DataLoader object containing the training data.
-            optimizer (torch.optim.Optimizer): The PyTorch optimizer to use for training.
-            criterion (torch.nn.modules.loss._Loss): The PyTorch loss criterion to use for training.
-            device (str or torch.device): The device to use for training (e.g., "cpu" or "cuda").
+        This method performs the training of the model on the provided data loader.
 
-        Returns:
-            Tuple of float and int: A tuple containing the average training loss and the total number of correct
-            predictions during training.
+        Parameters:
+        - data_loader (torch.utils.data.DataLoader): The data loader for training data.
+
         """
         # Set model to training mode
         self.model.train()
@@ -202,18 +260,18 @@ class resnet_solver(object):
 
     def evaluate(self, data_loader, name):
         """
-        Evaluates the model on the validation data using the specified loss criterion.
+        Evaluate the model.
 
-        Args:
-            model (torch.nn.Module): The PyTorch model to evaluate.
-            val_loader (torch.utils.data.DataLoader): The PyTorch DataLoader object containing the validation data.
-            criterion (torch.nn.modules.loss._Loss): The PyTorch loss criterion to use for evaluation.
-            device (str or torch.device): The device to use for evaluation (e.g., "cpu" or "cuda").
+        This method evaluates the performance of the model on the provided data loader.
+
+        Parameters:
+        - data_loader (torch.utils.data.DataLoader): The data loader for evaluation data.
+        - name (str): The name of the evaluation set (e.g., "Validation", "Test").
 
         Returns:
-            Tuple of float and int: A tuple containing the average validation loss and the total number of correct
-            predictions during evaluation.
-
+        - auc (float): The Area Under the ROC Curve (AUC) score.
+        - true (numpy.ndarray): The true labels of the evaluation set.
+        - pred (numpy.ndarray): The predicted probabilities of the evaluation set.
         """
         # Set model to evaluation mode
         self.model.eval()
@@ -277,6 +335,23 @@ class resnet_solver(object):
         return auc, true.numpy(), pred.numpy()
 
     def calculate_metrics(self, predictions, true):
+        """
+        Calculate evaluation metrics.
+
+        This method calculates various evaluation metrics based on the predicted probabilities and true labels.
+
+        Parameters:
+        - predictions (torch.Tensor): Predicted probabilities.
+        - true (torch.Tensor): True labels.
+
+        Returns:
+        - accuracy (float): Accuracy score.
+        - precision (float): Precision score.
+        - recall (float): Recall score.
+        - f1 (float): F1 score.
+        - conf_matrix (torch.Tensor): Confusion matrix.
+        - auc (float): ROC AUC score.
+        """
         # Calculate Confusion Matrix 
         confmat = BinaryConfusionMatrix()
         conf_matrix = confmat(predictions, true)
@@ -310,6 +385,16 @@ class resnet_solver(object):
         return accuracy, precision, recall, f1, conf_matrix, auc
     
     def get_optimal_thresholds(self, true, pred):
+        """
+        Calculate and save the optimal thresholds for classification.
+
+        This method calculates the optimal threshold for each disease based on the true labels and predicted probabilities,
+        and saves the thresholds to a file.
+
+        Parameters:
+        - true (torch.Tensor): True labels.
+        - pred (torch.Tensor): Predicted probabilities.
+        """
         best_threshold = {}
         threshold = []
 
@@ -331,17 +416,48 @@ class resnet_solver(object):
         np.savetxt(path, threshold)
 
     def extend_channels(self, img): #put in utils
+        """
+        Extend the channels of an image.
+
+        This method takes a single-channel image and replicates it across the channel dimension to create a 3-channel image.
+        The pixel values are then normalized between 0 and 1.
+
+        Parameters:
+        - img (torch.Tensor): Single-channel image tensor.
+
+        Returns:
+        - torch.Tensor: Extended 3-channel image tensor.
+        """
         img = img.repeat(1, 3, 1, 1)
         img = img - torch.min(img)
         img = img / torch.max(img)
         return torch.cat((img, 1-img), dim=1)
 
     def explanation_mode(self, model, active=True): #put in utils
+        """
+        Set the explanation mode for the model and its modules.
+
+        This method enables or disables the explanation mode for the model and its modules.
+        It iterates through all the modules of the model and checks if they have the "explanation_mode" method.
+        If the method is found, it is called with the specified activation.
+
+        Parameters:
+        - model (torch.nn.Module): The model to set the explanation mode for.
+        - active (bool): Flag indicating whether to activate or deactivate the explanation mode. Default is True.
+        """
         for mod in model.modules():
             if hasattr(mod, "explanation_mode"):
                 mod.explanation_mode(active)
 
     def set_explainer(self, which_explainer):
+        """
+        Set the explainer for generating visual explanations.
+
+        This method initializes the explainers based on the specified explainer type.
+
+        Parameters:
+        - which_explainer (str): The type of explainer to set. Options: 'gradient_methods', 'cam_methods', 'perturbation_methods', 'contrastive'.
+        """
         model_randomize = copy.deepcopy(self.model)
 
         layers = [model_randomize.fc] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
@@ -406,7 +522,19 @@ class resnet_solver(object):
             self.explainers = [gif_explainer(self.model)]
         
     def evaluate_attribution(self, num_samples, norm_dataloader, name, type, font_path):
+        """
+        Evaluate attribution methods on a set of samples.
 
+        Parameters:
+            num_samples (int): Number of samples to evaluate.
+            norm_dataloader (DataLoader): DataLoader for zero contaminated samples.
+            name (str): Name of the evaluation method.
+            type (str): Type of the Contamination.
+            font_path (str): Path to the font file.
+
+        Returns:
+            None
+        """
         # Setup Model 
         replace_relu(self.model, 'model')
         self.model.eval()

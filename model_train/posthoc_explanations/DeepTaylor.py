@@ -3,8 +3,16 @@ import torch.nn as nn
 import torch.nn.functional as F
 from models.resnet import BasicBlock, Bottleneck
 
-
 def model_flattening(module_tree):
+    """
+    Flatten a module tree into a list of individual modules.
+
+    Parameters:
+    - module_tree (nn.Module): The module tree to be flattened.
+
+    Returns:
+    - module_list (list): List of individual modules.
+    """
     module_list = []
     children_list = list(module_tree.children())
     if len(children_list) == 0 or isinstance(module_tree, BasicBlock) or \
@@ -18,11 +26,30 @@ def model_flattening(module_tree):
         return module_list
     
 class ActivationStoringNet(nn.Module):
+    """
+    A custom module that stores the activations of each module during the forward pass.
+    """
     def __init__(self, module_list):
+        """
+        Initialize the ActivationStoringNet module.
+
+        Parameters:
+        - module_list (list): List of individual modules.
+        """
         super(ActivationStoringNet, self).__init__()
         self.module_list = module_list
 
     def basic_block_forward(self, basic_block, activation):
+        """
+        Perform the forward pass through a basic block and store the activations.
+
+        Parameters:
+        - activation (torch.Tensor): The input activation.
+
+        Returns:
+        - basic_block (nn.Module): The updated basic block module.
+        - output (torch.Tensor): The output activation.
+        """
         identity = activation
 
         basic_block.conv1.activation = activation
@@ -43,6 +70,17 @@ class ActivationStoringNet(nn.Module):
         return basic_block, output
 
     def bottleneck_forward(self, bottleneck, activation):
+        """
+        Perform the forward pass through a bottleneck block and store the activations.
+
+        Parameters:
+        - bottleneck (nn.Module): The bottleneck block module.
+        - activation (torch.Tensor): The input activation.
+
+        Returns:
+        - bottleneck (nn.Module): The updated bottleneck block module.
+        - output (torch.Tensor): The output activation.
+        """
         identity = activation
 
         bottleneck.conv1.activation = activation
@@ -66,6 +104,16 @@ class ActivationStoringNet(nn.Module):
         return bottleneck, output
 
     def forward(self, x):
+        """
+        Perform the forward pass through the ActivationStoringNet.
+
+        Parameters:
+        - x (torch.Tensor): The input tensor.
+
+        Returns:
+        - module_stack (list): The list of modules in the order they were processed.
+        - output (torch.Tensor): The output tensor.
+        """
         module_stack = []
         activation = x
 
@@ -90,13 +138,35 @@ class ActivationStoringNet(nn.Module):
 
 
 class DTD(nn.Module):
+    """
+    DeepTaylor Decomposition Network
+    """
     def __init__(self, lowest=0., highest=1.):
+        """
+        Initialize the DTD.
+
+        Parameters:
+        - lowest (float): The lower bound for the input values. Default is 0.
+        - highest (float): The upper bound for the input values. Default is 1.
+        """
         super(DTD, self).__init__()
         self.lowest = lowest
         self.highest = highest
         self.name = "DeepTaylor"
 
     def forward(self, module_stack, y, class_num, model_archi):
+        """
+        Perform the forward pass through the DTD.
+
+        Parameters:
+        - module_stack (list): The list of modules in the order they were processed.
+        - y (torch.Tensor): The input tensor.
+        - class_num (int): The number of classes.
+        - model_archi (str): The architecture of the model.
+
+        Returns:
+        - R (torch.Tensor): The computed DeepTaylor Decomposition.
+        """
         R = torch.eye(class_num)[torch.max(y, 1)[1]]
 
         for i in range(len(module_stack)):
@@ -127,6 +197,16 @@ class DTD(nn.Module):
         return R
 
     def basic_block_R_calculate(self, basic_block, R):
+        """
+        Calculate the DeepTaylor Decomposition for a BasicBlock.
+
+        Parameters:
+        - basic_block (nn.Module): The BasicBlock module.
+        - R (torch.Tensor): The current DeepTaylor Decomposition.
+
+        Returns:
+        - R (torch.Tensor): The updated DeepTaylor Decomposition.
+        """
         if basic_block.downsample is not None:
             identity = basic_block.identity
         else:
@@ -146,6 +226,16 @@ class DTD(nn.Module):
         return R
 
     def bottleneck_R_calculate(self, bottleneck, R):
+        """
+        Calculate the DeepTaylor Decomposition for a Bottleneck.
+
+        Parameters:
+        - bottleneck (nn.Module): The Bottleneck module.
+        - R (torch.Tensor): The current DeepTaylor Decomposition.
+
+        Returns:
+        - R (torch.Tensor): The updated DeepTaylor Decomposition.
+        """
         if bottleneck.downsample is not None:
             identity = bottleneck.identity
         else:
@@ -166,6 +256,17 @@ class DTD(nn.Module):
         return R
 
     def R_calculate(self, activation, module, R):
+        """
+        Calculate the DeepTaylor Decomposition for a module.
+
+        Parameters:
+        - activation (torch.Tensor): The activation tensor.
+        - module (nn.Module): The module.
+        - R (torch.Tensor): The current DeepTaylor Decomposition.
+
+        Returns:
+        - R (torch.Tensor): The updated DeepTaylor Decomposition.
+        """
         if isinstance(module, nn.Linear):
             R = self.backprop_dense(activation, module, R)
             return R
@@ -191,6 +292,17 @@ class DTD(nn.Module):
             raise RuntimeError(f"{type(module)} can not handled currently")
 
     def backprop_dense(self, activation, module, R):
+        """
+        Perform the backpropagation for a dense (linear) module.
+
+        Parameters:
+        - activation (torch.Tensor): The activation tensor.
+        - module (nn.Module): The dense (linear) module.
+        - R (torch.Tensor): The current DeepTaylor Decomposition.
+
+        Returns:
+        - R (torch.Tensor): The updated DeepTaylor Decomposition.
+        """
         W = torch.clamp(module.weight, min=0)
         Z = torch.mm(activation, torch.transpose(W, 0, 1)) + 1e-9
         S = R / Z
@@ -200,6 +312,17 @@ class DTD(nn.Module):
         return R
 
     def backprop_dense_input(self, activation, module, R):
+        """
+        Perform the backpropagation for the input of a dense (linear) module.
+
+        Parameters:
+        - activation (torch.Tensor): The activation tensor.
+        - module (nn.Module): The dense (linear) module.
+        - R (torch.Tensor): The current DeepTaylor Decomposition.
+
+        Returns:
+        - R (torch.Tensor): The updated DeepTaylor Decomposition.
+        """
         W_L = torch.clamp(module.weight, min=0)
         W_H = torch.clamp(module.weight, max=0)
 
@@ -222,6 +345,17 @@ class DTD(nn.Module):
         return R
 
     def backprop_conv(self, activation, module, R):
+        """
+        Perform the backpropagation for a convolutional module.
+
+        Parameters:
+        - activation (torch.Tensor): The activation tensor.
+        - module (nn.Module): The convolutional module.
+        - R (torch.Tensor): The current DeepTaylor Decomposition.
+
+        Returns:
+        - R (torch.Tensor): The updated DeepTaylor Decomposition.
+        """
         stride, padding, kernel = module.stride, module.padding, module.kernel_size
         output_padding = activation.size(2) - ((R.size(2) - 1) * stride[0] \
                                         - 2 * padding[0] + kernel[0])
@@ -234,6 +368,17 @@ class DTD(nn.Module):
         return R
 
     def backprop_conv_input(self, activation, module, R):
+        """
+        Perform the backpropagation for the input of a convolutional module.
+
+        Parameters:
+        - activation (torch.Tensor): The activation tensor.
+        - module (nn.Module): The convolutional module.
+        - R (torch.Tensor): The current DeepTaylor Decomposition.
+
+        Returns:
+        - R (torch.Tensor): The updated DeepTaylor Decomposition.
+        """
         stride, padding, kernel = module.stride, module.padding, module.kernel_size
         output_padding = activation.size(2) - ((R.size(2) - 1) * stride[0] \
                                                 - 2 * padding[0] + kernel[0])
@@ -260,15 +405,53 @@ class DTD(nn.Module):
         return R
 
     def backprop_bn(self, R):
+        """
+        Perform the backpropagation for a batch normalization module.
+
+        Parameters:
+        - R (torch.Tensor): The current DeepTaylor Decomposition.
+
+        Returns:
+        - R (torch.Tensor): The updated DeepTaylor Decomposition.
+        """
         return R
 
     def backprop_dropout(self, R):
+        """
+        Perform the backpropagation for a dropout module.
+
+        Parameters:
+        - R (torch.Tensor): The current DeepTaylor Decomposition.
+
+        Returns:
+        - R (torch.Tensor): The updated DeepTaylor Decomposition.
+        """
         return R
 
     def backprop_relu(self, activation, R):
+        """
+        Perform the backpropagation for a ReLU activation.
+
+        Parameters:
+        - activation (torch.Tensor): The activation tensor.
+        - R (torch.Tensor): The current DeepTaylor Decomposition.
+
+        Returns:
+        - R (torch.Tensor): The updated DeepTaylor Decomposition.
+        """
         return R
 
     def backprop_adap_avg_pool(self, activation, R):
+        """
+        Perform the backpropagation for an adaptive average pooling module.
+
+        Parameters:
+        - activation (torch.Tensor): The activation tensor.
+        - R (torch.Tensor): The current DeepTaylor Decomposition.
+
+        Returns:
+        - R (torch.Tensor): The updated DeepTaylor Decomposition.
+        """
         kernel_size = activation.shape[-2:]
         Z = F.avg_pool2d(activation, kernel_size=kernel_size) * kernel_size[0] ** 2 + 1e-9
         S = R / Z
@@ -277,6 +460,17 @@ class DTD(nn.Module):
         return R
 
     def backprop_max_pool(sef, activation, module, R):
+        """
+        Perform the backpropagation for a max pooling module.
+
+        Parameters:
+        - activation (torch.Tensor): The activation tensor.
+        - module (nn.Module): The max pooling module.
+        - R (torch.Tensor): The current DeepTaylor Decomposition.
+
+        Returns:
+        - R (torch.Tensor): The updated DeepTaylor Decomposition.
+        """
         kernel_size, stride, padding = module.kernel_size, module.stride, module.padding
         Z, indices = F.max_pool2d(activation, kernel_size=kernel_size, stride=stride, \
                                   padding=padding, return_indices=True)
@@ -289,9 +483,31 @@ class DTD(nn.Module):
         return R
 
     def backprop_divide(self, R0, R1):
+        """
+        Perform the backpropagation for the division operation.
+
+        Parameters:
+        - R0 (torch.Tensor): The first DeepTaylor Decomposition.
+        - R1 (torch.Tensor): The second DeepTaylor Decomposition.
+
+        Returns:
+        - R (torch.Tensor): The updated DeepTaylor Decomposition.
+        """
         return R0 + R1
 
     def backprop_skip_connect(self, activation0, activation1, R):
+        """
+        Perform the backpropagation for a skip connection.
+
+        Parameters:
+        - activation0 (torch.Tensor): The first activation tensor.
+        - activation1 (torch.Tensor): The second activation tensor.
+        - R (torch.Tensor): The current DeepTaylor Decomposition.
+
+        Returns:
+        - R0 (torch.Tensor): The updated DeepTaylor Decomposition for activation0.
+        - R1 (torch.Tensor): The updated DeepTaylor Decomposition for activation1.
+        """
         Z = activation0 + activation1 + 1e-9
         S = R / Z
         R0 = activation0 * S

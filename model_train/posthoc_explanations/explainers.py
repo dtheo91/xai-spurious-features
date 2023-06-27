@@ -4,15 +4,19 @@ from captum.attr import GuidedGradCam, LayerGradCam
 from captum.attr import LayerAttribution, NoiseTunnel
 from captum.attr import Lime, DeepLiftShap, ShapleyValueSampling, Occlusion, DeepLift
 
+# Segmentation Algos
 from skimage.segmentation import slic, quickshift, felzenszwalb, watershed, morphological_chan_vese, inverse_gaussian_gradient
+
+# Utils for Perturbation Methods
 from skimage.color import gray2rgb
 import skimage
 
+# For Gift Explainer
 import torchxrayvision as xrv
 
+# Standard Imports
 import torch
 from torchvision import transforms
-import torch.nn as nn
 import numpy as np
 from torch.nn import functional as F
 
@@ -23,7 +27,19 @@ from utils.train_utils import to_numpy
 ###################################################################################
 
 class InputGradient_explainer():
+    """
+    Input Gradient Post-Hoc Method
+    """
     def __init__(self, model, noise=False, nt_samples=50, nt_type="smoothgrad"):
+        """
+        Initialize the InputGradient_explainer.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - noise (bool): Whether to apply noise tunneling for smooth gradients. Default is False.
+        - nt_samples (int): The number of noise samples used for smooth gradients. Default is 50.
+        - nt_type (str): The type of noise for smooth gradients ("smoothgrad" or "vargrad"). Default is "smoothgrad".
+        """
         self.explainer = Saliency(model)
         self.name = "Input Gradient"
         self.noise = noise
@@ -35,6 +51,16 @@ class InputGradient_explainer():
             self.name = "SmoothGrad"
 
     def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
         input = torch.autograd.Variable(input, requires_grad=True)
         if self.noise:
             attributions = self.explainer.attribute(input, target=target_label_idx, abs=False, nt_type=self.nt_type, nt_samples=self.nt_samples, stdevs=input.std().item())
@@ -47,7 +73,19 @@ class InputGradient_explainer():
 ###############################################################
 
 class IntegratedGradient_explainer():
+    """
+    Integrated Gradient Post-Hoc Method
+    """
     def __init__(self, model, noise=False, nt_samples=5, nt_type="smoothgrad"):
+        """
+        Initialize the IntegratedGradient_explainer.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - noise (bool): Whether to apply noise tunneling for smooth gradients. Default is False.
+        - nt_samples (int): The number of noise samples used for smooth gradients. Default is 5.
+        - nt_type (str): The type of noise for smooth gradients ("smoothgrad" or "vargrad"). Default is "smoothgrad".
+        """
         self.explainer = IntegratedGradients(model, multiply_by_inputs=True)
         self.name = "Integrated Gradient"
         self.noise = noise
@@ -59,6 +97,16 @@ class IntegratedGradient_explainer():
             self.name = self.name + " ("+self.nt_type +"-"+ str(self.nt_samples)+")"
 
     def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
         input = torch.autograd.Variable(input, requires_grad=True)
         if self.noise:
             attributions = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type, nt_samples=self.nt_samples)
@@ -71,22 +119,60 @@ class IntegratedGradient_explainer():
 ###############################################################
     
 class DeepLiftShap_explainer():
+    """
+    DeepLift Shapley Values Post-Hoc Method
+    """
     def __init__(self, model):
+        """
+        Initialize the DeepLiftShap_explainer.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        """
         self.explainer = DeepLiftShap(model)
         self.name = "DeepLiftShap"
 
     def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
         input = torch.autograd.Variable(input, requires_grad=True)
         attributions_lgc = self.explainer.attribute(input, target=target_label_idx, baselines=torch.zeros_like(input))
 
         return to_numpy(attributions_lgc).squeeze(0)
     
 class DeepLift_explainer():
+    """
+    DeepLift Post-Hoc Method
+    """
     def __init__(self, model):
+        """
+        Initialize the DeepLift_explainer.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        """
         self.explainer = DeepLift(model)
         self.name = "DeepLift"
 
     def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
         input = torch.autograd.Variable(input, requires_grad=True)
         attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
 
@@ -96,7 +182,19 @@ class DeepLift_explainer():
 ###############################################################
 
 class GuidedBackprop_explainer():
+    """
+    Guided Backpropagation Post-Hoc Method
+    """
     def __init__(self, model, noise=False, nt_samples=50, nt_type="smoothgrad"):
+        """
+        Initialize the GuidedBackprop_explainer.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - noise (bool): Whether to apply noise tunneling. Default is False.
+        - nt_samples (int): The number of noise samples used. Default is 50.
+        - nt_type (str): The type of noise. Default is "smoothgrad".
+        """
         self.explainer = GuidedBackprop(model)
         self.name = "Guided Backprop"
         self.noise = noise
@@ -108,6 +206,16 @@ class GuidedBackprop_explainer():
             self.name = self.name + " ("+ self.nt_type +"-"+ str(self.nt_samples)+")"
 
     def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
         input = torch.autograd.Variable(input, requires_grad=True)
         if self.noise:
             attributions_lgc = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type, nt_samples=self.nt_samples)
@@ -120,7 +228,19 @@ class GuidedBackprop_explainer():
 ###############################################################
 
 class LRP_explainer():
+    """
+    Layer-wise Relevance Propagation (LRP) Post-Hoc Method
+    """
     def __init__(self, model, noise=False, nt_samples=50, nt_type="smoothgrad"):
+        """
+        Initialize the LRP_explainer.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - noise (bool): Whether to apply noise tunneling. Default is False.
+        - nt_samples (int): The number of noise samples used. Default is 50.
+        - nt_type (str): The type of noise. Default is "smoothgrad".
+        """
         self.explainer = LRP(model)
         self.name = "LRP"
         self.noise = noise
@@ -132,12 +252,20 @@ class LRP_explainer():
             self.name = self.name + " ("+self.nt_type +"-"+ str(self.nt_samples)+")"
 
     def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
         if self.noise:
             attributions_lgc = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type, nt_samples=self.nt_samples)
         else:
             attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
-
-
 
         return to_numpy(attributions_lgc).squeeze(0)
     
@@ -145,7 +273,19 @@ class LRP_explainer():
 ############################################################################################################
 
 class InputXGradient_explainer():
+    """
+    Input times Gradient Post-Hoc Method
+    """
     def __init__(self, model, noise=False, nt_samples=50, nt_type="smoothgrad"):
+        """
+        Initialize the InputXGradient_explainer.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - noise (bool): Whether to apply noise tunneling. Default is False.
+        - nt_samples (int): The number of noise samples used. Default is 50.
+        - nt_type (str): The type of noise. Default is "smoothgrad".
+        """
         self.explainer = InputXGradient(model)
         self.name = "Input X Gradient"
         self.noise = noise
@@ -157,6 +297,16 @@ class InputXGradient_explainer():
             self.name = self.name + " ("+self.nt_type +"-"+ str(self.nt_samples)+")"
 
     def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
         input = torch.autograd.Variable(input, requires_grad=True)
         if self.noise:
             attributions = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type, nt_samples=self.nt_samples)
@@ -184,11 +334,31 @@ class GCam_explainer():
 ###############################################################
 
 class GuidedGCam_explainer():
+    """
+    Gradient-weighted Class Activation Mapping (Grad-CAM) Post-Hoc Method
+    """
     def __init__(self, model, layer):
+        """
+        Initialize the GCam_explainer.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - layer (str): The target layer name or identifier.
+        """
         self.explainer = GuidedGradCam(model, layer)
         self.name = "Guided GradCam"
 
     def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
         input = torch.autograd.Variable(input, requires_grad=True)
         attributions_lgc = self.explainer.attribute(input, interpolate_mode="nearest")
 
@@ -198,7 +368,20 @@ class GuidedGCam_explainer():
 ####################################################################################################
 
 class ShapleyValues_explainer():
+    """
+    Shapley Values Sampling Post-Hoc Method
+    """
     def __init__(self, model, mask, own_mask=None, device=None):
+        """
+        Initialize the ShapleyValues_explainer.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - mask (str): The type of mask to use for Shapley values computation ("slic", "quickshift", "felzenszwalb",
+                      "watershed", "morphological_chan_vese", "inverse_gaussian_gradient", or "own").
+        - own_mask (numpy.ndarray): Optional. Custom mask to use when `mask` is set to "own". Default is None.
+        - device (torch.device): Optional. The device to use for computations. If None, defaults to CPU. Default is None.
+        """
         self.explainer = ShapleyValueSampling(model)
         self.name = "Shap"
         self.mask = mask
@@ -209,6 +392,16 @@ class ShapleyValues_explainer():
             self.device = torch.device("cpu")
 
     def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
         if self.mask == "slic":
             img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0))
             mask =  slic(img, max_num_iter=200, sigma=input.std().item(), n_segments=20, compactness=0.1) #n_segments=20, compactness=10
@@ -242,7 +435,20 @@ class ShapleyValues_explainer():
 ###############################################################
 
 class Lime_explainer():
+    """
+    Lime Post-Hoc Method
+    """
     def __init__(self, model, mask, own_mask=None, device=None):
+        """
+        Initialize the Lime_explainer.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - mask (str): The type of mask to use for Lime computation ("slic", "quickshift", "felzenszwalb",
+                      "watershed", "morphological_chan_vese", "inverse_gaussian_gradient", or "own").
+        - own_mask (numpy.ndarray): Optional. Custom mask to use when `mask` is set to "own". Default is None.
+        - device (torch.device): Optional. The device to use for computations. If None, defaults to CPU. Default is None.
+        """
         self.explainer = Lime(model)
         self.name = "Lime"
         self.mask = mask
@@ -253,7 +459,16 @@ class Lime_explainer():
             self.device = torch.device("cpu")
 
     def get_attributions(self, input, target_label_idx):
-        #img = np.transpose(input.squeeze(0).numpy(), (1,2,0))
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
         if self.mask == "slic":
             img = np.transpose(input.squeeze(0).cpu().numpy(), (1,2,0))
             mask =  slic(img, max_num_iter=200, sigma=input.std().item(), n_segments=20, compactness=0.1) #n_segments=20, compactness=10
@@ -287,7 +502,17 @@ class Lime_explainer():
 ###############################################################
 
 class Occlusion_explainer():
+    """
+    Occlusion Post-Hoc Method
+    """
     def __init__(self, model, device=None):
+        """
+        Initialize the Occlusion_explainer.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - device (torch.device): Optional. The device to use for computations. If None, defaults to CPU. Default is None.
+        """
         self.explainer = Occlusion(model)
         self.name = "Occlusion"
         if device is not None:
@@ -296,6 +521,16 @@ class Occlusion_explainer():
             self.device = torch.device("cpu")
 
     def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
         attributions = self.explainer.attribute(input, target=target_label_idx, sliding_window_shapes=(1,20,20), strides=20, show_progress=False)
         return to_numpy(attributions).squeeze(0)
     
@@ -311,29 +546,82 @@ class Occlusion_explainer():
 # Adapt from https://github.com/mlmed/gifsplanation/blob/main/gif-attributionmaps.ipynb
 
 class gif_explainer():
+    """
+    GIFexplainer (ResNetAE) Post-Hoc Method
+    """
     def __init__(self, model):
+        """
+        Initialize the gif_explainer.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        """
         self.ae = xrv.autoencoders.ResNetAE(weights="101-elastic") #.cuda()
         self.model = model
         self.name = "GIFexplainer (ResNetAE)"
 
     def get_attributions(self, input, target_label_idx, positive_only=False):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+        - positive_only (bool): Optional. Whether to keep only positive attributions. Default is False.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
         input = transforms.Resize((224, 224))(input)
         attr = self.compute_attribution(input, self.model, target_label_idx, ae=self.ae)
         return attr
 
-
     def thresholdf(self, x, percentile):
-        return x * (x > np.percentile(x, percentile))
+        """
+        Apply thresholding to the input tensor based on the given percentile.
 
+        Parameters:
+        - x (numpy.ndarray): The input tensor.
+        - percentile (float): The percentile value for thresholding.
+
+        Returns:
+        - x_thresholded (numpy.ndarray): The thresholded tensor.
+        """
+        return x * (x > np.percentile(x, percentile))
 
     def compute_attribution(self, image, model, target_label_idx, ret_params=False, fixrange=None, p=0.0, ae=None,
                             sigma=0, threshold=False):
+        """
+        Compute the attributions using the GIFexplainer (ResNetAE) method.
 
+        Parameters:
+        - image (torch.Tensor): The input image tensor.
+        - model (torch.nn.Module): The model for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+        - ret_params (bool): Optional. Whether to return additional parameters. Default is False.
+        - fixrange (tuple): Optional. Fixed range for computing attributions. Default is None.
+        - p (float): Optional. Interpolation parameter for computing attributions. Default is 0.0.
+        - ae (torch.nn.Module): Optional. Autoencoder model. Default is None.
+        - sigma (float): Optional. Sigma value for Gaussian filtering. Default is 0.
+        - threshold (bool or float): Optional. Thresholding value or boolean flag for thresholding. Default is False.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
         image = image.clone().detach()
         image_shape = image.shape[-2:]
         image = image * 1024
 
         def clean(saliency):
+            """
+            Clean the saliency map by applying preprocessing steps.
+
+            Parameters:
+            - saliency (numpy.ndarray): The saliency map.
+
+            Returns:
+            - cleaned_saliency (numpy.ndarray): The cleaned saliency map.
+            """
             saliency = np.abs(saliency)
             if sigma > 0:
                 saliency = skimage.filters.gaussian(saliency,
@@ -357,6 +645,16 @@ class gif_explainer():
             cache = {}
 
             def compute_shift(lam):
+                """
+                Compute the shift for a given lambda value.
+
+                Parameters:
+                - lam (float): Lambda value.
+
+                Returns:
+                - xpp (torch.Tensor): Shifted image.
+                - pred1 (numpy.ndarray): Predictions for the shifted image.
+                """
                 # print(lam)
                 if lam not in cache:
                     xpp = ae.decode(z + dzdxp * lam, image_shape).detach()
