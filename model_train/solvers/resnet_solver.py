@@ -607,7 +607,7 @@ class resnet_solver(object):
                     for l, explainer in enumerate(self.explainers):
                         ####### Get Attributions ########
                         if explainer.name == "DeepTaylor":
-                            spu_attr, norm_attr, spu_attr_random = get_attribution_DTD(explainer, spu_img.cpu(), norm_img.cpu(), act_store_model, act_store_model_random, self.device)
+                            spu_attr, norm_attr, spu_attr_random = get_attribution_DTD(explainer, spu_img, norm_img, act_store_model, act_store_model_random, self.device)
                         else:
                             spu_attr, norm_attr, spu_attr_random = get_attribution(explainer, self.random_explainers[l], spu_img, norm_img)
                         #########################################

@@ -172,6 +172,16 @@ def main(args):
         print('finish attribution!')
 
 def str2bool(v):
+    """
+    Convert a string representation of a boolean value to its corresponding boolean value.
+
+    Parameters:
+    - v (str): The string representation of the boolean value.
+
+    Returns:
+    - bool: The boolean value.
+
+    """
     return v.lower() in ('true')
 
 if __name__ == "__main__":
