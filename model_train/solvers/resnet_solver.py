@@ -565,9 +565,9 @@ class resnet_solver(object):
                                 'InputXGradient': 'darkorange', 'LRP': 'red', 'GuidedBackprop': 'green',
                                 'DeepLift': 'purple', 'IntegratedGradient': 'black', 'DeepTaylor': 'pink'}
             ########## For DeepTaylor Decomposition ##########
-            module_list = model_flattening(self.model)
+            module_list = model_flattening(self.model.cpu())
             act_store_model = ActivationStoringNet(module_list)
-            module_list_random = model_flattening(self.model_randomize)
+            module_list_random = model_flattening(self.model_randomize.cpu())
             act_store_model_random = ActivationStoringNet(module_list_random)
             ##################################################
         elif name == "perturbation_methods":
@@ -607,7 +607,7 @@ class resnet_solver(object):
                     for l, explainer in enumerate(self.explainers):
                         ####### Get Attributions ########
                         if explainer.name == "DeepTaylor":
-                            spu_attr, norm_attr, spu_attr_random = get_attribution_DTD(explainer, spu_img, norm_img, act_store_model, act_store_model_random, self.device)
+                            spu_attr, norm_attr, spu_attr_random = get_attribution_DTD(explainer, spu_img.cpu(), norm_img.cpu(), act_store_model, act_store_model_random, self.device)
                         else:
                             spu_attr, norm_attr, spu_attr_random = get_attribution(explainer, self.random_explainers[l], spu_img, norm_img)
                         #########################################
