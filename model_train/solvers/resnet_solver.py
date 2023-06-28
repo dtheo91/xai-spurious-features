@@ -27,7 +27,7 @@ from posthoc_explanations.explainers import InputGradient_explainer, IntegratedG
 from posthoc_explanations.explainers import GCam_explainer, GuidedGCam_explainer
 from posthoc_explanations.explainers import ShapleyValues_explainer, Lime_explainer, Occlusion_explainer
 from posthoc_explanations.explainers import gif_explainer
-from posthoc_explanations.DeepTaylor import DTD
+from posthoc_explanations.DeepTaylor import model_flattening, ActivationStoringNet, DTD
 
 # Util for explanations
 from utils.attribution_utils import replace_relu, create_sparse_mask, create_calibrated_sparse_mask, create_expanded_confounder
@@ -540,6 +540,11 @@ class resnet_solver(object):
         self.model.eval()
         self.model_randomize.eval()
 
+        model_dtd = copy.deepcopy(self.model)
+        model_dtd_random = copy.deepcopy(self.model_randomize)
+        model_dtd.cpu()
+        model_dtd_random.cpu()
+
         if type == "tag":
             confounder = create_tag(font_path)   
             ratio = 0.00427734375 # Equivalent to taking 438 pixels from 320x320 pixels  
@@ -564,6 +569,14 @@ class resnet_solver(object):
             colormap_spider = {'Input Gradient': 'dodgerblue', 'SmoothGrad': 'gold', 
                                 'InputXGradient': 'darkorange', 'LRP': 'red', 'GuidedBackprop': 'green',
                                 'DeepLift': 'purple', 'IntegratedGradient': 'black', 'DeepTaylor': 'pink'}
+            ########## For DeepTaylor Decomposition ##########
+            module_list = model_flattening(model_dtd)
+            act_store_model = ActivationStoringNet(module_list)
+            module_list_random = model_flattening(model_dtd_random)
+            act_store_model_random = ActivationStoringNet(module_list_random)
+            self.model.to(self.device)
+            self.model_randomize.to(self.device)
+            ##################################################
         elif name == "perturbation_methods":
             # For plotting
             figsize = (10, 10)
@@ -601,7 +614,7 @@ class resnet_solver(object):
                     for l, explainer in enumerate(self.explainers):
                         ####### Get Attributions ########
                         if explainer.name == "DeepTaylor":
-                            spu_attr, norm_attr, spu_attr_random = get_attribution_DTD(explainer, spu_img, norm_img, self.model, self.model_randomize, self.device)
+                            spu_attr, norm_attr, spu_attr_random = get_attribution_DTD(explainer, spu_img.cpu(), norm_img.cpu(), act_store_model, act_store_model_random, self.device)
                         else:
                             spu_attr, norm_attr, spu_attr_random = get_attribution(explainer, self.random_explainers[l], spu_img, norm_img)
                         #########################################
