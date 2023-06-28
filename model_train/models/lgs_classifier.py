@@ -1,8 +1,16 @@
 import torch.nn as nn
 import torch
 
-
 class LogisticRegressionModel(nn.Module):
+    """
+    Logistic regression model for classification.
+
+    Parameters:
+    - input_size (int): Input size of the image (width or height).
+    - num_classes (int): Number of output classes.
+    - downsample_ratio (int): Downsample ratio used for pooling.
+
+    """
     def __init__(self, input_size, num_classes, downsample_ratio):
         super(LogisticRegressionModel, self).__init__()
         self.input_size = input_size
