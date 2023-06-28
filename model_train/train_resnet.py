@@ -8,9 +8,14 @@ from utils.train_utils import init_experiment
 from solvers.resnet_solver import resnet_solver
 
 def main(args):
+    """
+    Main function to perform the desired operations such as training/test or evaluate explanations 
+    based on the provided arguments.
 
+    Parameters:
+    - args (argparse.Namespace): Configuration object containing the script arguments.
+    """
     args.which_model = args.exp_name
-
     #########################################################################################################################
     ######################### Setup Datamodule ##############################################################################
     #########################################################################################################################
