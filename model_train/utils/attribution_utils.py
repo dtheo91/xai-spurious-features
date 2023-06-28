@@ -133,12 +133,12 @@ def get_attribution_DTD(explainer, spu_img, norm_img, act_store_model, act_store
     - norm_attr: The DTD attributions calculated using the explainer for norm_img.
     - spu_attr_random: The DTD attributions calculated using the explainer for spu_img with random_explainer.
     """
-    module_stack, output = act_store_model(spu_img).to(device)
-    spu_attr = explainer(module_stack, output, 1, "resnet").squeeze(0).numpy()
-    module_stack, output = act_store_model(norm_img).to(device)
-    norm_attr = explainer(module_stack, output, 1, "resnet").squeeze(0).numpy()
-    module_stack, output = act_store_model_random(spu_img).to(device)
-    spu_attr_random = explainer(module_stack, output, 1, "resnet").squeeze(0).numpy() 
+    module_stack, output = act_store_model(spu_img)
+    spu_attr = explainer(module_stack, output.to(device), 1, "resnet").squeeze(0).numpy()
+    module_stack, output = act_store_model(norm_img)
+    norm_attr = explainer(module_stack, output.to(device), 1, "resnet").squeeze(0).numpy()
+    module_stack, output = act_store_model_random(spu_img)
+    spu_attr_random = explainer(module_stack, output.to(device), 1, "resnet").squeeze(0).numpy() 
 
     return spu_attr, norm_attr, spu_attr_random
 
