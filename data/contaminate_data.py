@@ -48,6 +48,12 @@ class Contamination():
         os.makedirs(self.tgt_folder,exist_ok=True)
 
     def contaminate(self):
+        """
+        Apply contamination to the dataset based on the specified contamination type.
+
+        Raises:
+        - ValueError: If an unsupported contamination type is provided.
+        """
         if self.contamination_type == "tag":
             myFont = ImageFont.truetype('/mnt/qb/work/baumgartner/sun22/font/FreeMonoBold.ttf', 18)
 
@@ -140,6 +146,17 @@ class Contamination():
             pass
 
 def split(src_csv, tgt_dir, train_ratio, seed, shuffle=True):
+    """
+    Split the dataset into train, validation, and test sets based on the provided parameters.
+
+    Parameters:
+    - src_csv (str): The path to the source CSV file.
+    - tgt_dir (str): The target directory to save the split CSV files.
+    - train_ratio (float): The ratio of the dataset to allocate for training (0.0 to 1.0).
+    - seed (int): The seed value for random shuffling.
+    - shuffle (bool): Whether to shuffle the unique patient IDs. Default is True.
+
+    """
     df = pd.read_csv(src_csv)
     path = df["Path"].tolist()
     patient_id = [p.split("/")[2] for p in path]
@@ -189,9 +206,25 @@ def split(src_csv, tgt_dir, train_ratio, seed, shuffle=True):
     test_df.to_csv(os.path.join(tgt_dir, 'ctm_test_df.csv'), index=False)
 
 def str2bool(v):
+    """
+    Convert a string representation of a boolean value to its corresponding boolean value.
+
+    Parameters:
+    - v (str): The string representation of the boolean value.
+
+    Returns:
+    - bool: The boolean value.
+
+    """
     return v.lower() in ('true')
 
 def get_parser():
+    """
+    Create an argument parser for the script.
+
+    Returns:
+    - argparse.ArgumentParser: The argument parser.
+    """
     parser = argparse.ArgumentParser()
     parser.add_argument('--contaminated_dataset', type=str, default="chexpert")
     parser.add_argument('--contaminated_class', type=str, default="Cardiomegaly")
@@ -206,6 +239,12 @@ def get_parser():
     return parser
 
 def main(config):
+    """
+    Main function to perform dataset contamination.
+
+    Parameters:
+    - config (argparse.Namespace): Configuration object containing the script arguments.
+    """
     config.tgt_root_folder = os.path.join(config.tgt_root_folder, config.contamination_type, "degree" + str(config.contamination_degree))
 
     # split dataset into train, valid, and test sets if not splitted yet.
