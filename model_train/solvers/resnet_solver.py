@@ -569,6 +569,8 @@ class resnet_solver(object):
             act_store_model = ActivationStoringNet(module_list)
             module_list_random = model_flattening(self.model_randomize.cpu())
             act_store_model_random = ActivationStoringNet(module_list_random)
+            self.model.to(self.device)
+            self.model_randomize.to(self.device)
             ##################################################
         elif name == "perturbation_methods":
             # For plotting
