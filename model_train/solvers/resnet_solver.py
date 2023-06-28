@@ -27,7 +27,7 @@ from posthoc_explanations.explainers import InputGradient_explainer, IntegratedG
 from posthoc_explanations.explainers import GCam_explainer, GuidedGCam_explainer
 from posthoc_explanations.explainers import ShapleyValues_explainer, Lime_explainer, Occlusion_explainer
 from posthoc_explanations.explainers import gif_explainer
-from posthoc_explanations.DeepTaylor import model_flattening, ActivationStoringNet, DTD
+from posthoc_explanations.DeepTaylor import DTD
 
 # Util for explanations
 from utils.attribution_utils import replace_relu, create_sparse_mask, create_calibrated_sparse_mask, create_expanded_confounder
@@ -564,14 +564,6 @@ class resnet_solver(object):
             colormap_spider = {'Input Gradient': 'dodgerblue', 'SmoothGrad': 'gold', 
                                 'InputXGradient': 'darkorange', 'LRP': 'red', 'GuidedBackprop': 'green',
                                 'DeepLift': 'purple', 'IntegratedGradient': 'black', 'DeepTaylor': 'pink'}
-            ########## For DeepTaylor Decomposition ##########
-            module_list = model_flattening(self.model.cpu())
-            act_store_model = ActivationStoringNet(module_list)
-            module_list_random = model_flattening(self.model_randomize.cpu())
-            act_store_model_random = ActivationStoringNet(module_list_random)
-            self.model.to(self.device)
-            self.model_randomize.to(self.device)
-            ##################################################
         elif name == "perturbation_methods":
             # For plotting
             figsize = (10, 10)

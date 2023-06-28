@@ -10,6 +10,7 @@ from PIL import ImageFont
 
 from matplotlib.colors import LinearSegmentedColormap
 import matplotlib.pyplot as plt
+from posthoc_explanations.DeepTaylor import model_flattening, ActivationStoringNet
 
 ##########################################
 ##########################################
@@ -117,7 +118,7 @@ def get_attribution(explainer, random_explainer, spu_img, norm_img):
 
     return spu_attr, norm_attr, spu_attr_random
 
-def get_attribution_DTD(explainer, spu_img, norm_img, act_store_model, act_store_model_random, device):
+def get_attribution_DTD(explainer, spu_img, norm_img, model, model_random, device):
     """
     Retrieves Deep Taylor Decomposition (DTD) attributions for different images using the specified explainers.
 
@@ -133,11 +134,16 @@ def get_attribution_DTD(explainer, spu_img, norm_img, act_store_model, act_store
     - norm_attr: The DTD attributions calculated using the explainer for norm_img.
     - spu_attr_random: The DTD attributions calculated using the explainer for spu_img with random_explainer.
     """
-    module_stack, output = act_store_model(spu_img)
+    module_list = model_flattening(model.cpu())
+    act_store_model = ActivationStoringNet(module_list)
+    module_list_random = model_flattening(model_random.cpu())
+    act_store_model_random = ActivationStoringNet(module_list_random)
+
+    module_stack, output = act_store_model(spu_img.cpu())
     spu_attr = explainer(module_stack, output, 1, "resnet").squeeze(0).numpy()
-    module_stack, output = act_store_model(norm_img)
+    module_stack, output = act_store_model(norm_img.cpu())
     norm_attr = explainer(module_stack, output, 1, "resnet").squeeze(0).numpy()
-    module_stack, output = act_store_model_random(spu_img)
+    module_stack, output = act_store_model_random(spu_img.cpu())
     spu_attr_random = explainer(module_stack, output, 1, "resnet").squeeze(0).numpy() 
 
     return spu_attr, norm_attr, spu_attr_random
