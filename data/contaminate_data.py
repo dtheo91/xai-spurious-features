@@ -10,7 +10,26 @@ import random
 from tqdm import tqdm
 
 class Contamination():
+    """
+    Contamination class for generating contaminated datasets.
+    """
     def __init__(self, src_folder, src_csv, tgt_folder, dataset_type, contamination_type, contamination_degree, contaminated_class):
+        """
+        Initialize the Contamination class.
+
+        Parameters:
+        - src_folder (str): The source folder path.
+        - src_csv (str): The path to the source CSV file.
+        - tgt_folder (str): The target folder path.
+        - dataset_type (str): The type of dataset.
+        - contamination_type (str): The type of contamination.
+        - contamination_degree (float): The degree of contamination.
+        - contaminated_class (str): The class label for contamination.
+
+        Raises:
+        - Exception: If the target folder already exists.
+
+        """
         self.src_folder = src_folder
         self.src_csv = src_csv
         self.dataset_type = dataset_type
