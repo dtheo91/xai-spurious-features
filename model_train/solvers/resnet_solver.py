@@ -610,7 +610,7 @@ class resnet_solver(object):
 
                 if spu_y_pred == 1 and norm_y_pred==0:
                 #####################################
-
+                    print(iterations)
                     for l, explainer in enumerate(self.explainers):
                         ####### Get Attributions ########
                         if explainer.name == "DeepTaylor":
