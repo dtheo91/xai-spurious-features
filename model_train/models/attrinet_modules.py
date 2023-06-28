@@ -53,7 +53,6 @@ class SLinear(nn.Module):
     def forward(self, x):
         return self.linear(x)
 
-
 # Normalization on every element of input vector.
 class PixelNorm(nn.Module):
     def __init__(self):
@@ -79,13 +78,10 @@ class FC_A(nn.Module):
         style = self.transform(w).unsqueeze(2).unsqueeze(3)
         return style
 
-
-# AdaIn (AdaptiveInstanceNorm)
 class AdaIn(nn.Module):
     """
     Adaptive instance normalization.
     """
-
     def __init__(self, n_channel):
         super().__init__()
         self.norm = nn.InstanceNorm2d(n_channel)   ## default
@@ -96,12 +92,10 @@ class AdaIn(nn.Module):
         result = result * factor + bias
         return result
 
-
 class ResidualBlock_with_Ada(nn.Module):
     """
     Residual Block with adaptive instance normalization.
     """
-
     def __init__(self, dim_in, dim_out, act_func, dim_latent):
         super(ResidualBlock_with_Ada, self).__init__()
 
@@ -124,13 +118,11 @@ class ResidualBlock_with_Ada(nn.Module):
         result = self.adain2(result, self.style2(latent_w))
         return x + result
 
-
 class Intermediate_Generator(nn.Module):
     """
     A mapping consists of multiple fully connected layers.
     Used to map the input to an intermediate latent space W.
     """
-
     def __init__(self, n_fc, dim_latent):
         super().__init__()
         layers = [PixelNorm()]
@@ -142,8 +134,6 @@ class Intermediate_Generator(nn.Module):
     def forward(self, latent_z):
         latent_w = self.mapping(latent_z)
         return latent_w
-
-
 
 class convrelu(nn.Module):
     """
@@ -164,12 +154,11 @@ class convrelu(nn.Module):
         result = self.adain(result, self.style1(latent_w))
         result = self.act_func(result)
         return result
-
+    
 class transconvrelu(nn.Module):
     """
     This is the general class of style-based convolutional blocks
     """
-
     def __init__(self, in_channel, out_channel, kernel, stride, padding, dim_latent, bias=True, act_func=None):
         super().__init__()
         # Style generators
@@ -186,10 +175,6 @@ class transconvrelu(nn.Module):
         result = self.adain(result, self.style1(latent_w))
         result = self.act_func(result)
         return result
-
-
-
-
 
 class Generator_with_Ada(nn.Module):
     """
@@ -241,14 +226,10 @@ class Generator_with_Ada(nn.Module):
         curr_dim = curr_dim // 2
         self.conv1 = nn.Conv2d(curr_dim, num_masks, kernel_size=7, stride=1, padding=3, bias=False)
 
-
-
-
     def forward(self, x, latent_z):
         """
         Input is the input image and latent_z is the input code for the corresponding task.
         """
-
         # Create the intermediate task embedding vector.
         if type(latent_z) != type([]):
             # print('You should use list to package your latent_z')
@@ -277,7 +258,6 @@ class Generator_with_Ada(nn.Module):
         y = torch.tanh(y)
         m = y - x
         return y, m
-
 
 class Discriminator_with_Ada(nn.Module):
     """
@@ -309,7 +289,6 @@ class Discriminator_with_Ada(nn.Module):
         curr_dim = curr_dim * 2
         self.conv1 = nn.Conv2d(curr_dim, 1, kernel_size=3, stride=1, padding=1, bias=False)
 
-
     def forward(self, x, latent_z):
 
         # Create the intermediate task embedding vector.
@@ -330,10 +309,6 @@ class Discriminator_with_Ada(nn.Module):
 
         return out_src.view(out_src.size(0), -1).mean(1)
 
-
-
-
-
 class CenterLoss(nn.Module):
     """
     Center loss.
@@ -351,7 +326,6 @@ class CenterLoss(nn.Module):
         self.feat_dim = feat_dim
         self.device = device
         self.centers = nn.Parameter(torch.randn(self.num_classes, self.feat_dim).to(self.device))
-
 
     def forward(self, x, labels):
         """
