@@ -111,7 +111,7 @@ class IntegratedGradient_explainer():
         if self.noise:
             attributions = self.explainer.attribute(input, target=target_label_idx, nt_type=self.nt_type, nt_samples=self.nt_samples)
         else:
-            attributions = self.explainer.attribute(input, target=target_label_idx, n_steps=10)
+            attributions = self.explainer.attribute(input, target=target_label_idx, n_steps=20)
 
         return to_numpy(attributions).squeeze(0)
 
