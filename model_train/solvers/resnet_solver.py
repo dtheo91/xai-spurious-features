@@ -649,7 +649,7 @@ class resnet_solver(object):
                             sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=7)
 
                         visible_mask = create_visible_mask(spu_attr_visible, threshold=0.1)
-                        print(sparse_mask[sparse_mask != 0].flatten().shape)
+                        #print(sparse_mask[sparse_mask != 0].flatten().shape)
                         #########################################
 
                         ######## Plot Images #########
