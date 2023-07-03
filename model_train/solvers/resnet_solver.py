@@ -207,8 +207,10 @@ class resnet_solver(object):
 
         pred_path = os.path.join(self.result_dir, 'test_pred.txt')
         true_path = os.path.join(self.result_dir, 'test_true.txt')
+        auc_path = os.path.join(self.result_dir, 'test_auc.txt')
         np.savetxt(pred_path, prediction)
         np.savetxt(true_path, true)
+        np.savetxt(auc_path, np.array([test_auc]))
 
     def train(self, data_loader):
         """
