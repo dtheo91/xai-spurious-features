@@ -148,6 +148,7 @@ data/contaminate2.ipynb
 .DS_Store
 data/.DS_Store
 train_resnet50_CheXpert.sh
+test_resnet50_CheXpert.sh
 train_bcos_CheXpert.sh
 train_bagnet_CheXpert.sh
 train_cam_CheXpert.sh
