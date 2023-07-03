@@ -532,7 +532,10 @@ class resnet_solver(object):
         data_loader_cont = iter(self.test_loader)
         data_loader_norm = iter(norm_dataloader)
 
-        ground_truth_samples = 0
+        flipped_samples = 0
+        all_samples = 0
+        positive_samples = 0
+        negative_samples = 0
 
         with torch.no_grad():
             while True:
@@ -545,6 +548,12 @@ class resnet_solver(object):
                         print("Spu Data is None")
                         break
 
+                    all_samples += 1
+                    if int(spu_data['label'].item()) == 1:
+                        positive_samples += 1
+                    else:
+                        negative_samples += 1
+
                     while int(spu_data['label'].item()) != 0 & int(spu_data['contaim_label'].item()) != 1:
                         spu_data = next(data_loader_cont)
                         norm_data = next(data_loader_norm)
@@ -556,14 +565,27 @@ class resnet_solver(object):
                     norm_y_pred = torch.sigmoid(self.model(norm_img)).round()
 
                     if spu_y_pred == 1 and norm_y_pred==0:
-                        ground_truth_samples += 1
+                        flipped_samples += 1
                     #####################################
                 except StopIteration:
                     break
 
-        print("Number of Ground Truth Samples: ", ground_truth_samples)
-        path = os.path.join(self.result_dir, 'num_ground_truth_samples.txt')
-        np.savetxt(path, np.array([ground_truth_samples]))
+        print("Number of Flipped Samples: ", flipped_samples)
+        print("Number of Positive Samples: ", positive_samples)
+        print("Number of Negative Samples: ", negative_samples)
+        print("Number of All Samples: ", all_samples)
+
+        path = os.path.join(self.result_dir, 'num_flipped_samples.txt')
+        np.savetxt(path, np.array([flipped_samples]))
+
+        path = os.path.join(self.result_dir, 'num_positive_samples.txt')
+        np.savetxt(path, np.array([positive_samples]))
+
+        path = os.path.join(self.result_dir, 'num_negative_samples.txt')
+        np.savetxt(path, np.array([negative_samples]))
+
+        path = os.path.join(self.result_dir, 'num_all_samples.txt')
+        np.savetxt(path, np.array([all_samples]))
         
     def evaluate_attribution(self, num_samples, norm_dataloader, name, type, font_path):
         """
