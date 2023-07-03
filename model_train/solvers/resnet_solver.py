@@ -557,6 +557,12 @@ class resnet_solver(object):
                     while int(spu_data['label'].item()) != 0 & int(spu_data['contaim_label'].item()) != 1:
                         spu_data = next(data_loader_cont)
                         norm_data = next(data_loader_norm)
+                        
+                        all_samples += 1
+                        if int(spu_data['label'].item()) == 1:
+                            positive_samples += 1
+                        else:
+                            negative_samples += 1
 
                     spu_img = spu_data['img'].to(self.device)
                     norm_img = norm_data['img'].to(self.device)
