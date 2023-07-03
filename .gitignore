@@ -137,6 +137,8 @@ data/errorlogs/
 /wandb/
 data/archive/
 data/contaminated_tag_1.0/
+data/contaminated_stripe_1.0/
+data/contaminated_dark_1.0/
 data/contaminated/
 data/contaminated0/
 data/FreeMonoBold.ttf
@@ -175,6 +177,9 @@ model_train/test11.ipynb
 model_train/test12.ipynb
 model_train/test13.ipynb
 model_train/test14.ipynb
+model_train/test15.ipynb
+model_train/test16.ipynb
+model_train/confounder_images.ipynb
 model_train/posthoc_explanations/old_explainers.py
 model_train/utils/old.py
 train_attri_CheXpert.sh

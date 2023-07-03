@@ -30,7 +30,8 @@ from posthoc_explanations.explainers import gif_explainer
 from posthoc_explanations.DeepTaylor import model_flattening, ActivationStoringNet, DTD
 
 # Util for explanations
-from utils.attribution_utils import replace_relu, create_sparse_mask, create_calibrated_sparse_mask, create_expanded_confounder
+from utils.attribution_utils import create_tag, create_stripe, create_obstruction, expanded_confounder_pixel, expanded_confounder_grid
+from utils.attribution_utils import replace_relu, create_sparse_mask, create_calibrated_sparse_mask
 from utils.attribution_utils import create_visual, create_visible_mask, plot_attributions, get_attribution, get_attribution_DTD
 from utils.attribution_utils import plot_masks
 from utils.attribution_utils import create_tag, create_grid
@@ -548,7 +549,31 @@ class resnet_solver(object):
         if type == "tag":
             confounder = create_tag(font_path)   
             ratio = 0.00427734375 # Equivalent to taking 438 pixels from 320x320 pixels  
-            expanded_confounder = create_expanded_confounder(confounder) # TODO: Change for resize, perturbation methods
+        if type == "stripe":
+            confounder = create_stripe()
+            ratio = 0.03125 # Equivalent to taking 3200 pixels from 320x320 pixels
+        if type == "obstruction":
+            confounder = create_obstruction()
+            ratio = 0.0765625 # Equivalent to taking 7840 pixels from 320x320 pixels
+
+        if name == "gradient_methods":
+            expanded_confounder = expanded_confounder_pixel(confounder)
+        if name == "perturbation_methods":
+            expanded_confounder = expanded_confounder_grid(type=type, size=16)
+            if type == "tag":
+                num_superpixels = 5
+            if type == "stripe":
+                num_superpixels = 40
+            if type == "obstruction":
+                num_superpixels = 27
+        if name == "cam_methods":
+            expanded_confounder = expanded_confounder_grid(type=type, size=10)
+            if type == "tag":
+                num_superpixels = 8
+            if type == "stripe":
+                num_superpixels = 20
+            if type == "obstruction":
+                num_superpixels = 13
 
         # Setup Metrics
         sensitivity_values = [[] for _ in range(len(self.explainers))] # Model
@@ -638,7 +663,7 @@ class resnet_solver(object):
                         elif name == "perturbation_methods":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
-                            sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=4)
+                            sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
                         elif explainer.name == "Guided GradCam":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
@@ -646,7 +671,7 @@ class resnet_solver(object):
                         elif name == "cam_methods":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
-                            sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=7)
+                            sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
 
                         visible_mask = create_visible_mask(spu_attr_visible, threshold=0.1)
                         #print(sparse_mask[sparse_mask != 0].flatten().shape)
@@ -742,6 +767,18 @@ class resnet_solver(object):
             fig_spider = px.line_polar(df, r = 'value', theta = 'variable', line_close = True,
                                 color = 'Method', color_discrete_map =colormap_spider, 
                                 range_r=[0, 1])
+            
+            # Add horizontal line
+            fig_spider.add_shape(type='line',
+                                    x0=0.32, y0=0.5,
+                                    x1=0.68, y1=0.5,
+                                    line=dict(color='black', width=2, dash='dash'))
+
+            # Add text below and above the line
+            fig_spider.add_annotation(x=0.71, y=0.41, text="<b>User-<br>Centered</b>", showarrow=False, font=dict(size=10))
+            fig_spider.add_annotation(x=0.71, y=0.61, text="<b>Model-<br>Centered</b>", showarrow=False, font=dict(size=10))
+
+            fig_spider.update_layout(polar=dict(radialaxis_angle=-45))
             
             fig_spider.write_image(os.path.join(self.output_dir, f'spiderplot_{name}.png'))
             #########################################

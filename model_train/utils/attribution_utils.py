@@ -43,7 +43,7 @@ def create_tag(path):
     - path (str): The path to the TrueType font file (.ttf).
 
     Returns:
-    - mask (numpy.ndarray): A binary mask representing the tag image, with text in white and background in black.
+    - mask (numpy.ndarray): A binary mask representing the tag image, with text in black and background in white.
     """
     white_board = Image.fromarray(np.ones((320, 320))*255)
     I1 = ImageDraw.Draw(white_board)
@@ -54,7 +54,41 @@ def create_tag(path):
     mask = 1 - mask/255
     return mask
 
-def create_expanded_confounder(confounder):
+def create_stripe():
+    """
+    Creates a stripe image with a specified font and text.
+
+    Parameters:
+    - path (str): The path to the TrueType font file (.ttf).
+
+    Returns:
+    - mask (numpy.ndarray): A binary mask representing the stripe image, with text in black and background in white.
+    """
+    white_board = Image.fromarray(np.ones((320, 320))*255)
+    mask = np.array(white_board)
+    mask[:, 20:25] = 0
+    mask[:, -25:-20] = 0  
+    mask = 1 - mask/255
+    return mask
+
+def create_obstruction():
+    """
+    Creates an obstruction image with a specified font and text.
+
+    Parameters:
+    - path (str): The path to the TrueType font file (.ttf).
+
+    Returns:
+    - mask (numpy.ndarray): A binary mask representing the obstruction image, with text in black and background in white.
+    """
+    white_board = Image.fromarray(np.ones((320, 320))*255)
+    draw = ImageDraw.Draw(white_board)
+    draw.polygon(((0, 320), (320, 320), (320, 280), (0, 310)), fill=(0))
+    mask = np.array(white_board)
+    mask = 1 - mask/255
+    return mask
+
+def expanded_confounder_pixel(confounder):
     """
     Expands a confounder mask by applying Gaussian filtering and thresholding.
 
@@ -67,9 +101,66 @@ def create_expanded_confounder(confounder):
     expanded_mask = gaussian_filter(confounder, 5.0)
     expanded_mask[expanded_mask < 0.1] = 0
     expanded_mask[expanded_mask != 0] = 1
+
     return expanded_mask
 
-def create_grid():
+def expanded_confounder_grid(type, size=16):
+    """
+    Generates an expanded confounder mask grid based on the given type and size.
+
+    Parameters:
+    - type (str): The type of confounder grid to generate. Valid values are "tag", "stripe", or "obstruction".
+    - size (int): The size of the grid. Default is 16.
+
+    Returns:
+    - mask (numpy.ndarray): The expanded confounder mask grid as a NumPy array.
+    """
+    if type == "tag":
+        if size == 16:
+            grid = create_grid(size)
+            mask = np.zeros((320, 320), dtype=int)
+            row_indices, col_indices = np.where(np.isin(grid, [225,226,227,228,229]))
+
+            mask[row_indices, col_indices] = 1
+        if size == 10:
+            grid = create_grid(size)
+            mask = np.zeros((320, 320), dtype=int)
+            row_indices, col_indices = np.where(np.isin(grid, [80,81,82,83,
+                                                            90,91,92,93]))
+            mask[row_indices, col_indices] = 1
+    if type == "stripe":
+        if size == 16:
+            grid = create_grid(size)
+            mask = np.zeros((320, 320), dtype=int)
+            row_indices, col_indices = np.where(np.isin(grid, [1, 17, 33, 49, 65, 81, 97, 113, 129, 145, 161, 177, 193, 209, 225, 
+                                                   241, 257, 273, 289, 305, 14, 30, 46, 62, 78, 94, 110, 126, 142, 158, 
+                                                   174, 190, 206, 222, 238, 254, 270, 286, 302, 318]))
+
+            mask[row_indices, col_indices] = 1
+        if size == 10:
+            grid = create_grid(size)
+            mask = np.zeros((320, 320), dtype=int)
+            row_indices, col_indices = np.where(np.isin(grid, [0, 10, 20, 30, 40, 50, 60, 70, 80, 90,
+                                                   9, 19, 29, 39, 49, 59, 69, 79, 89, 99,]))
+            mask[row_indices, col_indices] = 1
+    if type == "obstruction":
+        if size == 16:
+            grid = create_grid(size)
+            mask = np.zeros((320, 320), dtype=int)
+            row_indices, col_indices = np.where(np.isin(grid, [229,230,231,232,233,234,235,236,237,238, 239,
+                                                                240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250,
+                                                                251, 252, 253, 254, 255]))
+
+            mask[row_indices, col_indices] = 1
+        if size == 10:
+            grid = create_grid(size)
+            mask = np.zeros((320, 320), dtype=int)
+            row_indices, col_indices = np.where(np.isin(grid, [87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99]))
+            mask[row_indices, col_indices] = 1
+
+    return mask
+
+def create_grid(size=16):
     """
     Creates a grid pattern mask.
 
@@ -78,7 +169,7 @@ def create_grid():
     """
     image_width = 320
     image_height = 320
-    grid_size = 16
+    grid_size = size
 
     own_mask = np.zeros((image_height, image_width), dtype=int)
 
