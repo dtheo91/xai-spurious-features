@@ -200,8 +200,8 @@ class resnet_solver(object):
         This method evaluates the trained model on the test dataset and computes the test AUC score.
         It also saves the predictions and true labels for the test data.
         """
-        with tqdm(self.test_loader, unit="batch", disable=self.disable_tqdm) as bar2:
-            test_auc, true, prediction = self.evaluate(bar2, name="Test")
+        with tqdm(self.test_loader, unit="batch", disable=self.disable_tqdm) as bar3:
+            test_auc, true, prediction = self.evaluate(bar3, name="Test")
             
         print(f"Best Test AUC: {test_auc}")
 
@@ -523,6 +523,43 @@ class resnet_solver(object):
             
         if which_explainer == "contrastive":
             self.explainers = [gif_explainer(self.model)]
+
+    def attribution_samples(self, norm_dataloader):
+
+        replace_relu(self.model, 'model')
+        self.model.eval()
+        # Setup Dataloaders
+        data_loader_cont = iter(self.test_loader)
+        data_loader_norm = iter(norm_dataloader)
+
+        ground_truth_samples = 0
+
+        with torch.no_grad():
+            while True:
+                try:
+                    ######### Sampling Policy #########
+                    spu_data = next(data_loader_cont)
+                    norm_data = next(data_loader_norm)
+
+                    while int(spu_data['label'].item()) != 0 & int(spu_data['contaim_label'].item()) != 1:
+                        spu_data = next(data_loader_cont)
+                        norm_data = next(data_loader_norm)
+
+                    spu_img = spu_data['img'].to(self.device)
+                    norm_img = norm_data['img'].to(self.device)
+
+                    spu_y_pred = torch.sigmoid(self.model(spu_img)).round()
+                    norm_y_pred = torch.sigmoid(self.model(norm_img)).round()
+
+                    if spu_y_pred == 1 and norm_y_pred==0:
+                        ground_truth_samples += 1
+                    #####################################
+                except StopIteration:
+                    break
+
+        print("Number of Ground Truth Samples: ", ground_truth_samples)
+        path = os.path.join(self.result_dir, 'num_ground_truth_samples.txt')
+        np.savetxt(path, np.array([ground_truth_samples]))
         
     def evaluate_attribution(self, num_samples, norm_dataloader, name, type, font_path):
         """

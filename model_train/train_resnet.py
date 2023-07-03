@@ -44,7 +44,7 @@ def main(args):
     ######################### Setup Dataloaders ##################################################################################
     ##############################################################################################################################
 
-    if args.mode != "attribution":
+    if args.mode == "train" or args.mode == "test":
         data_loader = {}
         data_loader["train"] = datamodule.train_dataloader(batch_size=args.batch_size, shuffle=True)
         data_loader["valid"] = datamodule.valid_dataloader(batch_size=args.batch_size, shuffle=False)
@@ -190,6 +190,27 @@ def main(args):
                                    name=args.attr_method, type=args.contamination_type, font_path=args.font_path)
         print('finish attribution!')
 
+    if args.mode == "count_samples":
+
+        args.mode = "test"
+        solver = resnet_solver(args, data_loader=data_loader)
+
+        chexpert_dict = {"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"]}
+        data_default_params = {"img_size": 320}
+
+        datamodule = CheXpertDataModule(chexpert_dict,
+                                        img_size=data_default_params['img_size'],
+                                        seed=42)
+
+        datamodule.setup()
+        #val_loaders_tag0 = datamodule.valid_dataloader(batch_size=1)
+        test_loaders_tag0 = datamodule.test_dataloader(batch_size=1)
+
+        print('count samples using sampling policy ... ')
+        solver.attribution_samples(norm_dataloader=test_loaders_tag0)
+        print('finished!')
+
+
 def str2bool(v):
     """
     Convert a string representation of a boolean value to its corresponding boolean value.
@@ -209,7 +230,7 @@ if __name__ == "__main__":
     # Experiment configuration.
     parser.add_argument('--exp_name', type=str, default='resnet', choices=['resnet', 'bcos-resnet', 'bagnet', 'cam', 'calm'])
     parser.add_argument('--containment_details', type=str, default='Chexpert')
-    parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'attribution'])
+    parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'attribution', 'count_samples'])
 
     # Data configuration.
     parser.add_argument('--dataset', type=str, default='chexpert', choices=['chexpert', 'nih_chestxray', 'vindr_cxr'])
