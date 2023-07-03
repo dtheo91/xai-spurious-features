@@ -541,6 +541,10 @@ class resnet_solver(object):
                     spu_data = next(data_loader_cont)
                     norm_data = next(data_loader_norm)
 
+                    if spu_data is None:
+                        print("Spu Data is None")
+                        break
+
                     while int(spu_data['label'].item()) != 0 & int(spu_data['contaim_label'].item()) != 1:
                         spu_data = next(data_loader_cont)
                         norm_data = next(data_loader_norm)
