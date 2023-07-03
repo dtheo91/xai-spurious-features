@@ -570,21 +570,21 @@ class resnet_solver(object):
                 except StopIteration:
                     break
 
-        print("Number of Flipped Samples: ", flipped_samples)
-        print("Number of Positive Samples: ", positive_samples)
-        print("Number of Negative Samples: ", negative_samples)
-        print("Number of All Samples: ", all_samples)
+        print("Number of Flipped Samples in Test: ", flipped_samples)
+        print("Number of Positive Samples in Test: ", positive_samples)
+        print("Number of Negative Samples in Test: ", negative_samples)
+        print("Number of All Samples in Test: ", all_samples)
 
-        path = os.path.join(self.result_dir, 'num_flipped_samples.txt')
+        path = os.path.join(self.result_dir, 'num_flipped_samples_test.txt')
         np.savetxt(path, np.array([flipped_samples]))
 
-        path = os.path.join(self.result_dir, 'num_positive_samples.txt')
+        path = os.path.join(self.result_dir, 'num_positive_samples_test.txt')
         np.savetxt(path, np.array([positive_samples]))
 
-        path = os.path.join(self.result_dir, 'num_negative_samples.txt')
+        path = os.path.join(self.result_dir, 'num_negative_samples_test.txt')
         np.savetxt(path, np.array([negative_samples]))
 
-        path = os.path.join(self.result_dir, 'num_all_samples.txt')
+        path = os.path.join(self.result_dir, 'num_all_samples_test.txt')
         np.savetxt(path, np.array([all_samples]))
         
     def evaluate_attribution(self, num_samples, norm_dataloader, name, type, font_path):
