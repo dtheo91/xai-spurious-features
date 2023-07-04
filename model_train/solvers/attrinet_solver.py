@@ -16,9 +16,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from tqdm import tqdm
 import wandb
 
-from posthoc_explanations.utils import extract_features
-from posthoc_explanations.utils import visualize_image_attr
-from posthoc_explanations.metrics import sstt, ncc
+from utils.attribution_utils import create_sparse_mask
 
 
 class task_switch_solver(object):

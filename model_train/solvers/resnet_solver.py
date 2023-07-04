@@ -193,15 +193,20 @@ class resnet_solver(object):
 
         self.get_optimal_thresholds(true, prediction)
 
-    def test_epochs(self):
+    def test_epochs(self, norm_dataloader=None):
         """
         Perform testing on the test dataset.
 
         This method evaluates the trained model on the test dataset and computes the test AUC score.
         It also saves the predictions and true labels for the test data.
         """
-        with tqdm(self.test_loader, unit="batch", disable=self.disable_tqdm) as bar3:
-            test_auc, true, prediction = self.evaluate(bar3, name="Test")
+
+        if norm_dataloader is not None:
+            with tqdm(self.test_loader, unit="batch", disable=self.disable_tqdm) as bar3:
+                test_auc, true, prediction = self.evaluate(bar3, name="Test")
+        else:
+            with tqdm(norm_dataloader, unit="batch", disable=self.disable_tqdm) as bar3:
+                test_auc, true, prediction = self.evaluate(bar3, name="Test")
             
         print(f"Best Test AUC: {test_auc}")
 
