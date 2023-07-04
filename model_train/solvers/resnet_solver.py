@@ -201,7 +201,7 @@ class resnet_solver(object):
         It also saves the predictions and true labels for the test data.
         """
 
-        if norm_dataloader is not None:
+        if norm_dataloader is None:
             with tqdm(self.test_loader, unit="batch", disable=self.disable_tqdm) as bar3:
                 test_auc, true, prediction = self.evaluate(bar3, name="Test")
         else:
