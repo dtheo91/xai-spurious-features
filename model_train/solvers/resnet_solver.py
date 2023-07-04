@@ -576,12 +576,12 @@ class resnet_solver(object):
                     spu_y_pred_output = torch.sigmoid(self.model(spu_img))
                     norm_y_pred_output = torch.sigmoid(self.model(norm_img))
 
-                    if spu_y_pred_output > self.threshold:
+                    if spu_y_pred_output.item() > self.threshold.item():
                         spu_y_pred = 1
                     else:
                         spu_y_pred = 0
 
-                    if norm_y_pred_output > self.threshold:
+                    if norm_y_pred_output.item() > self.threshold.item():
                         norm_y_pred = 1
                     else:
                         norm_y_pred = 0
