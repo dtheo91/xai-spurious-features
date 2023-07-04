@@ -124,6 +124,7 @@ class resnet_solver(object):
             self.test_loader = data_loader['test']
             self.model = self.init_model()
             self.load_model()
+            self.threshold = np.loadtxt(os.path.join(self.result_dir, 'best_threshold.txt'))
 
     def init_model(self):
         """
@@ -572,8 +573,21 @@ class resnet_solver(object):
                     spu_img = spu_data['img'].to(self.device)
                     norm_img = norm_data['img'].to(self.device)
 
-                    spu_y_pred = torch.sigmoid(self.model(spu_img)).round()
-                    norm_y_pred = torch.sigmoid(self.model(norm_img)).round()
+                    spu_y_pred_output = torch.sigmoid(self.model(spu_img))
+                    norm_y_pred_output = torch.sigmoid(self.model(norm_img))
+
+                    if spu_y_pred_output > self.threshold:
+                        spu_y_pred = 1
+                    else:
+                        spu_y_pred = 0
+
+                    if norm_y_pred_output > self.threshold:
+                        norm_y_pred = 1
+                    else:
+                        norm_y_pred = 0
+
+                    #spu_y_pred = torch.sigmoid(self.model(spu_img)).round()
+                    #norm_y_pred = torch.sigmoid(self.model(norm_img)).round()
 
                     if spu_y_pred == 1 and norm_y_pred==0:
                         flipped_samples += 1
