@@ -44,7 +44,7 @@ def main(args):
     ######################### Setup Dataloaders ##################################################################################
     ##############################################################################################################################
 
-    if args.mode == "train" or args.mode == "test":
+    if args.mode == "train" or args.mode == "test" or args.mode == "test_norm":
         data_loader = {}
         data_loader["train"] = datamodule.train_dataloader(batch_size=args.batch_size, shuffle=True)
         data_loader["valid"] = datamodule.valid_dataloader(batch_size=args.batch_size, shuffle=False)
