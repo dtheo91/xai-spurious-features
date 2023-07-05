@@ -389,6 +389,7 @@ class resnet_solver(object):
             f1 = 0
         else:
             f1 = 2 * (precision * recall) / (precision + recall)
+
         auc = roc_auc_score(true, predictions)
 
         return accuracy, precision, recall, f1, conf_matrix, auc
@@ -520,7 +521,7 @@ class resnet_solver(object):
             self.explainers = [Lime_explainer(self.model, "own", grid, device=self.device),
                                 Occlusion_explainer(self.model),
                                 ShapleyValues_explainer(self.model, "own", grid, device=self.device)
-                                ]
+                                ] #TODO: add RISE
             
             self.random_explainers = [Lime_explainer(self.model_randomize, "own", grid, device=self.device),
                                         Occlusion_explainer(self.model_randomize),
@@ -531,7 +532,15 @@ class resnet_solver(object):
             self.explainers = [gif_explainer(self.model)]
 
     def attribution_samples(self, norm_dataloader):
+        """
+        Perform attribution analysis on a set of samples.
 
+        Parameters:
+            norm_dataloader (DataLoader): DataLoader for zero contaminated samples.
+
+        Returns:
+            None
+        """
         replace_relu(self.model, 'model')
         self.model.eval()
         # Setup Dataloaders
@@ -689,13 +698,13 @@ class resnet_solver(object):
             act_store_model = ActivationStoringNet(module_list)
             module_list_random = model_flattening(model_dtd_random)
             act_store_model_random = ActivationStoringNet(module_list_random)
-            self.model.to(self.device)
-            self.model_randomize.to(self.device)
             ##################################################
         elif name == "perturbation_methods":
             # For plotting
             figsize = (10, 10)
+            colormap_spider = {'Lime': 'dodgerblue'} #'Occlusion': 'gold', 'Shap': 'darkorange'
         elif name == "cam_methods":
+            colormap_spider = {'GradCam': 'dodgerblue', 'Guided GradCam': 'gold'}
             # For plotting
             figsize = (10, 10)
 
@@ -720,12 +729,21 @@ class resnet_solver(object):
                 spu_img = spu_data['img'].to(self.device)
                 norm_img = norm_data['img'].to(self.device)
 
-                spu_y_pred = torch.sigmoid(self.model(spu_img)).round()
-                norm_y_pred = torch.sigmoid(self.model(norm_img)).round()
+                spu_y_pred_output = torch.sigmoid(self.model(spu_img))
+                norm_y_pred_output = torch.sigmoid(self.model(norm_img))
+
+                if spu_y_pred_output.item() > self.threshold.item():
+                    spu_y_pred = 1
+                else:
+                    spu_y_pred = 0
+
+                if norm_y_pred_output.item() > self.threshold.item():
+                    norm_y_pred = 1
+                else:
+                    norm_y_pred = 0
 
                 if spu_y_pred == 1 and norm_y_pred==0:
                 #####################################
-                    print(iterations)
                     for l, explainer in enumerate(self.explainers):
                         ####### Get Attributions ########
                         if explainer.name == "DeepTaylor":
