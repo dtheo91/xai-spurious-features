@@ -752,11 +752,11 @@ class resnet_solver(object):
                             spu_attr, norm_attr, spu_attr_random = get_attribution(explainer, self.random_explainers[l], spu_img, norm_img)
                         #########################################
 
-                        if name == "gradient_methods" or name == "cam_methods": # TODO: CAM Method has only positive values...
+                        if name == "gradient_methods": # TODO: CAM Method has only positive values...
                             spu_attr_sign = np.abs(spu_attr)
                             norm_attr_sign = np.abs(norm_attr)
                             spu_attr_random_sign = np.abs(spu_attr_random)
-                        elif name == "perturbation_methods":
+                        elif name == "perturbation_methods" or name == "cam_methods":
                             spu_attr_sign = np.clip(spu_attr, 0, None)
                             norm_attr_sign = np.clip(norm_attr, 0, None)
                             spu_attr_random_sign = np.clip(spu_attr_random, 0, None)
