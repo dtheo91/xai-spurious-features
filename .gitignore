@@ -164,6 +164,9 @@ evaluate_resnet50_CheXpert3.sh
 evaluate_resnet50_CheXpert4.sh
 evaluate_attri_CheXpert.sh
 data_containment.sh
+data_containment2.sh
+data_containment3.sh
+data_containment4.sh
 model_posthoc/test.ipynb
 model_posthoc/test2.ipynb
 model_posthoc/test3.ipynb
