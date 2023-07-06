@@ -186,13 +186,13 @@ class resnet_solver(object):
                 best_valid_auc = valid_auc
                 print(f"Saving best model at epoch {epoch}")
                 torch.save(self.model.state_dict(), '{:}/best_classifier.pth'.format(self.ckpt_dir))
+                self.get_optimal_thresholds(true, prediction)
+                pred_path = os.path.join(self.result_dir, 'validation_pred.txt')
+                true_path = os.path.join(self.result_dir, 'validation_true.txt')
+                np.savetxt(pred_path, prediction)
+                np.savetxt(true_path, true)
 
-        pred_path = os.path.join(self.result_dir, 'validation_pred.txt')
-        true_path = os.path.join(self.result_dir, 'validation_true.txt')
-        np.savetxt(pred_path, prediction)
-        np.savetxt(true_path, true)
-
-        self.get_optimal_thresholds(true, prediction)
+        #self.get_optimal_thresholds(true, prediction)
 
     def test_epochs(self, norm_dataloader=None):
         """
