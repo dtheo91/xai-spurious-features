@@ -6,7 +6,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Import Model
-#from torchvision.models import resnet50
 from models.resnet_bcos import resnet18
 from models.bagnet import bagnet17, bagnet9, bagnet33
 from models.cam import cam_resnet50
@@ -89,7 +88,12 @@ class resnet_solver(object):
         self.use_wandb = exp_configs.use_wandb
         self.disable_tqdm = exp_configs.disable_tqdm
         self.batch_size = exp_configs.batch_size
-        self.criterion = torch.nn.BCEWithLogitsLoss()
+        self.softmax = exp_configs.use_softmax
+        if self.softmax:
+            self.criterion = torch.nn.CrossEntropyLoss()
+        else:
+            self.criterion = torch.nn.BCEWithLogitsLoss()
+
         self.explainers = None
         self.random_explainers = None
         self.exp_name = exp_configs.exp_name
@@ -136,7 +140,13 @@ class resnet_solver(object):
         print(self.which_model)
         if self.which_model == "resnet":
             # Prepare model, input dim=1 because input x-ray images are gray scale.
-            model = resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+            if self.softmax:
+                if len(self.TRAIN_DISEASES) == 1:
+                    model = resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1)
+                else:
+                    model = resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+            else:
+                model = resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
             model.conv1 = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
             model = model.to(self.device)
             return model
@@ -236,12 +246,19 @@ class resnet_solver(object):
         total = 0
 
         # Train model
+        i = 0
         for batch in data_loader:
             # Move data to device
             if torch.backends.mps.is_available():
                 data, target = batch["img"], batch["label"].float().to(self.device)
             else: 
                 data, target = batch["img"], batch["label"].to(self.device)
+
+            if self.softmax:
+                if torch.backends.mps.is_available():
+                    target = target.long().squeeze()
+                else:
+                    target = target.squeeze()
 
             if self.which_model == "bcos-resnet":
                 data = self.extend_channels(data).to(self.device)
@@ -262,6 +279,12 @@ class resnet_solver(object):
             total_loss += loss.item() * self.batch_size
             total += self.batch_size
             data_loader.set_postfix(loss=total_loss / total)
+
+            i += 1 
+            if i == 10:
+                break
+
+            print(f"i: {i}")
             
         # log metrics to wandb
         if self.use_wandb: 
@@ -294,6 +317,7 @@ class resnet_solver(object):
         true = []
 
         # Evaluate model
+        i = 0
         with torch.no_grad():
             for batch in data_loader:
                 # Move data to device
@@ -302,8 +326,16 @@ class resnet_solver(object):
                 else: 
                     data, target = batch["img"], batch["label"].to(self.device)
 
+                if self.softmax:
+                    if torch.backends.mps.is_available():
+                        target = target.long().squeeze()
+                    else:
+                        target = target.squeeze()
 
-                data = data.to(self.device)
+                if self.which_model == "bcos-resnet":
+                    data = self.extend_channels(data).to(self.device)
+                else:
+                    data = data.to(self.device)
 
                 # Forward pass
                 output = self.model(data)
@@ -317,8 +349,18 @@ class resnet_solver(object):
                 data_loader.set_postfix(loss=total_loss / total)
 
                 # Append predictions and targets
-                pred.append(torch.sigmoid(output).detach().cpu())
-                true.append(target.detach().cpu())
+                if self.softmax:
+                    pred.append(torch.softmax(output, dim=1).detach().cpu()[:, 1].unsqueeze(1))
+                    true.append(target.detach().cpu().unsqueeze(1))
+                else:
+                    pred.append(torch.sigmoid(output).detach().cpu())
+                    true.append(target.detach().cpu())
+
+                i += 1
+                if i == 10:
+                    break
+
+                print(f"i eval: {i}")
 
         # Concatenate predictions and targets
         true = torch.concatenate(true)
@@ -326,6 +368,8 @@ class resnet_solver(object):
 
         # Calculate metrics
         accuracy, precision, recall, f1, conf_matrix, auc = self.calculate_metrics(pred, true)
+
+        print(f"AUC EVAL: {auc}")
 
         # log metrics to wandb
         if self.use_wandb: 

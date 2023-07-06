@@ -284,6 +284,7 @@ if __name__ == "__main__":
     parser.add_argument('--exp_name', type=str, default='resnet', choices=['resnet', 'bcos-resnet', 'bagnet', 'cam', 'calm'])
     parser.add_argument('--containment_details', type=str, default='Chexpert')
     parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'test_norm', 'attribution', 'count_samples'])
+    parser.add_argument('--use_softmax', type=str2bool, default=False)
 
     # Data configuration.
     parser.add_argument('--dataset', type=str, default='chexpert', choices=['chexpert', 'nih_chestxray', 'vindr_cxr'])
