@@ -255,10 +255,7 @@ class resnet_solver(object):
                 data, target = batch["img"], batch["label"].to(self.device)
 
             if self.softmax:
-                if torch.backends.mps.is_available():
-                    target = target.long().squeeze()
-                else:
-                    target = target.squeeze()
+                target = target.long().squeeze()
 
             if self.which_model == "bcos-resnet":
                 data = self.extend_channels(data).to(self.device)
@@ -327,10 +324,7 @@ class resnet_solver(object):
                     data, target = batch["img"], batch["label"].to(self.device)
 
                 if self.softmax:
-                    if torch.backends.mps.is_available():
-                        target = target.long().squeeze()
-                    else:
-                        target = target.squeeze()
+                    target = target.long().squeeze()
 
                 if self.which_model == "bcos-resnet":
                     data = self.extend_channels(data).to(self.device)
