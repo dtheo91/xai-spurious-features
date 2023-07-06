@@ -421,7 +421,7 @@ def compactness(mask, confounder):
     noise = mask-hitts 
     return ( 1 - (np.sum(noise) / np.sum(mask)) )
 
-def flip_ratio(original_image, model, mask):
+def flip_ratio(original_image, model, mask, threshold, softmax):
     """
     Calculates the flip ratio by removing the pixels highlighted in the mask and evaluating the model's prediction on the modified image.
 
@@ -435,7 +435,14 @@ def flip_ratio(original_image, model, mask):
     """
     flipped_mask = 1 - mask 
     image = (original_image.squeeze(0) * flipped_mask).float()
-    return torch.sigmoid(model(image.unsqueeze(0))).round().item()
+    if softmax:
+        prediction = torch.max(torch.softmax(model(image.unsqueeze(0)), dim=1),dim=1).indices.item()
+    else:
+        if torch.sigmoid(model(image.unsqueeze(0))).item() > threshold.item():
+            prediction = 1
+        else:
+            prediction = 0
+    return prediction
 
 ############################################################
 ################ Plot Attributions/Masks ###################

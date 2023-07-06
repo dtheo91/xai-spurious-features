@@ -849,7 +849,8 @@ class resnet_solver(object):
                         # Target Sensitivity
                         target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
                         # Flip Ratio
-                        flip_ratio_values[l].append(flip_ratio(spu_img, self.model, torch.from_numpy(sparse_mask).to(self.device)))
+                        flip_ratio_values[l].append(flip_ratio(spu_img, self.model, torch.from_numpy(sparse_mask).to(self.device),
+                                                               self.threshold, self.softmax))
                         # Model randomization
                         ncc_random_values[l].append(ncc(spu_attr_random_sign, spu_attr_sign))
                         # Complexity
