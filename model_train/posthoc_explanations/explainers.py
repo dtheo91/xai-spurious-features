@@ -360,7 +360,7 @@ class GuidedGCam_explainer():
         - attributions (numpy.ndarray): The computed attributions as a NumPy array.
         """
         input = torch.autograd.Variable(input, requires_grad=True)
-        attributions_lgc = self.explainer.attribute(input, interpolate_mode="nearest")
+        attributions_lgc = self.explainer.attribute(input, target=target_label_idx, interpolate_mode="nearest")
 
         return to_numpy(attributions_lgc).squeeze(0)
 

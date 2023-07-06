@@ -604,18 +604,25 @@ class resnet_solver(object):
                     spu_img = spu_data['img'].to(self.device)
                     norm_img = norm_data['img'].to(self.device)
 
-                    spu_y_pred_output = torch.sigmoid(self.model(spu_img))
-                    norm_y_pred_output = torch.sigmoid(self.model(norm_img))
+                    logits_spu = self.model(spu_img)
+                    logits_norm = self.model(norm_img)
 
-                    if spu_y_pred_output.item() > self.threshold.item():
-                        spu_y_pred = 1
+                    if self.softmax:
+                        spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
+                        norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
                     else:
-                        spu_y_pred = 0
+                        spu_y_pred_output = torch.sigmoid(logits_spu)
+                        norm_y_pred_output = torch.sigmoid(logits_norm)
 
-                    if norm_y_pred_output.item() > self.threshold.item():
-                        norm_y_pred = 1
-                    else:
-                        norm_y_pred = 0
+                        if spu_y_pred_output.item() > self.threshold.item():
+                            spu_y_pred = 1
+                        else:
+                            spu_y_pred = 0
+
+                        if norm_y_pred_output.item() > self.threshold.item():
+                            norm_y_pred = 1
+                        else:
+                            norm_y_pred = 0
 
                     #spu_y_pred = torch.sigmoid(self.model(spu_img)).round()
                     #norm_y_pred = torch.sigmoid(self.model(norm_img)).round()
@@ -751,30 +758,50 @@ class resnet_solver(object):
                 spu_img = spu_data['img'].to(self.device)
                 norm_img = norm_data['img'].to(self.device)
 
-                spu_y_pred_output = torch.sigmoid(self.model(spu_img))
-                norm_y_pred_output = torch.sigmoid(self.model(norm_img))
+                logits_spu = self.model(spu_img)
+                logits_norm = self.model(norm_img)
 
-                if spu_y_pred_output.item() > self.threshold.item():
-                    spu_y_pred = 1
-                else:
-                    spu_y_pred = 0
+                if self.softmax:
+                    target_label_spu = 1
+                    target_label_norm = 0
+                    target_label_spu_random = 1
+                    num_output = 2
 
-                if norm_y_pred_output.item() > self.threshold.item():
-                    norm_y_pred = 1
+                    spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
+                    norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
                 else:
-                    norm_y_pred = 0
+                    target_label_spu = 0
+                    target_label_norm = 0
+                    target_label_spu_random = 0
+                    num_output = 1
+
+                    spu_y_pred_output = torch.sigmoid(logits_spu)
+                    norm_y_pred_output = torch.sigmoid(logits_norm)
+
+                    if spu_y_pred_output.item() > self.threshold.item():
+                        spu_y_pred = 1
+                    else:
+                        spu_y_pred = 0
+
+                    if norm_y_pred_output.item() > self.threshold.item():
+                        norm_y_pred = 1
+                    else:
+                        norm_y_pred = 0
 
                 if spu_y_pred == 1 and norm_y_pred==0:
                 #####################################
                     for l, explainer in enumerate(self.explainers):
                         ####### Get Attributions ########
                         if explainer.name == "DeepTaylor":
-                            spu_attr, norm_attr, spu_attr_random = get_attribution_DTD(explainer, spu_img.cpu(), norm_img.cpu(), act_store_model, act_store_model_random, self.device)
+                            spu_attr, norm_attr, spu_attr_random = get_attribution_DTD(explainer, spu_img.cpu(), norm_img.cpu(), 
+                                                                                       act_store_model, act_store_model_random,
+                                                                                       num_output)
                         else:
-                            spu_attr, norm_attr, spu_attr_random = get_attribution(explainer, self.random_explainers[l], spu_img, norm_img)
+                            spu_attr, norm_attr, spu_attr_random = get_attribution(explainer, self.random_explainers[l], spu_img, norm_img,
+                                                                                   target_label_spu, target_label_norm, target_label_spu_random)
                         #########################################
 
-                        if name == "gradient_methods": # TODO: CAM Method has only positive values...
+                        if name == "gradient_methods": 
                             spu_attr_sign = np.abs(spu_attr)
                             norm_attr_sign = np.abs(norm_attr)
                             spu_attr_random_sign = np.abs(spu_attr_random)
