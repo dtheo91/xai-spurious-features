@@ -150,6 +150,8 @@ data/.DS_Store
 train_resnet50_CheXpert.sh
 train_resnet50_CheXpert2.sh
 train_resnet50_CheXpert3.sh
+train_resnet50_CheXpert4.sh
+
 test_resnet50_CheXpert100.sh
 test_resnet50_CheXpert75.sh
 test_resnet50_CheXpert50.sh
