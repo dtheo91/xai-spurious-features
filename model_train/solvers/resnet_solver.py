@@ -246,7 +246,6 @@ class resnet_solver(object):
         total = 0
 
         # Train model
-        i = 0
         for batch in data_loader:
             # Move data to device
             if torch.backends.mps.is_available():
@@ -276,12 +275,6 @@ class resnet_solver(object):
             total_loss += loss.item() * self.batch_size
             total += self.batch_size
             data_loader.set_postfix(loss=total_loss / total)
-
-            i += 1 
-            if i == 10:
-                break
-
-            print(f"i: {i}")
             
         # log metrics to wandb
         if self.use_wandb: 
@@ -314,7 +307,6 @@ class resnet_solver(object):
         true = []
 
         # Evaluate model
-        i = 0
         with torch.no_grad():
             for batch in data_loader:
                 # Move data to device
@@ -350,20 +342,12 @@ class resnet_solver(object):
                     pred.append(torch.sigmoid(output).detach().cpu())
                     true.append(target.detach().cpu())
 
-                i += 1
-                if i == 10:
-                    break
-
-                print(f"i eval: {i}")
-
         # Concatenate predictions and targets
         true = torch.concatenate(true)
         pred = torch.concatenate(pred)
 
         # Calculate metrics
         accuracy, precision, recall, f1, conf_matrix, auc = self.calculate_metrics(pred, true)
-
-        print(f"AUC EVAL: {auc}")
 
         # log metrics to wandb
         if self.use_wandb: 
