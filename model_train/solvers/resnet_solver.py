@@ -541,13 +541,13 @@ class resnet_solver(object):
         if which_explainer == "perturbation_methods":
             grid = create_grid()
             self.explainers = [Lime_explainer(self.model, "own", grid, device=self.device),
-                                #Occlusion_explainer(self.model),
-                                #ShapleyValues_explainer(self.model, "own", grid, device=self.device)
+                                Occlusion_explainer(self.model),
+                                ShapleyValues_explainer(self.model, "own", grid, device=self.device)
                                 ] #TODO: add RISE
             
             self.random_explainers = [Lime_explainer(self.model_randomize, "own", grid, device=self.device),
-                                       # Occlusion_explainer(self.model_randomize),
-                                        #ShapleyValues_explainer(self.model_randomize, "own", grid, device=self.device)
+                                       Occlusion_explainer(self.model_randomize),
+                                        ShapleyValues_explainer(self.model_randomize, "own", grid, device=self.device)
                                         ]
             
         if which_explainer == "contrastive":
