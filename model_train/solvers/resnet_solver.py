@@ -731,7 +731,7 @@ class resnet_solver(object):
         elif name == "perturbation_methods":
             # For plotting
             figsize = (10, 10)
-            colormap_spider = {'Lime': 'dodgerblue'} #'Occlusion': 'gold', 'Shap': 'darkorange'
+            colormap_spider = {'Lime': 'dodgerblue', 'Occlusion': 'gold', 'Shap': 'darkorange'} #'Occlusion': 'gold', 'Shap': 'darkorange'
         elif name == "cam_methods":
             colormap_spider = {'GradCam': 'dodgerblue', 'Guided GradCam': 'gold'}
             # For plotting
@@ -927,14 +927,14 @@ class resnet_solver(object):
                                 range_r=[0, 1])
             
             # Add horizontal line
-            fig_spider.add_shape(type='line',
-                                    x0=0.32, y0=0.5,
-                                    x1=0.68, y1=0.5,
-                                    line=dict(color='black', width=2, dash='dash'))
+            #fig_spider.add_shape(type='line',
+            #                        x0=0.32, y0=0.5,
+            #                        x1=0.68, y1=0.5,
+            #                        line=dict(color='black', width=2, dash='dash'))
 
             # Add text below and above the line
-            fig_spider.add_annotation(x=0.71, y=0.41, text="<b>User-<br>Centered</b>", showarrow=False, font=dict(size=10))
-            fig_spider.add_annotation(x=0.71, y=0.61, text="<b>Model-<br>Centered</b>", showarrow=False, font=dict(size=10))
+            #fig_spider.add_annotation(x=0.71, y=0.41, text="<b>User-<br>Centered</b>", showarrow=False, font=dict(size=10))
+            #fig_spider.add_annotation(x=0.71, y=0.61, text="<b>Model-<br>Centered</b>", showarrow=False, font=dict(size=10))
 
             fig_spider.update_layout(polar=dict(radialaxis_angle=-45))
             
