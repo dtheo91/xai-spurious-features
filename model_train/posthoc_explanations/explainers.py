@@ -326,6 +326,7 @@ class GCam_explainer():
     def get_attributions(self, input, target_label_idx):
         input = torch.autograd.Variable(input, requires_grad=True)
         attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
+        #print(attributions_lgc.shape)
         upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:], interpolate_mode="nearest")
 
         return to_numpy(upsamp_attr_lgc).squeeze(0)

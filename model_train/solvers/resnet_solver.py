@@ -530,12 +530,12 @@ class resnet_solver(object):
                                         ]
 
         if which_explainer == 'cam_methods':
-            self.explainers = [GCam_explainer(self.model, layer=self.model.layer4[2].conv3), 
-                                    GuidedGCam_explainer(self.model, layer=self.model.layer4[2].conv3),
+            self.explainers = [GCam_explainer(self.model, layer=self.model.layer4[-1]), #self.model.layer4[2].conv3
+                                    GuidedGCam_explainer(self.model, layer=self.model.layer4[-1]),
                                     ]
             
-            self.random_explainers = [GCam_explainer(self.model_randomize, layer=model_randomize.layer4[2].conv3),
-                                        GuidedGCam_explainer(self.model_randomize, layer=model_randomize.layer4[2].conv3)
+            self.random_explainers = [GCam_explainer(self.model_randomize, layer=model_randomize.layer4[-1]),
+                                        GuidedGCam_explainer(self.model_randomize, layer=model_randomize.layer4[-1])
                                         ]
             
         if which_explainer == "perturbation_methods":
