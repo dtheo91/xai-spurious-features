@@ -608,21 +608,23 @@ class resnet_solver(object):
                     logits_norm = self.model(norm_img)
 
                     if self.softmax:
-                        spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
-                        norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
+                        #spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
+                        #norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
+                        spu_y_pred_output = torch.softmax(logits_spu, dim=1)[:, 1]
+                        norm_y_pred_output = torch.softmax(logits_norm, dim=1)[:, 1]
                     else:
                         spu_y_pred_output = torch.sigmoid(logits_spu)
                         norm_y_pred_output = torch.sigmoid(logits_norm)
 
-                        if spu_y_pred_output.item() > self.threshold.item():
-                            spu_y_pred = 1
-                        else:
-                            spu_y_pred = 0
+                    if spu_y_pred_output.item() > self.threshold.item():
+                        spu_y_pred = 1
+                    else:
+                        spu_y_pred = 0
 
-                        if norm_y_pred_output.item() > self.threshold.item():
-                            norm_y_pred = 1
-                        else:
-                            norm_y_pred = 0
+                    if norm_y_pred_output.item() > self.threshold.item():
+                        norm_y_pred = 1
+                    else:
+                        norm_y_pred = 0
 
                     #spu_y_pred = torch.sigmoid(self.model(spu_img)).round()
                     #norm_y_pred = torch.sigmoid(self.model(norm_img)).round()
@@ -767,8 +769,12 @@ class resnet_solver(object):
                     target_label_spu_random = 1
                     num_output = 2
 
-                    spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
-                    norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
+                    #spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
+                    #norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
+
+                    spu_y_pred_output = torch.softmax(logits_spu, dim=1)[:, 1]
+                    norm_y_pred_output = torch.softmax(logits_norm, dim=1)[:, 1]
+
                 else:
                     target_label_spu = 0
                     target_label_norm = 0
@@ -778,15 +784,15 @@ class resnet_solver(object):
                     spu_y_pred_output = torch.sigmoid(logits_spu)
                     norm_y_pred_output = torch.sigmoid(logits_norm)
 
-                    if spu_y_pred_output.item() > self.threshold.item():
-                        spu_y_pred = 1
-                    else:
-                        spu_y_pred = 0
+                if spu_y_pred_output.item() > self.threshold.item():
+                    spu_y_pred = 1
+                else:
+                    spu_y_pred = 0
 
-                    if norm_y_pred_output.item() > self.threshold.item():
-                        norm_y_pred = 1
-                    else:
-                        norm_y_pred = 0
+                if norm_y_pred_output.item() > self.threshold.item():
+                    norm_y_pred = 1
+                else:
+                    norm_y_pred = 0
 
                 if spu_y_pred == 1 and norm_y_pred==0:
                 #####################################
