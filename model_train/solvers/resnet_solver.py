@@ -160,7 +160,14 @@ class resnet_solver(object):
             model = model.to(self.device)
             return model
         elif self.which_model == "cam":
-            model = cam_resnet50()
+            if self.softmax:
+                if len(self.TRAIN_DISEASES) == 1:
+                    model = cam_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1)
+                else:
+                    model = cam_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+            else:
+                model = cam_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+            model.conv1 = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
             model = model.to(self.device)
             return model
         elif self.which_model == "calm":
