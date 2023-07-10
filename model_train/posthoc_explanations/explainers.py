@@ -736,3 +736,34 @@ class gif_explainer():
             dimage = clean(dimage)
             dimage = transforms.Resize((320,320))(torch.from_numpy(dimage).unsqueeze(0).unsqueeze(0)).squeeze(0)
             return dimage.numpy()
+        
+#####################   EXPLAINERS (Inherent)   ##################################################### 
+#####################################################################################################
+
+class Cam_explainer():
+    """
+    Class Activation Mapping (CAM) Inherent Interpretable Method
+    """
+    def __init__(self, model):
+        """
+        Initialize the CAM_explainer.
+        """
+        self.name = "Cam"
+        self.model = model
+
+    def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
+        attributions_lgc = self.model(input, return_cam=True)[:, target_label_idx] 
+        upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc.unsqueeze(0), input.shape[2:], interpolate_mode="nearest")
+
+        return to_numpy(upsamp_attr_lgc).squeeze(0) #to_numpy(attributions_lgc).squeeze(0)

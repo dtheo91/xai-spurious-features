@@ -253,9 +253,13 @@ def create_visual(visual, clip=None, smooth=None):
     if smooth is not None:
         visual = gaussian_filter(visual, 5.0)
     if clip is not None:
-        visual = visual / np.percentile(visual, 99.0)
+        perc = np.percentile(visual, 99.0)
+        if perc != 0:
+            visual = visual / perc
     else:
-        visual = visual / np.max(visual)
+        maxi = np.max(visual)
+        if maxi != 0:
+            visual = visual / maxi
     return np.clip(visual, 0, clip)
 
 ##########################################

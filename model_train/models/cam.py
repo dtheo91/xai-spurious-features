@@ -92,7 +92,7 @@ class ResNet(nn.Module):
         self.layer1 = self._make_layer(block, 64, layers[0], stride=1)
         self.layer2 = self._make_layer(block, 128, layers[1], stride=2)
         self.layer3 = self._make_layer(block, 256, layers[2], stride=stride_l3)
-        self.layer4 = self._make_layer(block, 512, layers[3], stride=1)
+        self.layer4 = self._make_layer(block, 512, layers[3], stride=2) # Was 1 originally ? weird.. In torchvision resnet50 implementation, it is 2, so we changed it to 2
 
         self.conv_last = nn.Conv2d(
             512 * block.expansion, num_classes, kernel_size=1)
@@ -100,7 +100,7 @@ class ResNet(nn.Module):
 
         initialize_weights(self.modules(), init_mode='xavier')
 
-    def forward(self, x, labels=None, superclass=None):
+    def forward(self, x, return_cam=False, labels=None, superclass=None):
         x = self.conv1(x)
         x = self.bn1(x)
         x = self.relu(x)
@@ -111,9 +111,13 @@ class ResNet(nn.Module):
         x = self.layer3(x)
         x = self.layer4(x)
         x = self.conv_last(x)
-        #inputs = self.input_for_loss(x)
-        x = F.adaptive_avg_pool2d(x, (1, 1)).view(x.size(0), -1)
-        return x #inputs['probs']
+        if return_cam:
+            return x
+        #x = F.adaptive_avg_pool2d(x, (1, 1)).view(x.size(0), -1)
+
+        else:
+            inputs = self.input_for_loss(x)
+            return inputs['logits']
 
     def input_for_loss(self, x):
         probs = None

@@ -10,6 +10,7 @@ from models.resnet_bcos import resnet18
 from models.bagnet import bagnet17, bagnet9, bagnet33
 from models.cam import cam_resnet50
 from models.calm import calm_resnet50
+#from torchvision.models import resnet50
 from models.resnet import resnet50
 
 # Import Logger
@@ -23,7 +24,7 @@ from utils.attribution_utils import ncc, cs, complexity, compactness, flip_ratio
 
 # Explanations
 from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GuidedBackprop_explainer, LRP_explainer, InputXGradient_explainer, DeepLift_explainer
-from posthoc_explanations.explainers import GCam_explainer, GuidedGCam_explainer
+from posthoc_explanations.explainers import GCam_explainer, GuidedGCam_explainer, Cam_explainer
 from posthoc_explanations.explainers import ShapleyValues_explainer, Lime_explainer, Occlusion_explainer
 from posthoc_explanations.explainers import gif_explainer
 from posthoc_explanations.DeepTaylor import model_flattening, ActivationStoringNet, DTD
@@ -481,6 +482,30 @@ class resnet_solver(object):
             if hasattr(mod, "explanation_mode"):
                 mod.explanation_mode(active)
 
+    def create_random_model(self):
+
+        if self.which_model == "cam":
+            self.model_randomize = self.model
+        elif self.which_model == "resnet":
+            model_randomize = copy.deepcopy(self.model)
+
+            layers = [model_randomize.fc] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
+            for j, layer in enumerate(layers):
+                if j == 0 or j == 5:
+                    layer.weight.detach().uniform_(-1,1)
+                    if j == 0:
+                        layer.bias.detach().uniform_(-1,1)
+                else:
+                    for block in layer:
+                        block.conv1.weight.detach().uniform_(-1,1)
+                        block.conv2.weight.detach().uniform_(-1,1)
+                        block.conv3.weight.detach().uniform_(-1,1)
+                        if block.downsample:
+                            block.downsample[0].weight.detach().uniform_(-1,1)
+
+            self.model_randomize = model_randomize
+
+
     def set_explainer(self, which_explainer):
         """
         Set the explainer for generating visual explanations.
@@ -490,23 +515,7 @@ class resnet_solver(object):
         Parameters:
         - which_explainer (str): The type of explainer to set. Options: 'gradient_methods', 'cam_methods', 'perturbation_methods', 'contrastive'.
         """
-        model_randomize = copy.deepcopy(self.model)
-
-        layers = [model_randomize.fc] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
-        for j, layer in enumerate(layers):
-            if j == 0 or j == 5:
-                layer.weight.detach().uniform_(-1,1)
-                if j == 0:
-                    layer.bias.detach().uniform_(-1,1)
-            else:
-                for block in layer:
-                    block.conv1.weight.detach().uniform_(-1,1)
-                    block.conv2.weight.detach().uniform_(-1,1)
-                    block.conv3.weight.detach().uniform_(-1,1)
-                    if block.downsample:
-                        block.downsample[0].weight.detach().uniform_(-1,1)
-
-        self.model_randomize = model_randomize
+        self.create_random_model()
 
         if which_explainer == 'gradient_methods':
             self.explainers = [InputGradient_explainer(self.model), 
@@ -534,8 +543,8 @@ class resnet_solver(object):
                                     GuidedGCam_explainer(self.model, layer=self.model.layer4[-1]),
                                     ]
             
-            self.random_explainers = [GCam_explainer(self.model_randomize, layer=model_randomize.layer4[-1]),
-                                        GuidedGCam_explainer(self.model_randomize, layer=model_randomize.layer4[-1])
+            self.random_explainers = [GCam_explainer(self.model_randomize, layer=self.model_randomize.layer4[-1]),
+                                        GuidedGCam_explainer(self.model_randomize, layer=self.model_randomize.layer4[-1])
                                         ]
             
         if which_explainer == "perturbation_methods":
@@ -552,6 +561,10 @@ class resnet_solver(object):
             
         if which_explainer == "contrastive":
             self.explainers = [gif_explainer(self.model)]
+
+        if which_explainer == "cam":
+            self.explainers = [Cam_explainer(self.model)]
+            self.random_explainers = [Cam_explainer(self.model)]
 
     def attribution_samples(self, norm_dataloader):
         """
@@ -696,7 +709,7 @@ class resnet_solver(object):
                 num_superpixels = 40
             if type == "obstruction":
                 num_superpixels = 27
-        if name == "cam_methods":
+        if name == "cam_methods" or name == "cam" or name == "calm":
             expanded_confounder = expanded_confounder_grid(type=type, size=10)
             if type == "tag":
                 num_superpixels = 8
@@ -736,6 +749,10 @@ class resnet_solver(object):
             colormap_spider = {'Lime': 'dodgerblue', 'Occlusion': 'gold', 'Shap': 'darkorange'} #'Occlusion': 'gold', 'Shap': 'darkorange'
         elif name == "cam_methods":
             colormap_spider = {'GradCam': 'dodgerblue', 'Guided GradCam': 'gold'}
+            # For plotting
+            figsize = (10, 10)
+        elif name == "cam":
+            colormap_spider = {'Cam': 'dodgerblue'}
             # For plotting
             figsize = (10, 10)
 
@@ -811,7 +828,7 @@ class resnet_solver(object):
                             spu_attr_sign = np.abs(spu_attr)
                             norm_attr_sign = np.abs(norm_attr)
                             spu_attr_random_sign = np.abs(spu_attr_random)
-                        elif name == "perturbation_methods" or name == "cam_methods":
+                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam":
                             spu_attr_sign = np.clip(spu_attr, 0, None)
                             norm_attr_sign = np.clip(norm_attr, 0, None)
                             spu_attr_random_sign = np.clip(spu_attr_random, 0, None)
@@ -831,7 +848,7 @@ class resnet_solver(object):
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
                             sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
-                        elif name == "cam_methods":
+                        elif name == "cam_methods" or name == "cam":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
                             sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
@@ -932,16 +949,6 @@ class resnet_solver(object):
                                 color = 'Method', color_discrete_map =colormap_spider, 
                                 range_r=[0, 1])
             
-            # Add horizontal line
-            #fig_spider.add_shape(type='line',
-            #                        x0=0.32, y0=0.5,
-            #                        x1=0.68, y1=0.5,
-            #                        line=dict(color='black', width=2, dash='dash'))
-
-            # Add text below and above the line
-            #fig_spider.add_annotation(x=0.71, y=0.41, text="<b>User-<br>Centered</b>", showarrow=False, font=dict(size=10))
-            #fig_spider.add_annotation(x=0.71, y=0.61, text="<b>Model-<br>Centered</b>", showarrow=False, font=dict(size=10))
-
             fig_spider.update_layout(polar=dict(radialaxis_angle=-45))
             
             fig_spider.write_image(os.path.join(self.output_dir, f'spiderplot_{name}.png'))
