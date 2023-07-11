@@ -204,6 +204,9 @@ model_train/posthoc_explanations/old_explainers.py
 model_train/utils/old.py
 train_attri_CheXpert.sh
 evaluate_bcosresnet_CheXpert.sh
+evaluate_cam_CheXpert.sh
+evaluate_cam_CheXpert2.sh
+evaluate_calm_CheXpert.sh
 data/contaminated_race/
 data/contaminated_race_white/
 data/contaminated_race_asian/
