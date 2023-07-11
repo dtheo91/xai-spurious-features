@@ -164,6 +164,9 @@ countsamples_resnet50_CheXpert.sh
 train_bcos_CheXpert.sh
 train_bagnet_CheXpert.sh
 train_cam_CheXpert.sh
+train_cam_CheXpert2.sh
+train_cam_CheXpert3.sh
+train_cam_CheXpert4.sh
 train_calm_CheXpert.sh
 evaluate_resnet50_CheXpert.sh
 evaluate_resnet50_CheXpert2.sh
