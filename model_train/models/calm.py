@@ -23,7 +23,7 @@ def add_subclass_maps(cams, labels, superclass, mean=False, minmax=False):
 
 def cam_saliency(cams):
     output = torch.zeros([cams.size(0), cams.size(2), cams.size(3)],
-                         device=torch.device('mps'))
+                         device=torch.device('cpu'))
     for i, cam in enumerate(cams):
         for score_map in cam:
             score_map -= score_map.min()
@@ -45,7 +45,9 @@ class UniversalProcess(object):
 
     def get_cam(self, f, f_former, labels,
                 superclass=None, return_cam='vanilla'):
-        batch_size = labels.size(0)
+        batch_size = 1
+        if return_cam == "normal":
+            return f
         if return_cam == 'vanilla':
             cam = f[torch.arange(batch_size), labels]
         elif return_cam == 'vanilla-saliency':
@@ -211,7 +213,6 @@ class Bottleneck(nn.Module):
 
         return out
 
-
 class ResNet(nn.Module):
     def __init__(self, block, layers, num_classes=1,
                  large_feature_map=False, attribution_method='CAM',
@@ -226,7 +227,7 @@ class ResNet(nn.Module):
         self.process = UniversalProcess(attribution_method)
 
         self.conv1 = nn.Conv2d(
-            1, self.inplanes, kernel_size=7, stride=2, padding=3, bias=False)
+            3, self.inplanes, kernel_size=7, stride=2, padding=3, bias=False)
         self.bn1 = nn.BatchNorm2d(self.inplanes)
         self.relu = nn.ReLU(inplace=True)
         self.maxpool = nn.MaxPool2d(kernel_size=3, stride=2, padding=1)
@@ -234,7 +235,7 @@ class ResNet(nn.Module):
         self.layer1 = self._make_layer(block, 64, layers[0], stride=1)
         self.layer2 = self._make_layer(block, 128, layers[1], stride=2)
         self.layer3 = self._make_layer(block, 256, layers[2], stride=stride_l3)
-        self.layer4 = self._make_layer(block, 512, layers[3], stride=1)
+        self.layer4 = self._make_layer(block, 512, layers[3], stride=2)
 
         self.conv_last = nn.Conv2d(
             512 * block.expansion, num_classes, kernel_size=1)
@@ -263,11 +264,9 @@ class ResNet(nn.Module):
             return cams
         else:
             inputs = self.process.input_for_loss(f, f_former)
-            return inputs['logits']
-        
-                    #{'logits': inputs['logits'],
-                    #'probs': inputs['probs'],
-                    #'features': inputs['inputs']}
+            return {'logits': inputs['logits'],
+                    'probs': inputs['probs'],
+                    'features': inputs['inputs']}
 
     def _make_layer(self, block, planes, blocks, stride):
         layers = self._layer(block, planes, blocks, stride)

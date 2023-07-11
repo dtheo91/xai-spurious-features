@@ -24,7 +24,7 @@ from utils.attribution_utils import ncc, cs, complexity, compactness, flip_ratio
 
 # Explanations
 from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GuidedBackprop_explainer, LRP_explainer, InputXGradient_explainer, DeepLift_explainer
-from posthoc_explanations.explainers import GCam_explainer, GuidedGCam_explainer, Cam_explainer
+from posthoc_explanations.explainers import GCam_explainer, GuidedGCam_explainer, Cam_explainer, Calm_explainer
 from posthoc_explanations.explainers import ShapleyValues_explainer, Lime_explainer, Occlusion_explainer
 from posthoc_explanations.explainers import gif_explainer
 from posthoc_explanations.DeepTaylor import model_flattening, ActivationStoringNet, DTD
@@ -90,16 +90,23 @@ class resnet_solver(object):
         self.disable_tqdm = exp_configs.disable_tqdm
         self.batch_size = exp_configs.batch_size
         self.softmax = exp_configs.use_softmax
-        if self.softmax:
-            self.criterion = torch.nn.CrossEntropyLoss()
-        else:
-            self.criterion = torch.nn.BCEWithLogitsLoss()
 
         self.explainers = None
         self.random_explainers = None
         self.exp_name = exp_configs.exp_name
         self.which_model = exp_configs.which_model
         self.model_randomize = None
+
+        if self.softmax:
+            if self.which_model == "calm":
+                self.criterion = torch.nn.NLLLoss()
+            else:
+                self.criterion = torch.nn.CrossEntropyLoss()
+        else:
+            if self.which_model == "calm":
+                raise NotImplementedError("CALM does not support sigmoid output")
+            else:
+                self.criterion = torch.nn.BCEWithLogitsLoss()
 
         if self.use_gpu and torch.cuda.is_available():
             self.device = torch.device("cuda")
@@ -171,7 +178,14 @@ class resnet_solver(object):
             model = model.to(self.device)
             return model
         elif self.which_model == "calm":
-            model = calm_resnet50()
+            if self.softmax:
+                if len(self.TRAIN_DISEASES) == 1:
+                    model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1, attribution_method='CAM')
+                else:
+                    model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES), attribution_method='CAM')
+            else:
+                model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES), attribution_method='CAM')
+            model.conv1 = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
             model = model.to(self.device)
             return model
 
@@ -254,6 +268,7 @@ class resnet_solver(object):
         total = 0
 
         # Train model
+        #i = 0
         for batch in data_loader:
             # Move data to device
             if torch.backends.mps.is_available():
@@ -273,8 +288,12 @@ class resnet_solver(object):
             self.optimizer.zero_grad()
             # Forward pass
             output = self.model(data)
+            print(output["probs"].shape)
             # Calculate loss
-            loss = self.criterion(output, target)
+            if self.which_model == "calm":
+                loss = self.criterion(output["features"], target)
+            else:
+                loss = self.criterion(output, target)
             # Backward pass
             loss.backward()
             # Update weights
@@ -284,6 +303,9 @@ class resnet_solver(object):
             total += self.batch_size
             data_loader.set_postfix(loss=total_loss / total)
             
+            #if i == 10:
+            #    break
+            #i+=1
         # log metrics to wandb
         if self.use_wandb: 
             wandb.log({"Training Loss": total_loss / total})
@@ -315,6 +337,7 @@ class resnet_solver(object):
         true = []
 
         # Evaluate model
+        #i = 0
         with torch.no_grad():
             for batch in data_loader:
                 # Move data to device
@@ -335,7 +358,10 @@ class resnet_solver(object):
                 output = self.model(data)
 
                 # Calculate loss
-                loss = self.criterion(output, target)
+                if self.which_model == "calm":
+                    loss = self.criterion(output["features"], target)
+                else:
+                    loss = self.criterion(output, target)
 
                 # Update Total Loss
                 total_loss += loss.item() * self.batch_size
@@ -344,11 +370,19 @@ class resnet_solver(object):
 
                 # Append predictions and targets
                 if self.softmax:
-                    pred.append(torch.softmax(output, dim=1).detach().cpu()[:, 1].unsqueeze(1))
-                    true.append(target.detach().cpu().unsqueeze(1))
+                    if self.which_model == "calm":
+                        pred.append(output["probs"].detach().cpu()[:, 1].unsqueeze(1))
+                        true.append(target.detach().cpu().unsqueeze(1))
+                    else:
+                        pred.append(torch.softmax(output, dim=1).detach().cpu()[:, 1].unsqueeze(1))
+                        true.append(target.detach().cpu().unsqueeze(1))
                 else:
                     pred.append(torch.sigmoid(output).detach().cpu())
                     true.append(target.detach().cpu())
+
+                #if i == 10:
+                #    break
+                #i+=1
 
         # Concatenate predictions and targets
         true = torch.concatenate(true)
@@ -493,6 +527,8 @@ class resnet_solver(object):
 
         if self.which_model == "cam":
             self.model_randomize = self.model
+        elif self.which_model == "calm":
+            self.model_randomize = self.model
         elif self.which_model == "resnet":
             model_randomize = copy.deepcopy(self.model)
 
@@ -573,6 +609,10 @@ class resnet_solver(object):
             self.explainers = [Cam_explainer(self.model)]
             self.random_explainers = [Cam_explainer(self.model)]
 
+        if which_explainer == "calm":
+            self.explainers = [Calm_explainer(self.model)]
+            self.random_explainers = [Calm_explainer(self.model)]
+
     def attribution_samples(self, norm_dataloader):
         """
         Perform attribution analysis on a set of samples.
@@ -628,10 +668,14 @@ class resnet_solver(object):
                     logits_norm = self.model(norm_img)
 
                     if self.softmax:
-                        #spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
-                        #norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
-                        spu_y_pred_output = torch.softmax(logits_spu, dim=1)[:, 1]
-                        norm_y_pred_output = torch.softmax(logits_norm, dim=1)[:, 1]
+                        if self.which_model == "calm":
+                            spu_y_pred_output = logits_spu["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities (pretty much too lazy to rename logits_spu)
+                            norm_y_pred_output = logits_norm["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities
+                        else:
+                            #spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
+                            #norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
+                            spu_y_pred_output = torch.softmax(logits_spu, dim=1)[:, 1]
+                            norm_y_pred_output = torch.softmax(logits_norm, dim=1)[:, 1]
                     else:
                         spu_y_pred_output = torch.sigmoid(logits_spu)
                         norm_y_pred_output = torch.sigmoid(logits_norm)
@@ -762,6 +806,10 @@ class resnet_solver(object):
             colormap_spider = {'Cam': 'dodgerblue'}
             # For plotting
             figsize = (10, 10)
+        elif name == "calm":
+            colormap_spider = {'Calm': 'dodgerblue'}
+            # For plotting
+            figsize = (10, 10)
 
         # Setup Figure
         # 1. Feature Attribution Figure
@@ -792,13 +840,14 @@ class resnet_solver(object):
                     target_label_norm = 0
                     target_label_spu_random = 1
                     num_output = 2
-
-                    #spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
-                    #norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
-
-                    spu_y_pred_output = torch.softmax(logits_spu, dim=1)[:, 1]
-                    norm_y_pred_output = torch.softmax(logits_norm, dim=1)[:, 1]
-
+                    if self.which_model == "calm":
+                        spu_y_pred_output = logits_spu["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities (pretty much too lazy to rename logits_spu)
+                        norm_y_pred_output = logits_norm["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities
+                    else:
+                        #spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
+                        #norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
+                        spu_y_pred_output = torch.softmax(logits_spu, dim=1)[:, 1]
+                        norm_y_pred_output = torch.softmax(logits_norm, dim=1)[:, 1]
                 else:
                     target_label_spu = 0
                     target_label_norm = 0
@@ -839,6 +888,10 @@ class resnet_solver(object):
                             spu_attr_sign = np.clip(spu_attr, 0, None)
                             norm_attr_sign = np.clip(norm_attr, 0, None)
                             spu_attr_random_sign = np.clip(spu_attr_random, 0, None)
+                        elif name == "calm":
+                            spu_attr_sign = spu_attr
+                            norm_attr_sign = norm_attr
+                            spu_attr_random_sign = spu_attr_random
 
                         ######## Create Visual and Masks ########
                         if name == "gradient_methods":
@@ -858,6 +911,10 @@ class resnet_solver(object):
                         elif name == "cam_methods" or name == "cam":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+                            sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
+                        elif name == "calm":
+                            spu_attr_visible = spu_attr_sign
+                            norm_attr_visible = norm_attr_sign
                             sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
 
                         visible_mask = create_visible_mask(spu_attr_visible, threshold=0.1)
