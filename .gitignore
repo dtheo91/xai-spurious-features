@@ -168,6 +168,7 @@ train_cam_CheXpert2.sh
 train_cam_CheXpert3.sh
 train_cam_CheXpert4.sh
 train_calm_CheXpert.sh
+train_calm_CheXpert2.sh
 evaluate_resnet50_CheXpert.sh
 evaluate_resnet50_CheXpert2.sh
 evaluate_resnet50_CheXpert3.sh
