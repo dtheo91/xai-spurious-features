@@ -244,7 +244,7 @@ def _resnet(
     return model
 
 
-def resnet50(pretrained: bool = False, progress: bool = False, **kwargs: Any) -> ResNet:
+def bcos_resnet50(pretrained: bool = False, progress: bool = False, **kwargs: Any) -> ResNet:
     r"""ResNet-50 model from
     `"Deep Residual Learning for Image Recognition" <https://arxiv.org/pdf/1512.03385.pdf>`_.
     Args:
@@ -255,7 +255,7 @@ def resnet50(pretrained: bool = False, progress: bool = False, **kwargs: Any) ->
                    **kwargs)
 
 
-def resnet18(pretrained: bool = False, progress: bool = False, **kwargs: Any) -> ResNet:
+def bcos_resnet18(pretrained: bool = False, progress: bool = False, **kwargs: Any) -> ResNet:
     r"""ResNet-18 model from
     `"Deep Residual Learning for Image Recognition" <https://arxiv.org/pdf/1512.03385.pdf>`_.
     Args:

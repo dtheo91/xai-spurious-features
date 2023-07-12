@@ -6,7 +6,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Import Model
-from models.resnet_bcos import resnet18
+from models.resnet_bcos import bcos_resnet18, bcos_resnet50
 from models.bagnet import bagnet17, bagnet9, bagnet33
 from models.cam import cam_resnet50
 from models.calm import calm_resnet50
@@ -161,11 +161,11 @@ class resnet_solver(object):
         elif self.which_model == "bcos-resnet":
             if self.softmax:
                 if len(self.TRAIN_DISEASES) == 1:
-                    model = resnet18(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1)
+                    model = bcos_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1)
                 else:
-                    model = resnet18(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+                    model = bcos_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
             else:
-                model = resnet18(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+                model = bcos_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
             model = model.to(self.device)
             return model
         elif self.which_model == "bagnet":
