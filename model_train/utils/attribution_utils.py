@@ -32,6 +32,24 @@ def replace_relu(module, name):
     for name, immediate_child_module in module.named_children():
         replace_relu(immediate_child_module, name)
 
+def extend_channels(img): #put in utils
+    """
+    Extend the channels of an image.
+
+    This method takes a single-channel image and replicates it across the channel dimension to create a 3-channel image.
+    The pixel values are then normalized between 0 and 1.
+
+    Parameters:
+    - img (torch.Tensor): Single-channel image tensor.
+
+    Returns:
+    - torch.Tensor: Extended 3-channel image tensor.
+    """
+    #img = img.repeat(1, 3, 1, 1)
+    #img = img - torch.min(img)
+    #img = img / torch.max(img)
+    return torch.cat((img, 1-img), dim=1)
+
 ###############################################
 ############# Confounder ######################
 
@@ -437,8 +455,14 @@ def flip_ratio(original_image, model, mask, threshold, softmax, which_model):
     Returns:
     - flip_ratio (float): The flip ratio, representing the model's prediction on the modified image with the removed pixels.
     """
+    print(torch.count_nonzero(mask))
     flipped_mask = 1 - mask 
-    image = (original_image.squeeze(0) * flipped_mask).float()
+    #image = (original_image.squeeze(0) * flipped_mask).float()
+    if which_model == "bcos-resnet":
+        flipped_mask = flipped_mask.unsqueeze(0).repeat(2, 1, 1)
+        image = (original_image.squeeze(0) * flipped_mask).float()
+    else:
+        image = (original_image.squeeze(0) * flipped_mask).float()
     if softmax:
         if which_model == "calm":
             if model(image.unsqueeze(0))["probs"][:, 1] > threshold.item():

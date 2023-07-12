@@ -20,7 +20,7 @@ import wandb
 # Import Metrics 
 from torchmetrics.classification import BinaryConfusionMatrix
 from sklearn.metrics import roc_curve, roc_auc_score
-from utils.attribution_utils import ncc, cs, complexity, compactness, flip_ratio
+from utils.attribution_utils import ncc, cs, complexity, compactness, flip_ratio, extend_channels
 
 # Explanations
 from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GuidedBackprop_explainer, LRP_explainer, InputXGradient_explainer, DeepLift_explainer
@@ -159,7 +159,13 @@ class resnet_solver(object):
             model = model.to(self.device)
             return model
         elif self.which_model == "bcos-resnet":
-            model = resnet18()
+            if self.softmax:
+                if len(self.TRAIN_DISEASES) == 1:
+                    model = resnet18(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1)
+                else:
+                    model = resnet18(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+            else:
+                model = resnet18(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
             model = model.to(self.device)
             return model
         elif self.which_model == "bagnet":
@@ -280,7 +286,7 @@ class resnet_solver(object):
                 target = target.long().squeeze()
 
             if self.which_model == "bcos-resnet":
-                data = self.extend_channels(data).to(self.device)
+                data = extend_channels(data).to(self.device)
             else:
                 data = data.to(self.device)
 
@@ -349,7 +355,7 @@ class resnet_solver(object):
                     target = target.long().squeeze()
 
                 if self.which_model == "bcos-resnet":
-                    data = self.extend_channels(data).to(self.device)
+                    data = extend_channels(data).to(self.device)
                 else:
                     data = data.to(self.device)
 
@@ -488,24 +494,6 @@ class resnet_solver(object):
         path = os.path.join(self.result_dir, 'best_threshold.txt')
         np.savetxt(path, threshold)
 
-    def extend_channels(self, img): #put in utils
-        """
-        Extend the channels of an image.
-
-        This method takes a single-channel image and replicates it across the channel dimension to create a 3-channel image.
-        The pixel values are then normalized between 0 and 1.
-
-        Parameters:
-        - img (torch.Tensor): Single-channel image tensor.
-
-        Returns:
-        - torch.Tensor: Extended 3-channel image tensor.
-        """
-        img = img.repeat(1, 3, 1, 1)
-        img = img - torch.min(img)
-        img = img / torch.max(img)
-        return torch.cat((img, 1-img), dim=1)
-
     def explanation_mode(self, model, active=True): #put in utils
         """
         Set the explanation mode for the model and its modules.
@@ -527,6 +515,8 @@ class resnet_solver(object):
         if self.which_model == "cam":
             self.model_randomize = self.model
         elif self.which_model == "calm":
+            self.model_randomize = self.model
+        elif self.which_model == "bcos-resnet":
             self.model_randomize = self.model
         elif self.which_model == "resnet":
             model_randomize = copy.deepcopy(self.model)
@@ -612,6 +602,10 @@ class resnet_solver(object):
             self.explainers = [Calm_explainer(self.model)]
             self.random_explainers = [Calm_explainer(self.model)]
 
+        if which_explainer == "bcos-resnet":
+            self.explainers = [InputXGradient_explainer(self.model)]
+            self.random_explainers = [InputXGradient_explainer(self.model)]
+
     def attribution_samples(self, norm_dataloader):
         """
         Perform attribution analysis on a set of samples.
@@ -660,8 +654,15 @@ class resnet_solver(object):
                         else:
                             negative_samples += 1
 
-                    spu_img = spu_data['img'].to(self.device)
-                    norm_img = norm_data['img'].to(self.device)
+                    spu_img = spu_data['img']
+                    norm_img = norm_data['img']
+
+                    if self.which_model == "bcos-resnet":
+                        spu_img = extend_channels(spu_img).to(self.device)
+                        norm_img = extend_channels(norm_img).to(self.device)
+                    else:
+                        spu_img = spu_img.to(self.device)
+                        norm_img = norm_img.to(self.device)
 
                     logits_spu = self.model(spu_img)
                     logits_norm = self.model(norm_img)
@@ -734,6 +735,9 @@ class resnet_solver(object):
         self.model.eval()
         self.model_randomize.eval()
 
+        self.model.zero_grad()
+        self.model_randomize.zero_grad()
+
         model_dtd = copy.deepcopy(self.model)
         model_dtd_random = copy.deepcopy(self.model_randomize)
         model_dtd.cpu()
@@ -749,7 +753,7 @@ class resnet_solver(object):
             confounder = create_obstruction()
             ratio = 0.0765625 # Equivalent to taking 7840 pixels from 320x320 pixels
 
-        if name == "gradient_methods":
+        if name == "gradient_methods" or name == "bcos-resnet":
             expanded_confounder = expanded_confounder_pixel(confounder)
         if name == "perturbation_methods":
             expanded_confounder = expanded_confounder_grid(type=type, size=16)
@@ -809,6 +813,12 @@ class resnet_solver(object):
             colormap_spider = {'Calm': 'dodgerblue'}
             # For plotting
             figsize = (10, 10)
+        elif name == "bcos-resnet":
+            colormap_spider = {'InputXGradient': 'dodgerblue'}
+            # For plotting
+            figsize = (10, 10)
+            self.explanation_mode(self.model, active=True)
+
 
         # Setup Figure
         # 1. Feature Attribution Figure
@@ -831,8 +841,15 @@ class resnet_solver(object):
                 spu_img = spu_data['img'].to(self.device)
                 norm_img = norm_data['img'].to(self.device)
 
-                logits_spu = self.model(spu_img)
-                logits_norm = self.model(norm_img)
+                if self.which_model == "bcos-resnet":
+                    spu_img_ext = extend_channels(spu_img).to(self.device)
+                    norm_img_ext = extend_channels(norm_img).to(self.device)
+
+                    logits_spu = self.model(spu_img_ext)
+                    logits_norm = self.model(norm_img_ext)
+                else:
+                    logits_spu = self.model(spu_img)
+                    logits_norm = self.model(norm_img)
 
                 if self.softmax:
                     target_label_spu = 1
@@ -874,16 +891,23 @@ class resnet_solver(object):
                             spu_attr, norm_attr, spu_attr_random = get_attribution_DTD(explainer, spu_img.cpu(), norm_img.cpu(), 
                                                                                        act_store_model, act_store_model_random,
                                                                                        num_output)
+                        elif name == "bcos-resnet":
+                            spu_attr, norm_attr, spu_attr_random = get_attribution(explainer, self.random_explainers[l], spu_img_ext, norm_img_ext,
+                                                                                   target_label_spu, target_label_norm, target_label_spu_random)
+                            spu_attr = spu_attr[:1]#np.expand_dims(np.mean(spu_attr, axis=0), axis=0)
+                            norm_attr = np.expand_dims(np.mean(norm_attr, axis=0), axis=0)
+                            spu_attr_random = np.expand_dims(np.mean(spu_attr_random, axis=0), axis=0)
                         else:
                             spu_attr, norm_attr, spu_attr_random = get_attribution(explainer, self.random_explainers[l], spu_img, norm_img,
                                                                                    target_label_spu, target_label_norm, target_label_spu_random)
                         #########################################
 
+                        print(spu_attr.shape)
                         if name == "gradient_methods": 
                             spu_attr_sign = np.abs(spu_attr)
                             norm_attr_sign = np.abs(norm_attr)
                             spu_attr_random_sign = np.abs(spu_attr_random)
-                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm":
+                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm" or name == "bcos-resnet":
                             spu_attr_sign = np.clip(spu_attr, 0, None)
                             norm_attr_sign = np.clip(norm_attr, 0, None)
                             spu_attr_random_sign = np.clip(spu_attr_random, 0, None)
@@ -893,7 +917,7 @@ class resnet_solver(object):
                         #    spu_attr_random_sign = spu_attr_random
 
                         ######## Create Visual and Masks ########
-                        if name == "gradient_methods":
+                        if name == "gradient_methods" or name == "bcos-resnet":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
                             sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
@@ -935,8 +959,12 @@ class resnet_solver(object):
                         # Target Sensitivity
                         target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
                         # Flip Ratio
-                        flip_ratio_values[l].append(flip_ratio(spu_img, self.model, torch.from_numpy(sparse_mask).to(self.device),
-                                                               self.threshold, self.softmax, self.which_model))
+                        if self.which_model == "bcos-resnet":
+                            flip_ratio_values[l].append(flip_ratio(spu_img_ext, self.model, torch.from_numpy(sparse_mask).to(self.device),
+                                                                self.threshold, self.softmax, self.which_model)) 
+                        else:
+                            flip_ratio_values[l].append(flip_ratio(spu_img, self.model, torch.from_numpy(sparse_mask).to(self.device),
+                                                                self.threshold, self.softmax, self.which_model))
                         # Model randomization
                         ncc_random_values[l].append(ncc(spu_attr_random_sign, spu_attr_sign))
                         # Complexity
