@@ -288,7 +288,6 @@ class resnet_solver(object):
             self.optimizer.zero_grad()
             # Forward pass
             output = self.model(data)
-            print(output["probs"].shape)
             # Calculate loss
             if self.which_model == "calm":
                 loss = self.criterion(output["features"], target)
