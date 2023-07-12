@@ -180,11 +180,11 @@ class resnet_solver(object):
         elif self.which_model == "calm":
             if self.softmax:
                 if len(self.TRAIN_DISEASES) == 1:
-                    model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1, attribution_method='CALM-ML')
+                    model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1, attribution_method='CALM-EM')
                 else:
-                    model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES), attribution_method='CALM-ML')
+                    model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES), attribution_method='CALM-EM')
             else:
-                model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES), attribution_method='CALM-ML')
+                model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES), attribution_method='CALM-EM')
             model.conv1 = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
             model = model.to(self.device)
             return model
