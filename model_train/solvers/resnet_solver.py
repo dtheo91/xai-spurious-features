@@ -894,7 +894,7 @@ class resnet_solver(object):
                         elif name == "bcos-resnet":
                             spu_attr, norm_attr, spu_attr_random = get_attribution(explainer, self.random_explainers[l], spu_img_ext, norm_img_ext,
                                                                                    target_label_spu, target_label_norm, target_label_spu_random)
-                            spu_attr = spu_attr[:1]#np.expand_dims(np.mean(spu_attr, axis=0), axis=0)
+                            spu_attr = np.expand_dims(np.mean(spu_attr, axis=0), axis=0)
                             norm_attr = np.expand_dims(np.mean(norm_attr, axis=0), axis=0)
                             spu_attr_random = np.expand_dims(np.mean(spu_attr_random, axis=0), axis=0)
                         else:
@@ -902,7 +902,6 @@ class resnet_solver(object):
                                                                                    target_label_spu, target_label_norm, target_label_spu_random)
                         #########################################
 
-                        print(spu_attr.shape)
                         if name == "gradient_methods": 
                             spu_attr_sign = np.abs(spu_attr)
                             norm_attr_sign = np.abs(norm_attr)
