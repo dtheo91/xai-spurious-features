@@ -884,14 +884,14 @@ class resnet_solver(object):
                             spu_attr_sign = np.abs(spu_attr)
                             norm_attr_sign = np.abs(norm_attr)
                             spu_attr_random_sign = np.abs(spu_attr_random)
-                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam":
+                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm":
                             spu_attr_sign = np.clip(spu_attr, 0, None)
                             norm_attr_sign = np.clip(norm_attr, 0, None)
                             spu_attr_random_sign = np.clip(spu_attr_random, 0, None)
-                        elif name == "calm":
-                            spu_attr_sign = spu_attr
-                            norm_attr_sign = norm_attr
-                            spu_attr_random_sign = spu_attr_random
+                        #elif name == "calm":
+                        #    spu_attr_sign = spu_attr
+                        #    norm_attr_sign = norm_attr
+                        #    spu_attr_random_sign = spu_attr_random
 
                         ######## Create Visual and Masks ########
                         if name == "gradient_methods":
@@ -908,14 +908,14 @@ class resnet_solver(object):
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
                             sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
-                        elif name == "cam_methods" or name == "cam":
+                        elif name == "cam_methods" or name == "cam" or name=="calm":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
                             sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
-                        elif name == "calm":
-                            spu_attr_visible = spu_attr_sign
-                            norm_attr_visible = norm_attr_sign
-                            sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
+                        #elif name == "calm":
+                        #    spu_attr_visible = spu_attr_sign
+                        #    norm_attr_visible = norm_attr_sign
+                        #    sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
 
                         visible_mask = create_visible_mask(spu_attr_visible, threshold=0.1)
                         #print(sparse_mask[sparse_mask != 0].flatten().shape)
@@ -937,7 +937,7 @@ class resnet_solver(object):
                         target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
                         # Flip Ratio
                         flip_ratio_values[l].append(flip_ratio(spu_img, self.model, torch.from_numpy(sparse_mask).to(self.device),
-                                                               self.threshold, self.softmax))
+                                                               self.threshold, self.softmax, self.which_model))
                         # Model randomization
                         ncc_random_values[l].append(ncc(spu_attr_random_sign, spu_attr_sign))
                         # Complexity
