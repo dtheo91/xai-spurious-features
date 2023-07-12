@@ -818,6 +818,7 @@ class resnet_solver(object):
             # For plotting
             figsize = (10, 10)
             self.explanation_mode(self.model, active=True)
+            self.explanation_mode(self.model_randomize, active=True)
 
 
         # Setup Figure
