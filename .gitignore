@@ -129,6 +129,7 @@ dmypy.json
 .pyre/
 
 #### OWN IGNORES ####
+model_posthoc
 data/MNIST
 model_train/errorlogs/
 model_train/trained_models/
@@ -215,3 +216,8 @@ data/contaminated_race/
 data/contaminated_race_white/
 data/contaminated_race_asian/
 data/race.xlsx
+model_train/train_bcos.py
+model_train/models/bcosconv2d.py
+model_train/models/bcos_utils.py
+model_train/models/cam.py
+model_train/models/lgs_classifier.py

@@ -443,6 +443,21 @@ def compactness(mask, confounder):
     noise = mask-hitts 
     return ( 1 - (np.sum(noise) / np.sum(mask)) )
 
+def remove_important_pixels(img, mask, ratio):
+    # Calculate the threshold value based on the 2% most important values of the mask
+    num_pixels = mask.numel()
+    num_pixels_ratiopercent = int(num_pixels * ratio)
+    threshold, _ = torch.topk(mask.view(-1), num_pixels_ratiopercent, sorted=True)
+    threshold = threshold[-1]
+    
+
+    # Set the corresponding pixels in the image to 0 based on the threshold
+    mask_thresholded = torch.where(mask > threshold, torch.tensor(0.), torch.tensor(1.))
+    img = img * mask_thresholded
+    #num_zeros = img.numel() - img.nonzero().size(0)
+
+    return img
+
 def flip_ratio(original_image, model, mask, threshold, softmax, which_model):
     """
     Calculates the flip ratio by removing the pixels highlighted in the mask and evaluating the model's prediction on the modified image.
@@ -455,14 +470,16 @@ def flip_ratio(original_image, model, mask, threshold, softmax, which_model):
     Returns:
     - flip_ratio (float): The flip ratio, representing the model's prediction on the modified image with the removed pixels.
     """
-    print(torch.count_nonzero(mask))
+    #print(torch.count_nonzero(mask))
     flipped_mask = 1 - mask 
-    #image = (original_image.squeeze(0) * flipped_mask).float()
-    if which_model == "bcos-resnet":
-        flipped_mask = flipped_mask.unsqueeze(0).repeat(2, 1, 1)
-        image = (original_image.squeeze(0) * flipped_mask).float()
-    else:
-        image = (original_image.squeeze(0) * flipped_mask).float()
+    image = (original_image.squeeze(0) * flipped_mask).float()
+    #if which_model == "bcos-resnet":
+    #    image = (original_image.squeeze(0) * flipped_mask).float()
+    #    print(image.shape)
+    #    image = extend_channels(image.unsqueeze(0))
+    #    print(image.shape)
+    # else:
+    #    image = (original_image.squeeze(0) * flipped_mask).float()
     if softmax:
         if which_model == "calm":
             if model(image.unsqueeze(0))["probs"][:, 1] > threshold.item():

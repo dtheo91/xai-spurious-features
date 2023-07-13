@@ -3,6 +3,42 @@ import torch.nn as nn
 import numpy as np
 import math
 
+##############################################################################################################
+##############################################################################################################
+##############################################################################################################
+# Logistic regression model for classification. 
+
+class LogisticRegressionModel(nn.Module):
+    """
+    Logistic regression model for classification.
+
+    Parameters:
+    - input_size (int): Input size of the image (width or height).
+    - num_classes (int): Number of output classes.
+    - downsample_ratio (int): Downsample ratio used for pooling.
+
+    """
+    def __init__(self, input_size, num_classes, downsample_ratio):
+        super(LogisticRegressionModel, self).__init__()
+        self.input_size = input_size
+        self.downsample_ratio = downsample_ratio
+
+        self.down = nn.AvgPool2d(kernel_size=self.downsample_ratio, stride=self.downsample_ratio)
+        dim = int(self.input_size * self.input_size / (self.downsample_ratio * self.downsample_ratio))
+        self.linear = nn.Linear(dim, num_classes)
+
+    def forward(self, x):
+        x = self.down(x)
+        x = torch.flatten(x, start_dim=1)
+        out = self.linear(x)
+        return out
+
+
+##############################################################################################################
+##############################################################################################################
+##############################################################################################################
+# Attri-Net Modules
+
 """
 Task switching related code adapted from: https://github.com/GuoleiSun/TSNs/blob/main/model.py
 Generator and Discriminator code adapted from: https://github.com/yunjey/stargan/blob/master/model.py

@@ -6,10 +6,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Import Model
-from models.resnet_bcos import bcos_resnet18, bcos_resnet50
+from models.bcos import bcos_resnet18, bcos_resnet50
 from models.bagnet import bagnet17, bagnet9, bagnet33
-from models.cam import cam_resnet50
-from models.calm import calm_resnet50
+#from models.cam import cam_resnet50
+from models.calm_cam import calm_resnet50
 #from torchvision.models import resnet50
 from models.resnet import resnet50
 
@@ -26,7 +26,7 @@ from utils.attribution_utils import ncc, cs, complexity, compactness, flip_ratio
 from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GuidedBackprop_explainer, LRP_explainer, InputXGradient_explainer, DeepLift_explainer
 from posthoc_explanations.explainers import GCam_explainer, GuidedGCam_explainer, Cam_explainer, Calm_explainer
 from posthoc_explanations.explainers import ShapleyValues_explainer, Lime_explainer, Occlusion_explainer
-from posthoc_explanations.explainers import gif_explainer
+from posthoc_explanations.explainers import gif_explainer, BCOS_explainer
 from posthoc_explanations.DeepTaylor import model_flattening, ActivationStoringNet, DTD
 
 # Util for explanations
@@ -175,11 +175,11 @@ class resnet_solver(object):
         elif self.which_model == "cam":
             if self.softmax:
                 if len(self.TRAIN_DISEASES) == 1:
-                    model = cam_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1)
+                    model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1, attribution_method='CAM')
                 else:
-                    model = cam_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+                    model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES), attribution_method='CAM')
             else:
-                model = cam_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+                model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES), attribution_method='CAM')
             model.conv1 = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
             model = model.to(self.device)
             return model
@@ -298,6 +298,8 @@ class resnet_solver(object):
             if self.which_model == "calm":
                 loss = self.criterion(output["features"], target)
             else:
+                if self.which_model == "cam":
+                    output = output["logits"]
                 loss = self.criterion(output, target)
             # Backward pass
             loss.backward()
@@ -366,6 +368,8 @@ class resnet_solver(object):
                 if self.which_model == "calm":
                     loss = self.criterion(output["features"], target)
                 else:
+                    if self.which_model == "cam":
+                        output = output["logits"]
                     loss = self.criterion(output, target)
 
                 # Update Total Loss
@@ -603,8 +607,8 @@ class resnet_solver(object):
             self.random_explainers = [Calm_explainer(self.model)]
 
         if which_explainer == "bcos-resnet":
-            self.explainers = [InputXGradient_explainer(self.model)]
-            self.random_explainers = [InputXGradient_explainer(self.model)]
+            self.explainers = [BCOS_explainer(self.model)]
+            self.random_explainers = [BCOS_explainer(self.model)]
 
     def attribution_samples(self, norm_dataloader):
         """
@@ -666,6 +670,10 @@ class resnet_solver(object):
 
                     logits_spu = self.model(spu_img)
                     logits_norm = self.model(norm_img)
+
+                    if self.which_model == "cam":
+                        logits_spu = logits_spu["logits"]
+                        logits_norm = logits_norm["logits"]
 
                     if self.softmax:
                         if self.which_model == "calm":
@@ -745,7 +753,7 @@ class resnet_solver(object):
 
         if type == "tag":
             confounder = create_tag(font_path)   
-            ratio = 0.00427734375 # Equivalent to taking 438 pixels from 320x320 pixels  
+            ratio =  0.00427734375 #0.01953125 #0.00427734375 # Equivalent to taking 438 pixels from 320x320 pixels  
         if type == "stripe":
             confounder = create_stripe()
             ratio = 0.03125 # Equivalent to taking 3200 pixels from 320x320 pixels
@@ -814,7 +822,7 @@ class resnet_solver(object):
             # For plotting
             figsize = (10, 10)
         elif name == "bcos-resnet":
-            colormap_spider = {'InputXGradient': 'dodgerblue'}
+            colormap_spider = {'B-Cos': 'dodgerblue'}
             # For plotting
             figsize = (10, 10)
             self.explanation_mode(self.model, active=True)
@@ -851,6 +859,10 @@ class resnet_solver(object):
                 else:
                     logits_spu = self.model(spu_img)
                     logits_norm = self.model(norm_img)
+
+                    if self.which_model == "cam":
+                        logits_spu = logits_spu["logits"]
+                        logits_norm = logits_norm["logits"]
 
                 if self.softmax:
                     target_label_spu = 1
@@ -903,11 +915,11 @@ class resnet_solver(object):
                                                                                    target_label_spu, target_label_norm, target_label_spu_random)
                         #########################################
 
-                        if name == "gradient_methods": 
+                        if name == "gradient_methods" or name == "bcos-resnet": 
                             spu_attr_sign = np.abs(spu_attr)
                             norm_attr_sign = np.abs(norm_attr)
                             spu_attr_random_sign = np.abs(spu_attr_random)
-                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm" or name == "bcos-resnet":
+                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm":
                             spu_attr_sign = np.clip(spu_attr, 0, None)
                             norm_attr_sign = np.clip(norm_attr, 0, None)
                             spu_attr_random_sign = np.clip(spu_attr_random, 0, None)
