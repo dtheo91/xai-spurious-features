@@ -951,7 +951,7 @@ class resnet_solver(object):
                             sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
                         elif explainer.name == "Rise":
                             pass
-                        elif explainer.name == "bagnet":
+                        elif name == "bagnet":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
                             sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
