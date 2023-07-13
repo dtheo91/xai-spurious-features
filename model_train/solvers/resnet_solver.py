@@ -620,8 +620,8 @@ class resnet_solver(object):
             self.random_explainers = [BCOS_explainer(self.model_randomize)]
 
         if which_explainer == "bagnet":
-            self.explainers = [BAGNET_explainer(self.model, 17)]
-            self.random_explainers = [BAGNET_explainer(self.model_randomize, 17)]
+            self.explainers = [BAGNET_explainer(self.model, 17, device=self.device)]
+            self.random_explainers = [BAGNET_explainer(self.model_randomize, 17, device=self.device)]
 
     def attribution_samples(self, norm_dataloader):
         """
