@@ -861,6 +861,7 @@ class BAGNET_explainer():
         Returns:
         - attributions (numpy.ndarray): The computed attributions as a NumPy array.
         """
+        print("attribute..")
         with torch.no_grad():
             input = input.cpu()
             # pad with zeros

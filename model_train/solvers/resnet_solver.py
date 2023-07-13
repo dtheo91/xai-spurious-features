@@ -935,11 +935,11 @@ class resnet_solver(object):
                             spu_attr_sign = np.abs(spu_attr)
                             norm_attr_sign = np.abs(norm_attr)
                             spu_attr_random_sign = np.abs(spu_attr_random)
-                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm" or name =="bagnet":
+                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm" or name == "bagnet":
                             spu_attr_sign = np.clip(spu_attr, 0, None)
                             norm_attr_sign = np.clip(norm_attr, 0, None)
                             spu_attr_random_sign = np.clip(spu_attr_random, 0, None)
-                        #elif name == "calm":
+                        #elif name == "bagnet":
                         #    spu_attr_sign = spu_attr
                         #    norm_attr_sign = norm_attr
                         #    spu_attr_random_sign = spu_attr_random
@@ -967,10 +967,10 @@ class resnet_solver(object):
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
                             sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
-                        #elif name == "calm":
-                        #    spu_attr_visible = spu_attr_sign
-                        #    norm_attr_visible = norm_attr_sign
-                        #    sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
+                        #elif name == "bagnet":
+                        #    spu_attr_visible = spu_attr_sign.squeeze(0)
+                        #    norm_attr_visible = norm_attr_sign.squeeze(0)
+                        #    sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
 
                         visible_mask = create_visible_mask(spu_attr_visible, threshold=0.1)
                         #print(sparse_mask[sparse_mask != 0].flatten().shape)
