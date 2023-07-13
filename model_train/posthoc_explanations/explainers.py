@@ -888,4 +888,4 @@ class BAGNET_explainer():
                 logits_list.append(logits.data.cpu().numpy().copy())
 
             logits = np.hstack(logits_list)
-            return logits.reshape((320, 320))
+            return np.expand_dims(logits.reshape((320, 320)), axis=0)

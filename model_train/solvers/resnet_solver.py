@@ -944,6 +944,8 @@ class resnet_solver(object):
                         #    norm_attr_sign = norm_attr
                         #    spu_attr_random_sign = spu_attr_random
 
+                        print(spu_attr_sign.shape)
+
                         ######## Create Visual and Masks ########
                         if name == "gradient_methods" or name == "bcos-resnet":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
