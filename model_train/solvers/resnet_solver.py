@@ -931,11 +931,11 @@ class resnet_solver(object):
                                                                                    target_label_spu, target_label_norm, target_label_spu_random)
                         #########################################
 
-                        if name == "gradient_methods" or name == "bcos-resnet": 
+                        if name == "gradient_methods" or name == "bcos-resnet" or name =="bagnet": 
                             spu_attr_sign = np.abs(spu_attr)
                             norm_attr_sign = np.abs(norm_attr)
                             spu_attr_random_sign = np.abs(spu_attr_random)
-                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm" or name =="bagnet":
+                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm":
                             spu_attr_sign = np.clip(spu_attr, 0, None)
                             norm_attr_sign = np.clip(norm_attr, 0, None)
                             spu_attr_random_sign = np.clip(spu_attr_random, 0, None)
