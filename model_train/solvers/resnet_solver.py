@@ -26,7 +26,7 @@ from utils.attribution_utils import ncc, cs, complexity, compactness, flip_ratio
 from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GuidedBackprop_explainer, LRP_explainer, InputXGradient_explainer, DeepLift_explainer
 from posthoc_explanations.explainers import GCam_explainer, GuidedGCam_explainer, Cam_explainer, Calm_explainer
 from posthoc_explanations.explainers import ShapleyValues_explainer, Lime_explainer, Occlusion_explainer
-from posthoc_explanations.explainers import gif_explainer, BCOS_explainer
+from posthoc_explanations.explainers import gif_explainer, BCOS_explainer, BAGNET_explainer
 from posthoc_explanations.DeepTaylor import model_flattening, ActivationStoringNet, DTD
 
 # Util for explanations
@@ -169,7 +169,14 @@ class resnet_solver(object):
             model = model.to(self.device)
             return model
         elif self.which_model == "bagnet":
-            model = bagnet17()
+            if self.softmax:
+                if len(self.TRAIN_DISEASES) == 1:
+                    model = bagnet17(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1)
+                else:
+                    model = bagnet17(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+            else:
+                model = bagnet17(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+            model.conv1 = nn.Conv2d(1, 64, kernel_size=1, stride=1, padding=0, bias=False)
             model = model.to(self.device)
             return model
         elif self.which_model == "cam":
@@ -522,6 +529,8 @@ class resnet_solver(object):
             self.model_randomize = self.model
         elif self.which_model == "bcos-resnet":
             self.model_randomize = self.model
+        elif self.which_model == "bagnet":
+            self.model_randomize = self.model
         elif self.which_model == "resnet":
             model_randomize = copy.deepcopy(self.model)
 
@@ -600,15 +609,19 @@ class resnet_solver(object):
 
         if which_explainer == "cam":
             self.explainers = [Cam_explainer(self.model)]
-            self.random_explainers = [Cam_explainer(self.model)]
+            self.random_explainers = [Cam_explainer(self.model_randomize)]
 
         if which_explainer == "calm":
             self.explainers = [Calm_explainer(self.model)]
-            self.random_explainers = [Calm_explainer(self.model)]
+            self.random_explainers = [Calm_explainer(self.model_randomize)]
 
         if which_explainer == "bcos-resnet":
             self.explainers = [BCOS_explainer(self.model)]
-            self.random_explainers = [BCOS_explainer(self.model)]
+            self.random_explainers = [BCOS_explainer(self.model_randomize)]
+
+        if which_explainer == "bagnet":
+            self.explainers = [BAGNET_explainer(self.model, 17)]
+            self.random_explainers = [BAGNET_explainer(self.model_randomize, 17)]
 
     def attribution_samples(self, norm_dataloader):
         """
@@ -827,6 +840,9 @@ class resnet_solver(object):
             figsize = (10, 10)
             self.explanation_mode(self.model, active=True)
             self.explanation_mode(self.model_randomize, active=True)
+        elif name == "bagnet":
+            figsize = (10, 10)
+            colormap_spider = {'Bagnet': 'dodgerblue'}
 
 
         # Setup Figure
@@ -919,7 +935,7 @@ class resnet_solver(object):
                             spu_attr_sign = np.abs(spu_attr)
                             norm_attr_sign = np.abs(norm_attr)
                             spu_attr_random_sign = np.abs(spu_attr_random)
-                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm":
+                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm" or name =="bagnet":
                             spu_attr_sign = np.clip(spu_attr, 0, None)
                             norm_attr_sign = np.clip(norm_attr, 0, None)
                             spu_attr_random_sign = np.clip(spu_attr_random, 0, None)
@@ -935,6 +951,10 @@ class resnet_solver(object):
                             sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
                         elif explainer.name == "Rise":
                             pass
+                        elif explainer.name == "bagnet":
+                            spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
+                            norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+                            sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
                         elif name == "perturbation_methods":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)

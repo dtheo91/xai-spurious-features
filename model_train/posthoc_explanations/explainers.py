@@ -832,3 +832,60 @@ class BCOS_explainer():
         attributions = self.explainer.attribute(input, target=target_label_idx)
 
         return to_numpy(attributions).squeeze(0)
+    
+class BAGNET_explainer():
+    """
+    BAGNET Inherent Interpretable Method
+    """
+    def __init__(self, model, patchsize, device=None):
+        """
+        Initialize the BAGNET_explainer.
+        """
+        self.name = "Bagnet"
+        self.model = model
+        self.patchsize = patchsize
+        if device is not None:
+            self.device = device
+        else: 
+            self.device = torch.device("cpu")
+
+    def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
+        with torch.no_grad():
+            input = input.cpu()
+            # pad with zeros
+            _, c, x, y = input.shape
+            padded_image = np.zeros((c, x + self.patchsize - 1, y + self.patchsize - 1))
+            padded_image[:, (self.patchsize-1)//2:(self.patchsize-1)//2 + x, (self.patchsize-1)//2:(self.patchsize-1)//2 + y] = input[0]
+            input = padded_image[None].astype(np.float32)
+            
+            # turn to torch tensor
+            input = torch.from_numpy(input).to(self.device)
+            
+            # extract patches
+            patches = input.permute(0, 2, 3, 1)
+            patches = patches.unfold(1, self.patchsize, 1).unfold(2, self.patchsize, 1)
+            num_rows = patches.shape[1]
+            num_cols = patches.shape[2]
+            patches = patches.contiguous().view((-1, 1, self.patchsize, self.patchsize))
+
+            # compute logits for each patch
+            logits_list = []
+
+            for batch_patches in torch.split(patches, 1000):
+                logits = self.model(batch_patches)
+                logits = logits[:, target_label_idx]#[:, 0]
+                logits_list.append(logits.data.cpu().numpy().copy())
+
+            logits = np.hstack(logits_list)
+            return logits.reshape((320, 320))
