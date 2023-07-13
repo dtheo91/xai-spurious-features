@@ -952,8 +952,8 @@ class resnet_solver(object):
                         elif explainer.name == "Rise":
                             pass
                         elif name == "bagnet":
-                            spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
-                            norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                            spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=None)
+                            norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=None)
                             sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
                         elif name == "perturbation_methods":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
