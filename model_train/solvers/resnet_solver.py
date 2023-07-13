@@ -931,11 +931,11 @@ class resnet_solver(object):
                                                                                    target_label_spu, target_label_norm, target_label_spu_random)
                         #########################################
 
-                        if name == "gradient_methods" or name == "bcos-resnet" or name =="bagnet": 
+                        if name == "gradient_methods" or name == "bcos-resnet": 
                             spu_attr_sign = np.abs(spu_attr)
                             norm_attr_sign = np.abs(norm_attr)
                             spu_attr_random_sign = np.abs(spu_attr_random)
-                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm":
+                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm" or name =="bagnet":
                             spu_attr_sign = np.clip(spu_attr, 0, None)
                             norm_attr_sign = np.clip(norm_attr, 0, None)
                             spu_attr_random_sign = np.clip(spu_attr_random, 0, None)
@@ -952,8 +952,8 @@ class resnet_solver(object):
                         elif explainer.name == "Rise":
                             pass
                         elif name == "bagnet":
-                            spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
-                            norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+                            spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                            norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
                             sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
                         elif name == "perturbation_methods":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
