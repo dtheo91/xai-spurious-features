@@ -774,7 +774,7 @@ class resnet_solver(object):
             confounder = create_obstruction()
             ratio = 0.0765625 # Equivalent to taking 7840 pixels from 320x320 pixels
 
-        if name == "gradient_methods" or name == "bcos-resnet":
+        if name == "gradient_methods" or name == "bcos-resnet" or name == "bagnet":
             expanded_confounder = expanded_confounder_pixel(confounder)
         if name == "perturbation_methods":
             expanded_confounder = expanded_confounder_grid(type=type, size=16)
@@ -943,8 +943,6 @@ class resnet_solver(object):
                         #    spu_attr_sign = spu_attr
                         #    norm_attr_sign = norm_attr
                         #    spu_attr_random_sign = spu_attr_random
-
-                        print(spu_attr_sign.shape)
 
                         ######## Create Visual and Masks ########
                         if name == "gradient_methods" or name == "bcos-resnet":
