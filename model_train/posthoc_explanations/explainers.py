@@ -882,7 +882,7 @@ class BAGNET_explainer():
             # compute logits for each patch
             logits_list = []
 
-            for batch_patches in torch.split(patches, 2):
+            for batch_patches in torch.split(patches, 1000):
                 logits = self.model(batch_patches)
                 #print(logits.shape)
                 logits = logits[:, target_label_idx]#[:, 0]
