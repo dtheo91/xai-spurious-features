@@ -480,20 +480,26 @@ def flip_ratio(original_image, model, mask, threshold, softmax, which_model):
     #    print(image.shape)
     # else:
     #    image = (original_image.squeeze(0) * flipped_mask).float()
+
+    output = model(image.unsqueeze(0))
+
+    if which_model == "cam":
+        output = output["logits"]
+
     if softmax:
         if which_model == "calm":
-            if model(image.unsqueeze(0))["probs"][:, 1] > threshold.item():
+            if output["probs"][:, 1] > threshold.item():
                 prediction = 1
             else:
                 prediction = 0
         else:
             #prediction = torch.max(torch.softmax(model(image.unsqueeze(0)), dim=1),dim=1).indices.item()
-            if (torch.softmax(model(image.unsqueeze(0)), dim=1)[:, 1]).item() > threshold.item():
+            if (torch.softmax(output, dim=1)[:, 1]).item() > threshold.item():
                 prediction = 1
             else:
                 prediction = 0
     else:
-        if torch.sigmoid(model(image.unsqueeze(0))).item() > threshold.item():
+        if torch.sigmoid(output).item() > threshold.item():
             prediction = 1
         else:
             prediction = 0
