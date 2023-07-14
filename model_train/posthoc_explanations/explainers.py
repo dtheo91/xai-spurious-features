@@ -886,7 +886,7 @@ class BAGNET_explainer():
             for batch_patches in torch.split(patches, 1000):
                 logits = self.model(batch_patches)
                 #print(logits.shape)
-                logits = logits[:, target_label_idx]#[:, 0]
+                logits = logits[:, target_label_idx][:, 0]
                 logits_list.append(logits.data.cpu().numpy().copy())
 
             logits = np.hstack(logits_list)
