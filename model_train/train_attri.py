@@ -2,8 +2,8 @@ import os
 import wandb
 import argparse
 
-from utils.train_utils import CheXpertDataModule
-from utils.data_utils import init_experiment
+from utils.data_utils import CheXpertDataModule
+from utils.train_utils import init_experiment
 from utils.attribution_utils import create_tag
 
 from solvers.attrinet_solver import task_switch_solver
@@ -18,7 +18,7 @@ def main(args):
     # Define the dictionary for the CheXpert dataset
     chexpert_dict = {
         "dataset_dir": args.dataset_dir,
-        "train_diseases": ["white_nonwhite"],
+        "train_diseases": ["Cardiomegaly"],
         }
 
     # Define the default parameters for the data loaders
@@ -158,17 +158,15 @@ def main(args):
                                         seed=42)
 
         datamodule.setup()
-        val_loaders_tag0 = datamodule.valid_dataloader(batch_size=1)
+        #val_loaders_tag0 = datamodule.valid_dataloader(batch_size=1)
         test_loaders_tag0 = datamodule.test_dataloader(batch_size=1)
 
         #########################################################################################################################
-        ######################### Setup confounder ##############################################################################
-        if args.contamination_type == "tag":
-            confounder = create_tag(args.font_path)        
+        ######################### Setup confounder ##############################################################################     
 
         print('start attribution....')
-        solver.get_sensitivity_ncc(num_samples=args.num_attr_samples, norm_dataloader=val_loaders_tag0, 
-                                   confounder=confounder, sign=args.attr_sign, feature_ratio=args.feature_ratio)
+        solver.evaluate_attribution(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, name="Attri-Net", 
+                                    type=args.contamination_type, font_path=args.font_path)
         print('finish attribution!')
 
 def str2bool(v):
@@ -193,7 +191,7 @@ if __name__ == "__main__":
                         help='if true, will automatically set d_iters = 1, set savefrequency=1, easy to run all train step for functional test')
 
     parser.add_argument('--exp_name', type=str, default='attri-net')
-    parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'attribution'])
+    parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'test_norm', 'attribution', 'count_samples'])
 
     # Data configuration.
     parser.add_argument('--dataset', type=str, default='chexpert', choices=['chexpert', 'nih_chestxray', 'vindr_cxr'])
@@ -246,9 +244,9 @@ if __name__ == "__main__":
     parser.add_argument('--contamination_type', type=str, default="tag")
     parser.add_argument('--dataset_dir_nocont', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0")
     parser.add_argument('--num_attr_samples', type=int, default=25)
-    parser.add_argument('--attr_sign', type=str, default="positive")
+    #parser.add_argument('--attr_sign', type=str, default="positive")
     parser.add_argument('--font_path', type=str, default="/mnt/qb/work/baumgartner/sun22/font/FreeMonoBold.ttf")
-    parser.add_argument('--feature_ratio', type=float, default=None)
+    #parser.add_argument('--feature_ratio', type=float, default=None)
 
     # Miscellaneous.
     parser.add_argument('--use_wandb', type=str2bool, default=True)

@@ -473,6 +473,13 @@ def flip_ratio(original_image, model, mask, threshold, softmax, which_model):
     #print(torch.count_nonzero(mask))
     flipped_mask = 1 - mask 
     image = (original_image.squeeze(0) * flipped_mask).float()
+    #plt.imshow(image[0], cmap="gray")
+    #plt.title("Before Changing 0 to 1")
+    #plt.show()
+    image = torch.where(image == 0, 1, image)
+    #plt.imshow(image[0], cmap="gray")
+    #plt.title("After Changing 0 to 1")
+    #plt.show()
     #if which_model == "bcos-resnet":
     #    image = (original_image.squeeze(0) * flipped_mask).float()
     #    print(image.shape)

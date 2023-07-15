@@ -34,7 +34,7 @@ from utils.attribution_utils import create_tag, create_stripe, create_obstructio
 from utils.attribution_utils import replace_relu, create_sparse_mask, create_calibrated_sparse_mask
 from utils.attribution_utils import create_visual, create_visible_mask, plot_attributions, get_attribution, get_attribution_DTD
 from utils.attribution_utils import plot_masks
-from utils.attribution_utils import create_tag, create_grid
+from utils.attribution_utils import create_grid
 
 import copy
 import plotly.express as px
@@ -701,12 +701,12 @@ class resnet_solver(object):
                         spu_y_pred_output = torch.sigmoid(logits_spu)
                         norm_y_pred_output = torch.sigmoid(logits_norm)
 
-                    if spu_y_pred_output.item() > self.threshold.item():
+                    if spu_y_pred_output.item() >= self.threshold.item():
                         spu_y_pred = 1
                     else:
                         spu_y_pred = 0
 
-                    if norm_y_pred_output.item() > self.threshold.item():
+                    if norm_y_pred_output.item() >= self.threshold.item():
                         norm_y_pred = 1
                     else:
                         norm_y_pred = 0
@@ -902,12 +902,12 @@ class resnet_solver(object):
                     spu_y_pred_output = torch.sigmoid(logits_spu)
                     norm_y_pred_output = torch.sigmoid(logits_norm)
 
-                if spu_y_pred_output.item() > self.threshold.item():
+                if spu_y_pred_output.item() >= self.threshold.item():
                     spu_y_pred = 1
                 else:
                     spu_y_pred = 0
 
-                if norm_y_pred_output.item() > self.threshold.item():
+                if norm_y_pred_output.item() >= self.threshold.item():
                     norm_y_pred = 1
                 else:
                     norm_y_pred = 0
