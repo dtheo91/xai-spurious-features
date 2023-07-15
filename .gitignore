@@ -177,6 +177,10 @@ evaluate_resnet50_CheXpert.sh
 evaluate_resnet50_CheXpert2.sh
 evaluate_resnet50_CheXpert3.sh
 evaluate_resnet50_CheXpert4.sh
+evaluate_resnet50_CheXpert5.sh
+evaluate_resnet50_CheXpert6.sh
+evaluate_resnet50_CheXpert7.sh
+evaluate_resnet50_CheXpert8.sh
 evaluate_attri_CheXpert.sh
 data_containment.sh
 data_containment2.sh
