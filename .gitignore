@@ -229,6 +229,7 @@ data/contaminated_race_white/
 data/contaminated_race_asian/
 data/race.xlsx
 model_train/train_bcos.py
+model_train/train_bcos2.py
 model_train/train_bagnet.py
 model_train/train_bagnet2.py
 model_train/train_bagnet3.py
