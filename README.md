@@ -12,21 +12,68 @@ For any ResNet-Like Architecture (everyone except Attri-Net):
 
 ```
 $ python model_train/train_resnet.py --exp_name=experiment_name/ \
-                 --dataset_dir path/to/dataset \
-                 --save_path path/to/save 
-                 --containment_details run/details \
+                 --dataset_dir path/to/contaminated/dataset \
+                 --save_path path/to/save \ 
+                 --mode train \
+                 --use_gpu True \
+                 --use_wandb True
 ```
 
 For Attri-Net:
 
 ```
-$ python model_train/train_attri.py --dataset_dir path/to/dataset \
+$ python model_train/train_attri.py --dataset_dir path/to/contaminated/dataset \
                  --save_path path/to/save 
-                 --containment_details run/details \
+                 --mode train \
+                 --use_gpu True \
+                 --use_wandb True
 ```
 
 ### How to Evaluate Model
-Test
+
+For any ResNet-Like Architecture (everyone except Attri-Net). Example for Post-hoc gradient-based methods:
+
+```
+$ python model_train/train_resnet.py --dataset_dir path/to/contaminated/dataset \
+                 --test_model_path path/to/saved/model \
+                 --exp_name resnet
+                 --mode attribution \
+                 --attr_method gradient_methods \
+                 --num_attr_samples 100 \
+                 --use_gpu True \
+                 --use_wandb True
+```
+
+For any ResNet-Like Architecture (everyone except Attri-Net). Example for Inherent Interpretable Model B-Cos on Spurious Signal Tag:
+
+```
+$ python model_train/train_resnet.py --dataset_dir path/to/contaminated/dataset \
+                --dataset_dir_nocont path/to/zerocontaminated/dataset \
+                --test_model_path path/to/saved/model \
+                --exp_name bcos-resnet
+                --mode attribution \
+                --attr_method bcos-resnet \
+                --num_attr_samples 100 \
+                --contamination_type tag
+                --font_path path/to/font \ # Only for tag contamination: We used font FreeMonoBold.ttf
+                --use_gpu True \
+                --use_wandb True
+```
+
+For Attri-Net:
+
+```
+$ python model_train/train_resnet.py --dataset_dir path/to/contaminated/dataset \
+                --dataset_dir_nocont path/to/zerocontaminated/dataset \
+                --test_model_path path/to/saved/model \
+                --mode attribution \
+                --num_attr_samples 100 \
+                --contamination_type tag
+                --font_path path/to/font \ # Only for tag contamination: We used font FreeMonoBold.ttf
+                --use_gpu True \
+                --use_wandb True
+```
+
 ### License
 
 ```
