@@ -992,10 +992,10 @@ class resnet_solver(object):
                         target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
                         # Flip Ratio
                         if self.which_model == "bcos-resnet":
-                            flip_ratio_values[l].append(flip_ratio(spu_img_ext, self.model, torch.from_numpy(sparse_mask).to(self.device),
+                            flip_ratio_values[l].append(flip_ratio(spu_img_ext, norm_img_ext, self.model, torch.from_numpy(sparse_mask).to(self.device),
                                                                 self.threshold, self.softmax, self.which_model)) 
                         else:
-                            flip_ratio_values[l].append(flip_ratio(spu_img, self.model, torch.from_numpy(sparse_mask).to(self.device),
+                            flip_ratio_values[l].append(flip_ratio(spu_img, norm_img, self.model, torch.from_numpy(sparse_mask).to(self.device),
                                                                 self.threshold, self.softmax, self.which_model))
                         # Model randomization
                         ncc_random_values[l].append(ncc(spu_attr_random_sign, spu_attr_sign))

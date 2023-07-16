@@ -458,12 +458,13 @@ def remove_important_pixels(img, mask, ratio):
 
     return img
 
-def flip_ratio(original_image, model, mask, threshold, softmax, which_model):
+def flip_ratio(spu_img, norm_img, model, mask, threshold, softmax, which_model):
     """
     Calculates the flip ratio by removing the pixels highlighted in the mask and evaluating the model's prediction on the modified image.
 
     Parameters:
-    - original_image (torch.Tensor): The original input image as a Torch tensor.
+    - spu_img (torch.Tensor): The spu input image as a Torch tensor.
+    - norm_img (torch.Tensor): The normal input image as a Torch tensor.
     - model: The model used for prediction.
     - mask (torch.Tensor): The mask as a Torch tensor.
 
@@ -471,14 +472,25 @@ def flip_ratio(original_image, model, mask, threshold, softmax, which_model):
     - flip_ratio (float): The flip ratio, representing the model's prediction on the modified image with the removed pixels.
     """
     #print(torch.count_nonzero(mask))
-    flipped_mask = 1 - mask 
-    image = (original_image.squeeze(0) * flipped_mask).float()
-    #plt.imshow(image[0], cmap="gray")
-    #plt.title("Before Changing 0 to 1")
+    #plt.imshow(mask, cmap="gray")
+    #plt.title("Mask")  
     #plt.show()
-    image = torch.where(image == 0, 1, image)
-    #plt.imshow(image[0], cmap="gray")
-    #plt.title("After Changing 0 to 1")
+    flipped_mask = 1 - mask 
+    #plt.imshow(flipped_mask, cmap="gray")
+    #plt.title("Flipped Mask")
+    #plt.show()
+    image = (spu_img.squeeze(0) * flipped_mask).float()
+    image2 = (norm_img.squeeze(0) * mask).float()
+    #plt.imshow(image[0].squeeze(0), cmap="gray")
+    #plt.title("Image")
+    #plt.show()
+    #plt.imshow(image2[0].squeeze(0), cmap="gray")
+    #plt.title("Image2")
+    #plt.show()
+    #image = torch.where(image == 0, 1, image)
+    image = image + image2
+    #plt.imshow(image[0].squeeze(0), cmap="gray")
+    #plt.title("Removal")
     #plt.show()
     #if which_model == "bcos-resnet":
     #    image = (original_image.squeeze(0) * flipped_mask).float()
