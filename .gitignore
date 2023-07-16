@@ -215,6 +215,8 @@ model_train/confounder_images.ipynb
 model_train/posthoc_explanations/old_explainers.py
 model_train/utils/old.py
 train_attri_CheXpert.sh
+train_attri_CheXpert2.sh
+train_attri_CheXpert3.sh
 evaluate_bcosresnet_CheXpert.sh
 evaluate_bcosresnet_CheXpert2.sh
 evaluate_cam_CheXpert.sh
