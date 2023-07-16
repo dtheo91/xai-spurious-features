@@ -44,7 +44,6 @@ $ python model_train/train_attri.py --dataset_dir path/to/contaminated/dataset \
 
 For any ResNet-Like Architecture (everyone except Attri-Net). Example for Post-hoc gradient-based methods on a ResNet50 on a Spurious Signal Tag:
 
-```
 
 ```
 $ python model_train/train_resnet.py --dataset_dir path/to/contaminated/dataset \
@@ -54,7 +53,7 @@ $ python model_train/train_resnet.py --dataset_dir path/to/contaminated/dataset 
                 --mode attribution \
                 --attr_method gradient_methods \
                 --num_attr_samples 100 \
-                --contamination_type tag
+                --contamination_type tag \
                 --font_path path/to/font \ # Only for tag contamination: We used font FreeMonoBold.ttf
                 --use_gpu True \
                 --use_wandb True
@@ -70,7 +69,7 @@ $ python model_train/train_resnet.py --dataset_dir path/to/contaminated/dataset 
                 --mode attribution \
                 --attr_method bcos-resnet \
                 --num_attr_samples 100 \
-                --contamination_type tag
+                --contamination_type tag \
                 --font_path path/to/font \ # Only for tag contamination: We used font FreeMonoBold.ttf
                 --use_gpu True \
                 --use_wandb True
@@ -84,7 +83,7 @@ $ python model_train/train_resnet.py --dataset_dir path/to/contaminated/dataset 
                 --test_model_path path/to/saved/model \
                 --mode attribution \
                 --num_attr_samples 100 \
-                --contamination_type tag
+                --contamination_type tag \
                 --font_path path/to/font \ # Only for tag contamination: We used font FreeMonoBold.ttf
                 --use_gpu True \
                 --use_wandb True
