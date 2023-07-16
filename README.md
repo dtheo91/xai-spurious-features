@@ -42,17 +42,22 @@ $ python model_train/train_attri.py --dataset_dir path/to/contaminated/dataset \
 
 ### How to Evaluate Model
 
-For any ResNet-Like Architecture (everyone except Attri-Net). Example for Post-hoc gradient-based methods on a ResNet50:
+For any ResNet-Like Architecture (everyone except Attri-Net). Example for Post-hoc gradient-based methods on a ResNet50 on a Spurious Signal Tag:
+
+```
 
 ```
 $ python model_train/train_resnet.py --dataset_dir path/to/contaminated/dataset \
-                 --test_model_path path/to/saved/model \
-                 --exp_name resnet
-                 --mode attribution \
-                 --attr_method gradient_methods \
-                 --num_attr_samples 100 \
-                 --use_gpu True \
-                 --use_wandb True
+                --dataset_dir_nocont path/to/zerocontaminated/dataset \
+                --test_model_path path/to/saved/model \
+                --exp_name resnet
+                --mode attribution \
+                --attr_method gradient_methods \
+                --num_attr_samples 100 \
+                --contamination_type tag
+                --font_path path/to/font \ # Only for tag contamination: We used font FreeMonoBold.ttf
+                --use_gpu True \
+                --use_wandb True
 ```
 
 For any ResNet-Like Architecture (everyone except Attri-Net). Example for Inherent Interpretable Model B-Cos on Spurious Signal Tag:
