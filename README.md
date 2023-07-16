@@ -5,7 +5,18 @@ While neural networks perform remarkably on various tasks, they often do not gen
 Due to a model's inborn preference for simple features, also known as shortcut bias, it has a strong proclivity in learning spurious correlations during training. Multiple post-hoc methods and inherent interpretable models were proposed and claim to explain the models decision-making process with mixed evidence on their actual ability to correctly identify spurious cues. We present a thorough evaluation technique on their ability to detect those signals and assess the overall quality of their provided explanations on multiple dimensions. 
 
 ### How to Download and Contaminate Data
-Test
+The Small CheXpert Dataset can be downloaded here: https://www.kaggle.com/datasets/ashery/chexpert 
+
+If you have downloaded the CheXpert dataset, you can contaminate your data as follows: Example for 100% Contamination with Spurious Signal Tag.
+
+```
+$ python data/contaminate.py --src_csv path/to/train/csv \
+                 --src_folder path/to/train/folder \
+                 --tgt_root_folder path/to/image/folder \
+                 --contamination_type tag \
+                 --contamination_degree 1.0
+```
+
 ### How to Train Model
 
 For any ResNet-Like Architecture (everyone except Attri-Net):
@@ -31,7 +42,7 @@ $ python model_train/train_attri.py --dataset_dir path/to/contaminated/dataset \
 
 ### How to Evaluate Model
 
-For any ResNet-Like Architecture (everyone except Attri-Net). Example for Post-hoc gradient-based methods:
+For any ResNet-Like Architecture (everyone except Attri-Net). Example for Post-hoc gradient-based methods on a ResNet50:
 
 ```
 $ python model_train/train_resnet.py --dataset_dir path/to/contaminated/dataset \
