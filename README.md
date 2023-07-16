@@ -7,7 +7,24 @@ Due to a model's inborn preference for simple features, also known as shortcut b
 ### How to Download and Contaminate Data
 Test
 ### How to Train Model
-Test
+
+For any ResNet-Like Architecture (everyone except Attri-Net):
+
+```
+$ python model_train/train_resnet.py --exp_name=experiment_name/ \
+                 --dataset_dir path/to/dataset \
+                 --save_path path/to/save 
+                 --containment_details run/details \
+```
+
+For Attri-Net:
+
+```
+$ python model_train/train_attri.py --dataset_dir path/to/dataset \
+                 --save_path path/to/save 
+                 --containment_details run/details \
+```
+
 ### How to Evaluate Model
 Test
 ### License
