@@ -163,6 +163,7 @@ test_resnet50_CheXpert5.sh
 test_resnet50_CheXpert10.sh
 countsamples_resnet50_CheXpert.sh
 train_bcos_CheXpert.sh
+train_bcos_CheXpert2.sh
 train_bagnet_CheXpert.sh
 train_bagnet_CheXpert2.sh
 train_bagnet_CheXpert3.sh
