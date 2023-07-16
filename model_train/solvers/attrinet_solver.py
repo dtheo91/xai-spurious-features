@@ -68,10 +68,6 @@ class task_switch_solver(object):
         # Miscellaneous.
         self.use_wandb = exp_configs.use_wandb
 
-        self.model_path = exp_configs.test_model_path
-        self.result_dir = self.model_path + "/results"
-        self.output_dir = self.model_path + "/output"
-
         if self.mode == "train":
             # Training configurations.
             self.lambda_critic = exp_configs.lambda_critic
@@ -98,6 +94,7 @@ class task_switch_solver(object):
             # Directories.
             self.ckpt_dir = exp_configs.ckpt_dir
             self.output_dir = exp_configs.output_dir
+            self.result_dir = exp_configs.result_dir
 
             # Data params
             self.dloader_pos = data_loader['train_pos']
@@ -122,6 +119,10 @@ class task_switch_solver(object):
             self.vis_loader_neg = data_loader['vis_neg']
             self.valid_loader = data_loader['valid']
             self.test_loader = data_loader['test']
+
+            self.model_path = exp_configs.test_model_path
+            self.result_dir = self.model_path + "/results"
+            self.output_dir = self.model_path + "/output"
 
             # Create latent code for self.TRAIN_DISEASES tasks
             self.latent_z_task = self.create_task_code()
