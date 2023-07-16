@@ -220,6 +220,9 @@ evaluate_cam_CheXpert.sh
 evaluate_cam_CheXpert2.sh
 evaluate_calm_CheXpert.sh
 evaluate_bagnet_CheXpert.sh
+evaluate_bagnet_CheXpert2.sh
+evaluate_bagnet_CheXpert3.sh
+evaluate_bagnet_CheXpert4.sh
 data/contaminated_race/
 data/contaminated_race_white/
 data/contaminated_race_asian/
