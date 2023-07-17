@@ -239,7 +239,11 @@ class ResNet(nn.Module):
 
         self.conv_last = nn.Conv2d(
             512 * block.expansion, num_classes, kernel_size=1)
-        self.attention = self._get_attention()
+        
+        if attribution_method != 'CAM':
+            self.attention = self._get_attention()
+        else: 
+            self.attention = None
 
         initialize_weights(self.modules(), init_mode='xavier')
         self.process.set_layers(self.conv_last, self.attention)

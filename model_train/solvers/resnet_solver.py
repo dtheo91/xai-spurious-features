@@ -171,11 +171,11 @@ class resnet_solver(object):
         elif self.which_model == "bagnet":
             if self.softmax:
                 if len(self.TRAIN_DISEASES) == 1:
-                    model = bagnet17(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1)
+                    model = bagnet33(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1)
                 else:
-                    model = bagnet17(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+                    model = bagnet33(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
             else:
-                model = bagnet17(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+                model = bagnet33(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
             model.conv1 = nn.Conv2d(1, 64, kernel_size=1, stride=1, padding=0, bias=False)
             model = model.to(self.device)
             return model
@@ -523,18 +523,64 @@ class resnet_solver(object):
 
     def create_random_model(self):
 
-        if self.which_model == "cam":
-            self.model_randomize = self.model
-        elif self.which_model == "calm":
-            self.model_randomize = self.model
-        elif self.which_model == "bcos-resnet":
-            self.model_randomize = self.model
-        elif self.which_model == "bagnet":
-            self.model_randomize = self.model
-        elif self.which_model == "resnet":
+        if self.which_model == "calm":
             model_randomize = copy.deepcopy(self.model)
 
-            layers = [model_randomize.fc] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
+            layers = [model_randomize.attention[0], model_randomize.conv_last, model_randomize.layer4, model_randomize.layer3] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
+            for j, layer in enumerate(layers):
+                if j == 0 or j == 1:
+                    layer.weight.detach().uniform_(-1,1)
+                else:
+                    for block in layer:
+                        block.conv1.weight.detach().uniform_(-1,1)
+                        block.conv2.weight.detach().uniform_(-1,1)
+                        block.conv3.weight.detach().uniform_(-1,1)
+                        if block.downsample:
+                            block.downsample[0].weight.detach().uniform_(-1,1)
+
+            self.model_randomize = model_randomize
+
+        elif self.which_model == "cam":
+            model_randomize = copy.deepcopy(self.model)
+
+            layers = [model_randomize.conv_last, model_randomize.layer4, model_randomize.layer3] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
+            for j, layer in enumerate(layers):
+                if j == 0:
+                    layer.weight.detach().uniform_(-1,1)
+                else:
+                    for block in layer:
+                        block.conv1.weight.detach().uniform_(-1,1)
+                        block.conv2.weight.detach().uniform_(-1,1)
+                        block.conv3.weight.detach().uniform_(-1,1)
+                        if block.downsample:
+                            block.downsample[0].weight.detach().uniform_(-1,1)
+
+            self.model_randomize = model_randomize
+
+        elif self.which_model == "bcos-resnet":
+            model_randomize = copy.deepcopy(self.model)
+
+            layers = [model_randomize.fc, model_randomize.layer4, model_randomize.layer3] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
+            for j, layer in enumerate(layers):
+                if j == 0:
+                    layer.linear.weight.detach().uniform_(-1,1)
+                else:
+                    for block in layer:
+                        block.conv1.linear.weight.detach().uniform_(-1,1)
+                        block.conv2.linear.weight.detach().uniform_(-1,1)
+                        block.conv3.linear.weight.detach().uniform_(-1,1)
+                        if block.downsample:
+                            block.downsample[0].linear.weight.detach().uniform_(-1,1)
+
+            self.model_randomize = model_randomize
+
+        #elif self.which_model == "bagnet":
+        #    self.model_randomize = self.model
+
+        elif self.which_model == "resnet" or self.which_model == "bagnet":
+            model_randomize = copy.deepcopy(self.model)
+
+            layers = [model_randomize.fc, model_randomize.layer4, model_randomize.layer3] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
             for j, layer in enumerate(layers):
                 if j == 0 or j == 5:
                     layer.weight.detach().uniform_(-1,1)
@@ -929,6 +975,7 @@ class resnet_solver(object):
                         else:
                             spu_attr, norm_attr, spu_attr_random = get_attribution(explainer, self.random_explainers[l], spu_img, norm_img,
                                                                                    target_label_spu, target_label_norm, target_label_spu_random)
+                            print(spu_attr_random)
                         #########################################
 
                         if name == "gradient_methods" or name == "bcos-resnet": 
@@ -998,7 +1045,7 @@ class resnet_solver(object):
                             flip_ratio_values[l].append(flip_ratio(spu_img, norm_img, self.model, torch.from_numpy(sparse_mask).to(self.device),
                                                                 self.threshold, self.softmax, self.which_model))
                         # Model randomization
-                        ncc_random_values[l].append(ncc(spu_attr_random_sign, spu_attr_sign))
+                        ncc_random_values[l].append(ncc(spu_attr_sign, spu_attr_random_sign))
                         # Complexity
                         complexity_values[l].append(complexity(spu_attr_visible))
                         # Compactness
