@@ -14,39 +14,15 @@ def main(args):
     ########################################################################################################################
     ######################### Setup Datamodule ##############################################################################
     ########################################################################################################################
-
-    # Define the dictionary for the CheXpert dataset
-    chexpert_dict = {
-        "dataset_dir": args.dataset_dir,
-        "train_diseases": ["Cardiomegaly"],
-        }
-
-    # Define the default parameters for the data loaders
-    data_default_params = {
-            "img_size": 320,
-            "batch_size": args.batch_size,
-        }
-    
-    # Create the datamodule
-    datamodule = CheXpertDataModule(chexpert_dict,
-                                    img_size=data_default_params['img_size'],
-                                    seed=42)
-
-    # Setup the datamodule
+    datamodule = CheXpertDataModule({"dataset_dir": args.dataset_dir, "train_diseases": ["Cardiomegaly"], "data_aug": args.data_aug_train}, img_size=args.image_size, seed=42)
     data_train, data_val, data_test = datamodule.setup(output=True)
 
     ########################################################################################################################
-    ######################### Start Training ##################################################################################
+    ######################### Setup Dataloaders ##################################################################################
     ########################################################################################################################
-
-    if args.mode == "train":
-
-        ########################################################################################################################
-        ######################### Setup Dataloaders ##################################################################################
-        ########################################################################################################################
-
-        # Create the data loaders for training and testing
-        data_loader = {}
+    # Create the data loaders for training and testing
+    data_loader = {}
+    if args.mode == "train" or args.mode == "test" or args.mode == "test_norm":
         train_loaders = datamodule.single_disease_train_dataloaders(batch_size=args.batch_size, shuffle=True)
         vis_dataloaders = datamodule.single_disease_vis_dataloaders(batch_size=4, shuffle=False)
         valid_loader = datamodule.valid_dataloader(batch_size=args.batch_size, shuffle=False)
@@ -58,55 +34,7 @@ def main(args):
         data_loader['vis_neg'] = vis_dataloaders['neg']
         data_loader['valid'] = valid_loader
         data_loader['test'] = test_loader
-
-        ########################################################################################################################
-        ######################### Setup Experiment ##############################################################################
-        ########################################################################################################################
-
-        init_experiment(args)
-        solver = task_switch_solver(args, data_loader=data_loader)
-
-        # Initialize wandb
-        if args.use_wandb: 
-            os.environ["WANDB_DIR"] = '../wandb'
-            os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
-            wandb.init(
-                # set the wandb project where this run will be logged
-                project="master_thesis",
-                # track hyperparameters and run metadata
-                config={
-                "architecture": "AttriNet",
-                "dataset": "ChestXRay Contamination",
-                "epochs": args.epochs,
-                }
-            )
-
-            config = wandb.config
-            config.batch_size = args.batch_size
-            config.id = wandb.run.id
-
-            wandb.run.save()
-
-            table_stat = wandb.Table(columns=["Number Datapoints", "Positive Cases", "Negative Cases", 
-                                         "Positive ctm ratio", "Negative ctm ratio"],  
-                            data=[data_train, data_val, data_test])
-            
-            wandb.log({"DataSet Statistics": table_stat}, step=0)
-
-        ########################################################################################################################
-        ######################### Start Training ##############################################################################
-        print('start training...')
-        solver.train()
-        print('finish training!')
-
-    if args.mode == "attribution":
-
-        ########################################################################################################################
-        ######################### Setup Dataloaders ##################################################################################
-        ########################################################################################################################
-
-        # Create the data loaders for training and testing
-        data_loader = {}
+    else:
         train_loaders = datamodule.single_disease_train_dataloaders(batch_size=args.batch_size, shuffle=True)
         vis_dataloaders = datamodule.single_disease_vis_dataloaders(batch_size=4, shuffle=False)
         valid_loader = datamodule.valid_dataloader(batch_size=1, shuffle=False)
@@ -119,51 +47,58 @@ def main(args):
         data_loader['valid'] = valid_loader
         data_loader['test'] = test_loader
 
-        args.mode = "test"
+    #########################################################################################################################
+    ######################### Setup Norm Dataloader #########################################################################
+    datamodule = CheXpertDataModule({"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"], "data_aug": False}, img_size=args.image_size, seed=42)
+    datamodule.setup()
+    test_loaders_tag0 = datamodule.test_dataloader(batch_size=1)
+
+    #########################################################################################################################
+    ######################### Setup Wandb ###################################################################################
+    if args.wandb_id is not None and args.use_wandb:
+        os.environ["WANDB_DIR"] = '../wandb'
+        os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
+        wandb.init(id=args.wandb_id, resume='allow', project="master_thesis")
+    elif args.wandb_id is None and args.use_wandb:
+        os.environ["WANDB_DIR"] = '../wandb'
+        os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
+        wandb.init(
+            # set the wandb project where this run will be logged
+            project="master_thesis",
+            # track hyperparameters and run metadata
+            config={
+            "architecture": "AttriNet",
+            "dataset": "ChestXRay Contamination",
+            "epochs": args.epochs,
+            }
+        )
+
+        config = wandb.config
+        config.id = wandb.run.id
+
+        wandb.run.save()
+    else:
+        args.use_wandb = False
+
+    if args.mode == "train":
+        ########################################################################################################################
+        ######################### Setup Experiment ##############################################################################
+        ########################################################################################################################
+        init_experiment(args)
         solver = task_switch_solver(args, data_loader=data_loader)
+        if args.use_wandb: 
+            table_stat = wandb.Table(columns=["Number Datapoints", "Positive Cases", "Negative Cases", 
+                                         "Positive ctm ratio", "Negative ctm ratio"],  
+                            data=[data_train, data_val, data_test])
+            
+            wandb.log({"DataSet Statistics": table_stat}, step=0)
+        print('start training...')
+        solver.train()
+        print('finish training!')
 
-        if args.wandb_id is not None and args.use_wandb:
-            os.environ["WANDB_DIR"] = '../wandb'
-            os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
-            wandb.init(id=args.wandb_id, resume='allow', project="master_thesis")
-        elif args.wandb_id is None and args.use_wandb:
-            os.environ["WANDB_DIR"] = '../wandb'
-            os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
-            wandb.init(
-                # set the wandb project where this run will be logged
-                project="master_thesis",
-                # track hyperparameters and run metadata
-                config={
-                "architecture": "AttriNet",
-                "dataset": "ChestXRay Contamination",
-                "epochs": args.epochs,
-                }
-            )
-
-            config = wandb.config
-            config.id = wandb.run.id
-
-            wandb.run.save()
-        else:
-            args.use_wandb = False
-
-        #########################################################################################################################
-        ######################### Setup Norm Dataloader #########################################################################
-
-        chexpert_dict = {"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"]}
-        data_default_params = {"img_size": 320}
-
-        datamodule = CheXpertDataModule(chexpert_dict,
-                                        img_size=data_default_params['img_size'],
-                                        seed=42)
-
-        datamodule.setup()
-        #val_loaders_tag0 = datamodule.valid_dataloader(batch_size=1)
-        test_loaders_tag0 = datamodule.test_dataloader(batch_size=1)
-
-        #########################################################################################################################
-        ######################### Setup confounder ##############################################################################     
-
+    if args.mode == "attribution":
+        args.mode = "test"
+        solver = task_switch_solver(args, data_loader=data_loader) 
         print('start attribution....')
         solver.evaluate_attribution(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, name="Attri-Net", 
                                     type=args.contamination_type, font_path=args.font_path)
@@ -193,7 +128,8 @@ if __name__ == "__main__":
     parser.add_argument('--exp_name', type=str, default='attri-net')
     parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'test_norm', 'attribution', 'count_samples'])
     parser.add_argument('--containment_details', type=str, default='Chexpert')
-    
+    parser.add_argument('--data_aug_train', type=str2bool, default=True)
+
     # Data configuration.
     parser.add_argument('--dataset', type=str, default='chexpert', choices=['chexpert', 'nih_chestxray', 'vindr_cxr'])
     parser.add_argument('--dataset_dir', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0")

@@ -136,6 +136,7 @@ class CheXpertDataModule(LightningDataModule):
         """
         self.dataset_dir = dataset_params["dataset_dir"]
         self.TRAIN_DISEASES = dataset_params["train_diseases"]
+        self.data_aug = dataset_params["data_aug"]
 
         self.train_dir = os.path.join(self.dataset_dir, "train")
         self.valid_dir = os.path.join(self.dataset_dir, "valid")
@@ -146,20 +147,34 @@ class CheXpertDataModule(LightningDataModule):
         self.seed = seed
         self.printout_statics = True
 
-        self.data_transforms = {
-            'train': tfs.Compose([
-                tfs.ColorJitter(contrast=(0.8, 1.4), brightness=(0.8, 1.1)),
-                tfs.RandomAffine(degrees=(-15, 15), translate=(0.05, 0.05), scale=(0.95, 1.05), fill=128),
-                tfs.Resize((self.img_size, self.img_size)),
-                tfs.ToTensor(),
+        if self.data_aug:
+            self.data_transforms = {
+                'train': tfs.Compose([
+                    tfs.ColorJitter(contrast=(0.8, 1.4), brightness=(0.8, 1.1)),
+                    tfs.RandomAffine(degrees=(-15, 15), translate=(0.05, 0.05), scale=(0.95, 1.05), fill=128),
+                    tfs.Resize((self.img_size, self.img_size)),
+                    tfs.ToTensor(),
 
-            ]),
-            'test': tfs.Compose([
-                tfs.Resize((self.img_size, self.img_size)),
-                tfs.ToTensor(),
+                ]),
+                'test': tfs.Compose([
+                    tfs.Resize((self.img_size, self.img_size)),
+                    tfs.ToTensor(),
 
-            ]),
-        }
+                ]),
+            }
+        else:
+            self.data_transforms = {
+                'train': tfs.Compose([
+                    tfs.Resize((self.img_size, self.img_size)),
+                    tfs.ToTensor(),
+
+                ]),
+                'test': tfs.Compose([
+                    tfs.Resize((self.img_size, self.img_size)),
+                    tfs.ToTensor(),
+
+                ]),
+            }
 
     def setup(self, output=False):
         """
