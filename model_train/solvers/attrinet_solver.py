@@ -893,11 +893,8 @@ class task_switch_solver(object):
                     spu_img = spu_data['img'].to(self.device)
                     norm_img = norm_data['img'].to(self.device)
 
-                    logits_spu = self.get_probs(spu_img, 0)
-                    logits_norm = self.get_probs(norm_img, 0)
-
-                    spu_y_pred_output = torch.sigmoid(logits_spu)
-                    norm_y_pred_output = torch.sigmoid(logits_norm)
+                    spu_y_pred_output = self.get_probs(spu_img, 0)
+                    norm_y_pred_output = self.get_probs(norm_img, 0)
 
                     if spu_y_pred_output.item() > self.threshold.item():
                         spu_y_pred = 1
