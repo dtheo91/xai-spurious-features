@@ -95,6 +95,19 @@ def main(args):
         solver.train()
         print('finish training!')
 
+    if args.mode == 'test_norm':
+        args.mode = "test"
+        solver = task_switch_solver(args, data_loader=data_loader)
+        print('start testing....')
+        solver.test(norm_dataloader=test_loaders_tag0)
+        print('finish test!')
+
+    if args.mode == "test":
+        solver = task_switch_solver(args, data_loader=data_loader)
+        print('start testing....')
+        solver.test()
+        print('finish test!')
+
     if args.mode == "attribution":
         args.mode = "test"
         solver = task_switch_solver(args, data_loader=data_loader) 
@@ -102,6 +115,13 @@ def main(args):
         solver.evaluate_attribution(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, name="Attri-Net", 
                                     type=args.contamination_type, font_path=args.font_path)
         print('finish attribution!')
+
+    if args.mode == "count_samples":
+        args.mode = "test"
+        solver = task_switch_solver(args, data_loader=data_loader)
+        print('count samples using sampling policy ... ')
+        solver.attribution_samples(norm_dataloader=test_loaders_tag0)
+        print('finished!')
 
 def str2bool(v):
     """
