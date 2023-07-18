@@ -695,7 +695,7 @@ class task_switch_solver(object):
         return valid_mean_auc, valid_true, valid_pred
 
 
-    def test(self, norm_dataloader= None, which_loader="test", save_result=True):
+    def test(self, norm_dataloader = None, which_loader="test", save_result=True):
         """
         Test the model. When which_loader is "test", test on the test set. When which_loader is "valid", test on the validation set.
         Test on validation set in order to get the best threshold for each disease.

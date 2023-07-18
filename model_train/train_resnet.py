@@ -29,17 +29,22 @@ def main(args):
         data_loader["train"] = datamodule.train_dataloader(batch_size=args.batch_size, shuffle=True)
         data_loader["valid"] = datamodule.valid_dataloader(batch_size=args.batch_size, shuffle=False)
         data_loader["test"] = datamodule.test_dataloader(batch_size=args.batch_size, shuffle=False)
+
+        ######################### Setup Norm Dataloader #########################################################################
+        datamodule = CheXpertDataModule({"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"], "data_aug": False}, img_size=args.image_size, seed=42)
+        datamodule.setup()
+        test_loaders_tag0 = datamodule.test_dataloader(batch_size=args.batch_size, shuffle=False)
+
     else:
         data_loader = {}
         data_loader["train"] = datamodule.train_dataloader(batch_size=args.batch_size, shuffle=True)
         data_loader["valid"] = datamodule.valid_dataloader(batch_size=1, shuffle=False)
         data_loader["test"] = datamodule.test_dataloader(batch_size=1, shuffle=False)
 
-    #########################################################################################################################
-    ######################### Setup Norm Dataloader #########################################################################
-    datamodule = CheXpertDataModule({"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"], "data_aug": False}, img_size=args.image_size, seed=42)
-    datamodule.setup()
-    test_loaders_tag0 = datamodule.test_dataloader(batch_size=1)
+        ######################### Setup Norm Dataloader #########################################################################
+        datamodule = CheXpertDataModule({"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"], "data_aug": False}, img_size=args.image_size, seed=42)
+        datamodule.setup()
+        test_loaders_tag0 = datamodule.test_dataloader(batch_size=1, shuffle=False)
 
     #########################################################################################################################
     ######################### Setup Wandb ###################################################################################

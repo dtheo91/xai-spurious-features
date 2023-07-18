@@ -34,6 +34,12 @@ def main(args):
         data_loader['vis_neg'] = vis_dataloaders['neg']
         data_loader['valid'] = valid_loader
         data_loader['test'] = test_loader
+
+        ######################### Setup Norm Dataloader #########################################################################
+        datamodule = CheXpertDataModule({"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"], "data_aug": False}, img_size=args.image_size, seed=42)
+        datamodule.setup()
+        test_loaders_tag0 = datamodule.test_dataloader(batch_size=args.batch_size, shuffle=False)
+
     else:
         train_loaders = datamodule.single_disease_train_dataloaders(batch_size=args.batch_size, shuffle=True)
         vis_dataloaders = datamodule.single_disease_vis_dataloaders(batch_size=4, shuffle=False)
@@ -47,11 +53,10 @@ def main(args):
         data_loader['valid'] = valid_loader
         data_loader['test'] = test_loader
 
-    #########################################################################################################################
-    ######################### Setup Norm Dataloader #########################################################################
-    datamodule = CheXpertDataModule({"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"], "data_aug": False}, img_size=args.image_size, seed=42)
-    datamodule.setup()
-    test_loaders_tag0 = datamodule.test_dataloader(batch_size=1)
+        ######################### Setup Norm Dataloader #########################################################################
+        datamodule = CheXpertDataModule({"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"], "data_aug": False}, img_size=args.image_size, seed=42)
+        datamodule.setup()
+        test_loaders_tag0 = datamodule.test_dataloader(batch_size=1, shuffle=False)
 
     #########################################################################################################################
     ######################### Setup Wandb ###################################################################################
