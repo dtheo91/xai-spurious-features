@@ -183,6 +183,8 @@ evaluate_resnet50_CheXpert6.sh
 evaluate_resnet50_CheXpert7.sh
 evaluate_resnet50_CheXpert8.sh
 evaluate_attri_CheXpert.sh
+evaluate_attri_CheXpert2.sh
+evaluate_attri_CheXpert3.sh
 data_containment.sh
 data_containment2.sh
 data_containment3.sh
@@ -221,6 +223,8 @@ train_attri_CheXpert2.sh
 train_attri_CheXpert3.sh
 evaluate_bcosresnet_CheXpert.sh
 evaluate_bcosresnet_CheXpert2.sh
+evaluate_bcosresnet_CheXpert3.sh
+evaluate_bcosresnet_CheXpert4.sh
 evaluate_cam_CheXpert.sh
 evaluate_cam_CheXpert2.sh
 evaluate_calm_CheXpert.sh
