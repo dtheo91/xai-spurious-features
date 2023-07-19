@@ -171,11 +171,11 @@ class resnet_solver(object):
         elif self.which_model == "bagnet":
             if self.softmax:
                 if len(self.TRAIN_DISEASES) == 1:
-                    model = bagnet17(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1)
+                    model = bagnet33(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1)
                 else:
-                    model = bagnet17(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+                    model = bagnet33(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
             else:
-                model = bagnet17(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
+                model = bagnet33(pretrained=False, num_classes=len(self.TRAIN_DISEASES))
             model.conv1 = nn.Conv2d(1, 64, kernel_size=1, stride=1, padding=0, bias=False)
             model = model.to(self.device)
             return model
