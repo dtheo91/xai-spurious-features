@@ -36,9 +36,10 @@ def main(args):
         data_loader['test'] = test_loader
 
         ######################### Setup Norm Dataloader #########################################################################
-        datamodule = CheXpertDataModule({"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"], "data_aug": False}, img_size=args.image_size, seed=42)
-        datamodule.setup()
-        test_loaders_tag0 = datamodule.test_dataloader(batch_size=args.batch_size, shuffle=False)
+        if args.mode == "test_norm":
+            datamodule = CheXpertDataModule({"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"], "data_aug": False}, img_size=args.image_size, seed=42)
+            datamodule.setup()
+            test_loaders_tag0 = datamodule.test_dataloader(batch_size=args.batch_size, shuffle=False)
 
     else:
         train_loaders = datamodule.single_disease_train_dataloaders(batch_size=args.batch_size, shuffle=True)
