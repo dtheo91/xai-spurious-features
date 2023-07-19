@@ -321,7 +321,6 @@ class resnet_solver(object):
             total_loss += loss.item() * self.batch_size
             total += self.batch_size
             data_loader.set_postfix(loss=total_loss / total)
-            print(loss)
             #if i == 10:
             #    break
             #i+=1
