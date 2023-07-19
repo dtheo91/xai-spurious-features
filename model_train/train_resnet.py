@@ -88,6 +88,7 @@ def main(args):
         init_experiment(args)
         solver = resnet_solver(args, data_loader=data_loader)
         if args.use_wandb: 
+            wandb.__name__ = "Train: " + solver.exp_name
             table_stat = wandb.Table(columns=["Number Datapoints", "Positive Cases", "Negative Cases", 
                                          "Positive ctm ratio", "Negative ctm ratio"],  
                             data=[data_train, data_val, data_test])
@@ -99,6 +100,8 @@ def main(args):
 
     if args.mode == 'test':
         solver = resnet_solver(args, data_loader=data_loader)
+        if args.use_wandb and args.wandb_id is None: 
+            wandb.__name__ = "Test: " + solver.model_path
         print('start testing....')
         solver.test_epochs()
         print('finish test!')
@@ -106,6 +109,8 @@ def main(args):
     if args.mode == 'test_norm':
         args.mode = "test"
         solver = resnet_solver(args, data_loader=data_loader)
+        if args.use_wandb and args.wandb_id is None: 
+            wandb.__name__ = "Test Norm: " + solver.model_path
         print('start testing....')
         solver.test_epochs(norm_dataloader=test_loaders_tag0)
         print('finish test!')
@@ -113,6 +118,8 @@ def main(args):
     if args.mode == "attribution":
         args.mode = "test"
         solver = resnet_solver(args, data_loader=data_loader)
+        if args.use_wandb and args.wandb_id is None: 
+            wandb.__name__ = "Attribution: " + args.attr_method + "-Samples: " + args.num_attr_samples + "-" + solver.model_path
         print('start attribution....')
         solver.set_explainer(args.attr_method)
         solver.evaluate_attribution(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, 
@@ -122,6 +129,8 @@ def main(args):
     if args.mode == "count_samples":
         args.mode = "test"
         solver = resnet_solver(args, data_loader=data_loader)
+        if args.use_wandb and args.wandb_id is None: 
+            wandb.__name__ = "Count Samples: " + solver.model_path
         print('count samples using sampling policy ... ')
         solver.attribution_samples(norm_dataloader=test_loaders_tag0)
         print('finished!')

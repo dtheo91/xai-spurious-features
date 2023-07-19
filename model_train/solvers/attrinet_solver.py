@@ -64,6 +64,8 @@ class task_switch_solver(object):
 
         # Configurations of classifiers.
         self.logreg_dsratio = exp_configs.lgs_downsample_ratio
+        
+        self.exp_name = exp_configs.exp_name
 
         # Miscellaneous.
         self.use_wandb = exp_configs.use_wandb

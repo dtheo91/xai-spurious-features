@@ -71,39 +71,12 @@ def create_expname(exp_configs):
     """
     current_time = datetime.datetime.now()
 
-    if exp_configs.exp_name == "resnet":
+    if exp_configs.exp_name == "resnet" or exp_configs.exp_name == "bcos-resnet" or exp_configs.exp_name == "bagnet" or exp_configs.exp_name == "cam" or exp_configs.exp_name == "calm":
         exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + "Softmax-" + str(exp_configs.use_softmax) + "_" + str(current_time)[:-7]
         exp_name += f"-{exp_configs.dataset}"
         exp_name += f"-bs={exp_configs.batch_size}"
         exp_name += f"-lr={exp_configs.lr}"
-        exp_name += f"-weight_decay={exp_configs.weight_decay}"
-
-    if exp_configs.exp_name == "bcos-resnet":
-        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + "Softmax-" + str(exp_configs.use_softmax) + "_" + str(current_time)[:-7]
-        exp_name += f"-{exp_configs.dataset}"
-        exp_name += f"-bs={exp_configs.batch_size}"
-        exp_name += f"-lr={exp_configs.lr}"
-        exp_name += f"-weight_decay={exp_configs.weight_decay}"
-
-    if exp_configs.exp_name == "bagnet":
-        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + "Softmax-" + str(exp_configs.use_softmax) + "_" + str(current_time)[:-7]
-        exp_name += f"-{exp_configs.dataset}"
-        exp_name += f"-bs={exp_configs.batch_size}"
-        exp_name += f"-lr={exp_configs.lr}"
-        exp_name += f"-weight_decay={exp_configs.weight_decay}"
-    
-    if exp_configs.exp_name == "cam":
-        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + "Softmax-" + str(exp_configs.use_softmax) + "_" + str(current_time)[:-7]
-        exp_name += f"-{exp_configs.dataset}"
-        exp_name += f"-bs={exp_configs.batch_size}"
-        exp_name += f"-lr={exp_configs.lr}"
-        exp_name += f"-weight_decay={exp_configs.weight_decay}"
-
-    if exp_configs.exp_name == "calm":
-        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + "Softmax-" + str(exp_configs.use_softmax) + "_" + str(current_time)[:-7]
-        exp_name += f"-{exp_configs.dataset}"
-        exp_name += f"-bs={exp_configs.batch_size}"
-        exp_name += f"-lr={exp_configs.lr}"
+        exp_name += f"-epochs={exp_configs.epochs}"
         exp_name += f"-weight_decay={exp_configs.weight_decay}"
 
     if exp_configs.exp_name == "attri-net":
