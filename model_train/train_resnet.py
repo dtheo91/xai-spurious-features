@@ -32,9 +32,9 @@ def main(args):
 
         ######################### Setup Norm Dataloader #########################################################################
         if args.mode == "test_norm":
-            datamodule = CheXpertDataModule({"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"], "data_aug": False}, img_size=args.image_size, seed=42)
-            datamodule.setup()
-            test_loaders_tag0 = datamodule.test_dataloader(batch_size=args.batch_size, shuffle=False)
+            datamodule_norm = CheXpertDataModule({"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"], "data_aug": False}, img_size=args.image_size, seed=42)
+            datamodule_norm.setup()
+            test_loaders_tag0 = datamodule_norm.test_dataloader(batch_size=args.batch_size, shuffle=False)
 
     else:
         data_loader = {}
@@ -43,9 +43,9 @@ def main(args):
         data_loader["test"] = datamodule.test_dataloader(batch_size=1, shuffle=False)
 
         ######################### Setup Norm Dataloader #########################################################################
-        datamodule = CheXpertDataModule({"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"], "data_aug": False}, img_size=args.image_size, seed=42)
-        datamodule.setup()
-        test_loaders_tag0 = datamodule.test_dataloader(batch_size=1, shuffle=False)
+        datamodule_norm = CheXpertDataModule({"dataset_dir": args.dataset_dir_nocont, "train_diseases": ["Cardiomegaly"], "data_aug": False}, img_size=args.image_size, seed=42)
+        datamodule_norm.setup()
+        test_loaders_tag0 = datamodule_norm.test_dataloader(batch_size=1, shuffle=False)
 
     #########################################################################################################################
     ######################### Setup Wandb ###################################################################################
@@ -79,7 +79,7 @@ def main(args):
     if args.mode == 'test':
         solver = resnet_solver(args, data_loader=data_loader)
         if args.use_wandb and args.wandb_id is None: 
-            wandb.name = "Test: " + solver.model_path
+            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Test: " + solver.model_path)
         print('start testing....')
         solver.test_epochs()
         print('finish test!')
@@ -88,7 +88,7 @@ def main(args):
         args.mode = "test"
         solver = resnet_solver(args, data_loader=data_loader)
         if args.use_wandb and args.wandb_id is None: 
-            wandb.name = "Test Norm: " + solver.model_path
+            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Test_Norm: " + solver.model_path)
         print('start testing....')
         solver.test_epochs(norm_dataloader=test_loaders_tag0)
         print('finish test!')
@@ -97,7 +97,7 @@ def main(args):
         args.mode = "test"
         solver = resnet_solver(args, data_loader=data_loader)
         if args.use_wandb and args.wandb_id is None: 
-            wandb.name = "Attribution: " + args.attr_method + "-Samples: " + str(args.num_attr_samples) + "-" + solver.model_path
+            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Attribution: " + args.attr_method + "-Samples: " + str(args.num_attr_samples) + "-" + solver.model_path)
         print('start attribution....')
         solver.set_explainer(args.attr_method)
         solver.evaluate_attribution(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, 
@@ -108,7 +108,7 @@ def main(args):
         args.mode = "test"
         solver = resnet_solver(args, data_loader=data_loader)
         if args.use_wandb and args.wandb_id is None: 
-            wandb.name = "Count Samples: " + solver.model_path
+            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Count Samples: " + solver.model_path)
         print('count samples using sampling policy ... ')
         solver.attribution_samples(norm_dataloader=test_loaders_tag0)
         print('finished!')
