@@ -157,8 +157,8 @@ class CheXpertDataModule(LightningDataModule):
                     #RandomResizedCrop(size=(self.img_size, self.img_size), scale=(0.3, 0.9), p=0.5),
                     #tfs.transforms.RandomResizedCrop(self.img_size, scale=(0.08, 1.0)),
                     #tfs.RandomApply([tfs.transforms.RandomResizedCrop(self.img_size, scale=(0.3, 0.9))], p=0.5),
-                    #tfs.RandomApply([tfs.ColorJitter(brightness=0.5, contrast=0.5)], p=0.5), #tfs.transforms.RandomResizedCrop(self.img_size, scale=(0.08, 1.0))
-                    tfs.ColorJitter(contrast=0.5, brightness=0.5),
+                    tfs.RandomApply([tfs.ColorJitter(brightness=0.5, contrast=0.5)], p=0.5), #tfs.transforms.RandomResizedCrop(self.img_size, scale=(0.08, 1.0))
+                    #tfs.ColorJitter(contrast=0.5, brightness=0.5),
                     tfs.Resize((self.img_size, self.img_size)),
                     tfs.ToTensor(),
                 ]),
