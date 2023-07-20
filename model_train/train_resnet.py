@@ -63,7 +63,7 @@ def main(args):
         solver = resnet_solver(args, data_loader=data_loader)
         if args.use_wandb:
             if args.wandb_id is None: 
-                wandb.init(id = wandb.util.generate_id(), project="master_thesis", config={"architecture": "ResNet50", "dataset": "ChestXRay Contamination", "epochs": args.epochs}, name="Train: " + solver.exp_name)
+                wandb.init(id = wandb.util.generate_id(), project="master_thesis", config={"architecture": args.which_model}, name="Train: " + solver.exp_name)
                 config = wandb.config
                 config.id = wandb.run.id
                 wandb.run.save()
