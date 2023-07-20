@@ -120,7 +120,7 @@ def main(args):
         args.mode = "test"
         solver = resnet_solver(args, data_loader=data_loader)
         if args.use_wandb and args.wandb_id is None: 
-            wandb.name = "Attribution: " + args.attr_method + "-Samples: " + args.num_attr_samples + "-" + solver.model_path
+            wandb.name = "Attribution: " + args.attr_method + "-Samples: " + str(args.num_attr_samples) + "-" + solver.model_path
         print('start attribution....')
         solver.set_explainer(args.attr_method)
         solver.evaluate_attribution(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, 
