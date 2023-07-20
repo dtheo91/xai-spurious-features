@@ -61,25 +61,6 @@ def main(args):
         os.environ["WANDB__SERVICE_WAIT"] = "300"
         os.environ["WANDB_DIR"] = '../wandb'
         os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
-        wandb.init(
-            id = wandb.util.generate_id(),
-            # set the wandb project where this run will be logged
-            project="master_thesis",
-            # track hyperparameters and run metadata
-            config={
-            "architecture": "ResNet50",
-            "dataset": "ChestXRay Contamination",
-            "epochs": args.epochs,
-            },
-            name="Blank"
-        )
-
-        config = wandb.config
-        config.batch_size = args.batch_size
-        config.lr = args.lr
-        config.id = wandb.run.id
-
-        wandb.run.save()
     else:
         args.use_wandb = False
 
@@ -88,8 +69,12 @@ def main(args):
     if args.mode == "train":
         init_experiment(args)
         solver = resnet_solver(args, data_loader=data_loader)
-        if args.use_wandb: 
-            wandb.name = "Train: " + solver.exp_name
+        if args.use_wandb:
+            if args.wandb_id is None: 
+                wandb.init(id = wandb.util.generate_id(), project="master_thesis", config={"architecture": "ResNet50", "dataset": "ChestXRay Contamination", "epochs": args.epochs}, name="Train: " + solver.exp_name)
+                config = wandb.config
+                config.id = wandb.run.id
+                wandb.run.save()
             table_stat = wandb.Table(columns=["Number Datapoints", "Positive Cases", "Negative Cases", 
                                          "Positive ctm ratio", "Negative ctm ratio"],  
                             data=[data_train, data_val, data_test])

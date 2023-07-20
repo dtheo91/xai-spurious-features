@@ -979,7 +979,6 @@ class resnet_solver(object):
                         else:
                             spu_attr, norm_attr, spu_attr_random = get_attribution(explainer, self.random_explainers[l], spu_img, norm_img,
                                                                                    target_label_spu, target_label_norm, target_label_spu_random)
-                            print(spu_attr_random)
                         #########################################
 
                         if name == "gradient_methods" or name == "bcos-resnet": 
