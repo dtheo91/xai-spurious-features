@@ -72,7 +72,7 @@ def create_expname(exp_configs):
     current_time = datetime.datetime.now()
 
     if exp_configs.exp_name == "resnet" or exp_configs.exp_name == "bcos-resnet" or exp_configs.exp_name == "bagnet" or exp_configs.exp_name == "cam" or exp_configs.exp_name == "calm":
-        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + exp_configs.contamination_type + "_" + "Softmax-" + str(exp_configs.use_softmax) + "_DataAug-" + exp_configs.data_aug_train + "_" + str(current_time)[:-7]
+        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + exp_configs.contamination_type + "_" + "Softmax-" + str(exp_configs.use_softmax) + "_DataAug-" + str(exp_configs.data_aug_train) + "_" + str(current_time)[:-7]
         exp_name += f"-{exp_configs.dataset}"
         exp_name += f"-bs={exp_configs.batch_size}"
         exp_name += f"-lr={exp_configs.lr}"
@@ -80,7 +80,7 @@ def create_expname(exp_configs):
         exp_name += f"-weight_decay={exp_configs.weight_decay}"
 
     if exp_configs.exp_name == "attri-net":
-        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + exp_configs.contamination_type +  "_DataAug-" + exp_configs.data_aug_train + "_" + str(current_time)[:-7]
+        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + exp_configs.contamination_type +  "_DataAug-" + str(exp_configs.data_aug_train) + "_" + str(current_time)[:-7]
         exp_name += f"--{exp_configs.dataset}"
         exp_name += f"--bs={exp_configs.batch_size}"
         exp_name += f"--lg_ds={exp_configs.lgs_downsample_ratio}"
