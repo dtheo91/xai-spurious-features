@@ -297,10 +297,10 @@ class resnet_solver(object):
             else:
                 data = data.to(self.device)
 
-            #for i in range(target.shape[0]):
-            #    if target[i] == 1: 
-            #        plt.imshow(data[i].squeeze(0), cmap="gray")
-            #        plt.show()
+            for i in range(target.shape[0]):
+                if target[i] == 1: 
+                    plt.imshow(data[i].squeeze(0), cmap="gray")
+                    plt.show()
 
             # Zero the parameter gradients
             self.optimizer.zero_grad()
