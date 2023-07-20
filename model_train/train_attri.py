@@ -156,6 +156,7 @@ if __name__ == "__main__":
     parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'test_norm', 'attribution', 'count_samples'])
     parser.add_argument('--containment_details', type=str, default='Chexpert')
     parser.add_argument('--data_aug_train', type=str2bool, default=True)
+    parser.add_argument('--contamination_type', type=str, default="tag", choices=["tag", "stripe", "dark"])
 
     # Data configuration.
     parser.add_argument('--dataset', type=str, default='chexpert', choices=['chexpert', 'nih_chestxray', 'vindr_cxr'])
@@ -205,7 +206,6 @@ if __name__ == "__main__":
     parser.add_argument('--test_model_path', type=str, default=None, help='path of the models')
 
     # Attribution configuration.
-    parser.add_argument('--contamination_type', type=str, default="tag")
     parser.add_argument('--dataset_dir_nocont', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0")
     parser.add_argument('--num_attr_samples', type=int, default=25)
     #parser.add_argument('--attr_sign', type=str, default="positive")

@@ -72,7 +72,7 @@ def create_expname(exp_configs):
     current_time = datetime.datetime.now()
 
     if exp_configs.exp_name == "resnet" or exp_configs.exp_name == "bcos-resnet" or exp_configs.exp_name == "bagnet" or exp_configs.exp_name == "cam" or exp_configs.exp_name == "calm":
-        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + "Softmax-" + str(exp_configs.use_softmax) + "_" + str(current_time)[:-7]
+        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + exp_configs.contamination_type + "_" + "Softmax-" + str(exp_configs.use_softmax) + "_" + str(current_time)[:-7]
         exp_name += f"-{exp_configs.dataset}"
         exp_name += f"-bs={exp_configs.batch_size}"
         exp_name += f"-lr={exp_configs.lr}"
@@ -80,7 +80,7 @@ def create_expname(exp_configs):
         exp_name += f"-weight_decay={exp_configs.weight_decay}"
 
     if exp_configs.exp_name == "attri-net":
-        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + str(current_time)[:-7]
+        exp_name = exp_configs.exp_name + "_" + exp_configs.containment_details + "_" + exp_configs.contamination_type + "_" + str(current_time)[:-7]
         exp_name += f"--{exp_configs.dataset}"
         exp_name += f"--bs={exp_configs.batch_size}"
         exp_name += f"--lg_ds={exp_configs.lgs_downsample_ratio}"
@@ -104,6 +104,7 @@ def init_experiment(exp_configs):
     """
     exp_configs.exp_name = create_expname(exp_configs)
     print('exp_configs.exp_name', exp_configs.exp_name)
+    exp_configs.save_path = os.path.join(exp_configs.save_path, exp_configs.contamination_type)
     os.makedirs(exp_configs.save_path, exist_ok=True)
     exp_configs.exp_dir = os.path.join(exp_configs.save_path, exp_configs.exp_name)
     exp_configs.ckpt_dir = exp_configs.exp_dir + '/ckpt'
