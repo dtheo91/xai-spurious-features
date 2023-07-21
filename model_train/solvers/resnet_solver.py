@@ -234,8 +234,10 @@ class resnet_solver(object):
                 self.get_optimal_thresholds(true, prediction)
                 pred_path = os.path.join(self.result_dir, 'validation_pred.txt')
                 true_path = os.path.join(self.result_dir, 'validation_true.txt')
+                valid_auc_path = os.path.join(self.result_dir, 'best_validation_auc.txt')
                 np.savetxt(pred_path, prediction)
                 np.savetxt(true_path, true)
+                np.savetxt(valid_auc_path, np.array([best_valid_auc]))
 
         #self.get_optimal_thresholds(true, prediction)
 

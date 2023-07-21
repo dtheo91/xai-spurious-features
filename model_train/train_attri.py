@@ -61,32 +61,12 @@ def main(args):
 
     #########################################################################################################################
     ######################### Setup Wandb ###################################################################################
-    if args.wandb_id is not None and args.use_wandb:
+    if args.use_wandb:
         os.environ["WANDB__SERVICE_WAIT"] = "300"
         os.environ["WANDB_DIR"] = '../wandb'
         os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
-        wandb.init(id=args.wandb_id, resume='allow', project="master_thesis")
-    elif args.wandb_id is None and args.use_wandb:
-        os.environ["WANDB__SERVICE_WAIT"] = "300"
-        os.environ["WANDB_DIR"] = '../wandb'
-        os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
-        wandb.init(
-            # set the wandb project where this run will be logged
-            project="master_thesis",
-            # track hyperparameters and run metadata
-            config={
-            "architecture": "AttriNet",
-            "dataset": "ChestXRay Contamination",
-            "epochs": args.epochs,
-            }
-        )
-
-        config = wandb.config
-        config.id = wandb.run.id
-
-        wandb.run.save()
-    else:
-        args.use_wandb = False
+        if args.wandb_id is not None:
+            wandb.init(id=args.wandb_id, resume='allow', project="master_thesis")
 
     #########################################################################################################################s
     ######################### Start #########################################################################################
@@ -94,6 +74,11 @@ def main(args):
         init_experiment(args)
         solver = task_switch_solver(args, data_loader=data_loader)
         if args.use_wandb: 
+            if args.wandb_id is None: 
+                wandb.init(id = wandb.util.generate_id(), project="master_thesis", config={"architecture": "Attri"}, name="Train: " + solver.exp_name)
+                config = wandb.config
+                config.id = wandb.run.id
+                wandb.run.save()
             table_stat = wandb.Table(columns=["Number Datapoints", "Positive Cases", "Negative Cases", 
                                          "Positive ctm ratio", "Negative ctm ratio"],  
                             data=[data_train, data_val, data_test])
@@ -106,12 +91,16 @@ def main(args):
     if args.mode == 'test_norm':
         args.mode = "test"
         solver = task_switch_solver(args, data_loader=data_loader)
+        if args.use_wandb and args.wandb_id is None: 
+            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Test_Norm: " + solver.model_path)
         print('start testing....')
         solver.test(norm_dataloader=test_loaders_tag0)
         print('finish test!')
 
     if args.mode == "test":
         solver = task_switch_solver(args, data_loader=data_loader)
+        if args.use_wandb and args.wandb_id is None: 
+            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Test: " + solver.model_path)
         print('start testing....')
         solver.test()
         print('finish test!')
@@ -119,6 +108,8 @@ def main(args):
     if args.mode == "attribution":
         args.mode = "test"
         solver = task_switch_solver(args, data_loader=data_loader) 
+        if args.use_wandb and args.wandb_id is None: 
+            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Attribution: " + "-Samples: " + str(args.num_attr_samples) + "-" + solver.model_path)
         print('start attribution....')
         solver.evaluate_attribution(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, name="Attri-Net", 
                                     type=args.contamination_type, font_path=args.font_path)
@@ -127,6 +118,8 @@ def main(args):
     if args.mode == "count_samples":
         args.mode = "test"
         solver = task_switch_solver(args, data_loader=data_loader)
+        if args.use_wandb and args.wandb_id is None: 
+            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Count Samples: " + solver.model_path)
         print('count samples using sampling policy ... ')
         solver.attribution_samples(norm_dataloader=test_loaders_tag0)
         print('finished!')
