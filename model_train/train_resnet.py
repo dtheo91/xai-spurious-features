@@ -132,7 +132,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     # Experiment configuration.
     parser.add_argument('--exp_name', type=str, default='resnet', choices=['resnet', 'bcos-resnet', 'bagnet', 'cam', 'calm'])
-    parser.add_argument('--containment_details', type=str, default='100%', choices=["100%", "75%", "50%", "25%", "10%", "5%", "1%"])
+    parser.add_argument('--containment_details', type=str, default='100%', choices=["100%", "75%", "50%", "25%", "10%", "5%", "1%", "0%"])
     parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'test_norm', 'attribution', 'count_samples'])
     parser.add_argument('--use_softmax', type=str2bool, default=False)
     parser.add_argument('--data_aug_train', type=str2bool, default=True)
