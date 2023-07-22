@@ -234,10 +234,12 @@ class resnet_solver(object):
                 self.get_optimal_thresholds(true, prediction)
                 pred_path = os.path.join(self.result_dir, 'validation_pred.txt')
                 true_path = os.path.join(self.result_dir, 'validation_true.txt')
-                valid_auc_path = os.path.join(self.result_dir, 'best_validation_auc.txt')
+                valid_auc_path = os.path.join(self.result_dir, 'val_auc.txt')
                 np.savetxt(pred_path, prediction)
                 np.savetxt(true_path, true)
                 np.savetxt(valid_auc_path, np.array([best_valid_auc]))
+
+                print(f"Best Validation AUC: {best_valid_auc}")
 
         #self.get_optimal_thresholds(true, prediction)
 
@@ -252,18 +254,25 @@ class resnet_solver(object):
         if norm_dataloader is None:
             with tqdm(self.test_loader, unit="batch", disable=self.disable_tqdm) as bar3:
                 test_auc, true, prediction = self.evaluate(bar3, name="Test")
+
+            pred_path = os.path.join(self.result_dir, 'test_pred.txt')
+            true_path = os.path.join(self.result_dir, 'test_true.txt')
+            auc_path = os.path.join(self.result_dir, 'test_auc.txt')
+            np.savetxt(pred_path, prediction)
+            np.savetxt(true_path, true)
+            np.savetxt(auc_path, np.array([test_auc]))
         else:
             with tqdm(norm_dataloader, unit="batch", disable=self.disable_tqdm) as bar3:
                 test_auc, true, prediction = self.evaluate(bar3, name="Test")
+
+            pred_path = os.path.join(self.result_dir, 'test_pred_norm.txt')
+            true_path = os.path.join(self.result_dir, 'test_true_norm.txt')
+            auc_path = os.path.join(self.result_dir, 'test_auc_norm.txt')
+            np.savetxt(pred_path, prediction)
+            np.savetxt(true_path, true)
+            np.savetxt(auc_path, np.array([test_auc]))
             
         print(f"Best Test AUC: {test_auc}")
-
-        pred_path = os.path.join(self.result_dir, 'test_pred.txt')
-        true_path = os.path.join(self.result_dir, 'test_true.txt')
-        auc_path = os.path.join(self.result_dir, 'test_auc.txt')
-        np.savetxt(pred_path, prediction)
-        np.savetxt(true_path, true)
-        np.savetxt(auc_path, np.array([test_auc]))
 
     def train(self, data_loader):
         """
@@ -1050,7 +1059,7 @@ class resnet_solver(object):
                             flip_ratio_values[l].append(flip_ratio(spu_img, norm_img, self.model, torch.from_numpy(sparse_mask).to(self.device),
                                                                 self.threshold, self.softmax, self.which_model))
                         # Model randomization
-                        ncc_random_values[l].append(ncc(spu_attr_sign, spu_attr_random_sign))
+                        ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
                         # Complexity
                         complexity_values[l].append(complexity(spu_attr_visible))
                         # Compactness
@@ -1062,8 +1071,10 @@ class resnet_solver(object):
             ####### Take Mean of all Metrics ########
             mean_sensitivity = np.mean(np.asarray(sensitivity_values), axis=1) 
             mean_ncc = 1-(np.mean( ((np.asarray(target_sensitivity_values)+1) / 2), axis=1))
+            mean_ncc_original = np.mean(np.asarray(target_sensitivity_values), axis=1)
             mean_flip_ratio = np.mean((np.asarray(flip_ratio_values)-1)*-1, axis=1)
-            mean_ncc_random = 1-np.mean(np.asarray(ncc_random_values), axis=1)
+            mean_ncc_random = 1-np.mean(np.abs(np.asarray(ncc_random_values)), axis=1)
+            mean_ncc_random_original = np.mean(np.asarray(ncc_random_values), axis=1)
             mean_complexity = np.mean(np.asarray(complexity_values), axis=1)
             mean_compactness = np.mean(np.asarray(compactness_values), axis=1)
             mean_sensitivity_user = np.mean(np.asarray(sensitivity_values_user), axis=1)
@@ -1080,19 +1091,23 @@ class resnet_solver(object):
             path = os.path.join(self.result_dir, name+'_names.txt')
 
             np.savetxt(path, names, fmt="%s")
-            path = os.path.join(self.result_dir, name+'_faithful.txt')
+            path = os.path.join(self.result_dir, name+'_faithful_model.txt')
             np.savetxt(path, mean_flip_ratio)
             path = os.path.join(self.result_dir, name+'_complete_model.txt')
             np.savetxt(path, mean_sensitivity)
-            path = os.path.join(self.result_dir, name+'_contrastive.txt')
+            path = os.path.join(self.result_dir, name+'_contrastive_model.txt')
             np.savetxt(path, mean_ncc)
-            path = os.path.join(self.result_dir, name+'dependent_on_model.txt')
+            path = os.path.join(self.result_dir, name+'_contrative_model_original.txt')
+            np.savetxt(path, mean_ncc_original)
+            path = os.path.join(self.result_dir, name+'_dependent_model.txt')
             np.savetxt(path, mean_ncc_random)
-            path = os.path.join(self.result_dir, name+'complete_user.txt')
+            path = os.path.join(self.result_dir, name+'_dependent_model_original.txt')
+            np.savetxt(path, mean_ncc_random_original)
+            path = os.path.join(self.result_dir, name+'_complete_user.txt')
             np.savetxt(path, mean_sensitivity_user)
-            path = os.path.join(self.result_dir, name+'complex.txt')
+            path = os.path.join(self.result_dir, name+'_complex_user.txt')
             np.savetxt(path, mean_complexity)
-            path = os.path.join(self.result_dir, name+'compact.txt')
+            path = os.path.join(self.result_dir, name+'_compact_user.txt')
             np.savetxt(path, mean_compactness)
 
             ####### Spider Plot ########
