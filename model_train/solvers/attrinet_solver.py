@@ -796,7 +796,7 @@ class task_switch_solver(object):
                     pred_path = os.path.join(self.result_dir, 'test_norm_pred.txt')
                     true_path = os.path.join(self.result_dir, 'test_norm_true.txt')
 
-            np.savetxt(auc_path, test_auc_mean)
+            np.savetxt(auc_path, np.array([test_auc_mean]))
             np.savetxt(pred_path, pred)
             np.savetxt(true_path, true)
 
