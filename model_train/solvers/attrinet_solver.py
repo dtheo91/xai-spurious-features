@@ -782,8 +782,21 @@ class task_switch_solver(object):
         true = np.asarray(true).T
 
         if save_result:
-            pred_path = os.path.join(self.result_dir, which_loader+'_pred.txt')
-            true_path = os.path.join(self.result_dir, which_loader+'_true.txt')
+            if which_loader == "valid":
+                auc_path = os.path.join(self.result_dir,'val_auc.txt')
+                pred_path = os.path.join(self.result_dir, 'val_pred.txt')
+                true_path = os.path.join(self.result_dir, 'val_true.txt')
+            elif which_loader == "test":
+                if norm_dataloader is None:
+                    auc_path = os.path.join(self.result_dir,'test_auc.txt')
+                    pred_path = os.path.join(self.result_dir, 'test_pred.txt')
+                    true_path = os.path.join(self.result_dir, 'test_true.txt')
+                else:
+                    auc_path = os.path.join(self.result_dir,'test_norm_auc.txt')
+                    pred_path = os.path.join(self.result_dir, 'test_norm_pred.txt')
+                    true_path = os.path.join(self.result_dir, 'test_norm_true.txt')
+
+            np.savetxt(auc_path, test_auc_mean)
             np.savetxt(pred_path, pred)
             np.savetxt(true_path, true)
 
@@ -816,12 +829,10 @@ class task_switch_solver(object):
             best_threshold[disease] = best_t
             threshold.append(best_t)
         threshold = np.asarray(threshold)
-        # Save the best threshold to avoid re-computing.
+        
         if save_result:
             path = os.path.join(self.result_dir,'best_threshold.txt')
             np.savetxt(path, threshold)
-
-        return best_threshold
 
     def get_attributes(self, input, label_idx):
         """
@@ -1097,8 +1108,10 @@ class task_switch_solver(object):
             ####### Take Mean of all Metrics ########
             mean_sensitivity = np.mean(np.asarray(sensitivity_values), axis=1) 
             mean_ncc = 1-(np.mean( ((np.asarray(target_sensitivity_values)+1) / 2), axis=1))
+            mean_ncc_original = np.mean(np.asarray(target_sensitivity_values), axis=1)
             mean_flip_ratio = np.mean((np.asarray(flip_ratio_values)-1)*-1, axis=1)
             mean_ncc_random = 1-np.mean(np.asarray(ncc_random_values), axis=1)
+            mean_ncc_random_original = np.mean(np.asarray(ncc_random_values), axis=1)
             mean_complexity = np.mean(np.asarray(complexity_values), axis=1)
             mean_compactness = np.mean(np.asarray(compactness_values), axis=1)
             mean_sensitivity_user = np.mean(np.asarray(sensitivity_values_user), axis=1)
@@ -1113,21 +1126,24 @@ class task_switch_solver(object):
 
             names = ["Attri-Net"]   
             path = os.path.join(self.result_dir, name+'_names.txt')
-
             np.savetxt(path, names, fmt="%s")
-            path = os.path.join(self.result_dir, name+'_faithful.txt')
+            path = os.path.join(self.result_dir, name+'_faithful_model.txt')
             np.savetxt(path, mean_flip_ratio)
             path = os.path.join(self.result_dir, name+'_complete_model.txt')
             np.savetxt(path, mean_sensitivity)
-            path = os.path.join(self.result_dir, name+'_contrastive.txt')
+            path = os.path.join(self.result_dir, name+'_contrastive_model.txt')
             np.savetxt(path, mean_ncc)
-            path = os.path.join(self.result_dir, name+'dependent_on_model.txt')
+            path = os.path.join(self.result_dir, name+'_contrative_model_original.txt')
+            np.savetxt(path, mean_ncc_original)
+            path = os.path.join(self.result_dir, name+'_dependent_model.txt')
             np.savetxt(path, mean_ncc_random)
-            path = os.path.join(self.result_dir, name+'complete_user.txt')
+            path = os.path.join(self.result_dir, name+'_dependent_model_original.txt')
+            np.savetxt(path, mean_ncc_random_original)
+            path = os.path.join(self.result_dir, name+'_complete_user.txt')
             np.savetxt(path, mean_sensitivity_user)
-            path = os.path.join(self.result_dir, name+'complex.txt')
+            path = os.path.join(self.result_dir, name+'_complex_user.txt')
             np.savetxt(path, mean_complexity)
-            path = os.path.join(self.result_dir, name+'compact.txt')
+            path = os.path.join(self.result_dir, name+'_compact_user.txt')
             np.savetxt(path, mean_compactness)
 
             ####### Spider Plot ########

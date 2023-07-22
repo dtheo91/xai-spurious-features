@@ -1089,7 +1089,6 @@ class resnet_solver(object):
 
             names = [explainer.name for explainer in self.explainers]   
             path = os.path.join(self.result_dir, name+'_names.txt')
-
             np.savetxt(path, names, fmt="%s")
             path = os.path.join(self.result_dir, name+'_faithful_model.txt')
             np.savetxt(path, mean_flip_ratio)
