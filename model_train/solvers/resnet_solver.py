@@ -1065,6 +1065,8 @@ class resnet_solver(object):
                         if explainer.name == "LRP": #Values too large for NCC
                             # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
                             # Replace NaN with a specific value (e.g., 0)
+                            print(f"spu_attr_random: {spu_attr_random}")
+                            print(f"spu_attr_random Type: {spu_attr_random.dtype}")
                             spu_attr_random[np.isnan(spu_attr_random)] = 0
                             # Replace inf and -inf with large finite values
                             spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
