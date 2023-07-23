@@ -624,24 +624,24 @@ class resnet_solver(object):
         self.create_random_model()
 
         if which_explainer == 'gradient_methods':
-            self.explainers = [InputGradient_explainer(self.model), 
-                                InputGradient_explainer(self.model, noise=True, nt_samples=50, nt_type="smoothgrad"),
-                                InputXGradient_explainer(self.model),
-                                GuidedBackprop_explainer(self.model), 
+            self.explainers = [#InputGradient_explainer(self.model), 
+                               # InputGradient_explainer(self.model, noise=True, nt_samples=50, nt_type="smoothgrad"),
+                               #InputXGradient_explainer(self.model),
+                               # GuidedBackprop_explainer(self.model), 
                                 LRP_explainer(self.model),
-                                IntegratedGradient_explainer(self.model),
-                                DeepLift_explainer(self.model),
-                                DTD(),
+                               # IntegratedGradient_explainer(self.model),
+                               # DeepLift_explainer(self.model),
+                               # DTD(),
                                 ]
             
-            self.random_explainers = [InputGradient_explainer(self.model_randomize),
-                                        InputGradient_explainer(self.model_randomize, noise=True, nt_samples=10, nt_type="smoothgrad"),
-                                        InputXGradient_explainer(self.model_randomize),
-                                        GuidedBackprop_explainer(self.model_randomize), 
+            self.random_explainers = [#InputGradient_explainer(self.model_randomize),
+                                       # InputGradient_explainer(self.model_randomize, noise=True, nt_samples=10, nt_type="smoothgrad"),
+                                       # InputXGradient_explainer(self.model_randomize),
+                                       # GuidedBackprop_explainer(self.model_randomize), 
                                         LRP_explainer(self.model_randomize),
-                                        IntegratedGradient_explainer(self.model_randomize),
-                                        DeepLift_explainer(self.model_randomize),
-                                        DTD(),
+                                       # IntegratedGradient_explainer(self.model_randomize),
+                                       # DeepLift_explainer(self.model_randomize),
+                                      #  DTD(),
                                         ]
 
         if which_explainer == 'cam_methods':
@@ -1059,6 +1059,7 @@ class resnet_solver(object):
                             flip_ratio_values[l].append(flip_ratio(spu_img, norm_img, self.model, torch.from_numpy(sparse_mask).to(self.device),
                                                                 self.threshold, self.softmax, self.which_model))
                         # Model randomization
+                        """
                         if explainer.name == "LRP":
                             perc = np.percentile(np.abs(spu_attr), 99.0)
                             if perc != 0:
@@ -1073,7 +1074,8 @@ class resnet_solver(object):
 
                             ncc_random_values[l].append(ncc(spu_attr_lrp, spu_attr_random_lrp))
                         else:
-                            ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
+                        """
+                        ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
                         # Complexity
                         complexity_values[l].append(complexity(spu_attr_visible))
                         # Compactness
