@@ -538,7 +538,7 @@ class resnet_solver(object):
 
     def create_random_model(self):
         torch.manual_seed(42)
-        
+
         if self.which_model == "calm":
             model_randomize = copy.deepcopy(self.model)
 
@@ -1048,10 +1048,10 @@ class resnet_solver(object):
                         # Confounder Sensitivity User 
                         sensitivity_values_user[l].append(cs(visible_mask, confounder))
                         # Target Sensitivity
-                        if explainer.name == "LRP": #Values too large for NCC
-                            target_sensitivity_values[l].append(ncc(normalize(spu_attr), normalize(norm_attr)))
-                        else:
-                            target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
+                        #if explainer.name == "LRP": #Values too large for NCC
+                        #    target_sensitivity_values[l].append(ncc(normalize(spu_attr), normalize(norm_attr)))
+                        #else:
+                        target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
                         # Flip Ratio
                         if self.which_model == "bcos-resnet":
                             flip_ratio_values[l].append(flip_ratio(spu_img_ext, norm_img_ext, self.model, torch.from_numpy(sparse_mask).to(self.device),
@@ -1068,7 +1068,8 @@ class resnet_solver(object):
                             spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
                             spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
 
-                            ncc_random_values[l].append(ncc(normalize(spu_attr), normalize(spu_attr_random)))
+                            #ncc_random_values[l].append(ncc(normalize(spu_attr), normalize(spu_attr_random)))
+                            ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
                         else:
                             ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
                         # Complexity
