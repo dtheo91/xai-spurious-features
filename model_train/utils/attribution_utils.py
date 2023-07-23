@@ -373,6 +373,11 @@ def ncc(mask1, mask2, zero_norm=True):
     Returns:
     - corr (float): The normalized cross-correlation value between the two masks.
     """
+    print(f"Mask 1: {mask1}")
+    print(f"Mask 2: {mask2}")
+
+    print("---"*5)
+
     a = mask1.flatten()
     v = mask2.flatten()
 
