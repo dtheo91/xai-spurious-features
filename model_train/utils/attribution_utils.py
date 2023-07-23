@@ -393,6 +393,9 @@ def ncc(mask1, mask2, zero_norm=True):
 
     corr = np.correlate(a_out, v_out)
 
+    print(f"Std a: {np.std(a)}")
+    print(f"Std v: {np.std(v)}")
+
     print(f"Correlation: {corr}")
     print("---"*5)
     
