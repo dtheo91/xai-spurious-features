@@ -284,6 +284,8 @@ def normalize(mask):
     perc = np.percentile(np.abs(mask), 99.0)
     if perc != 0:
         mask = mask / perc
+    else:
+        mask = mask / np.max(np.abs(mask))
 
     return mask
 
@@ -395,9 +397,13 @@ def ncc(mask1, mask2, zero_norm=True):
     if std_v.item() == 0.0 or np.isnan(std_v):
         v_out = np.zeros_like(v_out)
 
+    print(f"unique v values: {np.unique(v)}")
     print(f"a_out: {a_out}")
     print(f"v_out: {v_out}")
     print(f"std_a: {std_a}")
+    print(f"mean_a: {np.mean(a)}")
+    print(f"mean_v: {np.mean(v)}")
+    print(f"v minus mean_v: {v - np.mean(v)}")
     print(f"std_v: {std_v}")
     print(f"Corr: {np.correlate(a_out, v_out)}")
     corr = np.correlate(a_out, v_out)
