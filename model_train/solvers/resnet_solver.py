@@ -20,7 +20,7 @@ import wandb
 # Import Metrics 
 from torchmetrics.classification import BinaryConfusionMatrix
 from sklearn.metrics import roc_curve, roc_auc_score
-from utils.attribution_utils import ncc, cs, complexity, compactness, flip_ratio, extend_channels
+from utils.attribution_utils import ncc, cs, complexity, compactness, flip_ratio, extend_channels, normalize
 
 # Explanations
 from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GuidedBackprop_explainer, LRP_explainer, InputXGradient_explainer, DeepLift_explainer
@@ -1050,7 +1050,10 @@ class resnet_solver(object):
                         # Confounder Sensitivity User 
                         sensitivity_values_user[l].append(cs(visible_mask, confounder))
                         # Target Sensitivity
-                        target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
+                        if explainer.name == "LRP": #Values too large for NCC
+                            target_sensitivity_values[l].append(ncc(normalize(spu_attr), normalize(norm_attr)))
+                        else:
+                            target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
                         # Flip Ratio
                         if self.which_model == "bcos-resnet":
                             flip_ratio_values[l].append(flip_ratio(spu_img_ext, norm_img_ext, self.model, torch.from_numpy(sparse_mask).to(self.device),
@@ -1059,23 +1062,10 @@ class resnet_solver(object):
                             flip_ratio_values[l].append(flip_ratio(spu_img, norm_img, self.model, torch.from_numpy(sparse_mask).to(self.device),
                                                                 self.threshold, self.softmax, self.which_model))
                         # Model randomization
-                        """
-                        if explainer.name == "LRP":
-                            perc = np.percentile(np.abs(spu_attr), 99.0)
-                            if perc != 0:
-                                spu_attr_lrp = spu_attr / perc
-                            else:
-                                spu_attr_lrp = spu_attr
-                            perc = np.percentile(np.abs(spu_attr_random), 99.0)
-                            if perc != 0:
-                                spu_attr_random_lrp = spu_attr_random / perc
-                            else:
-                                spu_attr_random_lrp = spu_attr_random
-
-                            ncc_random_values[l].append(ncc(spu_attr_lrp, spu_attr_random_lrp))
+                        if explainer.name == "LRP": #Values too large for NCC
+                            ncc_random_values[l].append(ncc(normalize(spu_attr), normalize(spu_attr_random)))
                         else:
-                        """
-                        ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
+                            ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
                         # Complexity
                         complexity_values[l].append(complexity(spu_attr_visible))
                         # Compactness

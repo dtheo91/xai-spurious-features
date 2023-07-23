@@ -280,6 +280,13 @@ def create_visual(visual, clip=None, smooth=None):
             visual = visual / maxi
     return np.clip(visual, 0, clip)
 
+def normalize(mask):
+    perc = np.percentile(np.abs(mask), 99.0)
+    if perc != 0:
+        mask = mask / perc
+
+    return mask
+
 ##########################################
 ################ Masks ###################
 
@@ -380,6 +387,8 @@ def ncc(mask1, mask2, zero_norm=True):
     print(f"len(a): {len(a)}")
     print(f"np.mean(v): {np.mean(v)}")
     print(f"np.std(v): {np.std(v)}")
+
+    print("---"*5)
 
     if zero_norm:
         a_out = (a - np.mean(a)) / (np.std(a) * len(a))
