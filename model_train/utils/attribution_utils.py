@@ -376,8 +376,6 @@ def ncc(mask1, mask2, zero_norm=True):
     print(f"Mask 1: {mask1}")
     print(f"Mask 2: {mask2}")
 
-    print("---"*5)
-
     a = mask1.flatten()
     v = mask2.flatten()
 
@@ -394,6 +392,9 @@ def ncc(mask1, mask2, zero_norm=True):
         v_out = np.zeros_like(v_out)
 
     corr = np.correlate(a_out, v_out)
+
+    print(f"Correlation: {corr}")
+    print("---"*5)
     
     return corr.item()
 
