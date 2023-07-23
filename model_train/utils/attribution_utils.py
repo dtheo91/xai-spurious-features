@@ -379,14 +379,14 @@ def ncc(mask1, mask2, zero_norm=True):
     a = mask1.flatten()
     v = mask2.flatten()
 
-    print(f"a: {a}")
-    print(f"v: {v}")
+    #print(f"a: {a}")
+    #print(f"v: {v}")
 
-    print(f"np.mean(a): {np.mean(a)}")
-    print(f"np.std(a): {np.std(a)}")
-    print(f"len(a): {len(a)}")
-    print(f"np.mean(v): {np.mean(v)}")
-    print(f"np.std(v): {np.std(v)}")
+    #print(f"np.mean(a): {np.mean(a)}")
+    #print(f"np.std(a): {np.std(a)}")
+    #print(f"len(a): {len(a)}")
+    #print(f"np.mean(v): {np.mean(v)}")
+    #print(f"np.std(v): {np.std(v)}")
 
     print("---"*5)
 

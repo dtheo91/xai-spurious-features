@@ -1063,7 +1063,17 @@ class resnet_solver(object):
                                                                 self.threshold, self.softmax, self.which_model))
                         # Model randomization
                         if explainer.name == "LRP": #Values too large for NCC
-                            ncc_random_values[l].append(ncc(normalize(spu_attr), normalize(spu_attr_random)))
+                            spu_attr_lrp = normalize(spu_attr)
+
+                            spu_attr_random_lrp = normalize(spu_attr_random) 
+                            # The randomized model for LRP behaves weirdly, so we normalize the attributions and handle the NaNs and Infs
+                            # Replace NaN with a specific value (e.g., 0)
+                            spu_attr_random_lrp[torch.isnan(spu_attr_random_lrp)] = 0
+                            # Replace inf and -inf with large finite values
+                            spu_attr_random_lrp[torch.isinf(spu_attr_random_lrp)] = 1
+                            spu_attr_random_lrp[torch.isneginf(spu_attr_random_lrp)] = -1
+
+                            ncc_random_values[l].append(ncc(spu_attr_lrp, spu_attr_random_lrp))
                         else:
                             ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
                         # Complexity
