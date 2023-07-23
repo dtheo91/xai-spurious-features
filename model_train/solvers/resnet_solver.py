@@ -1050,10 +1050,7 @@ class resnet_solver(object):
                         # Confounder Sensitivity User 
                         sensitivity_values_user[l].append(cs(visible_mask, confounder))
                         # Target Sensitivity
-                        if explainer.name == "LRP": #Values too large for NCC
-                            target_sensitivity_values[l].append(ncc(normalize(spu_attr), normalize(norm_attr)))
-                        else:
-                            target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
+                        target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
                         # Flip Ratio
                         if self.which_model == "bcos-resnet":
                             flip_ratio_values[l].append(flip_ratio(spu_img_ext, norm_img_ext, self.model, torch.from_numpy(sparse_mask).to(self.device),
