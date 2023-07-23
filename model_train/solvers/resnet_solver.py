@@ -1050,7 +1050,10 @@ class resnet_solver(object):
                         # Confounder Sensitivity User 
                         sensitivity_values_user[l].append(cs(visible_mask, confounder))
                         # Target Sensitivity
-                        target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
+                        if explainer.name == "LRP": #Values too large for NCC
+                            target_sensitivity_values[l].append(ncc(normalize(spu_attr), normalize(norm_attr)))
+                        else:
+                            target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
                         # Flip Ratio
                         if self.which_model == "bcos-resnet":
                             flip_ratio_values[l].append(flip_ratio(spu_img_ext, norm_img_ext, self.model, torch.from_numpy(sparse_mask).to(self.device),
@@ -1062,13 +1065,12 @@ class resnet_solver(object):
                         if explainer.name == "LRP": #Values too large for NCC
                             # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
                             # Replace NaN with a specific value (e.g., 0)
-                            print(spu_attr_random.dtype)
-                            #spu_attr_random[np.isnan(spu_attr_random)] = 0
+                            spu_attr_random[np.isnan(spu_attr_random)] = 0
                             # Replace inf and -inf with large finite values
-                            #spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
-                            #spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
+                            spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
+                            spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
 
-                            ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
+                            ncc_random_values[l].append(ncc(normalize(spu_attr), normalize(spu_attr_random)))
                         else:
                             ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
                         # Complexity
