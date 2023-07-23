@@ -382,17 +382,14 @@ def ncc(mask1, mask2, zero_norm=True):
 
     if zero_norm:
         a_out = (a - np.mean(a)) / (std_a * len(a))
-        if np.isnan(std_v):
-            v_out = (v - np.mean(v))
-        else:
-            v_out = (v - np.mean(v)) / std_v
+        v_out = (v - np.mean(v)) / std_v
     else:
         a_out = a / (std_a * len(a))
         v_out = v / std_v
 
     if std_a.item() == 0.0:
         a_out = np.zeros_like(a_out)
-    if std_v.item() == 0.0:
+    if std_v.item() == 0.0 or np.isnan(std_v):
         v_out = np.zeros_like(v_out)
 
     corr = np.correlate(a_out, v_out)

@@ -537,7 +537,8 @@ class resnet_solver(object):
                 mod.explanation_mode(active)
 
     def create_random_model(self):
-
+        torch.manual_seed(42)
+        
         if self.which_model == "calm":
             model_randomize = copy.deepcopy(self.model)
 
@@ -588,9 +589,6 @@ class resnet_solver(object):
                             block.downsample[0].linear.weight.detach().uniform_(-1,1)
 
             self.model_randomize = model_randomize
-
-        #elif self.which_model == "bagnet":
-        #    self.model_randomize = self.model
 
         elif self.which_model == "resnet" or self.which_model == "bagnet":
             model_randomize = copy.deepcopy(self.model)
