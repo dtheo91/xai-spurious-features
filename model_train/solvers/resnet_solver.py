@@ -1071,7 +1071,7 @@ class resnet_solver(object):
                             #spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
                             #spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
 
-                            ncc_random_values[l].append(ncc(normalize(spu_attr), normalize(spu_attr_random)))
+                            ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
                         else:
                             ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
                         # Complexity
