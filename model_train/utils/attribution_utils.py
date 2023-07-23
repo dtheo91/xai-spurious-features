@@ -285,7 +285,8 @@ def normalize(mask):
     if perc != 0:
         mask = mask / perc
     else:
-        mask = mask / np.max(np.abs(mask))
+        if np.max(np.abs(mask)) != 0:
+            mask = mask / np.max(np.abs(mask))
 
     return mask
 
