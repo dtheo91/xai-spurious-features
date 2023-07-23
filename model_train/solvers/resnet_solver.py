@@ -1059,7 +1059,21 @@ class resnet_solver(object):
                             flip_ratio_values[l].append(flip_ratio(spu_img, norm_img, self.model, torch.from_numpy(sparse_mask).to(self.device),
                                                                 self.threshold, self.softmax, self.which_model))
                         # Model randomization
-                        ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
+                        if explainer.name == "LRP":
+                            perc = np.percentile(np.abs(spu_attr), 99.0)
+                            if perc != 0:
+                                spu_attr_lrp = spu_attr / perc
+                            else:
+                                spu_attr_lrp = spu_attr
+                            perc = np.percentile(np.abs(spu_attr_random), 99.0)
+                            if perc != 0:
+                                spu_attr_random_lrp = spu_attr_random / perc
+                            else:
+                                spu_attr_random_lrp = spu_attr_random
+
+                            ncc_random_values[l].append(ncc(spu_attr_lrp, spu_attr_random_lrp))
+                        else:
+                            ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
                         # Complexity
                         complexity_values[l].append(complexity(spu_attr_visible))
                         # Compactness
