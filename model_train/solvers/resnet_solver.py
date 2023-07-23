@@ -537,7 +537,7 @@ class resnet_solver(object):
                 mod.explanation_mode(active)
 
     def create_random_model(self):
-        torch.manual_seed(42)
+        torch.manual_seed(30)
 
         if self.which_model == "calm":
             model_randomize = copy.deepcopy(self.model)
