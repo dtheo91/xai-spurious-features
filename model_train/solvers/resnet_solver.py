@@ -624,24 +624,24 @@ class resnet_solver(object):
         self.create_random_model()
 
         if which_explainer == 'gradient_methods':
-            self.explainers = [#InputGradient_explainer(self.model), 
-                               # InputGradient_explainer(self.model, noise=True, nt_samples=50, nt_type="smoothgrad"),
-                               #InputXGradient_explainer(self.model),
-                               # GuidedBackprop_explainer(self.model), 
+            self.explainers = [InputGradient_explainer(self.model), 
+                                InputGradient_explainer(self.model, noise=True, nt_samples=50, nt_type="smoothgrad"),
+                                InputXGradient_explainer(self.model),
+                                GuidedBackprop_explainer(self.model), 
                                 LRP_explainer(self.model),
-                               # IntegratedGradient_explainer(self.model),
-                               # DeepLift_explainer(self.model),
-                               # DTD(),
+                                IntegratedGradient_explainer(self.model),
+                                DeepLift_explainer(self.model),
+                                DTD(),
                                 ]
             
-            self.random_explainers = [#InputGradient_explainer(self.model_randomize),
-                                       # InputGradient_explainer(self.model_randomize, noise=True, nt_samples=10, nt_type="smoothgrad"),
-                                       # InputXGradient_explainer(self.model_randomize),
-                                       # GuidedBackprop_explainer(self.model_randomize), 
+            self.random_explainers = [InputGradient_explainer(self.model_randomize),
+                                        InputGradient_explainer(self.model_randomize, noise=True, nt_samples=10, nt_type="smoothgrad"),
+                                        InputXGradient_explainer(self.model_randomize),
+                                        GuidedBackprop_explainer(self.model_randomize), 
                                         LRP_explainer(self.model_randomize),
-                                       # IntegratedGradient_explainer(self.model_randomize),
-                                       # DeepLift_explainer(self.model_randomize),
-                                      #  DTD(),
+                                        IntegratedGradient_explainer(self.model_randomize),
+                                        DeepLift_explainer(self.model_randomize),
+                                        DTD(),
                                         ]
 
         if which_explainer == 'cam_methods':
