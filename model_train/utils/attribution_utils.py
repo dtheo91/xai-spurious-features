@@ -373,31 +373,26 @@ def ncc(mask1, mask2, zero_norm=True):
     Returns:
     - corr (float): The normalized cross-correlation value between the two masks.
     """
-    print(f"Mask 1: {mask1}")
-    print(f"Mask 2: {mask2}")
 
     a = mask1.flatten()
     v = mask2.flatten()
 
-    if zero_norm:
-        a_out = (a - np.mean(a)) / (np.std(a) * len(a))
-        v_out = (v - np.mean(v)) / np.std(v)
-    else:
-        a_out = a / (np.std(a) * len(a))
-        v_out = v / np.std(v)
+    std_a = np.std(a)
+    std_v = np.std(v)
 
-    if np.std(a).item() == 0.0:
+    if zero_norm:
+        a_out = (a - np.mean(a)) / (std_a * len(a))
+        v_out = (v - np.mean(v)) / std_v
+    else:
+        a_out = a / (std_a * len(a))
+        v_out = v / std_v
+
+    if std_a.item() == 0.0:
         a_out = np.zeros_like(a_out)
-    if np.std(v).item() == 0.0:
+    if std_v.item() == 0.0 or np.isnan(std_v):
         v_out = np.zeros_like(v_out)
 
     corr = np.correlate(a_out, v_out)
-
-    print(f"Std a: {np.std(a)}")
-    print(f"Std v: {np.std(v)}")
-
-    print(f"Correlation: {corr}")
-    print("---"*5)
     
     return corr.item()
 
