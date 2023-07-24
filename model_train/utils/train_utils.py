@@ -119,6 +119,25 @@ def init_experiment(exp_configs):
         os.makedirs(path)
 
 def save_batch(img_batch, label_batch, pred_batch=None, out_dir=''):
+    """
+    Save a batch of images with their corresponding labels and predictions (if available) in a single figure.
+
+    Parameters:
+    - img_batch (numpy.ndarray): The batch of images to be displayed and saved. It should have the shape (num_images, height, width).
+    - label_batch (numpy.ndarray): The labels corresponding to each image in the batch. It should have the shape (num_images,).
+    - pred_batch (numpy.ndarray or None): The predictions corresponding to each image in the batch (optional). It should have the same shape as label_batch. If not provided, the function will only display the true labels.
+    - out_dir (str): The directory where the figure will be saved. If not specified, the figure will not be saved and will only be displayed.
+
+    Note:
+    - The function will arrange the images and their corresponding labels and predictions (if available) in a grid format.
+    - If pred_batch is provided, the function will display both true labels and predicted labels in the format "label: true_label  pred: predicted_label" on each image.
+    - The color map used for displaying grayscale images is "gray".
+    - The range of pixel values for normalization (vmin and vmax) is calculated based on the batch of images to ensure consistent visualization.
+    - If out_dir is specified, the figure will be saved as an image in the provided directory with the specified filename.
+
+    Returns:
+    - None
+    """
 
     vmax = np.abs(img_batch).flatten().max()
     vmin = np.abs(img_batch).flatten().min()
@@ -142,7 +161,30 @@ def save_batch(img_batch, label_batch, pred_batch=None, out_dir=''):
     plt.savefig(out_dir, bbox_inches='tight')
 
 def save_masks(input_batch, mask_batch, dest_batch, label_batch, pred_batch, num_masks, disease_class, out_dir, scale_intensity=True):
+    """
+    Save a batch of images, masks, and their corresponding destinations along with label and prediction information.
 
+    Parameters:
+    - input_batch (torch.Tensor): The batch of input images to be displayed and saved. It should have the shape (batch_size, height, width).
+    - mask_batch (torch.Tensor): The batch of masks to be displayed and saved. It should have the shape (batch_size, num_masks, height, width).
+    - dest_batch (torch.Tensor): The batch of destination images to be displayed and saved. It should have the shape (batch_size, height, width).
+    - label_batch (torch.Tensor): The labels corresponding to each sample in the batch. It should have the shape (batch_size, num_masks).
+    - pred_batch (torch.Tensor): The predictions corresponding to each sample in the batch. It should have the same shape as label_batch.
+    - num_masks (int): The number of masks in the mask_batch for each sample.
+    - disease_class (list of str): A list containing the names of disease classes corresponding to each mask in mask_batch.
+    - out_dir (str): The directory where the figure will be saved.
+    - scale_intensity (bool): A flag to indicate whether to scale the intensity of the masks to the range (0, 255). Default is True.
+
+    Note:
+    - The function will arrange the images and their corresponding masks and destination images in a grid format.
+    - The input images, masks, and destination images are displayed in separate rows for each sample.
+    - The labels and predictions for each mask are displayed on top of their respective masks in the format "disease_class: label, pred: prediction" if scale_intensity is True.
+    - The color map used for displaying grayscale images is "gray".
+    - If scale_intensity is True, the masks will be scaled to the range (0, 255) for visualization.
+
+    Returns:
+    - None
+    """
     ## we only save part of the batch, here 4 samples
     #rows = 4
     rows = input_batch.size(0)
@@ -188,6 +230,24 @@ def save_masks(input_batch, mask_batch, dest_batch, label_batch, pred_batch, num
     plt.savefig(out_dir)
 
 def save_batch_with_pred(img_batch, label_batch, pred_batch, out_dir):
+    """
+    Save a batch of images with their corresponding true labels and predicted labels in a single figure.
+
+    Parameters:
+    - img_batch (torch.Tensor): The batch of images to be displayed and saved. It should have the shape (batch_size, height, width).
+    - label_batch (torch.Tensor): The true labels corresponding to each image in the batch. It should have the shape (batch_size, num_labels).
+    - pred_batch (torch.Tensor): The predicted labels corresponding to each image in the batch. It should have the same shape as label_batch.
+    - out_dir (str): The directory where the figure will be saved.
+
+    Note:
+    - The function will arrange the images and their corresponding true labels and predicted labels in a row-wise format.
+    - Each image is displayed along with its true labels and predicted labels as the title of the image.
+    - The color map used for displaying grayscale images is "gray".
+    - The true labels and predicted labels are displayed in separate lines, where each line corresponds to a different label in the format "True: label1    label2 ..." and "Pred: pred1  pred2 ...".
+
+    Returns:
+    - None
+    """
     figure = plt.figure(figsize=(20, 6))
     # cols, rows = 4,1
     cols = img_batch.size(0)

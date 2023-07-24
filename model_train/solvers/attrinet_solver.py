@@ -450,6 +450,9 @@ class task_switch_solver(object):
         return imgs, lbls
 
     def train(self):
+        """
+        Train Model
+        """
         # Fetch fixed inputs for visualization.
         self.save_vis_samples()
 

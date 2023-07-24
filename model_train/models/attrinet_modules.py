@@ -16,7 +16,6 @@ class LogisticRegressionModel(nn.Module):
     - input_size (int): Input size of the image (width or height).
     - num_classes (int): Number of output classes.
     - downsample_ratio (int): Downsample ratio used for pooling.
-
     """
     def __init__(self, input_size, num_classes, downsample_ratio):
         super(LogisticRegressionModel, self).__init__()
@@ -48,7 +47,6 @@ class ScaleW:
     """
     Constructor: name - name of attribute to be scaled.
     """
-
     def __init__(self, name):
         self.name = name
 
@@ -75,11 +73,34 @@ class ScaleW:
 
 # Quick apply for scaled weight.
 def quick_scale(module, name='weight'):
+    """
+    Apply scaling to the weights of the given module.
+
+    Parameters:
+    - module (nn.Module): The PyTorch module to which scaling will be applied.
+    - name (str, optional): The name of the parameter to scale (default is 'weight').
+
+    Returns:
+    - module (nn.Module): The input module with scaled weights.
+    """
     ScaleW.apply(module, name)
     return module
 
 class SLinear(nn.Module):
+    """
+    Scaled linear layer.
+    """
     def __init__(self, dim_in, dim_out):
+        """
+        SLinear constructor.
+
+        Parameters:
+        - dim_in (int): The number of input features to the linear layer.
+        - dim_out (int): The number of output features from the linear layer.
+
+        Returns:
+        - None
+        """
         super().__init__()
         linear = nn.Linear(dim_in, dim_out)
         linear.weight.data.normal_()
@@ -87,21 +108,47 @@ class SLinear(nn.Module):
         self.linear = quick_scale(linear)
 
     def forward(self, x):
+        """
+        Forward pass of the SLinear layer.
+
+        Parameters:
+        - x (torch.Tensor): The input tensor to the linear layer.
+
+        Returns:
+        - output (torch.Tensor): The output tensor after passing through the linear layer.
+        """
         return self.linear(x)
 
 # Normalization on every element of input vector.
 class PixelNorm(nn.Module):
+    """
+    Pixel-wise feature vector normalization.
+    """
     def __init__(self):
+        """
+        PixelNorm constructor.
+
+        Returns:
+        - None
+        """
         super().__init__()
 
     def forward(self, x):
+        """
+        Forward pass of the PixelNorm layer.
+
+        Parameters:
+        - x (torch.Tensor): The input tensor to the PixelNorm layer.
+
+        Returns:
+        - output (torch.Tensor): The output tensor after applying PixelNorm normalization.
+        """
         return x / torch.sqrt(torch.mean(x ** 2, dim=1, keepdim=True) + 1e-8)
 
 class FC_A(nn.Module):
     """
     Learned affine transform A, this module is used to transform midiate vector w into a style vector.
     """
-
     def __init__(self, dim_latent, n_channel):
         super().__init__()
         self.transform = SLinear(dim_latent, n_channel * 2)
@@ -299,7 +346,6 @@ class Discriminator_with_Ada(nn.Module):
     """
     Discriminator network.
     """
-
     def __init__(self, act_func, conv_dim = 64, n_fc=8, dim_latent=512, repeat_num=6):
         super(Discriminator_with_Ada, self).__init__()
 
@@ -326,7 +372,6 @@ class Discriminator_with_Ada(nn.Module):
         self.conv1 = nn.Conv2d(curr_dim, 1, kernel_size=3, stride=1, padding=1, bias=False)
 
     def forward(self, x, latent_z):
-
         # Create the intermediate task embedding vector.
         if type(latent_z) != type([]):
             # print('You should use list to package your latent_z')
@@ -350,7 +395,6 @@ class CenterLoss(nn.Module):
     Center loss.
     implementation adapt from https://github.com/KaiyangZhou/pytorch-center-loss/blob/master/center_loss.py
     """
-
     def __init__(self, num_classes=2, feat_dim=102400, device=None):
         """
         Args:

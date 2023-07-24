@@ -281,6 +281,15 @@ def create_visual(visual, clip=None, smooth=None):
     return np.clip(visual, 0, clip)
 
 def normalize(mask):
+    """
+    Normalize the values in the input mask array.
+
+    Parameters:
+    - mask (numpy.ndarray): The input mask array.
+
+    Returns:
+    - normalized_mask (numpy.ndarray): The normalized mask array.
+    """
     perc = np.percentile(np.abs(mask), 99.0)
     if perc != 0:
         mask = mask / perc

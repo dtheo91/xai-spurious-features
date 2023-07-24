@@ -35,6 +35,9 @@ def conv1x1(in_planes: int, out_planes: int, stride: int = 1) -> nn.Conv2d:
     return nn.Conv2d(in_planes, out_planes, kernel_size=1, stride=stride, bias=False)
 
 class BasicBlock(nn.Module):
+    """
+    BasicBlock class.
+    """
     expansion: int = 1
 
     def __init__(
@@ -48,6 +51,22 @@ class BasicBlock(nn.Module):
         dilation: int = 1,
         norm_layer: Optional[Callable[..., nn.Module]] = None
     ) -> None:
+        """
+        BasicBlock constructor.
+
+        Parameters:
+        - inplanes (int): The number of input channels to the BasicBlock.
+        - planes (int): The number of output channels (planes) from the BasicBlock.
+        - stride (int): The stride used in the BasicBlock (default is 1).
+        - downsample (Optional[nn.Module]): The downsample module used in the BasicBlock (default is None).
+        - groups (int): The number of groups for the BasicBlock (default is 1).
+        - base_width (int): The base width for the BasicBlock (default is 64).
+        - dilation (int): The dilation rate for the BasicBlock (default is 1).
+        - norm_layer (Optional[Callable[..., nn.Module]]): The normalization layer to use in the BasicBlock (default is nn.BatchNorm2d).
+
+        Returns:
+        - None
+        """
         super(BasicBlock, self).__init__()
         if norm_layer is None:
             norm_layer = nn.BatchNorm2d
@@ -66,6 +85,15 @@ class BasicBlock(nn.Module):
         self.stride = stride
 
     def forward(self, x: Tensor) -> Tensor:
+        """
+        Forward pass of the Basicblock.
+
+        Parameters:
+        - x (Tensor): The input tensor to the Basicblock.
+
+        Returns:
+        - output (Tensor): The output tensor from the Basicblock.
+        """
         identity = x
 
         out = self.conv1(x)
@@ -84,6 +112,9 @@ class BasicBlock(nn.Module):
         return out
 
 class Bottleneck(nn.Module):
+    """
+    Bottleneck block class.
+    """
     # Bottleneck in torchvision places the stride for downsampling at 3x3 convolution(self.conv2)
     # while original implementation places the stride at the first 1x1 convolution(self.conv1)
     # according to "Deep residual learning for image recognition"https://arxiv.org/abs/1512.03385.
@@ -103,6 +134,22 @@ class Bottleneck(nn.Module):
         dilation: int = 1,
         norm_layer: Optional[Callable[..., nn.Module]] = None
     ) -> None:
+        """
+        Bottleneck block constructor.
+
+        Parameters:
+        - inplanes (int): The number of input channels to the Bottleneck block.
+        - planes (int): The number of output channels (planes) from the Bottleneck block.
+        - stride (int): The stride used in the Bottleneck block (default is 1).
+        - downsample (Optional[nn.Module]): The downsample module used in the Bottleneck block (default is None).
+        - groups (int): The number of groups for the Bottleneck block (default is 1).
+        - base_width (int): The base width for the Bottleneck block (default is 64).
+        - dilation (int): The dilation rate for the Bottleneck block (default is 1).
+        - norm_layer (Optional[Callable[..., nn.Module]]): The normalization layer to use in the Bottleneck block (default is nn.BatchNorm2d).
+
+        Returns:
+        - None
+        """
         super(Bottleneck, self).__init__()
         if norm_layer is None:
             norm_layer = nn.BatchNorm2d
@@ -121,6 +168,15 @@ class Bottleneck(nn.Module):
         self.stride = stride
 
     def forward(self, x: Tensor) -> Tensor:
+        """
+        Forward pass of the Bottleneck block.
+
+        Parameters:
+        - x (Tensor): The input tensor to the Bottleneck block.
+
+        Returns:
+        - output (Tensor): The output tensor from the Bottleneck block.
+        """
         identity = x
 
         out = self.conv1(x)
@@ -144,6 +200,9 @@ class Bottleneck(nn.Module):
 
 
 class ResNet(nn.Module):
+    """
+    ResNet model class.
+    """
     def __init__(
         self,
         block: Type[Union[BasicBlock, Bottleneck]],
@@ -155,6 +214,22 @@ class ResNet(nn.Module):
         replace_stride_with_dilation: Optional[List[bool]] = None,
         norm_layer: Optional[Callable[..., nn.Module]] = None
     ) -> None:
+        """
+        ResNet constructor.
+
+        Parameters:
+        - block (Type[Union[BasicBlock, Bottleneck]]): The type of block (BasicBlock or Bottleneck) to use in the ResNet model.
+        - layers (List[int]): The list of numbers of layers in each block of the ResNet model.
+        - num_classes (int): The number of output classes (default is 1).
+        - zero_init_residual (bool): If True, zero-initialize the last BN in each residual branch (default is False).
+        - groups (int): The number of groups for the ResNet model (default is 1).
+        - width_per_group (int): The width of each group for the ResNet model (default is 64).
+        - replace_stride_with_dilation (Optional[List[bool]]): If provided, it indicates whether to replace the 2x2 stride with a dilated convolution instead in each stage (default is None).
+        - norm_layer (Optional[Callable[..., nn.Module]]): The normalization layer to use in the ResNet model (default is nn.BatchNorm2d).
+
+        Returns:
+        - None
+        """
         super(ResNet, self).__init__()
         if norm_layer is None:
             norm_layer = nn.BatchNorm2d
@@ -205,6 +280,19 @@ class ResNet(nn.Module):
 
     def _make_layer(self, block: Type[Union[BasicBlock, Bottleneck]], planes: int, blocks: int,
                     stride: int = 1, dilate: bool = False) -> nn.Sequential:
+        """
+        Create a sequence of blocks (a layer) for the ResNet model.
+
+        Parameters:
+        - block (Type[Union[BasicBlock, Bottleneck]]): The type of block (BasicBlock or Bottleneck) to use in the layer.
+        - planes (int): The number of output channels (planes) for the block.
+        - blocks (int): The number of blocks in the layer.
+        - stride (int): The stride used for the blocks (default is 1).
+        - dilate (bool): If True, apply dilation to the blocks (default is False).
+
+        Returns:
+        - layer (nn.Sequential): The constructed layer of blocks.
+        """
         norm_layer = self._norm_layer
         downsample = None
         previous_dilation = self.dilation
@@ -229,6 +317,15 @@ class ResNet(nn.Module):
         return nn.Sequential(*layers)
 
     def _forward_impl(self, x: Tensor) -> Tensor:
+        """
+        Implementation of the forward pass for the model.
+
+        Parameters:
+        - x (Tensor): The input tensor to the model.
+
+        Returns:
+        - output (Tensor): The output tensor from the model.
+        """
         # See note [TorchScript super()]
         x = self.conv1(x)
         x = self.bn1(x)
@@ -247,6 +344,15 @@ class ResNet(nn.Module):
         return x
 
     def forward(self, x: Tensor) -> Tensor:
+        """
+        Forward pass of the model.
+
+        Parameters:
+        - x (Tensor): The input tensor to the model.
+
+        Returns:
+        - output (Tensor): The output tensor from the model.
+        """
         return self._forward_impl(x)
 
 def _resnet(
@@ -257,6 +363,20 @@ def _resnet(
     progress: bool,
     **kwargs: Any
 ) -> ResNet:
+    """
+    Constructs a ResNet model architecture.
+
+    Parameters:
+    - arch (str): The architecture type of the ResNet model.
+    - block (Type[Union[BasicBlock, Bottleneck]]): The type of basic block to use for the ResNet model.
+    - layers (List[int]): The list of numbers of layers in each block of the ResNet model.
+    - pretrained (bool): If True, loads the pretrained weights for the ResNet model.
+    - progress (bool): If True, displays a progress bar when loading the pretrained weights.
+    - **kwargs (Any): Other optional keyword arguments for the ResNet model.
+
+    Returns:
+    - model (ResNet): The constructed ResNet model.
+    """
     model = ResNet(block, layers, **kwargs)
     if pretrained:
         state_dict = load_state_dict_from_url(model_urls[arch],

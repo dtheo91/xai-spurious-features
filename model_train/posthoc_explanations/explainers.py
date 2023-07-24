@@ -319,11 +319,31 @@ class InputXGradient_explainer():
 ####################################################################################################
 
 class GCam_explainer():
+    """
+    Gradient-weighted Class Activation Mapping (Grad-CAM) Post-Hoc Method
+    """
     def __init__(self, model, layer):
+        """
+        Initialize the GCam_explainer.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - layer (str): The target layer name or identifier.
+        """
         self.explainer = LayerGradCam(model, layer)
         self.name = "GradCam"
 
     def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
         input = torch.autograd.Variable(input, requires_grad=True)
         attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
         #print(attributions_lgc.shape)
@@ -336,7 +356,7 @@ class GCam_explainer():
 
 class GuidedGCam_explainer():
     """
-    Gradient-weighted Class Activation Mapping (Grad-CAM) Post-Hoc Method
+    Guided Gradient-weighted Class Activation Mapping (Guided Grad-CAM) Post-Hoc Method
     """
     def __init__(self, model, layer):
         """

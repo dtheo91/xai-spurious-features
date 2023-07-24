@@ -537,6 +537,16 @@ class resnet_solver(object):
                 mod.explanation_mode(active)
 
     def create_random_model(self):
+        """
+        Create a random model by copying the original model and randomizing its weights.
+
+        Note:
+        - This method is assumed to be a method of a class (hence 'self' parameter).
+        - The original model and the 'which_model' attribute should be defined in the class before calling this method.
+
+        Returns:
+        - None
+        """
         torch.manual_seed(30)
 
         if self.which_model == "calm":

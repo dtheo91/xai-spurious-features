@@ -2,8 +2,20 @@ import torch
 import torch.nn.functional as F
 import torch.nn as nn
 
-
 def add_subclass_maps(cams, labels, superclass, mean=False, minmax=False):
+    """
+    Calculate and aggregate subclass maps for each input.
+
+    Parameters:
+    - cams (torch.Tensor): The class activation maps (CAMs) for the inputs.
+    - labels (torch.Tensor): The predicted labels for the inputs.
+    - superclass (List[List[int]]): A list containing lists of subclass labels for each superclass.
+    - mean (bool): If True, calculate the mean of subclass maps (default is False).
+    - minmax (bool): If True, normalize subclass maps to [0, 1] (default is False).
+
+    Returns:
+    - output (torch.Tensor): The aggregated subclass maps.
+    """
     output = torch.zeros([cams.size(0), cams.size(2), cams.size(3)],
                          device=torch.device('cuda:0'))
     for i, (label, cam) in enumerate(zip(labels, cams)):
@@ -22,6 +34,15 @@ def add_subclass_maps(cams, labels, superclass, mean=False, minmax=False):
 
 
 def cam_saliency(cams):
+    """
+    Calculate saliency maps from class activation maps (CAMs).
+
+    Parameters:
+    - cams (torch.Tensor): The class activation maps (CAMs) for the inputs.
+
+    Returns:
+    - output (torch.Tensor): The saliency maps calculated from the CAMs.
+    """
     output = torch.zeros([cams.size(0), cams.size(2), cams.size(3)],
                          device=torch.device('cpu'))
     for i, cam in enumerate(cams):
@@ -34,17 +55,49 @@ def cam_saliency(cams):
 
 class UniversalProcess(object):
     def __init__(self, attribution_method):
+        """
+        Constructor for the UniversalProcess class.
+
+        Parameters:
+        - attribution_method (str): The attribution method to use for generating class activation maps (CAMs) and other computations.
+
+        Returns:
+        - None
+        """
         self.attribution_method = attribution_method
 
         self.conv_last = None
         self.attention = None
 
     def set_layers(self, conv_last, attention):
+        """
+        Set the convolutional layer and attention maps for the UniversalProcess.
+
+        Parameters:
+        - conv_last (torch.nn.Module): The last convolutional layer of the model.
+        - attention (torch.Tensor): The attention maps for the model.
+
+        Returns:
+        - None
+        """
         self.conv_last = conv_last
         self.attention = attention
 
     def get_cam(self, f, f_former, labels,
                 superclass=None, return_cam='vanilla'):
+        """
+        Get the class activation map (CAM) based on the specified return_cam type.
+
+        Parameters:
+        - f (torch.Tensor): The input tensor to the model.
+        - f_former (torch.Tensor): The feature tensor from the former layer.
+        - labels (torch.Tensor): The predicted labels for the input tensor.
+        - superclass (Optional[int]): The superclass index (default is None).
+        - return_cam (str): The type of CAM to return (default is 'vanilla').
+
+        Returns:
+        - cam (torch.Tensor): The class activation map (CAM) tensor.
+        """
         batch_size = 1
         if return_cam == "normal":
             return f
@@ -80,6 +133,16 @@ class UniversalProcess(object):
         return cam
 
     def input_for_loss(self, f, f_former):
+        """
+        Compute inputs for loss function based on the attribution_method.
+
+        Parameters:
+        - f (torch.Tensor): The input tensor to the model.
+        - f_former (torch.Tensor): The feature tensor from the former layer.
+
+        Returns:
+        - result (dict): A dictionary containing logits, probabilities, and inputs for loss computation.
+        """
         probs = None
         logits = None
         if self.attribution_method == 'CALM-EM':
@@ -108,7 +171,17 @@ class UniversalProcess(object):
                 'inputs': inputs}
 
     def _likelihood(self, f, f_former, is_log=False):
-        """ p(y|x) """
+        """
+        Calculate the likelihood p(y|x) based on the attribution_method.
+
+        Parameters:
+        - f (Tensor): The input tensor to the _likelihood method.
+        - f_former (Tensor): The feature tensor from the former layer in the ResNet model.
+        - is_log (bool): Whether to return the logarithm of the likelihood (default is False).
+
+        Returns:
+        - Tensor: The likelihood tensor based on the attribution_method.
+        """
         if 'CALM' in self.attribution_method:
             joint_likelihood = self._joint_likelihood(f, f_former)
             likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True)
@@ -123,7 +196,17 @@ class UniversalProcess(object):
         return likelihood, f
 
     def _latent_prior(self, f, f_former, is_log=False):
-        """ p(z|x) """
+        """
+        Calculate the prior distribution over latent variables p(z|x).
+
+        Parameters:
+        - f (Tensor): The input tensor to the _latent_prior method. This parameter is not used in the method.
+        - f_former (Tensor): The feature tensor from the former layer in the ResNet model.
+        - is_log (bool): Whether to return the logarithm of the prior distribution (default is False).
+
+        Returns:
+        - Tensor: The prior distribution over latent variables p(z|x).
+        """
         z = self.attention(f_former)
         batch_size, _, height, width = z.size()
         z = z / z.sum(dim=[2, 3], keepdim=True).detach()
@@ -133,20 +216,48 @@ class UniversalProcess(object):
         return z
 
     def _latent_posterior(self, f, f_former):
-        """ p(z|x,y) """
+        """
+        Calculate the posterior distribution over latent variables p(z|x,y).
+
+        Parameters:
+        - f (Tensor): The input tensor to the _latent_posterior method, representing the feature tensor from the current layer in the ResNet model.
+        - f_former (Tensor): The feature tensor from the former layer in the ResNet model.
+
+        Returns:
+        - Tensor: The posterior distribution over latent variables p(z|x,y).
+        """
         numerator = self._joint_likelihood(f, f_former)
         denominator, _ = self._likelihood(f, f_former)
         latent_posterior = numerator / (denominator + 1e-10)
         return latent_posterior
 
     def _conditional_likelihood(self, f, is_log=False):
-        """ p(y|x,z) """
+        """
+        Calculate the conditional likelihood distribution p(y|x,z).
+
+        Parameters:
+        - f (Tensor): The input tensor to the _conditional_likelihood method, representing the feature tensor from the current layer in the ResNet model.
+        - is_log (bool): A flag indicating whether to calculate the log-probabilities or raw probabilities (default is False).
+
+        Returns:
+        - Tensor: The conditional likelihood distribution p(y|x,z).
+        """
         conditional_likelihood = F.log_softmax(f, dim=1) if is_log \
             else F.softmax(f, dim=1)
         return conditional_likelihood
 
     def _joint_likelihood(self, f, f_former, is_log=False):
-        """  p(y,z|x) """
+        """
+        Calculate the joint likelihood distribution p(y,z|x).
+
+        Parameters:
+        - f (Tensor): The input tensor to the _joint_likelihood method, representing the feature tensor from the current layer in the ResNet model.
+        - f_former (Tensor): The input tensor to the _joint_likelihood method, representing the feature tensor from the former layer in the ResNet model.
+        - is_log (bool): A flag indicating whether to calculate the log-probabilities or raw probabilities (default is False).
+
+        Returns:
+        - Tensor: The joint likelihood distribution p(y,z|x).
+        """
         conditional_likelihood = self._conditional_likelihood(f, is_log)
         latent_prior = self._latent_prior(None, f_former, is_log)
         joint_likelihood = conditional_likelihood + latent_prior \
@@ -155,6 +266,17 @@ class UniversalProcess(object):
         return joint_likelihood
 
 def initialize_weights(modules, init_mode):
+    """
+    Initialize the weights of the given modules based on the specified initialization mode.
+
+    Parameters:
+    - modules (Iterable[nn.Module]): A list or iterable of PyTorch modules whose weights need to be initialized.
+    - init_mode (str): The initialization mode to use for the weights. Options are 'he' for He initialization,
+                       'xavier' for Xavier initialization, or any other value will raise a ValueError.
+
+    Returns:
+    - None
+    """
     for m in modules:
         if isinstance(m, nn.Conv2d):
             if init_mode == 'he':
@@ -174,10 +296,27 @@ def initialize_weights(modules, init_mode):
             nn.init.constant_(m.bias, 0)
 
 class Bottleneck(nn.Module):
+    """
+    Bottleneck block for ResNet.
+    """
     expansion = 4
 
     def __init__(self, inplanes, planes, stride=1, downsample=None,
                  base_width=64):
+        """
+        Bottleneck block constructor.
+
+        Parameters:
+        - inplanes (int): The number of input channels to the Bottleneck block.
+        - planes (int): The number of output channels (planes) from the Bottleneck block.
+        - stride (int): The stride used in the Bottleneck block (default is 1).
+        - downsample (Optional[nn.Module]): The downsample module used in the Bottleneck block (default is None).
+        - groups (int): The number of groups for the Bottleneck block (default is 1).
+        - base_width (int): The base width for the Bottleneck block (default is 64).
+
+        Returns:
+        - None
+        """
         super(Bottleneck, self).__init__()
         width = int(planes * (base_width / 64.))
         self.conv1 = nn.Conv2d(inplanes, width, 1, bias=False)
@@ -192,6 +331,15 @@ class Bottleneck(nn.Module):
         self.stride = stride
 
     def forward(self, x):
+        """
+        Forward pass of the Bottleneck block.
+
+        Parameters:
+        - x (Tensor): The input tensor to the Bottleneck block.
+
+        Returns:
+        - output (Tensor): The output tensor from the Bottleneck block.
+        """
         identity = x
 
         out = self.conv1(x)
@@ -217,6 +365,20 @@ class ResNet(nn.Module):
     def __init__(self, block, layers, num_classes=1,
                  large_feature_map=False, attribution_method='CAM',
                  **kwargs):
+        """
+        ResNet constructor.
+
+        Parameters:
+        - block (nn.Module): The type of block (BasicBlock or Bottleneck) to use in the ResNet model.
+        - layers (List[int]): The list of numbers of layers in each block of the ResNet model.
+        - num_classes (int): The number of output classes (default is 1).
+        - large_feature_map (bool): If True, set stride for layer3 to 1; otherwise, set it to 2 (default is False).
+        - attribution_method (str): The attribution method to use for calculating class activation maps (default is 'CAM').
+        - kwargs: Additional keyword arguments.
+
+        Returns:
+        - None
+        """
         super(ResNet, self).__init__()
 
         stride_l3 = 1 if large_feature_map else 2
@@ -249,6 +411,18 @@ class ResNet(nn.Module):
         self.process.set_layers(self.conv_last, self.attention)
 
     def forward(self, x, labels=None, superclass=None, return_cam=False):
+        """
+        Forward pass of the ResNet model.
+
+        Parameters:
+        - x (torch.Tensor): The input tensor to the ResNet model.
+        - labels (torch.Tensor): The target labels (default is None).
+        - superclass (List[List[int]]): A list containing lists of subclass labels for each superclass (default is None).
+        - return_cam (bool): If True, return class activation maps (default is False).
+
+        Returns:
+        - Dict or torch.Tensor: The output of the forward pass depending on the value of return_cam.
+        """
         x = self.conv1(x)
         x = self.bn1(x)
         x = self.relu(x)
@@ -273,10 +447,34 @@ class ResNet(nn.Module):
                     'features': inputs['inputs']}
 
     def _make_layer(self, block, planes, blocks, stride):
+        """
+        Create a layer with multiple blocks.
+
+        Parameters:
+        - block (nn.Module): The type of block (BasicBlock or Bottleneck) to use in the ResNet model.
+        - planes (int): The number of output channels in each block.
+        - blocks (int): The number of blocks in the layer.
+        - stride (int): The stride value for the layer.
+
+        Returns:
+        - nn.Sequential: The layer containing multiple blocks.
+        """
         layers = self._layer(block, planes, blocks, stride)
         return nn.Sequential(*layers)
 
     def _layer(self, block, planes, blocks, stride):
+        """
+        Create a list of blocks for a layer.
+
+        Parameters:
+        - block (nn.Module): The type of block (BasicBlock or Bottleneck) to use in the ResNet model.
+        - planes (int): The number of output channels in each block.
+        - blocks (int): The number of blocks in the layer.
+        - stride (int): The stride value for the layer.
+
+        Returns:
+        - List[nn.Module]: The list of blocks in the layer.
+        """
         downsample = get_downsampling_layer(
             self.inplanes, block, planes, stride)
 
@@ -288,6 +486,12 @@ class ResNet(nn.Module):
         return layers
 
     def _get_attention(self):
+        """
+        Create the attention module for the ResNet model.
+
+        Returns:
+        - nn.Sequential: The attention module.
+        """
         return nn.Sequential(
                 nn.Conv2d(512 * self.block.expansion, 1, kernel_size=1),
                 nn.ReLU(inplace=True),
@@ -295,6 +499,18 @@ class ResNet(nn.Module):
 
 
 def get_downsampling_layer(inplanes, block, planes, stride):
+    """
+    Get the downsampling layer used in ResNet.
+
+    Parameters:
+    - inplanes (int): The number of input channels to the downsampling layer.
+    - block (nn.Module): The type of block (BasicBlock or Bottleneck) used in the ResNet model.
+    - planes (int): The number of output channels in each block of the ResNet model.
+    - stride (int): The stride value for the downsampling layer.
+
+    Returns:
+    - nn.Sequential or None: The downsampling layer as a sequential module, or None if no downsampling is needed.
+    """
     outplanes = planes * block.expansion
     if stride == 1 and inplanes == outplanes:
         return
@@ -305,5 +521,16 @@ def get_downsampling_layer(inplanes, block, planes, stride):
         )
 
 def calm_resnet50(pretrained=False, pretrained_path=None, **kwargs):
+    """
+    Create a CALM-ResNet50 model.
+
+    Parameters:
+    - pretrained (bool): If True, load pre-trained weights (default is False).
+    - pretrained_path (str): Path to the pre-trained weights file (default is None).
+    - kwargs: Additional keyword arguments to pass to the ResNet constructor.
+
+    Returns:
+    - ResNet: The CALM-ResNet50 model.
+    """
     model = ResNet(Bottleneck, [3, 4, 6, 3], **kwargs)
     return model

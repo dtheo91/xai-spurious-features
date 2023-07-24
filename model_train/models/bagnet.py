@@ -3,9 +3,25 @@ import math
 
 
 class Bottleneck(nn.Module):
+    """
+    Bottleneck class.
+    """
     expansion = 4
 
     def __init__(self, inplanes, planes, stride=1, downsample=None, kernel_size=1):
+        """
+        Bottleneck constructor.
+
+        Parameters:
+        - inplanes (int): The number of input channels.
+        - planes (int): The number of output channels.
+        - stride (int): The stride value (default is 1).
+        - downsample (Optional[nn.Module]): The downsampling layer (default is None).
+        - kernel_size (int): The size of the kernel (default is 1).
+
+        Returns:
+        - None
+        """
         super(Bottleneck, self).__init__()
         # print('Creating bottleneck with kernel size {} and stride {} with padding {}'.format(kernel_size, stride, (kernel_size - 1) // 2))
         self.conv1 = nn.Conv2d(inplanes, planes, kernel_size=1, bias=False)
@@ -20,6 +36,15 @@ class Bottleneck(nn.Module):
         self.stride = stride
 
     def forward(self, x, **kwargs):
+        """
+        Forward pass of the Bottleneck layer.
+
+        Parameters:
+        - x (Tensor): The input tensor to the Bottleneck layer.
+
+        Returns:
+        - out (Tensor): The output tensor after applying the Bottleneck layer.
+        """
         residual = x
 
         out = self.conv1(x)
@@ -47,8 +72,24 @@ class Bottleneck(nn.Module):
 
 
 class BagNet(nn.Module):
-
+    """
+    BagNet class.
+    """
     def __init__(self, block, layers, strides=[1, 2, 2, 2], kernel3=[0, 0, 0, 0], num_classes=1, avg_pool=True):
+        """
+        BagNet constructor.
+
+        Parameters:
+        - block (nn.Module): The type of block to use in the BagNet model (e.g., BasicBlock or Bottleneck).
+        - layers (List[int]): The list of numbers of layers in each block of the BagNet model.
+        - strides (List[int]): The list of stride values for each layer (default is [1, 2, 2, 2]).
+        - kernel3 (List[int]): The list indicating whether to use a 3x3 kernel in the respective layers (default is [0, 0, 0, 0]).
+        - num_classes (int): The number of output classes (default is 1).
+        - avg_pool (bool): If True, apply average pooling at the end of the model (default is True).
+
+        Returns:
+        - None
+        """
         self.inplanes = 64
         super(BagNet, self).__init__()
         self.conv1 = nn.Conv2d(3, 64, kernel_size=1, stride=1, padding=0, 
@@ -75,6 +116,20 @@ class BagNet(nn.Module):
                 m.bias.data.zero_()
 
     def _make_layer(self, block, planes, blocks, stride=1, kernel3=0, prefix=''):
+        """
+        Helper function to create a layer with the specified block and kernel size.
+
+        Parameters:
+        - block (nn.Module): The type of block to use in the layer (e.g., BasicBlock or Bottleneck).
+        - planes (int): The number of output channels for the layer.
+        - blocks (int): The number of blocks in the layer.
+        - stride (int): The stride value for the layer (default is 1).
+        - kernel3 (int): Indicates whether to use a 3x3 kernel in the layer (default is 0).
+        - prefix (str): A prefix for the layer's name (default is '').
+
+        Returns:
+        - layer (nn.Sequential): The constructed layer as a sequential module.
+        """
         downsample = None
         if stride != 1 or self.inplanes != planes * block.expansion:
             downsample = nn.Sequential(
@@ -94,6 +149,15 @@ class BagNet(nn.Module):
         return nn.Sequential(*layers)
 
     def forward(self, x):
+        """
+        Forward pass of the BagNet model.
+
+        Parameters:
+        - x (Tensor): The input tensor to the BagNet model.
+
+        Returns:
+        - x (Tensor): The output tensor after passing through the BagNet model.
+        """
         x = self.conv1(x)
         x = self.conv2(x)
         x = self.bn1(x)

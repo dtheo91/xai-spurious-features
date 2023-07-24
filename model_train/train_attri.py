@@ -10,7 +10,13 @@ from solvers.attrinet_solver import task_switch_solver
 
 
 def main(args):
+    """
+    Main function to perform the desired operations such as training/test or evaluate explanations 
+    based on the provided arguments.
 
+    Parameters:
+    - args (argparse.Namespace): Configuration object containing the script arguments.
+    """
     ########################################################################################################################
     ######################### Setup Datamodule ##############################################################################
     ########################################################################################################################

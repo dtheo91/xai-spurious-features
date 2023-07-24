@@ -4,10 +4,7 @@ from torch import Tensor
 import torch.nn as nn
 import torch.nn.functional as F
 
-#from data.data_transforms import AddInverse
-#from models.bcosconv2d import BcosConv2d
 from typing import Type, Any, Callable, Union, List, Optional
-#from models.bcos_utils import MyAdaptiveAvgPool2d, FinalLayer
 from utils.train_utils import to_numpy
 
 ##############################################################################################################
@@ -16,7 +13,9 @@ from utils.train_utils import to_numpy
 # BCOS UTILS
 
 class MyAdaptiveAvgPool2d(nn.AdaptiveAvgPool2d):
-
+    """
+    MyAdaptiveAvgPool2d class.
+    """
     def __init__(self, output_size):
         """
         Same as AdaptiveAvgPool2d, with saving the shape for matrix upscaling.
@@ -27,11 +26,22 @@ class MyAdaptiveAvgPool2d(nn.AdaptiveAvgPool2d):
         self.shape = None
 
     def forward(self, in_tensor):
+        """
+        Forward pass of the BcosConv2d layer.
+
+        Parameters:
+        - in_tensor (Tensor): The input tensor to the BcosConv2d layer.
+
+        Returns:
+        - out (Tensor): The output tensor after applying the BcosConv2d layer.
+        """
         self.shape = in_tensor.shape[-2:]
         return super().forward(in_tensor)
 
 class FinalLayer(nn.Module):
-
+    """
+    Final layer of the B-cos model.
+    """
     def __init__(self, norm=1, bias=-5):
         """
         Used to add a bias and a temperature scaling to the final output of a particular model.
@@ -46,6 +56,15 @@ class FinalLayer(nn.Module):
         self.bias = bias
 
     def forward(self, in_tensor):
+        """
+        Forward pass of the BcosConv2d layer.
+
+        Parameters:
+        - in_tensor (Tensor): The input tensor to the BcosConv2d layer.
+
+        Returns:
+        - out (Tensor): The output tensor after applying the BcosConv2d layer.
+        """
         out = (in_tensor.view(*in_tensor.shape[:2])/self.norm + self.bias)
         return out
     
@@ -93,7 +112,6 @@ class NormedConv2d(nn.Conv2d):
     """
     Standard 2D convolution, but with unit norm weights.
     """
-
     def forward(self, in_tensor):
         shape = self.weight.shape
         w = self.weight.view(shape[0], -1)
@@ -103,9 +121,28 @@ class NormedConv2d(nn.Conv2d):
 
 
 class BcosConv2d(nn.Module):
-
+    """
+    B-cos convolutional layer.
+    """
     def __init__(self, inc, outc, kernel_size=1, stride=1, padding=0, max_out=2, b=2,
                  scale=None, scale_fact=100, **kwargs):
+        """
+        BcosConv2d constructor.
+
+        Parameters:
+        - inc (int): The number of input channels to the BcosConv2d layer.
+        - outc (int): The number of output channels from the BcosConv2d layer.
+        - kernel_size (int or tuple): The size of the convolutional kernel (default is 1).
+        - stride (int): The stride of the convolution (default is 1).
+        - padding (int): The padding applied to the input (default is 0).
+        - max_out (int): The maximum number of outputs (default is 2).
+        - b (int): The value of b (default is 2).
+        - scale (float): The scale value (default is None).
+        - scale_fact (int): The scale factor (default is 100).
+
+        Returns:
+        - None
+        """
         super().__init__()
         
         ks = kernel_size
@@ -148,6 +185,15 @@ class BcosConv2d(nn.Module):
         self.detach = detach
 
     def fwd_b(self, in_tensor):
+        """
+        Forward pass of the BcosConv2d layer.
+
+        Parameters:
+        - in_tensor (Tensor): The input tensor to the BcosConv2d layer.
+
+        Returns:
+        - out (Tensor): The output tensor after applying the BcosConv2d layer with additional calculations.
+        """
         # Simple linear layer
         out = self.linear(in_tensor)
         bs, _, h, w = out.shape
@@ -180,6 +226,15 @@ class BcosConv2d(nn.Module):
         return out / self.scale
 
     def fwd_2(self, in_tensor):
+        """
+        Forward pass of the BcosConv2d layer with an alternative calculation approach.
+
+        Parameters:
+        - in_tensor (Tensor): The input tensor to the BcosConv2d layer.
+
+        Returns:
+        - out (Tensor): The output tensor after applying the BcosConv2d layer with additional calculations.
+        """
         # Simple linear layer
         out = self.linear(in_tensor)
 
@@ -220,6 +275,9 @@ def conv1x1(in_planes: int, out_planes: int, stride: int = 1) -> BcosConv2d:
 
 
 class BasicBlock(nn.Module):
+    """
+    BasicBlock class.
+    """
     expansion: int = 1
 
     def __init__(
@@ -234,6 +292,22 @@ class BasicBlock(nn.Module):
         norm_layer: Optional[Callable[..., nn.Module]] = None,
         short_cat=False
     ) -> None:
+        """
+        BasicBlock constructor.
+
+        Parameters:
+        - inplanes (int): The number of input channels to the BasicBlock.
+        - planes (int): The number of output channels (planes) from the BasicBlock.
+        - stride (int): The stride used in the BasicBlock (default is 1).
+        - downsample (Optional[nn.Module]): The downsample module used in the BasicBlock (default is None).
+        - groups (int): The number of groups for the BasicBlock (default is 1).
+        - base_width (int): The base width for the BasicBlock (default is 64).
+        - dilation (int): The dilation rate for the BasicBlock (default is 1).
+        - norm_layer (Optional[Callable[..., nn.Module]]): The normalization layer to use in the BasicBlock (default is nn.BatchNorm2d).
+
+        Returns:
+        - None
+        """
         super(BasicBlock, self).__init__()
         # Both self.conv1 and self.downsample layers downsample the input when stride != 1
         self.conv1 = conv3x3(inplanes, planes, stride)
@@ -243,6 +317,15 @@ class BasicBlock(nn.Module):
         self.short_cat = BcosConv2d(2 * planes, planes) if short_cat else None
 
     def forward(self, x: Tensor) -> Tensor:
+        """
+        Forward pass of the Basicblock.
+
+        Parameters:
+        - x (Tensor): The input tensor to the Basicblock.
+
+        Returns:
+        - output (Tensor): The output tensor from the Basicblock.
+        """
         identity = x
 
         out = self.conv1(x)
@@ -260,6 +343,9 @@ class BasicBlock(nn.Module):
 
 
 class Bottleneck(nn.Module):
+    """
+    Bottleneck block class.
+    """
     # Bottleneck in torchvision places the stride for downsampling at 3x3 convolution(self.conv2)
     # while original implementation places the stride at the first 1x1 convolution(self.conv1)
     # according to "Deep residual learning for image recognition"https://arxiv.org/abs/1512.03385.
@@ -280,6 +366,23 @@ class Bottleneck(nn.Module):
         norm_layer: Optional[Callable[..., nn.Module]] = None,
         short_cat = False
     ) -> None:
+        """
+        Bottleneck block constructor.
+
+        Parameters:
+        - inplanes (int): The number of input channels to the Bottleneck block.
+        - planes (int): The number of output channels (planes) from the Bottleneck block.
+        - stride (int): The stride used in the Bottleneck block (default is 1).
+        - downsample (Optional[nn.Module]): The downsample module used in the Bottleneck block (default is None).
+        - groups (int): The number of groups for the Bottleneck block (default is 1).
+        - base_width (int): The base width for the Bottleneck block (default is 64).
+        - dilation (int): The dilation rate for the Bottleneck block (default is 1).
+        - norm_layer (Optional[Callable[..., nn.Module]]): The normalization layer to use in the Bottleneck block (default is nn.BatchNorm2d).
+        - short_cat (bool): If True, use short concatenation (default is False).
+
+        Returns:
+        - None
+        """
         super(Bottleneck, self).__init__()
         width = int(planes * (base_width / 64.)) * groups
         # Both self.conv2 and self.downsample layers downsample the input when stride != 1
@@ -291,6 +394,15 @@ class Bottleneck(nn.Module):
         self.short_cat = BcosConv2d(2 * planes * self.expansion, planes * self.expansion) if short_cat else None
 
     def forward(self, x: Tensor) -> Tensor:
+        """
+        Forward pass of the Bottleneck block.
+
+        Parameters:
+        - x (Tensor): The input tensor to the Bottleneck block.
+
+        Returns:
+        - output (Tensor): The output tensor from the Bottleneck block.
+        """
         identity = x
 
         out = self.conv1(x)
@@ -324,6 +436,23 @@ class ResNet(nn.Module):
         norm_layer: Optional[Callable[..., nn.Module]] = None,
         short_cat: bool = False
     ) -> None:
+        """
+        ResNet constructor.
+
+        Parameters:
+        - block (Type[Union[BasicBlock, Bottleneck]]): The type of block (BasicBlock or Bottleneck) to use in the ResNet model.
+        - layers (List[int]): The list of numbers of layers in each block of the ResNet model.
+        - num_classes (int): The number of output classes (default is 1).
+        - zero_init_residual (bool): If True, zero-initialize the last BN in each residual branch (default is False).
+        - groups (int): The number of groups for the ResNet model (default is 1).
+        - width_per_group (int): The width of each group for the ResNet model (default is 64).
+        - replace_stride_with_dilation (Optional[List[bool]]): If provided, it indicates whether to replace the 2x2 stride with a dilated convolution instead in each stage (default is None).
+        - norm_layer (Optional[Callable[..., nn.Module]]): The normalization layer to use in the ResNet model (default is nn.BatchNorm2d).
+        - short_cat (bool): If True, use short concatenation (default is False).
+
+        Returns:
+        - None
+        """
         super(ResNet, self).__init__()
         if norm_layer is None:
             norm_layer = nn.BatchNorm2d
@@ -373,10 +502,32 @@ class ResNet(nn.Module):
                     nn.init.constant_(m.bn2.weight, 0)  # type: ignore[arg-type]
 
     def get_features(self, x):
+        """
+        Get the features from the ResNet model up to the penultimate layer.
+
+        Parameters:
+        - x (Tensor): The input tensor to the ResNet model.
+
+        Returns:
+        - features (Tensor): The output tensor containing the features up to the penultimate layer of the ResNet model.
+        """
         return self.get_sequential_model()[:-1](x)
 
     def _make_layer(self, block: Type[Union[BasicBlock, Bottleneck]], planes: int, blocks: int,
                     stride: int = 1, dilate: bool = False) -> nn.Sequential:
+        """
+        Create a sequence of blocks (a layer) for the ResNet model.
+
+        Parameters:
+        - block (Type[Union[BasicBlock, Bottleneck]]): The type of block (BasicBlock or Bottleneck) to use in the layer.
+        - planes (int): The number of output channels (planes) for the block.
+        - blocks (int): The number of blocks in the layer.
+        - stride (int): The stride used for the blocks (default is 1).
+        - dilate (bool): If True, apply dilation to the blocks (default is False).
+
+        Returns:
+        - layer (nn.Sequential): The constructed layer of blocks.
+        """
         norm_layer = self._norm_layer
         downsample = None
         previous_dilation = self.dilation
@@ -400,6 +551,12 @@ class ResNet(nn.Module):
         return nn.Sequential(*layers)
 
     def get_sequential_model(self):
+        """
+        Get the ResNet model as a nn.Sequential.
+
+        Returns:
+        - model (nn.Sequential): The ResNet model as a sequential container.
+        """
         model = nn.Sequential(
             self.conv1,
             self.avgpool,
@@ -412,9 +569,27 @@ class ResNet(nn.Module):
         return model
 
     def get_layer_idx(self, idx):
+        """
+        Get the index of a layer in the ResNet model based on the input index.
+
+        Parameters:
+        - idx (int): The input index.
+
+        Returns:
+        - layer_idx (int): The index of the layer in the ResNet model.
+        """
         return int(np.ceil(len(self.get_sequential_model())*idx/10))
 
     def _forward_impl(self, x: Tensor) -> Tensor:
+        """
+        Implementation of the forward pass for the model.
+
+        Parameters:
+        - x (Tensor): The input tensor to the model.
+
+        Returns:
+        - output (Tensor): The output tensor from the model.
+        """
         # See note [TorchScript super()]
         x = self.conv1(x)
         x = self.avgpool(x)
@@ -428,6 +603,15 @@ class ResNet(nn.Module):
         return x
 
     def forward(self, x: Tensor) -> Tensor:
+        """
+        Forward pass of the model.
+
+        Parameters:
+        - x (Tensor): The input tensor to the model.
+
+        Returns:
+        - output (Tensor): The output tensor from the model.
+        """
         return self._forward_impl(x)
 
 
@@ -439,6 +623,20 @@ def _resnet(
     progress: bool,
     **kwargs: Any
 ) -> ResNet:
+    """
+    Constructs a ResNet model architecture.
+
+    Parameters:
+    - arch (str): The architecture type of the ResNet model.
+    - block (Type[Union[BasicBlock, Bottleneck]]): The type of basic block to use for the ResNet model.
+    - layers (List[int]): The list of numbers of layers in each block of the ResNet model.
+    - pretrained (bool): If True, loads the pretrained weights for the ResNet model.
+    - progress (bool): If True, displays a progress bar when loading the pretrained weights.
+    - **kwargs (Any): Other optional keyword arguments for the ResNet model.
+
+    Returns:
+    - model (ResNet): The constructed ResNet model.
+    """
     model = ResNet(block, layers, **kwargs)
     return model
 
