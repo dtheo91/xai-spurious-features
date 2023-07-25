@@ -106,8 +106,8 @@ class CheXpert(Dataset):
         if self.transforms is not None:
             img = self.transforms(img)  # return image in range (0,1)
 
-        img = normalize_image(img)
-        img = map_image_to_intensity_range(img, -1, 1, percentiles=0.95)
+        #img = normalize_image(img)
+        #img = map_image_to_intensity_range(img, -1, 1, percentiles=0.95)
 
         # Get labels from the dataframe for current image
         label = self.df.iloc[idx][self.TRAIN_DISEASES].values.tolist()
@@ -161,11 +161,12 @@ class CheXpertDataModule(LightningDataModule):
                     #tfs.ColorJitter(contrast=0.5, brightness=0.5),
                     tfs.Resize((self.img_size, self.img_size)),
                     tfs.ToTensor(),
+                    tfs.Normalize(mean=[0.5330], std=[0.0349]),
                 ]),
                 'test': tfs.Compose([
                     tfs.Resize((self.img_size, self.img_size)),
                     tfs.ToTensor(),
-
+                    tfs.Normalize(mean=[0.5330], std=[0.0349]),
                 ]),
             }
         else:
@@ -173,12 +174,12 @@ class CheXpertDataModule(LightningDataModule):
                 'train': tfs.Compose([
                     tfs.Resize((self.img_size, self.img_size)),
                     tfs.ToTensor(),
-
+                    tfs.Normalize(mean=[0.5330], std=[0.0349]),
                 ]),
                 'test': tfs.Compose([
                     tfs.Resize((self.img_size, self.img_size)),
                     tfs.ToTensor(),
-
+                    tfs.Normalize(mean=[0.5330], std=[0.0349]),
                 ]),
             }
 
