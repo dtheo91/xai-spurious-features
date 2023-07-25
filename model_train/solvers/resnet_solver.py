@@ -322,7 +322,8 @@ class resnet_solver(object):
                 print(f"data: {data}")
                 print(f"output: {output['features']}")
                 print(f"target: {target}")
-                loss = self.criterion(output["features"], target)
+                output = torch.nan_to_num(output["features"])
+                loss = self.criterion(output, target)
                 print(f"loss: {loss}")
             else:
                 if self.which_model == "cam":
@@ -395,7 +396,8 @@ class resnet_solver(object):
                     print(f"data: {data}")
                     print(f"output: {output['features']}")
                     print(f"target: {target}")
-                    loss = self.criterion(output["features"], target)
+                    output = torch.nan_to_num(output["features"])
+                    loss = self.criterion(output, target)
                     print(f"loss: {loss}")
                 else:
                     if self.which_model == "cam":
