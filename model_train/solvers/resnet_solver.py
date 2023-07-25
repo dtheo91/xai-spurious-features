@@ -388,7 +388,10 @@ class resnet_solver(object):
 
                 # Calculate loss
                 if self.which_model == "calm":
+                    print(f"output: {output['features']}")
+                    print(f"target: {target}")
                     loss = self.criterion(output["features"], target)
+                    print(f"loss: {loss}")
                 else:
                     if self.which_model == "cam":
                         output = output["logits"]
