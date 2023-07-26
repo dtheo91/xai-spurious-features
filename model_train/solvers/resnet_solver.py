@@ -322,7 +322,7 @@ class resnet_solver(object):
                 #print(f"data: {data}")
                 #print(f"output: {output['features']}")
                 #print(f"target: {target}")
-                features = torch.nan_to_num(output["features"])
+                features = torch.nan_to_num(output["features"], nan=0.5)
                 loss = self.criterion(features, target)
                 #print(f"loss: {loss}")
             else:
@@ -396,7 +396,7 @@ class resnet_solver(object):
                     #print(f"data: {data}")
                     #print(f"output: {output['features']}")
                     #print(f"target: {target}")
-                    features = torch.nan_to_num(output["features"])
+                    features = torch.nan_to_num(output["features"], nan=0.5)
                     loss = self.criterion(features, target)
                     #print(f"loss: {loss}")
                 else:
@@ -412,8 +412,8 @@ class resnet_solver(object):
                 # Append predictions and targets
                 if self.softmax:
                     if self.which_model == "calm":
-                        probs = torch.nan_to_num(output["probs"])
-                        pred.append(probs.detach().cpu()[:, 1].unsqueeze(1))
+                        #probs = torch.nan_to_num(output["probs"])
+                        pred.append(output["probs"].detach().cpu()[:, 1].unsqueeze(1))
                         true.append(target.detach().cpu().unsqueeze(1))
                     else:
                         pred.append(torch.softmax(output, dim=1).detach().cpu()[:, 1].unsqueeze(1))
