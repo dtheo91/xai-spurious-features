@@ -322,10 +322,15 @@ class resnet_solver(object):
             if self.which_model == "calm":
                 print(f"data: {data}")
                 # print model parameters
-                for p in self.model.parameters():
-                    param_norm = p.grad.detach().data.norm(2)
-                    total_norm += param_norm.item() ** 2
+                for name, param in self.model.named_parameters():
+                    if param.requires_grad:
+                        total_norm += param.grad.data.norm(2).item() ** 2
                 total_norm = total_norm ** 0.5
+
+                #for p in self.model.parameters():
+                #    param_norm = p.grad.detach().data.norm(2)
+                #    total_norm += param_norm.item() ** 2
+                #total_norm = total_norm ** 0.5
 
                 print(f"Grad norm: {total_norm}")     
                 #print(f"output: {output['features']}")
