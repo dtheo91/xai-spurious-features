@@ -339,6 +339,7 @@ class resnet_solver(object):
                 #print(f"output: {output['features']}")
                 #print(f"target: {target}")
                 features = output["features"] #torch.nan_to_num(output["features"], nan=0.5)
+                print(f"NaN in features: {torch.isnan(features).any()}")
                 loss = self.criterion(features, target)
                 print(f"loss: {loss}")
                 print("---"*5)
