@@ -323,8 +323,8 @@ class resnet_solver(object):
                 print(f"data: {data}")
                 # print model parameters
                 for name, param in self.model.named_parameters():
-                    if param.requires_grad:
-                        total_norm += param.grad.data.norm(2).item() ** 2
+                    if param.requires_grad and param.grad is not None:
+                        total_norm += param.grad.detach().data.norm(2).item() ** 2
                 total_norm = total_norm ** 0.5
 
                 #for p in self.model.parameters():
