@@ -326,14 +326,17 @@ class resnet_solver(object):
                     if param.requires_grad:
                         if torch.isnan(param.data).any():
                             print(name, param.data)
-                        if torch.isinf(param.data).any():
+                        elif torch.isinf(param.data).any():
                             print(name, param.data)
+                        else:
+                            print("no nan or inf")
                         
                 #print(f"output: {output['features']}")
                 #print(f"target: {target}")
                 features = output["features"] #torch.nan_to_num(output["features"], nan=0.5)
                 loss = self.criterion(features, target)
                 print(f"loss: {loss}")
+                print("---"*5)
             else:
                 if self.which_model == "cam":
                     output = output["logits"]
