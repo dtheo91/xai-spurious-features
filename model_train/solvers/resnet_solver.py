@@ -284,14 +284,13 @@ class resnet_solver(object):
         - data_loader (torch.utils.data.DataLoader): The data loader for training data.
 
         """
-        total_norm = 0
         # Set model to training mode
         self.model.train()
 
         # Set metrics
         total_loss = 0.0
         total = 0
-
+        total_norm = 0
         # Train model
         #i = 0
         for batch in data_loader:
@@ -323,16 +322,19 @@ class resnet_solver(object):
                 print(f"data: {data}")
                 # print model parameters
                 for name, param in self.model.named_parameters():
-                    if param.requires_grad and param.grad is not None:
-                        total_norm += param.grad.detach().data.norm(2).item() ** 2
-                total_norm = total_norm ** 0.5
+                    # check for exploding gradients 
+                    if param.requires_grad:
+                        total_norm += param.data.norm(2).item() ** 2
+                        #if torch.isnan(param.data).any():
+                        #    print("INF!")
+                         #   print(name, param.data)
+                        #if torch.isinf(param.data).any():
+                          #  print("INF!")
+                          #  print(name, param.data)
+                total_norm = total_norm ** (1. / 2)
 
-                #for p in self.model.parameters():
-                #    param_norm = p.grad.detach().data.norm(2)
-                #    total_norm += param_norm.item() ** 2
-                #total_norm = total_norm ** 0.5
-
-                print(f"Grad norm: {total_norm}")     
+                print(f"total norm: {total_norm}")
+                        
                 #print(f"output: {output['features']}")
                 #print(f"target: {target}")
                 features = output["features"] #torch.nan_to_num(output["features"], nan=0.5)
