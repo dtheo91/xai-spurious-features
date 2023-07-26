@@ -437,9 +437,9 @@ class ResNet(nn.Module):
         x = self.layer2(x)
         x = self.layer3(x)
         f_former = self.layer4(x)
-        print(f"Layer 4: {f_former}")
+        #print(f"Layer 4: {f_former}")
         f = self.conv_last(f_former)
-        print(f"Conv last: {f}")
+        #print(f"Conv last: {f}")
 
         if return_cam:
             f = f.detach()
