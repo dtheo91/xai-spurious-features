@@ -259,10 +259,13 @@ class UniversalProcess(object):
         - Tensor: The joint likelihood distribution p(y,z|x).
         """
         conditional_likelihood = self._conditional_likelihood(f, is_log)
+        print(f"Conditional likelihood: {conditional_likelihood}")
         latent_prior = self._latent_prior(None, f_former, is_log)
+        print(f"Latent prior: {latent_prior}")
         joint_likelihood = conditional_likelihood + latent_prior \
             if is_log else \
             conditional_likelihood * latent_prior
+        print(f"Joint likelihood: {joint_likelihood}")
         return joint_likelihood
 
 def initialize_weights(modules, init_mode):
