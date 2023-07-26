@@ -320,11 +320,17 @@ class resnet_solver(object):
             # Calculate loss
             if self.which_model == "calm":
                 print(f"data: {data}")
-                print(f"output: {output['features']}")
-                print(f"target: {target}")
+                # print model parameters
+                for name, param in self.model.named_parameters():
+                    if param.requires_grad:
+                        print(name, param.data)
+                
+
+                #print(f"output: {output['features']}")
+                #print(f"target: {target}")
                 features = output["features"] #torch.nan_to_num(output["features"], nan=0.5)
                 loss = self.criterion(features, target)
-                print(f"loss: {loss}")
+                #print(f"loss: {loss}")
             else:
                 if self.which_model == "cam":
                     output = output["logits"]
@@ -394,11 +400,11 @@ class resnet_solver(object):
                 # Calculate loss
                 if self.which_model == "calm":
                     print(f"data: {data}")
-                    print(f"output: {output['features']}")
-                    print(f"target: {target}")
+                    #print(f"output: {output['features']}")
+                    #print(f"target: {target}")
                     features = output["features"] #torch.nan_to_num(output["features"], nan=0.5)
                     loss = self.criterion(features, target)
-                    print(f"loss: {loss}")
+                    #print(f"loss: {loss}")
                 else:
                     if self.which_model == "cam":
                         output = output["logits"]

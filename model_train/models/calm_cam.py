@@ -261,9 +261,9 @@ class UniversalProcess(object):
         - Tensor: The joint likelihood distribution p(y,z|x).
         """
         conditional_likelihood = self._conditional_likelihood(f, is_log)
-        print(f"Conditional likelihood: {conditional_likelihood}")
+        #print(f"Conditional likelihood: {conditional_likelihood}")
         latent_prior = self._latent_prior(None, f_former, is_log)
-        print(f"Latent prior: {latent_prior}")
+        #print(f"Latent prior: {latent_prior}")
         joint_likelihood = conditional_likelihood + latent_prior \
             if is_log else \
             conditional_likelihood * latent_prior
@@ -437,7 +437,9 @@ class ResNet(nn.Module):
         x = self.layer2(x)
         x = self.layer3(x)
         f_former = self.layer4(x)
+        print(f"Layer 4: {f_former}")
         f = self.conv_last(f_former)
+        print(f"Conv last: {f}")
 
         if return_cam:
             f = f.detach()
