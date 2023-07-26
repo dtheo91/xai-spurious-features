@@ -284,6 +284,7 @@ class resnet_solver(object):
         - data_loader (torch.utils.data.DataLoader): The data loader for training data.
 
         """
+        total_norm = 0
         # Set model to training mode
         self.model.train()
 
@@ -321,16 +322,12 @@ class resnet_solver(object):
             if self.which_model == "calm":
                 print(f"data: {data}")
                 # print model parameters
-                for name, param in self.model.named_parameters():
-                    # check for exploding gradients 
-                    if param.requires_grad:
-                        if torch.isnan(param.data).any():
-                            print("NAN!")
-                            print(name, param.data)
-                        if torch.isinf(param.data).any():
-                            print("INF!")
-                            print(name, param.data)
-                        
+                for p in self.model.parameters():
+                    param_norm = p.grad.detach().data.norm(2)
+                    total_norm += param_norm.item() ** 2
+                total_norm = total_norm ** 0.5
+
+                print(f"Grad norm: {total_norm}")     
                 #print(f"output: {output['features']}")
                 #print(f"target: {target}")
                 features = output["features"] #torch.nan_to_num(output["features"], nan=0.5)
