@@ -412,7 +412,7 @@ class ResNet(nn.Module):
         else: 
             self.attention = None
 
-        initialize_weights(self.modules(), init_mode='xavier') #he
+        #initialize_weights(self.modules(), init_mode='xavier') #he
         self.process.set_layers(self.conv_last, self.attention)
 
     def forward(self, x, labels=None, superclass=None, return_cam=False):
