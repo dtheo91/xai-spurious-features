@@ -242,8 +242,8 @@ class UniversalProcess(object):
         Returns:
         - Tensor: The conditional likelihood distribution p(y|x,z).
         """
-        print(f"Input to conditional likelihood: {f}")
-        print(f"is_log: {is_log}")
+        #print(f"Input to conditional likelihood: {f}")
+        #print(f"is_log: {is_log}")
         conditional_likelihood = F.log_softmax(f, dim=1) if is_log \
             else F.softmax(f, dim=1)
         return conditional_likelihood
