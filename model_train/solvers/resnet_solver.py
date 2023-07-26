@@ -325,11 +325,11 @@ class resnet_solver(object):
                     # check for exploding gradients 
                     if param.requires_grad:
                         if torch.isnan(param.data).any():
+                            print("NAN!")
                             print(name, param.data)
-                        elif torch.isinf(param.data).any():
+                        if torch.isinf(param.data).any():
+                            print("INF!")
                             print(name, param.data)
-                        else:
-                            print("no nan or inf")
                         
                 #print(f"output: {output['features']}")
                 #print(f"target: {target}")

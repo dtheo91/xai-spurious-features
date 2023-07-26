@@ -267,7 +267,7 @@ class UniversalProcess(object):
         joint_likelihood = conditional_likelihood + latent_prior \
             if is_log else \
             conditional_likelihood * latent_prior
-        print(f"Joint likelihood: {joint_likelihood}")
+        #print(f"Joint likelihood: {joint_likelihood}")
         return joint_likelihood
 
 def initialize_weights(modules, init_mode):
