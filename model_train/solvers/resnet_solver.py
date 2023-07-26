@@ -284,6 +284,7 @@ class resnet_solver(object):
         - data_loader (torch.utils.data.DataLoader): The data loader for training data.
 
         """
+        torch.autograd.set_detect_anomaly(True)
         # Set model to training mode
         self.model.train()
 
