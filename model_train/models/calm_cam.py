@@ -184,7 +184,7 @@ class UniversalProcess(object):
         """
         if 'CALM' in self.attribution_method:
             joint_likelihood = self._joint_likelihood(f, f_former)
-            likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True)
+            likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True) + 1e-8
             print(f"max likelihood: {torch.max(likelihood)}")
             print(f"min likelihood: {torch.min(likelihood)}")
             if torch.isnan(likelihood).any():
