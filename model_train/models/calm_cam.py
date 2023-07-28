@@ -185,7 +185,20 @@ class UniversalProcess(object):
         if 'CALM' in self.attribution_method:
             joint_likelihood = self._joint_likelihood(f, f_former)
             likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True)
+            print(f"max likelihood: {torch.max(likelihood)}")
+            print(f"min likelihood: {torch.min(likelihood)}")
+            if torch.isnan(likelihood).any():
+                print(f"NAN in likelihood: {torch.isnan(likelihood).any()}")
+            if torch.isinf(likelihood).any():
+                print(f"INF in likelihood: {torch.isinf(likelihood).any()}")
             likelihood = likelihood.log() if is_log else likelihood
+            print(f"max log likelihood: {torch.max(likelihood)}")
+            print(f"min log likelihood: {torch.min(likelihood)}")
+            if torch.isnan(likelihood).any():
+                print(f"NAN in log likelihood: {torch.isnan(likelihood).any()}")
+            if torch.isinf(likelihood).any():
+                print(f"INF in log likelihood: {torch.isinf(likelihood).any()}")
+
         elif self.attribution_method == 'CAM':
             f = F.adaptive_avg_pool2d(f, (1, 1))
             likelihood = F.log_softmax(f, dim=1) if is_log \
