@@ -344,8 +344,8 @@ class resnet_solver(object):
                 #print(f"Not a Number in features: {torch.isnan(features).any()}")
                 #print(f"Finity in features: {torch.isinf(features).any()}")
                 loss = self.criterion(features, target)
-                print(f"loss: {loss}")
-                print("---"*5)
+                #print(f"loss: {loss}")
+                #print("---"*5)
             else:
                 if self.which_model == "cam":
                     output = output["logits"]
