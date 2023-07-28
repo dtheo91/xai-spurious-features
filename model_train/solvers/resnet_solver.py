@@ -326,11 +326,11 @@ class resnet_solver(object):
                     # check for exploding gradients 
                     if param.requires_grad:
                         total_norm += param.data.norm(2).item() ** 2
-                        #if torch.isnan(param.data).any():
-                        #    print("INF!")
+                        if torch.isnan(param.data).any():
+                            print("INF!")
                          #   print(name, param.data)
-                        #if torch.isinf(param.data).any():
-                          #  print("INF!")
+                        if torch.isinf(param.data).any():
+                            print("INF!")
                           #  print(name, param.data)
                 total_norm = total_norm ** (1. / 2)
 

@@ -262,12 +262,24 @@ class UniversalProcess(object):
         """
         conditional_likelihood = self._conditional_likelihood(f, is_log)
         #print(f"Conditional likelihood: {conditional_likelihood}")
+        if torch.isnan(conditional_likelihood).any():
+            print("Conditional likelihood is nan")
+        if torch.isinf(conditional_likelihood).any():
+            print("Conditional likelihood is inf")
         latent_prior = self._latent_prior(None, f_former, is_log)
+        if torch.isnan(latent_prior).any():
+            print("Latent prior is nan")
+        if torch.isinf(latent_prior).any():
+            print("Latent prior is inf")
         #print(f"Latent prior: {latent_prior}")
         joint_likelihood = conditional_likelihood + latent_prior \
             if is_log else \
             conditional_likelihood * latent_prior
         #print(f"Joint likelihood: {joint_likelihood}")
+        if torch.isnan(joint_likelihood).any():
+            print("Joint likelihood is nan")
+        if torch.isinf(joint_likelihood).any():
+            print("Joint likelihood is inf")
         return joint_likelihood
 
 def initialize_weights(modules, init_mode):
@@ -437,8 +449,15 @@ class ResNet(nn.Module):
         x = self.layer2(x)
         x = self.layer3(x)
         f_former = self.layer4(x)
-        #print(f"Layer 4: {f_former}")
+        if torch.isnan(f_former).any():
+            print("f_former is nan")
+        if torch.isinf(f_former).any():
+            print("f_former is inf")
         f = self.conv_last(f_former)
+        if torch.isnan(f).any():
+            print("f is nan")
+        if torch.isinf(f).any():
+            print("f is inf")
         #print(f"Conv last: {f}")
 
         if return_cam:
