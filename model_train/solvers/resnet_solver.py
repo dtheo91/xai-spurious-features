@@ -419,7 +419,7 @@ class resnet_solver(object):
                     #print(f"target: {target}")
                     features = output["features"] #torch.nan_to_num(output["features"], nan=0.5)
                     loss = self.criterion(features, target)
-                    print(f"loss: {loss}")
+                    #print(f"loss: {loss}")
                 else:
                     if self.which_model == "cam":
                         output = output["logits"]
