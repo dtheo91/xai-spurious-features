@@ -185,15 +185,15 @@ class UniversalProcess(object):
         if 'CALM' in self.attribution_method:
             joint_likelihood = self._joint_likelihood(f, f_former)
             likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True) + 1e-10
-            print(f"max likelihood: {torch.max(likelihood)}")
-            print(f"min likelihood: {torch.min(likelihood)}")
+            #print(f"max likelihood: {torch.max(likelihood)}")
+            #print(f"min likelihood: {torch.min(likelihood)}")
             if torch.isnan(likelihood).any():
                 print(f"NAN in likelihood: {torch.isnan(likelihood).any()}")
             if torch.isinf(likelihood).any():
                 print(f"INF in likelihood: {torch.isinf(likelihood).any()}")
             likelihood = likelihood.log() if is_log else likelihood
-            print(f"max log likelihood: {torch.max(likelihood)}")
-            print(f"min log likelihood: {torch.min(likelihood)}")
+            #print(f"max log likelihood: {torch.max(likelihood)}")
+            #print(f"min log likelihood: {torch.min(likelihood)}")
             if torch.isnan(likelihood).any():
                 print(f"NAN in log likelihood: {torch.isnan(likelihood).any()}")
             if torch.isinf(likelihood).any():
@@ -220,26 +220,26 @@ class UniversalProcess(object):
         Returns:
         - Tensor: The prior distribution over latent variables p(z|x).
         """
-        print(f"max f_former: {torch.max(f_former)}")
-        print(f"min f_former: {torch.min(f_former)}")
+        #print(f"max f_former: {torch.max(f_former)}")
+        #print(f"min f_former: {torch.min(f_former)}")
         z = self.attention(f_former)
-        print(f"max z: {torch.max(z)}")
-        print(f"min z: {torch.min(z)}")
+        #print(f"max z: {torch.max(z)}")
+        #print(f"min z: {torch.min(z)}")
         batch_size, _, height, width = z.size()
-        print(f"nan in z: {torch.isnan(z).any()}")
-        print(f"nan in sum z: {torch.isnan(z.sum(dim=[2, 3], keepdim=True)).any()}")
-        print(f"inf in z sum: {torch.isinf(z.sum(dim=[2, 3], keepdim=True)).any()}")
-        print(f"min z sum: {torch.min(z.sum(dim=[2, 3], keepdim=True))}")
-        print(f"max z sum: {torch.max(z.sum(dim=[2, 3], keepdim=True))}")
+        #print(f"nan in z: {torch.isnan(z).any()}")
+        #print(f"nan in sum z: {torch.isnan(z.sum(dim=[2, 3], keepdim=True)).any()}")
+        #print(f"inf in z sum: {torch.isinf(z.sum(dim=[2, 3], keepdim=True)).any()}")
+        #print(f"min z sum: {torch.min(z.sum(dim=[2, 3], keepdim=True))}")
+        #print(f"max z sum: {torch.max(z.sum(dim=[2, 3], keepdim=True))}")
         #print(f"z sum: {z.sum(dim=[2, 3], keepdim=True)}")
-        z = z / z.sum(dim=[2, 3], keepdim=True).detach()
-        print(f"max z: {torch.max(z)}")
-        print(f"min z: {torch.min(z)}")
+        z = z / (z.sum(dim=[2, 3], keepdim=True).detach() + 1e-10)
+        #print(f"max z: {torch.max(z)}")
+        #print(f"min z: {torch.min(z)}")
         if is_log:
             z[z < 1e-8] += 1e-8
             z = z.log()
-            print(f"max log z: {torch.max(z)}")
-            print(f"min log z: {torch.min(z)}")
+            #print(f"max log z: {torch.max(z)}")
+            #print(f"min log z: {torch.min(z)}")
 
         return z
 
