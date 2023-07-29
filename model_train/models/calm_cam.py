@@ -220,12 +220,23 @@ class UniversalProcess(object):
         Returns:
         - Tensor: The prior distribution over latent variables p(z|x).
         """
+        print(f"max f_former: {torch.max(f_former)}")
+        print(f"min f_former: {torch.min(f_former)}")
         z = self.attention(f_former)
+        print(f"max z: {torch.max(z)}")
+        print(f"min z: {torch.min(z)}")
         batch_size, _, height, width = z.size()
+        print(f"nan in z: {torch.isnan(z).any()}")
+        print(f"nan in sum z: {torch.isnan(z.sum(dim=[2, 3], keepdim=True)).any()}")
         z = z / z.sum(dim=[2, 3], keepdim=True).detach()
+        print(f"max z: {torch.max(z)}")
+        print(f"min z: {torch.min(z)}")
         if is_log:
             z[z < 1e-8] += 1e-8
             z = z.log()
+            print(f"max log z: {torch.max(z)}")
+            print(f"min log z: {torch.min(z)}")
+
         return z
 
     def _latent_posterior(self, f, f_former):
