@@ -288,8 +288,8 @@ class UniversalProcess(object):
         Returns:
         - Tensor: The joint likelihood distribution p(y,z|x).
         """
-        print(f"Input to joint likelihood MAXIMUM: {torch.max(f)}")
-        print(f"Input to joint likelihood MINIMUM: {torch.min(f)}")
+        #print(f"Input to joint likelihood MAXIMUM: {torch.max(f)}")
+        #print(f"Input to joint likelihood MINIMUM: {torch.min(f)}")
         conditional_likelihood = self._conditional_likelihood(f, is_log)
         #print(f"Conditional likelihood: {conditional_likelihood}")
         if torch.isnan(conditional_likelihood).any():
