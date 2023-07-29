@@ -184,7 +184,7 @@ class UniversalProcess(object):
         """
         if 'CALM' in self.attribution_method:
             joint_likelihood = self._joint_likelihood(f, f_former)
-            likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True) + 1e-8
+            likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True) + 1e-10
             #print(f"max likelihood: {torch.max(likelihood)}")
             #print(f"min likelihood: {torch.min(likelihood)}")
             if torch.isnan(likelihood).any():
@@ -439,7 +439,7 @@ class ResNet(nn.Module):
         else: 
             self.attention = None
 
-        #initialize_weights(self.modules(), init_mode='xavier') #he
+        initialize_weights(self.modules(), init_mode='xavier') #he
         self.process.set_layers(self.conv_last, self.attention)
 
     def forward(self, x, labels=None, superclass=None, return_cam=False):
