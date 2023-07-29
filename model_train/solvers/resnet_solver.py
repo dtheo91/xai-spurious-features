@@ -322,30 +322,30 @@ class resnet_solver(object):
             if self.which_model == "calm":
                 #print(f"data: {data}")
                 # print model parameters
-                #for name, param in self.model.named_parameters():
+                for name, param in self.model.named_parameters():
                     # check for exploding gradients 
-                    #if param.requires_grad:
-                        #total_norm += param.data.norm(2).item() ** 2
-                        #if torch.isnan(param.data).any():
-                         #   print("INF!")
+                    if param.requires_grad:
+                        total_norm += param.data.norm(2).item() ** 2
+                        if torch.isnan(param.data).any():
+                            print("INF!")
                          #   print(name, param.data)
-                        #if torch.isinf(param.data).any():
-                         #   print("INF!")
+                        if torch.isinf(param.data).any():
+                            print("INF!")
                           #  print(name, param.data)
-                #total_norm = total_norm ** (1. / 2)
+                total_norm = total_norm ** (1. / 2)
 
-                #print(f"total norm: {total_norm}")
+                print(f"total norm: {total_norm}")
                         
                 #print(f"output: {output['features']}")
                 #print(f"target: {target}")
-                #print(f"Not a Number in data: {torch.isnan(data).any()}")
-                #print(f"Finity in data: {torch.isinf(data).any()}")
+                print(f"Not a Number in data: {torch.isnan(data).any()}")
+                print(f"Finity in data: {torch.isinf(data).any()}")
                 features = output["features"] #torch.nan_to_num(output["features"], nan=0.5)
-                #print(f"Not a Number in features: {torch.isnan(features).any()}")
-                #print(f"Finity in features: {torch.isinf(features).any()}")
+                print(f"Not a Number in features: {torch.isnan(features).any()}")
+                print(f"Finity in features: {torch.isinf(features).any()}")
                 loss = self.criterion(features, target)
-                #print(f"loss: {loss}")
-                #print("---"*5)
+                print(f"loss: {loss}")
+                print("---"*5)
             else:
                 if self.which_model == "cam":
                     output = output["logits"]
