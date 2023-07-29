@@ -185,15 +185,15 @@ class UniversalProcess(object):
         if 'CALM' in self.attribution_method:
             joint_likelihood = self._joint_likelihood(f, f_former)
             likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True) + 1e-10
-            #print(f"max likelihood: {torch.max(likelihood)}")
-            #print(f"min likelihood: {torch.min(likelihood)}")
+            print(f"max likelihood: {torch.max(likelihood)}")
+            print(f"min likelihood: {torch.min(likelihood)}")
             if torch.isnan(likelihood).any():
                 print(f"NAN in likelihood: {torch.isnan(likelihood).any()}")
             if torch.isinf(likelihood).any():
                 print(f"INF in likelihood: {torch.isinf(likelihood).any()}")
             likelihood = likelihood.log() if is_log else likelihood
-            #print(f"max log likelihood: {torch.max(likelihood)}")
-            #print(f"min log likelihood: {torch.min(likelihood)}")
+            print(f"max log likelihood: {torch.max(likelihood)}")
+            print(f"min log likelihood: {torch.min(likelihood)}")
             if torch.isnan(likelihood).any():
                 print(f"NAN in log likelihood: {torch.isnan(likelihood).any()}")
             if torch.isinf(likelihood).any():
@@ -273,8 +273,8 @@ class UniversalProcess(object):
         Returns:
         - Tensor: The joint likelihood distribution p(y,z|x).
         """
-        #print(f"Input to joint likelihood MAXIMUM: {torch.max(f)}")
-        #print(f"Input to joint likelihood MINIMUM: {torch.min(f)}")
+        print(f"Input to joint likelihood MAXIMUM: {torch.max(f)}")
+        print(f"Input to joint likelihood MINIMUM: {torch.min(f)}")
         conditional_likelihood = self._conditional_likelihood(f, is_log)
         #print(f"Conditional likelihood: {conditional_likelihood}")
         if torch.isnan(conditional_likelihood).any():
