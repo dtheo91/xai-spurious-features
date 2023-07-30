@@ -105,6 +105,10 @@ def init_experiment(exp_configs):
     exp_configs.exp_name = create_expname(exp_configs)
     print('exp_configs.exp_name', exp_configs.exp_name)
     exp_configs.save_path = os.path.join(exp_configs.save_path, exp_configs.contamination_type)
+    if exp_configs.data_aug_train == True:
+        exp_configs.save_path = os.path.join(exp_configs.save_path, "data_aug")
+    else:
+        exp_configs.save_path = os.path.join(exp_configs.save_path, "no_data_aug")
     os.makedirs(exp_configs.save_path, exist_ok=True)
     exp_configs.exp_dir = os.path.join(exp_configs.save_path, exp_configs.exp_name)
     exp_configs.ckpt_dir = exp_configs.exp_dir + '/ckpt'
