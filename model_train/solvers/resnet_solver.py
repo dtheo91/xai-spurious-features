@@ -1018,11 +1018,9 @@ class resnet_solver(object):
                     for l, explainer in enumerate(self.explainers):
                         ####### Get Attributions ########
                         if explainer.name == "DeepTaylor":
-                            print(f"DEEPTAYLOR FUICK YOU: {iterations}")
                             spu_attr, norm_attr, spu_attr_random = get_attribution_DTD(explainer, spu_img.cpu(), norm_img.cpu(), 
                                                                                        act_store_model, act_store_model_random,
                                                                                        num_output)
-                            print(f"spu_attr: {spu_attr}")
                         elif name == "bcos-resnet":
                             spu_attr, norm_attr, spu_attr_random = get_attribution(explainer, self.random_explainers[l], spu_img_ext, norm_img_ext,
                                                                                    target_label_spu, target_label_norm, target_label_spu_random)
