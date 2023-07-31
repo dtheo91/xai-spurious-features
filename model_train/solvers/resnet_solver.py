@@ -40,6 +40,8 @@ import copy
 import plotly.express as px
 import pandas as pd
 
+from matplotlib.colors import LinearSegmentedColormap
+
 class resnet_solver(object):
     """
     This class is responsible for training and testing ResNet50 models.
@@ -951,6 +953,8 @@ class resnet_solver(object):
         fig, axes = plt.subplots(nrows=len(self.explainers)+1, ncols=6, figsize=figsize)
         # 2. Mask Figure
         fig_mask, axes2 = plt.subplots(nrows=len(self.explainers)+1, ncols=6, figsize=figsize)
+        # 3. Single Images Figure
+        fig_single, axes3 = plt.subplots()
 
         iterations = 0
         with torch.no_grad():
@@ -1079,6 +1083,15 @@ class resnet_solver(object):
 
                         ######## Plot Images #########
                         if iterations < 3: 
+                            axes3.imshow(spu_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                            axes3.imshow(spu_attr_visible, 
+                                    vmin=-1, vmax=1, 
+                                    cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
+                                    alpha=0.8
+                                    )
+                            axes3.set_xticks([])
+                            axes3.set_yticks([])
+                            fig_single.savefig(os.path.join(self.output_dir, f'{explainer.name}_{type}_{iterations}.png'), bbox_inches='tight')
                             plot_attributions(axes, l, iterations, spu_img, spu_attr_visible, 
                                               norm_img, norm_attr_visible, explainer.name)
                             plot_masks(axes2, l, iterations, spu_img, sparse_mask, visible_mask, explainer.name)
