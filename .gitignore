@@ -154,7 +154,7 @@ evaluate_sh
 data_sh
 
 train_all_2080.sh
-
+train_resnet50.sh
 train_resnet50_CheXpert0.sh
 train_resnet50_CheXpert1.sh
 train_resnet50_CheXpert5.sh
