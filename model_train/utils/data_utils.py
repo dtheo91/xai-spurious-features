@@ -107,7 +107,7 @@ class CheXpert(Dataset):
             img = self.transforms(img)  # return image in range (0,1)
 
         #img = normalize_image(img)
-        img = map_image_to_intensity_range(img, -1, 1, percentiles=0.95)
+        #img = map_image_to_intensity_range(img, -1, 1, percentiles=0.95)
 
         # Get labels from the dataframe for current image
         label = self.df.iloc[idx][self.TRAIN_DISEASES].values.tolist()
