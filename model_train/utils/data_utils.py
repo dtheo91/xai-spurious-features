@@ -1,6 +1,7 @@
 from torch.utils.data import Dataset
 from pytorch_lightning import LightningDataModule
 from torch.utils.data import DataLoader
+import torch
 
 import os 
 from PIL import Image
@@ -107,8 +108,9 @@ class CheXpert(Dataset):
             img = self.transforms(img)  # return image in range (0,1)
 
         #img = normalize_image(img)
-        #img = map_image_to_intensity_range(img, -1, 1, percentiles=0.95)
-
+        #print(torch.unique(img))
+        img = map_image_to_intensity_range(img.numpy(), -1, 1, percentiles=0.95)
+        #print(np.unique(img))
         # Get labels from the dataframe for current image
         label = self.df.iloc[idx][self.TRAIN_DISEASES].values.tolist()
         contaim_label = self.df.iloc[idx]["Contamination"].tolist()
