@@ -664,23 +664,23 @@ class resnet_solver(object):
         self.create_random_model()
 
         if which_explainer == 'gradient_methods':
-            self.explainers = [InputGradient_explainer(self.model), 
-                                InputGradient_explainer(self.model, noise=True, nt_samples=50, nt_type="smoothgrad"),
-                                InputXGradient_explainer(self.model),
-                                GuidedBackprop_explainer(self.model), 
-                                LRP_explainer(self.model),
-                                IntegratedGradient_explainer(self.model),
-                                DeepLift_explainer(self.model),
+            self.explainers = [#InputGradient_explainer(self.model), 
+                                #InputGradient_explainer(self.model, noise=True, nt_samples=50, nt_type="smoothgrad"),
+                                #InputXGradient_explainer(self.model),
+                                #GuidedBackprop_explainer(self.model), 
+                                #LRP_explainer(self.model),
+                                #IntegratedGradient_explainer(self.model),
+                                #DeepLift_explainer(self.model),
                                 DTD(),
                                 ]
             
-            self.random_explainers = [InputGradient_explainer(self.model_randomize),
-                                        InputGradient_explainer(self.model_randomize, noise=True, nt_samples=10, nt_type="smoothgrad"),
-                                        InputXGradient_explainer(self.model_randomize),
-                                        GuidedBackprop_explainer(self.model_randomize), 
-                                        LRP_explainer(self.model_randomize),
-                                        IntegratedGradient_explainer(self.model_randomize),
-                                        DeepLift_explainer(self.model_randomize),
+            self.random_explainers = [#InputGradient_explainer(self.model_randomize),
+                                        #InputGradient_explainer(self.model_randomize, noise=True, nt_samples=10, nt_type="smoothgrad"),
+                                        #InputXGradient_explainer(self.model_randomize),
+                                        #GuidedBackprop_explainer(self.model_randomize), 
+                                        #LRP_explainer(self.model_randomize),
+                                        #IntegratedGradient_explainer(self.model_randomize),
+                                        #DeepLift_explainer(self.model_randomize),
                                         DTD(),
                                         ]
 
@@ -838,7 +838,7 @@ class resnet_solver(object):
         path = os.path.join(self.result_dir, 'num_all_samples_test.txt')
         np.savetxt(path, np.array([all_samples]))
         
-    def evaluate_attribution(self, num_samples, norm_dataloader, name, type, font_path):
+    def evaluate_attribution(self, num_samples, norm_dataloader, name, type, font_path, visual_threshold):
         """
         Evaluate attribution methods on a set of samples.
 
@@ -1018,9 +1018,11 @@ class resnet_solver(object):
                     for l, explainer in enumerate(self.explainers):
                         ####### Get Attributions ########
                         if explainer.name == "DeepTaylor":
+                            print(f"DEEPTAYLOR FUICK YOU: {iterations}")
                             spu_attr, norm_attr, spu_attr_random = get_attribution_DTD(explainer, spu_img.cpu(), norm_img.cpu(), 
                                                                                        act_store_model, act_store_model_random,
                                                                                        num_output)
+                            print(f"spu_attr: {spu_attr}")
                         elif name == "bcos-resnet":
                             spu_attr, norm_attr, spu_attr_random = get_attribution(explainer, self.random_explainers[l], spu_img_ext, norm_img_ext,
                                                                                    target_label_spu, target_label_norm, target_label_spu_random)
@@ -1073,7 +1075,7 @@ class resnet_solver(object):
                         #    norm_attr_visible = norm_attr_sign.squeeze(0)
                         #    sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
 
-                        visible_mask = create_visible_mask(spu_attr_visible, threshold=0.1)
+                        visible_mask = create_visible_mask(spu_attr_visible, threshold=visual_threshold)
                         #print(sparse_mask[sparse_mask != 0].flatten().shape)
                         #########################################
 

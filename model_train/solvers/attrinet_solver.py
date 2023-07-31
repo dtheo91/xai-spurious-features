@@ -948,7 +948,7 @@ class task_switch_solver(object):
         path = os.path.join(self.result_dir, 'num_all_samples_test.txt')
         np.savetxt(path, np.array([all_samples]))
                 
-    def evaluate_attribution(self, num_samples, norm_dataloader, name, type, font_path):
+    def evaluate_attribution(self, num_samples, norm_dataloader, name, type, font_path, visual_threshold):
         """
         Evaluate attribution methods on a set of samples.
 
@@ -1051,7 +1051,7 @@ class task_switch_solver(object):
                     norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
                     sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
 
-                    visible_mask = create_visible_mask(spu_attr_visible, threshold=0.1)
+                    visible_mask = create_visible_mask(spu_attr_visible, threshold=visual_threshold)
                     #print(sparse_mask[sparse_mask != 0].flatten().shape)
                     #########################################
 

@@ -118,7 +118,7 @@ def main(args):
             wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Attribution: " + "-Samples: " + str(args.num_attr_samples) + "-" + solver.model_path)
         print('start attribution....')
         solver.evaluate_attribution(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, name="Attri-Net", 
-                                    type=args.contamination_type, font_path=args.font_path)
+                                    type=args.contamination_type, font_path=args.font_path, visual_threshold=args.visual_threshold)
         print('finish attribution!')
 
     if args.mode == "count_samples":
@@ -209,6 +209,7 @@ if __name__ == "__main__":
     #parser.add_argument('--attr_sign', type=str, default="positive")
     parser.add_argument('--font_path', type=str, default="/mnt/qb/work/baumgartner/sun22/font/FreeMonoBold.ttf")
     #parser.add_argument('--feature_ratio', type=float, default=None)
+    parser.add_argument('--visual_threshold', type=float, default=0.1)
 
     # Miscellaneous.
     parser.add_argument('--use_wandb', type=str2bool, default=True)

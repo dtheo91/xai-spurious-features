@@ -101,7 +101,7 @@ def main(args):
         print('start attribution....')
         solver.set_explainer(args.attr_method)
         solver.evaluate_attribution(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, 
-                                   name=args.attr_method, type=args.contamination_type, font_path=args.font_path)
+                                   name=args.attr_method, type=args.contamination_type, font_path=args.font_path, visual_threshold=args.visual_threshold)
         print('finish attribution!')
 
     if args.mode == "count_samples":
@@ -159,6 +159,7 @@ if __name__ == "__main__":
     parser.add_argument('--dataset_dir_nocont', type=str, default="/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0")
     parser.add_argument('--num_attr_samples', type=int, default=25)
     parser.add_argument('--font_path', type=str, default="/mnt/qb/work/baumgartner/sun22/font/FreeMonoBold.ttf")
+    parser.add_argument('--visual_threshold', type=float, default=0.1)
 
     # Miscellaneous.
     parser.add_argument('--use_wandb', type=str2bool, default=True)
