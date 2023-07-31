@@ -106,7 +106,7 @@ class CheXpert(Dataset):
         if self.transforms is not None:
             img = self.transforms(img)  # return image in range (0,1)
 
-        img = normalize_image(img)
+        #img = normalize_image(img)
         img = map_image_to_intensity_range(img, -1, 1, percentiles=0.95)
 
         # Get labels from the dataframe for current image
@@ -162,12 +162,12 @@ class CheXpertDataModule(LightningDataModule):
                     #tfs.transforms.RandomResizedCrop(self.img_size, scale=(0.2, 1.0)),
                     tfs.Resize((self.img_size, self.img_size)),
                     tfs.ToTensor(),
-                    #tfs.Normalize(mean=[0.5330], std=[0.0349]),
+                    tfs.Normalize(mean=[0.5330], std=[0.0349]),
                 ]),
                 'test': tfs.Compose([
                     tfs.Resize((self.img_size, self.img_size)),
                     tfs.ToTensor(),
-                    #tfs.Normalize(mean=[0.5330], std=[0.0349]),
+                    tfs.Normalize(mean=[0.5330], std=[0.0349]),
                 ]),
             }
         else:
@@ -175,12 +175,12 @@ class CheXpertDataModule(LightningDataModule):
                 'train': tfs.Compose([
                     tfs.Resize((self.img_size, self.img_size)),
                     tfs.ToTensor(),
-                    #tfs.Normalize(mean=[0.5330], std=[0.0349]),
+                    tfs.Normalize(mean=[0.5330], std=[0.0349]),
                 ]),
                 'test': tfs.Compose([
                     tfs.Resize((self.img_size, self.img_size)),
                     tfs.ToTensor(),
-                    #tfs.Normalize(mean=[0.5330], std=[0.0349]),
+                    tfs.Normalize(mean=[0.5330], std=[0.0349]),
                 ]),
             }
 
