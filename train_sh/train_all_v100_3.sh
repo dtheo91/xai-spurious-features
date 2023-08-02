@@ -1,0 +1,6 @@
+sbatch train_bcos_CheXpert100.sh
+sbatch train_bcos_CheXpert50.sh
+sbatch train_bcos_CheXpert25.sh
+sbatch train_bcos_CheXpert5.sh
+sbatch train_bcos_CheXpert1.sh
+sbatch train_bcos_CheXpert0.sh

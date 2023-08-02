@@ -1,0 +1,8 @@
+sbatch evaluate_attri_CheXpert.sh
+sbatch evaluate_bagnet_CheXpert.sh
+sbatch evaluate_bcos_CheXpert.sh
+sbatch evaluate_calm_CheXpert.sh
+sbatch evaluate_cam_CheXpert.sh
+sbatch evaluate_resnet50_CheXpert.sh
+sbatch evaluate_resnet50_CheXpert1.sh
+sbatch evaluate_resnet50_CheXpert25.sh

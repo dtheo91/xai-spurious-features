@@ -1,0 +1,6 @@
+sbatch train_bagnet_CheXpert100.sh
+sbatch train_bagnet_CheXpert50.sh
+sbatch train_bagnet_CheXpert25.sh
+sbatch train_bagnet_CheXpert5.sh
+sbatch train_bagnet_CheXpert1.sh
+sbatch train_bagnet_CheXpert0.sh

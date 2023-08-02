@@ -1,0 +1,6 @@
+sbatch train_attri_CheXpert100.sh
+sbatch train_attri_CheXpert50.sh
+sbatch train_attri_CheXpert25.sh
+sbatch train_attri_CheXpert5.sh
+sbatch train_attri_CheXpert1.sh
+sbatch train_attri_CheXpert0.sh
