@@ -131,10 +131,8 @@ dmypy.json
 #### OWN IGNORES ####
 model_posthoc
 data/MNIST
-model_train/errorlogs/
 model_train/trained_models/
 model_posthoc/errorlogs/
-data/errorlogs/
 /wandb/
 data/archive/
 data/contaminated_tag_1.0/
