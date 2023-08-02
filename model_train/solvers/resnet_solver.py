@@ -869,13 +869,16 @@ class resnet_solver(object):
 
         if type == "tag":
             confounder = create_tag(font_path)   
-            ratio =  0.00427734375 #0.01953125 #0.00427734375 # Equivalent to taking 438 pixels from 320x320 pixels  
+            ratio =  0.00427734375 #0.01953125 #0.00427734375 # Equivalent to taking 438 pixels from 320x320 pixels 
+            num_pixels = 438 
         if type == "stripe":
             confounder = create_stripe()
             ratio = 0.03125 # Equivalent to taking 3200 pixels from 320x320 pixels
+            num_pixels = 3200
         if type == "obstruction":
             confounder = create_obstruction()
             ratio = 0.0765625 # Equivalent to taking 7840 pixels from 320x320 pixels
+            num_pixels = 7840
 
         if name == "gradient_methods" or name == "bcos-resnet" or name == "bagnet":
             expanded_confounder = expanded_confounder_pixel(confounder)
@@ -883,18 +886,24 @@ class resnet_solver(object):
             expanded_confounder = expanded_confounder_grid(type=type, size=16)
             if type == "tag":
                 num_superpixels = 5
+                num_pixels = 5*400
             if type == "stripe":
                 num_superpixels = 40
+                num_pixels = 40*400
             if type == "obstruction":
                 num_superpixels = 27
+                num_pixels = 27*400
         if name == "cam_methods" or name == "cam" or name == "calm":
             expanded_confounder = expanded_confounder_grid(type=type, size=10)
             if type == "tag":
                 num_superpixels = 8
+                num_pixels = 8 * 1024
             if type == "stripe":
                 num_superpixels = 20
+                num_pixels = 20 * 1024
             if type == "obstruction":
                 num_superpixels = 13
+                num_pixels = 13 * 1024
 
         # Setup Metrics
         sensitivity_values = [[] for _ in range(len(self.explainers))] # Model
@@ -1053,25 +1062,25 @@ class resnet_solver(object):
                         if name == "gradient_methods" or name == "bcos-resnet":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
-                            sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
+                            sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels)
                         elif explainer.name == "Rise":
                             pass
                         elif name == "bagnet":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=None)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=None)
-                            sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
+                            sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels)
                         elif name == "perturbation_methods":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
-                            sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
+                            sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels) #create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
                         elif explainer.name == "Guided GradCam":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
-                            sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
+                            sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels)
                         elif name == "cam_methods" or name == "cam" or name=="calm":
                             spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                             norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
-                            sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
+                            sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels) #create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
                         #elif name == "bagnet":
                         #    spu_attr_visible = spu_attr_sign.squeeze(0)
                         #    norm_attr_visible = norm_attr_sign.squeeze(0)

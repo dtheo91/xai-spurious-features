@@ -302,7 +302,7 @@ def normalize(mask):
 ##########################################
 ################ Masks ###################
 
-def create_sparse_mask(mask, ratio):
+def create_sparse_mask(mask, cutoff):
     """
     Creates a sparse mask by preserving only the important features based on a specified ratio.
 
@@ -320,12 +320,21 @@ def create_sparse_mask(mask, ratio):
     sorted_indices = torch.argsort(flattened, descending=True)
 
     # Compute the threshold value
-    cutoff = int(len(sorted_indices) * ratio)
-    threshold_value = flattened[sorted_indices[cutoff]]
+    #cutoff = int(len(sorted_indices) * ratio)
+    #threshold_value = flattened[sorted_indices[cutoff]]
 
-    important_features = torch.where(mask_norm >= threshold_value, mask_norm, torch.zeros_like(mask_norm))
-    important_features[important_features < 1e-7] = 0 # Essentially zero but floating point errors
-    important_features[important_features >= 1e-7] = 1
+    #important_features = torch.where(mask_norm >= threshold_value, mask_norm, torch.zeros_like(mask_norm))
+
+    # Create a new tensor with all zeros
+    important_features = torch.zeros_like(mask_norm)
+
+    # Set the top cutoff largest values to 1
+    important_features.flatten()[sorted_indices[:cutoff]] = 1
+
+    # Reshape the tensor to its original shape if needed
+    important_features = important_features.reshape(mask_norm.shape)
+    #important_features[important_features < 1e-8] = 0 # Essentially zero but floating point errors
+    #important_features[important_features >= 1e-8] = 1
 
     return important_features.squeeze(0).numpy()
 
@@ -346,8 +355,8 @@ def create_calibrated_sparse_mask(mask, num_superpixels):
     threshold_value = sorted_values[num_superpixels]
 
     important_features = torch.where(mask_norm >= threshold_value, mask_norm, torch.zeros_like(mask_norm))
-    important_features[important_features < 1e-7] = 0 # Essentially zero but floating point errors
-    important_features[important_features >= 1e-7] = 1
+    important_features[important_features < 1e-8] = 0 # Essentially zero but floating point errors
+    important_features[important_features >= 1e-8] = 1
 
     return important_features.squeeze(0).numpy()
 

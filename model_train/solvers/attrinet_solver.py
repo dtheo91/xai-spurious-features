@@ -970,12 +970,15 @@ class task_switch_solver(object):
         if type == "tag":
             confounder = create_tag(font_path)   
             ratio =  0.00427734375 #0.01953125 #0.00427734375 # Equivalent to taking 438 pixels from 320x320 pixels  
+            num_pixels = 438
         if type == "stripe":
             confounder = create_stripe()
             ratio = 0.03125 # Equivalent to taking 3200 pixels from 320x320 pixels
+            num_pixels = 3200
         if type == "obstruction":
             confounder = create_obstruction()
             ratio = 0.0765625 # Equivalent to taking 7840 pixels from 320x320 pixels
+            num_pixels = 7840
 
         expanded_confounder = expanded_confounder_pixel(confounder)
 
@@ -1053,7 +1056,7 @@ class task_switch_solver(object):
                     ######## Create Visual and Masks ########
                     spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                     norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
-                    sparse_mask = create_sparse_mask(spu_attr_sign, ratio = ratio)
+                    sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels)
 
                     visible_mask = create_visible_mask(spu_attr_visible, threshold=visual_threshold)
                     #print(sparse_mask[sparse_mask != 0].flatten().shape)
