@@ -1,0 +1,53 @@
+wandb: Currently logged in as: dustintheobald. Use `wandb login --relogin` to force relogin
+wandb: wandb version 0.15.5 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.14.2
+wandb: Run data is saved locally in ../wandb/wandb/run-20230721_082043-9smccqk1
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run Train: resnet_75%_tag_Softmax-False_DataAug-True_2023-07-21 08:20:26-chexpert-bs=32-lr=1e-05-epochs=10-weight_decay=0.0001
+wandb: ⭐️ View project at https://wandb.ai/dustintheobald/master_thesis
+wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/9smccqk1
+wandb: WARNING Calling wandb.run.save without any arguments is deprecated.Changes to attributes are automatically persisted.
+Traceback (most recent call last):
+  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/train_resnet.py", line 170, in <module>
+    main(args)
+  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/train_resnet.py", line 76, in main
+    solver.train_and_evaluate_epochs()
+  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/solvers/resnet_solver.py", line 228, in train_and_evaluate_epochs
+    valid_auc, true, prediction = self.evaluate(bar2, name="Validation")
+  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/solvers/resnet_solver.py", line 412, in evaluate
+  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/solvers/resnet_solver.py", line 477, in calculate_metrics
+    f1 = 2 * (precision * recall) / (precision + recall)
+  File "/home/baumgartner/bkc446/.conda/envs/dustin/lib/python3.10/site-packages/sklearn/metrics/_ranking.py", line 551, in roc_auc_score
+    y_score = check_array(y_score, ensure_2d=False)
+  File "/home/baumgartner/bkc446/.conda/envs/dustin/lib/python3.10/site-packages/sklearn/utils/validation.py", line 921, in check_array
+    _assert_all_finite(
+  File "/home/baumgartner/bkc446/.conda/envs/dustin/lib/python3.10/site-packages/sklearn/utils/validation.py", line 161, in _assert_all_finite
+    raise ValueError(msg_err)
+ValueError: Input contains NaN.
+wandb: Waiting for W&B process to finish... (failed 1). Press Control-C to abort syncing.
+wandb: - 0.011 MB of 0.011 MB uploaded (0.000 MB deduped)wandb: \ 0.011 MB of 0.011 MB uploaded (0.000 MB deduped)wandb: | 0.011 MB of 0.011 MB uploaded (0.000 MB deduped)wandb: / 0.011 MB of 0.011 MB uploaded (0.000 MB deduped)wandb: - 0.011 MB of 0.011 MB uploaded (0.000 MB deduped)wandb: \ 0.011 MB of 0.011 MB uploaded (0.000 MB deduped)wandb: 
+wandb: Run history:
+wandb:        Training Loss █▃▁ 
+wandb:  Validation Accuracy ▁▇█
+wandb:        Validation F1 ▁▇█
+wandb:      Validation Loss █▃▁
+wandb: Validation Precision █▁▃
+wandb:   Validation ROC AUC ▁▆█
+wandb:    Validation Recall ▁██
+wandb: 
+wandb: Run summary:
+wandb:        Training Loss nan
+wandb:  Validation Accuracy 0.96938
+wandb:        Validation F1 0.85333
+wandb:      Validation Loss 0.1207
+wandb: Validation Precision 0.99706
+wandb:   Validation ROC AUC 0.93828
+wandb:    Validation Recall 0.74581
+wandb: 
+wandb: 🚀 View run Train: resnet_75%_tag_Softmax-False_DataAug-True_2023-07-21 08:20:26-chexpert-bs=32-lr=1e-05-epochs=10-weight_decay=0.0001 at: https://wandb.ai/dustintheobald/master_thesis/runs/9smccqk1
+wandb: Synced 5 W&B file(s), 4 media file(s), 6 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ../wandb/wandb/run-20230721_082043-9smccqk1/logs
+Exception in thread ChkStopThr:
+Traceback (most recent call last):
+  File "/home/baumgartner/bkc446/.conda/envs/dustin/lib/python3.10/threading.py", line 1009, in _bootstrap_inner

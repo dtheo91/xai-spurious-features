@@ -1,0 +1,11 @@
+wandb: Currently logged in as: dustintheobald. Use `wandb login --relogin` to force relogin
+wandb: wandb version 0.15.5 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.14.2
+wandb: Run data is saved locally in ../wandb/wandb/run-20230721_161012-11p0cdly
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run Train: resnet_0%_tag_Softmax-False_DataAug-False_2023-07-21 16:10:02-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001
+wandb: ⭐️ View project at https://wandb.ai/dustintheobald/master_thesis
+wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/11p0cdly
+wandb: WARNING Calling wandb.run.save without any arguments is deprecated.Changes to attributes are automatically persisted.
+slurmstepd: error: *** JOB 3810760 ON slurm-bm-64 CANCELLED AT 2023-07-21T16:11:00 ***

@@ -1,0 +1,98 @@
+---------- JOB INFOS ------------
+JobId=3832239 JobName=train_cam_CheXpert5.sh
+   UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
+   Priority=11931 Nice=0 Account=baumgartner QOS=normal
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-07-30T21:26:24 EligibleTime=2023-07-30T21:26:24
+   AccrueTime=2023-07-30T21:26:26
+   StartTime=2023-07-30T21:26:42 EndTime=2023-08-02T21:26:42 Deadline=N/A
+   PreemptEligibleTime=2023-07-30T21:27:42 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-07-30T21:26:42
+   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:3217494
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=slurm-bm-05
+   BatchHost=slurm-bm-05
+   NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
+   TRES=cpu=2,mem=50G,node=1,billing=2,gres/gpu=1
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_cam_CheXpert5.sh
+   WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh
+   StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_cam5.err
+   StdIn=/dev/null
+   StdOut=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_cam5.out
+   Power=
+   TresPerNode=gpu:1
+   MailUser=dustin.theobald@student.uni-tuebingen.de MailType=FAIL
+   NtasksPerTRES:0
+
+---------------------------------
+
+-------- PYTHON OUTPUT ----------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.05
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.04896586669123405
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.05574646811760214
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+exp_configs.exp_name cam_5%_tag_Softmax-False_DataAug-True_2023-07-30 21:27:02-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001
+cam
+start training...
+Saving best model at epoch 1
+Best Validation AUC: 0.6344311154269233
+Saving best model at epoch 2
+Best Validation AUC: 0.6503603966336665
+Saving best model at epoch 3
+Best Validation AUC: 0.7827981463060332
+Saving best model at epoch 4
+Best Validation AUC: 0.8060042158116622
+Saving best model at epoch 5
+Best Validation AUC: 0.8111720982742014
+Saving best model at epoch 7
+Best Validation AUC: 0.8251932773330386
+Saving best model at epoch 8
+Best Validation AUC: 0.825417317985884
+Saving best model at epoch 9
+Best Validation AUC: 0.8273616703245807
+Saving best model at epoch 10
+Best Validation AUC: 0.8314854420286422
+Saving best model at epoch 13
+Best Validation AUC: 0.8355848583413596
+Saving best model at epoch 14
+Best Validation AUC: 0.8376722114326917
+Saving best model at epoch 15
+Best Validation AUC: 0.8394528392254695
+Saving best model at epoch 18
+Best Validation AUC: 0.8432043194964183
+Saving best model at epoch 20
+Best Validation AUC: 0.8453796993668388
+Saving best model at epoch 25
+Best Validation AUC: 0.8465120605897926
+Saving best model at epoch 27
+Best Validation AUC: 0.8484290706793193
+Saving best model at epoch 32
+Best Validation AUC: 0.8489567839830737
+f_former is nan
+f is nan
+---------------------------------

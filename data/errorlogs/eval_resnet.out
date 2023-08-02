@@ -1,0 +1,1424 @@
+---------- JOB INFOS ------------
+JobId=3835098 JobName=evaluate_resnet50_CheXpert_aug.sh
+   UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
+   Priority=11891 Nice=0 Account=baumgartner QOS=normal
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-08-01T19:03:16 EligibleTime=2023-08-01T19:03:16
+   AccrueTime=2023-08-01T19:03:16
+   StartTime=2023-08-01T19:03:24 EndTime=2023-08-04T19:03:24 Deadline=N/A
+   PreemptEligibleTime=2023-08-01T19:04:24 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-08-01T19:03:24
+   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:3017287
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=slurm-bm-20
+   BatchHost=slurm-bm-20
+   NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
+   TRES=cpu=2,mem=50G,node=1,billing=2,gres/gpu=1
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/evaluate_resnet50_CheXpert_aug.sh
+   WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh
+   StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/../data/errorlogs/eval_resnet.err
+   StdIn=/dev/null
+   StdOut=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/../data/errorlogs/eval_resnet.out
+   Power=
+   TresPerNode=gpu:1
+   MailUser=dustin.theobald@student.uni-tuebingen.de MailType=FAIL
+   NtasksPerTRES:0
+
+---------------------------------
+
+-------- PYTHON OUTPUT ----------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start attribution....
+replaced:  model relu
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  4 relu1
+replaced:  4 relu2
+replaced:  4 relu3
+replaced:  5 relu1
+replaced:  5 relu2
+replaced:  5 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+finish attribution!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start attribution....
+replaced:  model relu
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  4 relu1
+replaced:  4 relu2
+replaced:  4 relu3
+replaced:  5 relu1
+replaced:  5 relu2
+replaced:  5 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+finish attribution!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start attribution....
+replaced:  model relu
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  4 relu1
+replaced:  4 relu2
+replaced:  4 relu3
+replaced:  5 relu1
+replaced:  5 relu2
+replaced:  5 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+finish attribution!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start testing....
+Best Test AUC: 0.000130042225490909
+finish test!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start testing....
+Best Test AUC: 0.0033012405057496917
+finish test!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start testing....
+Best Test AUC: 0.005362682495264734
+finish test!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start testing....
+Best Test AUC: 0.02348035951364573
+finish test!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start testing....
+Best Test AUC: 0.7867745412553675
+finish test!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start testing....
+Best Test AUC: 0.8045217166732481
+finish test!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start testing....
+Best Test AUC: 0.5143458261469324
+finish test!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start testing....
+Best Test AUC: 0.8343460255293532
+finish test!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start testing....
+Best Test AUC: 0.8421473846859112
+finish test!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start testing....
+Best Test AUC: 0.8414230053857001
+finish test!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start testing....
+Best Test AUC: 0.844497017784416
+finish test!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start testing....
+Best Test AUC: 0.8421625862906369
+finish test!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+count samples using sampling policy ... 
+replaced:  model relu
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  4 relu1
+replaced:  4 relu2
+replaced:  4 relu3
+replaced:  5 relu1
+replaced:  5 relu2
+replaced:  5 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+Number of Flipped Samples in Test:  16672
+Number of Positive Samples in Test:  2293
+Number of Negative Samples in Test:  16711
+Number of All Samples in Test:  19004
+finished!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+count samples using sampling policy ... 
+replaced:  model relu
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  4 relu1
+replaced:  4 relu2
+replaced:  4 relu3
+replaced:  5 relu1
+replaced:  5 relu2
+replaced:  5 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+Number of Flipped Samples in Test:  14740
+Number of Positive Samples in Test:  2293
+Number of Negative Samples in Test:  16711
+Number of All Samples in Test:  19004
+finished!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+count samples using sampling policy ... 
+replaced:  model relu
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  4 relu1
+replaced:  4 relu2
+replaced:  4 relu3
+replaced:  5 relu1
+replaced:  5 relu2
+replaced:  5 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+Number of Flipped Samples in Test:  13036
+Number of Positive Samples in Test:  2293
+Number of Negative Samples in Test:  16711
+Number of All Samples in Test:  19004
+finished!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+count samples using sampling policy ... 
+replaced:  model relu
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  4 relu1
+replaced:  4 relu2
+replaced:  4 relu3
+replaced:  5 relu1
+replaced:  5 relu2
+replaced:  5 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+Number of Flipped Samples in Test:  12020
+Number of Positive Samples in Test:  2293
+Number of Negative Samples in Test:  16711
+Number of All Samples in Test:  19004
+finished!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+count samples using sampling policy ... 
+replaced:  model relu
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  4 relu1
+replaced:  4 relu2
+replaced:  4 relu3
+replaced:  5 relu1
+replaced:  5 relu2
+replaced:  5 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+Number of Flipped Samples in Test:  1932
+Number of Positive Samples in Test:  2293
+Number of Negative Samples in Test:  16711
+Number of All Samples in Test:  19004
+finished!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+count samples using sampling policy ... 
+replaced:  model relu
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+replaced:  3 relu1
+replaced:  3 relu2
+replaced:  3 relu3
+replaced:  4 relu1
+replaced:  4 relu2
+replaced:  4 relu3
+replaced:  5 relu1
+replaced:  5 relu2
+replaced:  5 relu3
+replaced:  0 relu1
+replaced:  0 relu2
+replaced:  0 relu3
+replaced:  1 relu1
+replaced:  1 relu2
+replaced:  1 relu3
+replaced:  2 relu1
+replaced:  2 relu2
+replaced:  2 relu3
+Number of Flipped Samples in Test:  1317
+Number of Positive Samples in Test:  2293
+Number of Negative Samples in Test:  16711
+Number of All Samples in Test:  19004
+finished!
+---------------------------------

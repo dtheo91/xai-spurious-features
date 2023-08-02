@@ -1,0 +1,1601 @@
+---------- JOB INFOS ------------
+JobId=3834254 JobName=evaluate_attri_CheXpert_noaug.sh
+   UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
+   Priority=12202 Nice=0 Account=baumgartner QOS=normal
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-07-31T19:23:43 EligibleTime=2023-07-31T19:23:43
+   AccrueTime=2023-07-31T19:23:44
+   StartTime=2023-07-31T20:14:59 EndTime=2023-08-03T20:14:59 Deadline=N/A
+   PreemptEligibleTime=2023-07-31T20:15:59 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-07-31T20:14:59
+   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:1003034
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=slurm-v100-4
+   BatchHost=slurm-v100-4
+   NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=2 ReqB:S:C:T=0:0:*:*
+   TRES=cpu=2,mem=50G,node=1,billing=7,gres/gpu=1
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=2 MinMemoryNode=50G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/evaluate_attri_CheXpert_noaug.sh
+   WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh
+   StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/../data/errorlogs/eval_attri.err
+   StdIn=/dev/null
+   StdOut=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/../data/errorlogs/eval_attri.out
+   Power=
+   TresPerNode=gpu:1
+   MailUser=dustin.theobald@student.uni-tuebingen.de MailType=FAIL
+   NtasksPerTRES:0
+
+---------------------------------
+
+-------- PYTHON OUTPUT ----------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+Device: cuda
+Initialize networks.
+loading the best model...
+start attribution....
+0
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+1
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+2
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+3
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+4
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+5
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+6
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+7
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+8
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+9
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+10
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+11
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+12
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+13
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+14
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+15
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+16
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+17
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+18
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+19
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+20
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+21
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+22
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+23
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+24
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+25
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+26
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+27
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+28
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+29
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+30
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+31
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+32
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+33
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+34
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+35
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+36
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+37
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+38
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+39
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+40
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+41
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+42
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+43
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+44
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+45
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+46
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+47
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+48
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+49
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+50
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+51
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+52
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+53
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+54
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+55
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+56
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+57
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+58
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+59
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+60
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+61
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+62
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+63
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+64
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+65
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+66
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+67
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+68
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+69
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+70
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+71
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+72
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+73
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+74
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+75
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+76
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+77
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+78
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+79
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+80
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+81
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+82
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+83
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+84
+spu_y_pred: 0
+norm_y_pred: 0
+threshold: 0.2598861753940582
+84
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+85
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+86
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+87
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+88
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+89
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+90
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+91
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+92
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+93
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+94
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+95
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+96
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+97
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+98
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+99
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.2598861753940582
+finish attribution!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+Device: cuda
+Initialize networks.
+loading the best model...
+start attribution....
+0
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+1
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+1
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+2
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+2
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+2
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+2
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+2
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+3
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+4
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+5
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+6
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+7
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+8
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+9
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+10
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+11
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+12
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+13
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+14
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+15
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+16
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+17
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+18
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+19
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+20
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+20
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+21
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+22
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+23
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+24
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+25
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+26
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+27
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+28
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+29
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+30
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+30
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+30
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+31
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+31
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+32
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+33
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+34
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+35
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+36
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+36
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+37
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+38
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+39
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+40
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+41
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+42
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+43
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+44
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+45
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+46
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+47
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+48
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+49
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+50
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+51
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+52
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+53
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+54
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+55
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+56
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+57
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+58
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+59
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+60
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+61
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+62
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+63
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+64
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+65
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+66
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+67
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+68
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+69
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+70
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+71
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+71
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+72
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+73
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+74
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+75
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+76
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+77
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+77
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+77
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+78
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+79
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+80
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+81
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+81
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+82
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+83
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+84
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+84
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+84
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+84
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+84
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+85
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+85
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+85
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5400323867797852
+85
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+86
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+87
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+88
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+89
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+90
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+91
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+92
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+93
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+94
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+95
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+96
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+97
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+98
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+99
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5400323867797852
+finish attribution!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+Device: cuda
+Initialize networks.
+loading the best model...
+start attribution....
+0
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+1
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+1
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+2
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+3
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+3
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+3
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+3
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+4
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+5
+spu_y_pred: 0
+norm_y_pred: 0
+threshold: 0.5434147119522095
+5
+spu_y_pred: 0
+norm_y_pred: 0
+threshold: 0.5434147119522095
+5
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+6
+spu_y_pred: 0
+norm_y_pred: 0
+threshold: 0.5434147119522095
+6
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+7
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+8
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+9
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+10
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+11
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+12
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+13
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+14
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+15
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+16
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+17
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+18
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+18
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+19
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+20
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+21
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+22
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+23
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+24
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+25
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+26
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+27
+spu_y_pred: 0
+norm_y_pred: 0
+threshold: 0.5434147119522095
+27
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+27
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+27
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+28
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+29
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+30
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+31
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+32
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+33
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+34
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+34
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+34
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+35
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+36
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+37
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+38
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+39
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+40
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+41
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+42
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+43
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+44
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+45
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+46
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+47
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+48
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+49
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+50
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+51
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+52
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+53
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+54
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+55
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+56
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+57
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+58
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+59
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+60
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+61
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+62
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+63
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+64
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+65
+spu_y_pred: 0
+norm_y_pred: 0
+threshold: 0.5434147119522095
+65
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+66
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+67
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+67
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+68
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+69
+spu_y_pred: 0
+norm_y_pred: 0
+threshold: 0.5434147119522095
+69
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+70
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+71
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+72
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+72
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+72
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+73
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+74
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+75
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+76
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+76
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+77
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+78
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+79
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+79
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+79
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+79
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+79
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+80
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+81
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+81
+spu_y_pred: 1
+norm_y_pred: 1
+threshold: 0.5434147119522095
+81
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+82
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+83
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+84
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+85
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+86
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+87
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+88
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+89
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+90
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+91
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+92
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+93
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+94
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+95
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+96
+spu_y_pred: 0
+norm_y_pred: 0
+threshold: 0.5434147119522095
+96
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+97
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+98
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+99
+spu_y_pred: 1
+norm_y_pred: 0
+threshold: 0.5434147119522095
+finish attribution!
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------

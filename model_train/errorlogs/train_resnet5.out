@@ -1,0 +1,35 @@
+---------- JOB INFOS ------------
+JobId=3832233 JobName=train_resnet50_CheXpert5.sh
+   UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
+   Priority=11931 Nice=0 Account=baumgartner QOS=normal
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-07-30T21:26:05 EligibleTime=2023-07-30T21:26:05
+   AccrueTime=2023-07-30T21:26:05
+   StartTime=2023-07-30T21:26:20 EndTime=2023-08-02T21:26:20 Deadline=N/A
+   PreemptEligibleTime=2023-07-30T21:27:20 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-07-30T21:26:20
+   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:3217494
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=slurm-bm-21
+   BatchHost=slurm-bm-21
+   NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
+   TRES=cpu=2,mem=50G,node=1,billing=2,gres/gpu=1
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_resnet50_CheXpert5.sh
+   WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh
+   StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_resnet5.err
+   StdIn=/dev/null
+   StdOut=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_resnet5.out
+   Power=
+   TresPerNode=gpu:1
+   MailUser=dustin.theobald@student.uni-tuebingen.de MailType=FAIL
+   NtasksPerTRES:0
+
+---------------------------------
+
+-------- PYTHON OUTPUT ----------

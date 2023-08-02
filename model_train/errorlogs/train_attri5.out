@@ -1,0 +1,278 @@
+---------- JOB INFOS ------------
+JobId=3832222 JobName=train_attri_CheXpert5.sh
+   UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
+   Priority=12073 Nice=0 Account=baumgartner QOS=normal
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:02 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-07-30T20:54:30 EligibleTime=2023-07-30T20:54:30
+   AccrueTime=2023-07-30T20:54:32
+   StartTime=2023-07-30T20:54:32 EndTime=2023-08-02T20:54:32 Deadline=N/A
+   PreemptEligibleTime=2023-07-30T20:55:32 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-07-30T20:54:32
+   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:3217494
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=slurm-v100-6
+   BatchHost=slurm-v100-6
+   NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
+   TRES=cpu=2,mem=50G,node=1,billing=7,gres/gpu=1
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_attri_CheXpert5.sh
+   WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh
+   StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_attri5.err
+   StdIn=/dev/null
+   StdOut=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_attri5.out
+   Power=
+   TresPerNode=gpu:1
+   MailUser=dustin.theobald@student.uni-tuebingen.de MailType=FAIL
+   NtasksPerTRES:0
+
+---------------------------------
+
+-------- PYTHON OUTPUT ----------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.05
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.04896586669123405
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.05574646811760214
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+exp_configs.exp_name attri-net_5%_tag_DataAug-True_2023-07-30 20:55:10--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01
+Device: cuda
+Initialize networks.
+start training...
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.6817674274275802
+current best AUC:  0
+AUC of all epochs:  [0.6817674274275802]
+save best models at generator iteration:  1000
+test_mean_AUC: 0.652948041831799
+Cardiomegaly auc:  0.652948041831799
+validation auc:  0.652948041831799
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.7798727741193767
+current best AUC:  0.6817674274275802
+AUC of all epochs:  [0.6817674274275802, 0.7798727741193767]
+save best models at generator iteration:  2000
+test_mean_AUC: 0.733148371833536
+Cardiomegaly auc:  0.733148371833536
+validation auc:  0.733148371833536
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8078678092069621
+current best AUC:  0.7798727741193767
+AUC of all epochs:  [0.6817674274275802, 0.7798727741193767, 0.8078678092069621]
+save best models at generator iteration:  3000
+test_mean_AUC: 0.7694115890083633
+Cardiomegaly auc:  0.7694115890083633
+validation auc:  0.7694115890083633
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.7677351911058883
+current best AUC:  0.8078678092069621
+AUC of all epochs:  [0.6817674274275802, 0.7798727741193767, 0.8078678092069621, 0.7677351911058883]
+save last models at generator iteration:  4000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.6800670975356027
+current best AUC:  0.8078678092069621
+AUC of all epochs:  [0.6817674274275802, 0.7798727741193767, 0.8078678092069621, 0.7677351911058883, 0.6800670975356027]
+save last models at generator iteration:  5000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8195437469319029
+current best AUC:  0.8078678092069621
+AUC of all epochs:  [0.6817674274275802, 0.7798727741193767, 0.8078678092069621, 0.7677351911058883, 0.6800670975356027, 0.8195437469319029]
+save best models at generator iteration:  6000
+test_mean_AUC: 0.8032670566687192
+Cardiomegaly auc:  0.8032670566687192
+validation auc:  0.8032670566687192
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8337084996146598
+current best AUC:  0.8195437469319029
+AUC of all epochs:  [0.6817674274275802, 0.7798727741193767, 0.8078678092069621, 0.7677351911058883, 0.6800670975356027, 0.8195437469319029, 0.8337084996146598]
+save best models at generator iteration:  7000
+test_mean_AUC: 0.8105914241653903
+Cardiomegaly auc:  0.8105914241653903
+validation auc:  0.8105914241653903
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8270114635554572
+current best AUC:  0.8337084996146598
+AUC of all epochs:  [0.6817674274275802, 0.7798727741193767, 0.8078678092069621, 0.7677351911058883, 0.6800670975356027, 0.8195437469319029, 0.8337084996146598, 0.8270114635554572]
+save last models at generator iteration:  8000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.82532766641486
+current best AUC:  0.8337084996146598
+AUC of all epochs:  [0.6817674274275802, 0.7798727741193767, 0.8078678092069621, 0.7677351911058883, 0.6800670975356027, 0.8195437469319029, 0.8337084996146598, 0.8270114635554572, 0.82532766641486]
+save last models at generator iteration:  9000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8129815163839568
+current best AUC:  0.8337084996146598
+AUC of all epochs:  [0.6817674274275802, 0.7798727741193767, 0.8078678092069621, 0.7677351911058883, 0.6800670975356027, 0.8195437469319029, 0.8337084996146598, 0.8270114635554572, 0.82532766641486, 0.8129815163839568]
+save last models at generator iteration:  10000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8166009171861767
+current best AUC:  0.8337084996146598
+AUC of all epochs:  [0.6817674274275802, 0.7798727741193767, 0.8078678092069621, 0.7677351911058883, 0.6800670975356027, 0.8195437469319029, 0.8337084996146598, 0.8270114635554572, 0.82532766641486, 0.8129815163839568, 0.8166009171861767]
+save last models at generator iteration:  11000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+---------------------------------

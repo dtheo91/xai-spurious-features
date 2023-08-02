@@ -1,0 +1,1108 @@
+---------- JOB INFOS ------------
+JobId=3832220 JobName=train_attri_CheXpert50.sh
+   UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
+   Priority=12073 Nice=0 Account=baumgartner QOS=normal
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-07-30T20:54:23 EligibleTime=2023-07-30T20:54:23
+   AccrueTime=2023-07-30T20:54:23
+   StartTime=2023-07-30T20:54:32 EndTime=2023-08-02T20:54:32 Deadline=N/A
+   PreemptEligibleTime=2023-07-30T20:55:32 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-07-30T20:54:32
+   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:3217494
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=slurm-v100-6
+   BatchHost=slurm-v100-6
+   NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
+   TRES=cpu=2,mem=50G,node=1,billing=7,gres/gpu=1
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_attri_CheXpert50.sh
+   WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh
+   StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_attri50.err
+   StdIn=/dev/null
+   StdOut=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_attri50.out
+   Power=
+   TresPerNode=gpu:1
+   MailUser=dustin.theobald@student.uni-tuebingen.de MailType=FAIL
+   NtasksPerTRES:0
+
+---------------------------------
+
+-------- PYTHON OUTPUT ----------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.5
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.4968906904970289
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.517373043146239
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+exp_configs.exp_name attri-net_50%_tag_DataAug-True_2023-07-30 20:55:11--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01
+Device: cuda
+Initialize networks.
+start training...
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8028914510414362
+current best AUC:  0
+AUC of all epochs:  [0.8028914510414362]
+save best models at generator iteration:  1000
+test_mean_AUC: 0.7934856236085452
+Cardiomegaly auc:  0.7934856236085452
+validation auc:  0.7934856236085452
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8481250588184426
+current best AUC:  0.8028914510414362
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426]
+save best models at generator iteration:  2000
+test_mean_AUC: 0.847842514960605
+Cardiomegaly auc:  0.847842514960605
+validation auc:  0.847842514960605
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8754397075992155
+current best AUC:  0.8481250588184426
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155]
+save best models at generator iteration:  3000
+test_mean_AUC: 0.8722312880594107
+Cardiomegaly auc:  0.8722312880594107
+validation auc:  0.8722312880594107
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8763706286769474
+current best AUC:  0.8754397075992155
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474]
+save best models at generator iteration:  4000
+test_mean_AUC: 0.87881629640156
+Cardiomegaly auc:  0.87881629640156
+validation auc:  0.87881629640156
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8645280916880955
+current best AUC:  0.8763706286769474
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955]
+save last models at generator iteration:  5000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8999895716491292
+current best AUC:  0.8763706286769474
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292]
+save best models at generator iteration:  6000
+test_mean_AUC: 0.895998163148227
+Cardiomegaly auc:  0.895998163148227
+validation auc:  0.895998163148227
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8960776683224853
+current best AUC:  0.8999895716491292
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853]
+save last models at generator iteration:  7000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8874195935995361
+current best AUC:  0.8999895716491292
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361]
+save last models at generator iteration:  8000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9022609173387865
+current best AUC:  0.8999895716491292
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865]
+save best models at generator iteration:  9000
+test_mean_AUC: 0.9022600382107273
+Cardiomegaly auc:  0.9022600382107273
+validation auc:  0.9022600382107273
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9007475347124192
+current best AUC:  0.9022609173387865
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192]
+save last models at generator iteration:  10000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9109240790621607
+current best AUC:  0.9022609173387865
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607]
+save best models at generator iteration:  11000
+test_mean_AUC: 0.8999298022621172
+Cardiomegaly auc:  0.8999298022621172
+validation auc:  0.8999298022621172
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.908365317848504
+current best AUC:  0.9109240790621607
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504]
+save last models at generator iteration:  12000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8834847987709807
+current best AUC:  0.9109240790621607
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807]
+save last models at generator iteration:  13000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9149580703989989
+current best AUC:  0.9109240790621607
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989]
+save best models at generator iteration:  14000
+test_mean_AUC: 0.9096543139700735
+Cardiomegaly auc:  0.9096543139700735
+validation auc:  0.9096543139700735
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9216805414603253
+current best AUC:  0.9149580703989989
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253]
+save best models at generator iteration:  15000
+test_mean_AUC: 0.9098594729445945
+Cardiomegaly auc:  0.9098594729445945
+validation auc:  0.9098594729445945
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9220951319949434
+current best AUC:  0.9216805414603253
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434]
+save best models at generator iteration:  16000
+test_mean_AUC: 0.9097558145042868
+Cardiomegaly auc:  0.9097558145042868
+validation auc:  0.9097558145042868
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9228658125592953
+current best AUC:  0.9220951319949434
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953]
+save best models at generator iteration:  17000
+test_mean_AUC: 0.9131781614640075
+Cardiomegaly auc:  0.9131781614640075
+validation auc:  0.9131781614640075
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.8915654989457191
+current best AUC:  0.9228658125592953
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191]
+save last models at generator iteration:  18000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9165604755327997
+current best AUC:  0.9228658125592953
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997]
+save last models at generator iteration:  19000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9132844472592514
+current best AUC:  0.9228658125592953
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514]
+save last models at generator iteration:  20000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9205435968653903
+current best AUC:  0.9228658125592953
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903]
+save last models at generator iteration:  21000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9169445440648694
+current best AUC:  0.9228658125592953
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694]
+save last models at generator iteration:  22000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9182671641753083
+current best AUC:  0.9228658125592953
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083]
+save last models at generator iteration:  23000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9205308793643284
+current best AUC:  0.9228658125592953
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284]
+save last models at generator iteration:  24000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9203604648500989
+current best AUC:  0.9228658125592953
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989]
+save last models at generator iteration:  25000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9185749277010066
+current best AUC:  0.9228658125592953
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066]
+save last models at generator iteration:  26000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9229217695639678
+current best AUC:  0.9228658125592953
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678]
+save best models at generator iteration:  27000
+test_mean_AUC: 0.9137643882336223
+Cardiomegaly auc:  0.9137643882336223
+validation auc:  0.9137643882336223
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9234584481087805
+current best AUC:  0.9229217695639678
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805]
+save best models at generator iteration:  28000
+test_mean_AUC: 0.9177005931610166
+Cardiomegaly auc:  0.9177005931610166
+validation auc:  0.9177005931610166
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9218789344768911
+current best AUC:  0.9234584481087805
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911]
+save last models at generator iteration:  29000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.923163402084144
+current best AUC:  0.9234584481087805
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144]
+save last models at generator iteration:  30000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9202180288382056
+current best AUC:  0.9234584481087805
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056]
+save last models at generator iteration:  31000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9294331301076664
+current best AUC:  0.9234584481087805
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664]
+save best models at generator iteration:  32000
+test_mean_AUC: 0.9166496139453364
+Cardiomegaly auc:  0.9166496139453364
+validation auc:  0.9166496139453364
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9257297937984379
+current best AUC:  0.9294331301076664
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379]
+save last models at generator iteration:  33000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9069765667325433
+current best AUC:  0.9294331301076664
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433]
+save last models at generator iteration:  34000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.918684298210139
+current best AUC:  0.9294331301076664
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139]
+save last models at generator iteration:  35000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9244936526952199
+current best AUC:  0.9294331301076664
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199]
+save last models at generator iteration:  36000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9282504025089087
+current best AUC:  0.9294331301076664
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087]
+save last models at generator iteration:  37000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9221968720034389
+current best AUC:  0.9294331301076664
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389]
+save last models at generator iteration:  38000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9248751777270773
+current best AUC:  0.9294331301076664
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773]
+save last models at generator iteration:  39000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9198186993048614
+current best AUC:  0.9294331301076664
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614]
+save last models at generator iteration:  40000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9307481197174681
+current best AUC:  0.9294331301076664
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681]
+save best models at generator iteration:  41000
+test_mean_AUC: 0.9185052552908173
+Cardiomegaly auc:  0.9185052552908173
+validation auc:  0.9185052552908173
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9330525309098864
+current best AUC:  0.9307481197174681
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864]
+save best models at generator iteration:  42000
+test_mean_AUC: 0.9186587824146442
+Cardiomegaly auc:  0.9186587824146442
+validation auc:  0.9186587824146442
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9320554788266323
+current best AUC:  0.9330525309098864
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323]
+save last models at generator iteration:  43000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9337367324670172
+current best AUC:  0.9330525309098864
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172]
+save best models at generator iteration:  44000
+test_mean_AUC: 0.9226146058663466
+Cardiomegaly auc:  0.9226146058663466
+validation auc:  0.9226146058663466
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9270625879097262
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262]
+save last models at generator iteration:  45000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9250532227419441
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441]
+save last models at generator iteration:  46000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9311779712533605
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605]
+save last models at generator iteration:  47000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9226597890420924
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924]
+save last models at generator iteration:  48000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9314704737777846
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846]
+save last models at generator iteration:  49000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9214592569418478
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478]
+save last models at generator iteration:  50000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9331288359162577
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478, 0.9331288359162577]
+save last models at generator iteration:  51000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9292118455891891
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478, 0.9331288359162577, 0.9292118455891891]
+save last models at generator iteration:  52000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9268718253937974
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478, 0.9331288359162577, 0.9292118455891891, 0.9268718253937974]
+save last models at generator iteration:  53000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9262537548421885
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478, 0.9331288359162577, 0.9292118455891891, 0.9268718253937974, 0.9262537548421885]
+save last models at generator iteration:  54000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9312898852627055
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478, 0.9331288359162577, 0.9292118455891891, 0.9268718253937974, 0.9262537548421885, 0.9312898852627055]
+save last models at generator iteration:  55000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.931287341762493
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478, 0.9331288359162577, 0.9292118455891891, 0.9268718253937974, 0.9262537548421885, 0.9312898852627055, 0.931287341762493]
+save last models at generator iteration:  56000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9247403722158211
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478, 0.9331288359162577, 0.9292118455891891, 0.9268718253937974, 0.9262537548421885, 0.9312898852627055, 0.931287341762493, 0.9247403722158211]
+save last models at generator iteration:  57000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9214287349392993
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478, 0.9331288359162577, 0.9292118455891891, 0.9268718253937974, 0.9262537548421885, 0.9312898852627055, 0.931287341762493, 0.9247403722158211, 0.9214287349392993]
+save last models at generator iteration:  58000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9319079558143143
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478, 0.9331288359162577, 0.9292118455891891, 0.9268718253937974, 0.9262537548421885, 0.9312898852627055, 0.931287341762493, 0.9247403722158211, 0.9214287349392993, 0.9319079558143143]
+save last models at generator iteration:  59000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9310533397429539
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478, 0.9331288359162577, 0.9292118455891891, 0.9268718253937974, 0.9262537548421885, 0.9312898852627055, 0.931287341762493, 0.9247403722158211, 0.9214287349392993, 0.9319079558143143, 0.9310533397429539]
+save last models at generator iteration:  60000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9333755554368588
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478, 0.9331288359162577, 0.9292118455891891, 0.9268718253937974, 0.9262537548421885, 0.9312898852627055, 0.931287341762493, 0.9247403722158211, 0.9214287349392993, 0.9319079558143143, 0.9310533397429539, 0.9333755554368588]
+save last models at generator iteration:  61000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9305344656996279
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478, 0.9331288359162577, 0.9292118455891891, 0.9268718253937974, 0.9262537548421885, 0.9312898852627055, 0.931287341762493, 0.9247403722158211, 0.9214287349392993, 0.9319079558143143, 0.9310533397429539, 0.9333755554368588, 0.9305344656996279]
+save last models at generator iteration:  62000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9243028901792913
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478, 0.9331288359162577, 0.9292118455891891, 0.9268718253937974, 0.9262537548421885, 0.9312898852627055, 0.931287341762493, 0.9247403722158211, 0.9214287349392993, 0.9319079558143143, 0.9310533397429539, 0.9333755554368588, 0.9305344656996279, 0.9243028901792913]
+save last models at generator iteration:  63000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.9308574902266007
+current best AUC:  0.9337367324670172
+AUC of all epochs:  [0.8028914510414362, 0.8481250588184426, 0.8754397075992155, 0.8763706286769474, 0.8645280916880955, 0.8999895716491292, 0.8960776683224853, 0.8874195935995361, 0.9022609173387865, 0.9007475347124192, 0.9109240790621607, 0.908365317848504, 0.8834847987709807, 0.9149580703989989, 0.9216805414603253, 0.9220951319949434, 0.9228658125592953, 0.8915654989457191, 0.9165604755327997, 0.9132844472592514, 0.9205435968653903, 0.9169445440648694, 0.9182671641753083, 0.9205308793643284, 0.9203604648500989, 0.9185749277010066, 0.9229217695639678, 0.9234584481087805, 0.9218789344768911, 0.923163402084144, 0.9202180288382056, 0.9294331301076664, 0.9257297937984379, 0.9069765667325433, 0.918684298210139, 0.9244936526952199, 0.9282504025089087, 0.9221968720034389, 0.9248751777270773, 0.9198186993048614, 0.9307481197174681, 0.9330525309098864, 0.9320554788266323, 0.9337367324670172, 0.9270625879097262, 0.9250532227419441, 0.9311779712533605, 0.9226597890420924, 0.9314704737777846, 0.9214592569418478, 0.9331288359162577, 0.9292118455891891, 0.9268718253937974, 0.9262537548421885, 0.9312898852627055, 0.931287341762493, 0.9247403722158211, 0.9214287349392993, 0.9319079558143143, 0.9310533397429539, 0.9333755554368588, 0.9305344656996279, 0.9243028901792913, 0.9308574902266007]
+save last models at generator iteration:  64000
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-

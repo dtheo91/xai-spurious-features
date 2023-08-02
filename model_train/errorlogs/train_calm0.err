@@ -1,0 +1,33 @@
+wandb: Currently logged in as: dustintheobald. Use `wandb login --relogin` to force relogin
+wandb: wandb version 0.15.7 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.14.2
+wandb: Run data is saved locally in ../wandb/wandb/run-20230730_112402-4cc5koy5
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run Train: calm_0%_tag_Softmax-True_DataAug-False_2023-07-30 11:23:54-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0
+wandb: ⭐️ View project at https://wandb.ai/dustintheobald/master_thesis
+wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/4cc5koy5
+wandb: WARNING Calling wandb.run.save without any arguments is deprecated.Changes to attributes are automatically persisted.
+wandb: Waiting for W&B process to finish... (success).
+wandb: - 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: \ 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: | 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: / 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: - 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: \ 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: | 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: 
+wandb: Run history:
+wandb:        Training Loss █▇▇▆▅▄▄▃▃▃▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:  Validation Accuracy ▇▇███▅▃▂▆▆▆▂▅▆▇▃▃▅▄▄▁▆▆▄▁▅▅▆▅▁▄▅▆▅▅▅▅▄▇▅
+wandb:        Validation F1 ▁▂▄▇▆███▇▆▆█▇▅▅▇█▇▇▇█▆▆▇▇▆▆▆▆▇▇▆▆▆▆▆▇▆▆▆
+wandb:      Validation Loss ▁▁▁▁▂▁▂▂▃▄▄▃▄▅▅▃▃▄▅▅▄▅▅▅▄▆▅▆▆▅▆▆▆▆▇▆▇▇█▇
+wandb: Validation Precision ▁██▇▇▆▆▆▆▇▇▆▆▆▇▆▆▆▆▆▅▆▆▆▅▆▆▆▆▅▆▆▆▆▆▆▆▆▆▆
+wandb:   Validation ROC AUC ▂▆██▇▆▅▄▄▃▄▄▄▃▂▃▃▃▃▃▄▂▃▃▃▂▂▃▁▃▂▁▂▃▂▂▃▂▁▂
+wandb:    Validation Recall ▁▁▃▆▅███▆▅▅▇▆▄▄▇▇▆▆▆█▄▅▆█▅▅▅▅▇▆▅▅▅▅▅▆▆▄▅
+wandb: 
+wandb: Run summary:
+wandb:        Training Loss 0.02617
+wandb:  Validation Accuracy 0.87191
+wandb:        Validation F1 0.28488
+wandb:      Validation Loss 0.83524
+wandb: Validation Precision 0.42731
+wandb:   Validation ROC AUC 0.71434
+wandb:    Validation Recall 0.21366
+wandb: 
+wandb: 🚀 View run Train: calm_0%_tag_Softmax-True_DataAug-False_2023-07-30 11:23:54-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0 at: https://wandb.ai/dustintheobald/master_thesis/runs/4cc5koy5
+wandb: Synced 5 W&B file(s), 51 media file(s), 51 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ../wandb/wandb/run-20230730_112402-4cc5koy5/logs
