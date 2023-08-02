@@ -516,7 +516,7 @@ class Lime_explainer():
         else: 
             raise NotImplementedError
 
-        attributions = self.explainer.attribute(input, target=target_label_idx, feature_mask=torch.from_numpy(mask).to(self.device), show_progress=False, n_samples=200)
+        attributions = self.explainer.attribute(input, target=target_label_idx, feature_mask=torch.from_numpy(mask).to(self.device), show_progress=False, n_samples=500)
         return to_numpy(attributions).squeeze(0)
     
 ###############################################################
