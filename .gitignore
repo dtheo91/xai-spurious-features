@@ -149,10 +149,6 @@ data/contaminate2.ipynb
 .DS_Store
 data/.DS_Store
 
-train_sh
-evaluate_sh
-data_sh
-
 train_all_2080.sh
 train_resnet50.sh
 train_resnet50_CheXpert0.sh
