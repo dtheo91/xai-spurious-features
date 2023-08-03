@@ -41,6 +41,7 @@ import plotly.express as px
 import pandas as pd
 
 from matplotlib.colors import LinearSegmentedColormap
+from skimage.metrics import structural_similarity as ssim
 
 class resnet_solver(object):
     """
@@ -852,6 +853,8 @@ class resnet_solver(object):
         # Setup Metrics
         sensitivity_values = [[] for _ in range(len(self.explainers))] # Model
         target_sensitivity_values = [[] for _ in range(len(self.explainers))] # Model
+        target_sensitivity_values_ssim_raw = [[] for _ in range(len(self.explainers))] # Model
+        target_sensitivity_values_ssim = [[] for _ in range(len(self.explainers))] # Model
         flip_ratio_values = [[] for _ in range(len(self.explainers))] # Model
         complexity_values = [[] for _ in range(len(self.explainers))] # User
         compactness_values = [[] for _ in range(len(self.explainers))] # User
@@ -859,6 +862,7 @@ class resnet_solver(object):
 
         if randomize:
             ncc_random_values = [[ [] for _ in range(len(self.layers)) ] for _ in range(len(self.explainers))] # Model
+            ncc_random_values_ssim = [[ [] for _ in range(len(self.layers)) ] for _ in range(len(self.explainers))] # Model
 
         # Setup Dataloaders
         data_loader_cont = iter(self.test_loader)
@@ -1206,6 +1210,8 @@ class resnet_solver(object):
                         #    target_sensitivity_values[l].append(ncc(normalize(spu_attr), normalize(norm_attr)))
                         #else:
                         target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
+                        target_sensitivity_values_ssim_raw[l].append(ssim(spu_attr.squeeze(0), norm_attr.squeeze(0), data_range=2))
+                        target_sensitivity_values_ssim[l].append(ssim(spu_attr_visible, norm_attr_visible, data_range=1))
                         # Flip Ratio
                         if self.which_model == "bcos-resnet":
                             flip_ratio_values[l].append(flip_ratio(spu_img_ext, norm_img_ext, self.model, torch.from_numpy(sparse_mask).to(self.device),
@@ -1222,6 +1228,7 @@ class resnet_solver(object):
                             #else:
                             for a in range(len(random_attr)):
                                 ncc_random_values[l][a].append(ncc(spu_attr_visible, random_attr[a]))
+                                ncc_random_values_ssim[l][a].append(ssim(spu_attr_visible, random_attr[a], data_range=1))
                             #ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
 
                         # Complexity
@@ -1241,9 +1248,13 @@ class resnet_solver(object):
             mean_compactness = np.mean(np.asarray(compactness_values), axis=1)
             mean_sensitivity_user = np.mean(np.asarray(sensitivity_values_user), axis=1)
 
+            mean_ssim_raw = np.mean(np.asarray(target_sensitivity_values_ssim_raw), axis=1)
+            mean_ssim = np.mean(np.asarray(target_sensitivity_values_ssim), axis=1)
+
             if randomize:
-                mean_ncc_random = 1-np.mean(np.abs(np.asarray(ncc_random_values)), axis=1)
-                mean_ncc_random_original = np.mean(np.asarray(ncc_random_values), axis=1)
+                mean_ncc_random = 1-np.mean(np.abs(np.asarray(ncc_random_values)), axis=2)
+                mean_ncc_random_original = np.mean(np.asarray(ncc_random_values), axis=2)
+                mean_random_ssim = np.mean(np.asarray(ncc_random_values_ssim), axis=2)
             #########################################
 
             ###########  LOGGING  ###########
@@ -1264,6 +1275,10 @@ class resnet_solver(object):
             np.savetxt(path, mean_ncc)
             path = os.path.join(self.result_dir, name+'_contrative_model_original.txt')
             np.savetxt(path, mean_ncc_original)
+            path = os.path.join(self.result_dir, name+'_contrastive_model_ssim_raw.txt')
+            np.savetxt(path, mean_ssim_raw)
+            path = os.path.join(self.result_dir, name+'_contrastive_model_ssim.txt')
+            np.savetxt(path, mean_ssim)
             path = os.path.join(self.result_dir, name+'_complete_user.txt')
             np.savetxt(path, mean_sensitivity_user)
             path = os.path.join(self.result_dir, name+'_complex_user.txt')
@@ -1276,6 +1291,8 @@ class resnet_solver(object):
                 np.savetxt(path, mean_ncc_random)
                 path = os.path.join(self.result_dir, name+'_dependent_model_original.txt')
                 np.savetxt(path, mean_ncc_random_original)
+                path = os.path.join(self.result_dir, name+'_dependent_model_ssim.txt')
+                np.savetxt(path, mean_random_ssim)
 
             ####### Spider Plot ########
             r = []
