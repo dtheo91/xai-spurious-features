@@ -808,7 +808,7 @@ class resnet_solver(object):
         model_dtd.cpu()
 
         if randomize:
-            torch.manual_seed(30)
+            #torch.manual_seed(30)
             self.create_random_model()
 
         if type == "tag":
