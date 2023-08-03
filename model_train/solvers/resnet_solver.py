@@ -1178,17 +1178,18 @@ class resnet_solver(object):
                             fig_single2.savefig(os.path.join(self.output_dir, f'{explainer.name}_{type}_{iterations}_norm.png'), bbox_inches='tight')
 
                             # 4. Single Images Figure
-                            fig_single_random, axes5 = plt.subplots()
-                            for a in range(len(random_attr)):
-                                axes5.imshow(spu_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
-                                axes5.imshow(random_attr[a], 
-                                        vmin=-1, vmax=1, 
-                                        cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
-                                        alpha=0.8
-                                        )
-                                axes5.set_xticks([])
-                                axes5.set_yticks([])
-                                fig_single_random.savefig(os.path.join(self.output_dir, f'{explainer.name}_{type}_{iterations}_random_{self.layer_names[a]}.png'), bbox_inches='tight')
+                            if randomize:
+                                fig_single_random, axes5 = plt.subplots()
+                                for a in range(len(random_attr)):
+                                    axes5.imshow(spu_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                                    axes5.imshow(random_attr[a], 
+                                            vmin=-1, vmax=1, 
+                                            cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
+                                            alpha=0.8
+                                            )
+                                    axes5.set_xticks([])
+                                    axes5.set_yticks([])
+                                    fig_single_random.savefig(os.path.join(self.output_dir, f'{explainer.name}_{type}_{iterations}_random_{self.layer_names[a]}.png'), bbox_inches='tight')
 
                             plot_attributions(axes, l, iterations, spu_img, spu_attr_visible, 
                                               norm_img, norm_attr_visible, explainer.name)
