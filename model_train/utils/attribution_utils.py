@@ -317,7 +317,11 @@ def create_sparse_mask(mask, cutoff):
 
     # Sort the values in descending order
     flattened = mask_norm.flatten()
-    sorted_indices = torch.argsort(flattened, descending=True)
+    sort = torch.sort(flattened, descending=True)
+    sorted_indices = sort.indices[:cutoff]
+    sorted_values = sort.values[:cutoff]
+
+    sorted_indices = sorted_indices[sorted_values <= 1e-20]
 
     # Compute the threshold value
     #cutoff = int(len(sorted_indices) * ratio)
@@ -329,7 +333,7 @@ def create_sparse_mask(mask, cutoff):
     important_features = torch.zeros_like(mask_norm)
 
     # Set the top cutoff largest values to 1
-    important_features.flatten()[sorted_indices[:cutoff]] = 1
+    important_features.flatten()[sorted_indices] = 1
 
     # Reshape the tensor to its original shape if needed
     important_features = important_features.reshape(mask_norm.shape)

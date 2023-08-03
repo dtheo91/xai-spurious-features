@@ -1005,6 +1005,8 @@ class task_switch_solver(object):
         fig_mask, axes2 = plt.subplots(nrows=2, ncols=6, figsize=figsize)
         # 3. Single Images Figure
         fig_single, axes3 = plt.subplots()
+        # 4. Single Images Figure
+        fig_single2, axes4 = plt.subplots()
 
         iterations = 0
         with torch.no_grad():
@@ -1073,6 +1075,17 @@ class task_switch_solver(object):
                         axes3.set_xticks([])
                         axes3.set_yticks([])
                         fig_single.savefig(os.path.join(self.output_dir, f'Attri-Net_{type}_{iterations}.png'), bbox_inches='tight')
+
+                        axes4.imshow(norm_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                        axes4.imshow(norm_attr_visible, 
+                                vmin=-1, vmax=1, 
+                                cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
+                                alpha=0.8
+                                )
+                        axes4.set_xticks([])
+                        axes4.set_yticks([])
+                        fig_single2.savefig(os.path.join(self.output_dir, f'Attri-Net_{type}_{iterations}_norm.png'), bbox_inches='tight')
+
                         plot_attributions(axes, 0, iterations, spu_img, spu_attr_visible, 
                                             norm_img, norm_attr_visible, "Attri-Net")
                         plot_masks(axes2, 0, iterations, spu_img, sparse_mask, visible_mask, "Attri-Net")
