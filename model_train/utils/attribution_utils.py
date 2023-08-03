@@ -312,7 +312,7 @@ def create_sparse_mask(mask, cutoff):
     sorted_indices = sort.indices[:cutoff]
     sorted_values = sort.values[:cutoff]
 
-    sorted_indices = sorted_indices[sorted_values <= 1e-20]
+    sorted_indices = sorted_indices[sorted_values > 1e-20]
 
     # Compute the threshold value
     #cutoff = int(len(sorted_indices) * ratio)
