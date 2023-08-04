@@ -586,14 +586,14 @@ class resnet_solver(object):
         - None
         """
         if self.which_model == "calm":
-            model_randomize = copy.deepcopy(self.model)
-            self.layers = [model_randomize.attention[0], model_randomize.conv_last, model_randomize.layer4, model_randomize.layer3, model_randomize.layer2, model_randomize.layer1, model_randomize.conv1] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
+            self.model_randomize = copy.deepcopy(self.model)
+            self.layers = [self.model_randomize.attention[0], self.model_randomize.conv_last, self.model_randomize.layer4, self.model_randomize.layer3, self.model_randomize.layer2, self.model_randomize.layer1, self.model_randomize.conv1] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
             self.layer_names = ["attention", "conv_last", "layer4", "layer3", "layer2", "layer1", "conv1"]
 
 
         elif self.which_model == "cam":
-            model_randomize = copy.deepcopy(self.model)
-            self.layers = [model_randomize.conv_last, model_randomize.layer4, model_randomize.layer3, model_randomize.layer2, model_randomize.layer1, model_randomize.conv1] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
+            self.model_randomize = copy.deepcopy(self.model)
+            self.layers = [self.model_randomize.conv_last, self.model_randomize.layer4, self.model_randomize.layer3, self.model_randomize.layer2, self.model_randomize.layer1, self.model_randomize.conv1] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
             self.layer_names = ["conv_last", "layer4", "layer3", "layer2", "layer1", "conv1"]
 
         elif self.which_model == "resnet" or self.which_model == "bagnet" or self.which_model == "bcos-resnet":
@@ -1234,11 +1234,11 @@ class resnet_solver(object):
 
                                 ncc_random = ncc(spu_attr_visible, random_attr[a])
                                 ncc_random_values[l][a].append(ncc_random)
-                                print(f"Name: {explainer.name}, Layer {self.layer_names[a]}: {ncc_random}")
+                                print(f"NCC: Name: {explainer.name}, Layer {self.layer_names[a]}: {ncc_random}")
 
                                 ssim_random = ssim(spu_attr_visible, random_attr[a], data_range=1)
                                 ncc_random_values_ssim[l][a].append(ssim_random)
-                                print(f"Name: {explainer.name}, Layer {self.layer_names[a]}: {ssim_random}")
+                                print(f"SSIM: Name: {explainer.name}, Layer {self.layer_names[a]}: {ssim_random}")
                             #ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
 
                         # Complexity
