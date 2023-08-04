@@ -1226,11 +1226,6 @@ class resnet_solver(object):
                             #    ncc_random_values[l].append(ncc(normalize(spu_attr), normalize(spu_attr_random)))
                                 #ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
                             #else:
-                            for a in range(len(random_attr)):
-                                if np.isnan(random_attr[a]).any():
-                                    print(f"NaNs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
-                                if np.isinf(random_attr[a]).any():
-                                    print(f"Infs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
 
                                 if explainer.name == "LRP" or explainer.name == "Guided GradCam":
                                     # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
@@ -1238,13 +1233,19 @@ class resnet_solver(object):
                                     random_attr[a][np.isinf(random_attr[a])] = np.finfo(np.float32).max
                                     random_attr[a][np.isneginf(random_attr[a])] = np.finfo(np.float32).min
 
+                                for a in range(len(random_attr)):
+                                    if np.isnan(random_attr[a]).any():
+                                        print(f"NaNs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
+                                    if np.isinf(random_attr[a]).any():
+                                        print(f"Infs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
+
                                 ncc_random = ncc(spu_attr_visible, random_attr[a])
                                 ncc_random_values[l][a].append(ncc_random)
-                                print(f"NCC: Name: {explainer.name}, Layer {self.layer_names[a]}: {ncc_random}")
+                                #print(f"NCC: Name: {explainer.name}, Layer {self.layer_names[a]}: {ncc_random}")
 
                                 ssim_random = ssim(spu_attr_visible, random_attr[a], data_range=1)
                                 ncc_random_values_ssim[l][a].append(ssim_random)
-                                print(f"SSIM: Name: {explainer.name}, Layer {self.layer_names[a]}: {ssim_random}")
+                                #print(f"SSIM: Name: {explainer.name}, Layer {self.layer_names[a]}: {ssim_random}")
                             #ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
 
                         # Complexity
