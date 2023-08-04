@@ -21,6 +21,8 @@ from utils.attribution_utils import create_tag, create_stripe, create_obstructio
 
 from matplotlib.colors import LinearSegmentedColormap
 
+import copy
+
 
 class task_switch_solver(object):
     """
@@ -117,6 +119,9 @@ class task_switch_solver(object):
             self.optim_g, self.optim_d, self.optim_lgs = self.init_optimizer(self.net_g, self.net_d, self.net_lgs)
             self.lgs_loss = torch.nn.BCEWithLogitsLoss()
             self.center_losses, self.optimizer_centloss = self.init_centerlosses()
+
+            self.net_g_random = None
+            self.layer_names = None
 
         if self.mode == "test":
             self.vis_loader_pos = data_loader['vis_pos']
@@ -839,6 +844,21 @@ class task_switch_solver(object):
             path = os.path.join(self.result_dir,'best_threshold.txt')
             np.savetxt(path, threshold)
 
+    def create_random_model(self):
+        """
+        Create a random model by copying the original model and randomizing its weights.
+
+        Note:
+        - This method is assumed to be a method of a class (hence 'self' parameter).
+        - The original model and the 'which_model' attribute should be defined in the class before calling this method.
+
+        Returns:
+        - None
+        """
+        self.net_g_random = copy.deepcopy(self.net_g)
+        self.layers = [self.model_randomize.attention[0], self.model_randomize.conv_last, self.model_randomize.layer4, self.model_randomize.layer3, self.model_randomize.layer2, self.model_randomize.layer1, self.model_randomize.conv1] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
+        self.layer_names = ["attention", "conv_last", "layer4", "layer3", "layer2", "layer1", "conv1"]
+
     def get_attributes(self, input, label_idx):
         """
         Get the attribute map of the given input image with respect to a specific disease.
@@ -847,6 +867,16 @@ class task_switch_solver(object):
         task_code = self.latent_z_task[disease].to(self.device)
         input = input.to(self.device)
         attrs = self.net_g(input, task_code)[1]
+        return attrs
+    
+    def get_attributes_random(self, input, label_idx):
+        """
+        Get the attribute map of the given input image with respect to a specific disease.
+        """
+        disease = self.TRAIN_DISEASES[label_idx]
+        task_code = self.latent_z_task[disease].to(self.device)
+        input = input.to(self.device)
+        attrs = self.net_g_random(input, task_code)[1]
         return attrs
 
     def get_probs(self, inputs, label_idx):
@@ -950,7 +980,7 @@ class task_switch_solver(object):
         path = os.path.join(self.result_dir, 'num_all_samples_test.txt')
         np.savetxt(path, np.array([all_samples]))
                 
-    def evaluate_attribution(self, num_samples, norm_dataloader, name, type, font_path, visual_threshold):
+    def evaluate_attribution(self, num_samples, norm_dataloader, name, type, font_path, visual_threshold, randomize=False):
         """
         Evaluate attribution methods on a set of samples.
 
@@ -984,12 +1014,15 @@ class task_switch_solver(object):
 
         # Setup Metrics
         sensitivity_values = [[] for _ in range(1)] # Model
-        ncc_random_values = [[] for _ in range(1)] # Model
         target_sensitivity_values = [[] for _ in range(1)] # Model
         flip_ratio_values = [[] for _ in range(1)] # Model
         complexity_values = [[] for _ in range(1)] # User
         compactness_values = [[] for _ in range(1)] # User
         sensitivity_values_user = [[] for _ in range(1)] # User
+
+        if randomize: 
+            self.create_random_model()
+            ncc_random_values = [[] for _ in range(len(self.layer_names))] # Model
 
         # Setup Dataloaders
         data_loader_cont = iter(self.test_loader)

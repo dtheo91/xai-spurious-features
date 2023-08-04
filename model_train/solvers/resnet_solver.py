@@ -853,6 +853,7 @@ class resnet_solver(object):
         # Setup Metrics
         sensitivity_values = [[] for _ in range(len(self.explainers))] # Model
         target_sensitivity_values = [[] for _ in range(len(self.explainers))] # Model
+        target_sensitivity_values_visual = [[] for _ in range(len(self.explainers))] # Model
         target_sensitivity_values_ssim_raw = [[] for _ in range(len(self.explainers))] # Model
         target_sensitivity_values_ssim = [[] for _ in range(len(self.explainers))] # Model
         flip_ratio_values = [[] for _ in range(len(self.explainers))] # Model
@@ -1210,6 +1211,7 @@ class resnet_solver(object):
                         #    target_sensitivity_values[l].append(ncc(normalize(spu_attr), normalize(norm_attr)))
                         #else:
                         target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
+                        target_sensitivity_values_visual[l].append(ncc(spu_attr_visible, norm_attr_visible))
                         target_sensitivity_values_ssim_raw[l].append(ssim(spu_attr.squeeze(0), norm_attr.squeeze(0), data_range=2))
                         target_sensitivity_values_ssim[l].append(ssim(spu_attr_visible, norm_attr_visible, data_range=1))
                         # Flip Ratio
@@ -1258,8 +1260,13 @@ class resnet_solver(object):
 
             ####### Take Mean of all Metrics ########
             mean_sensitivity = np.mean(np.asarray(sensitivity_values), axis=1) 
+
             mean_ncc = 1-(np.mean( ((np.asarray(target_sensitivity_values)+1) / 2), axis=1))
             mean_ncc_original = np.mean(np.asarray(target_sensitivity_values), axis=1)
+
+            mean_ncc_visual = 1-np.mean( np.asarray(target_sensitivity_values_visual), axis=1 )
+            mean_ncc_original_visual = np.mean(np.asarray(target_sensitivity_values_visual), axis=1)
+            
             mean_flip_ratio = np.mean((np.asarray(flip_ratio_values)-1)*-1, axis=1)
             mean_complexity = np.mean(np.asarray(complexity_values), axis=1)
             mean_compactness = np.mean(np.asarray(compactness_values), axis=1)
@@ -1288,10 +1295,17 @@ class resnet_solver(object):
             np.savetxt(path, mean_flip_ratio)
             path = os.path.join(self.result_dir, name+'_complete_model.txt')
             np.savetxt(path, mean_sensitivity)
+
             path = os.path.join(self.result_dir, name+'_contrastive_model.txt')
             np.savetxt(path, mean_ncc)
             path = os.path.join(self.result_dir, name+'_contrative_model_original.txt')
             np.savetxt(path, mean_ncc_original)
+
+            path = os.path.join(self.result_dir, name+'_contrastive_model_visual.txt')
+            np.savetxt(path, mean_ncc_visual)
+            path = os.path.join(self.result_dir, name+'_contrative_model_original_visual.txt')
+            np.savetxt(path, mean_ncc_original_visual)
+
             path = os.path.join(self.result_dir, name+'_contrastive_model_ssim_raw.txt')
             np.savetxt(path, mean_ssim_raw)
             path = os.path.join(self.result_dir, name+'_contrastive_model_ssim.txt')
