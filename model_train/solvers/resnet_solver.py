@@ -994,7 +994,7 @@ class resnet_solver(object):
                         # Randomization process
                         if randomize:
                             self.create_random_model()
-                            replace_relu(self.model_randomize, 'model')
+                            #replace_relu(self.model_randomize, 'model')
                             # Randomize model
                             random_attr = []
                             if self.which_model == "resnet" or self.which_model == "bagnet":
