@@ -1229,17 +1229,17 @@ class resnet_solver(object):
                                 #ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
                             #else:
 
+                            for a in range(len(random_attr)):
                                 if explainer.name == "LRP" or explainer.name == "Guided GradCam":
                                     # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
                                     random_attr[a][np.isnan(random_attr[a])] = 0
                                     random_attr[a][np.isinf(random_attr[a])] = np.finfo(np.float32).max
                                     random_attr[a][np.isneginf(random_attr[a])] = np.finfo(np.float32).min
 
-                                for a in range(len(random_attr)):
-                                    if np.isnan(random_attr[a]).any():
-                                        print(f"NaNs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
-                                    if np.isinf(random_attr[a]).any():
-                                        print(f"Infs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
+                                if np.isnan(random_attr[a]).any():
+                                    print(f"NaNs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
+                                if np.isinf(random_attr[a]).any():
+                                    print(f"Infs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
 
                                 ncc_random = ncc(spu_attr_visible, random_attr[a])
                                 ncc_random_values[l][a].append(ncc_random)
@@ -1310,6 +1310,7 @@ class resnet_solver(object):
             np.savetxt(path, mean_ssim_raw)
             path = os.path.join(self.result_dir, name+'_contrastive_model_ssim.txt')
             np.savetxt(path, mean_ssim)
+
             path = os.path.join(self.result_dir, name+'_complete_user.txt')
             np.savetxt(path, mean_sensitivity_user)
             path = os.path.join(self.result_dir, name+'_complex_user.txt')

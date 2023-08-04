@@ -22,6 +22,7 @@ from utils.attribution_utils import create_tag, create_stripe, create_obstructio
 from matplotlib.colors import LinearSegmentedColormap
 
 import copy
+from skimage.metrics import structural_similarity as ssim
 
 
 class task_switch_solver(object):
@@ -1015,6 +1016,9 @@ class task_switch_solver(object):
         # Setup Metrics
         sensitivity_values = [[] for _ in range(1)] # Model
         target_sensitivity_values = [[] for _ in range(1)] # Model
+        target_sensitivity_values_visual = [[] for _ in range(1)] # Model
+        target_sensitivity_values_ssim_raw = [[] for _ in range(1)] # Model
+        target_sensitivity_values_ssim = [[] for _ in range(1)] # Model
         flip_ratio_values = [[] for _ in range(1)] # Model
         complexity_values = [[] for _ in range(1)] # User
         compactness_values = [[] for _ in range(1)] # User
@@ -1023,6 +1027,7 @@ class task_switch_solver(object):
         if randomize: 
             self.create_random_model()
             ncc_random_values = [[] for _ in range(len(self.layer_names))] # Model
+            ncc_random_values_ssim = [[] for _ in range(len(self.layer_names)) ] # Model
 
         # Setup Dataloaders
         data_loader_cont = iter(self.test_loader)
@@ -1131,6 +1136,9 @@ class task_switch_solver(object):
                     sensitivity_values_user[0].append(cs(visible_mask, confounder))
                     # Target Sensitivity
                     target_sensitivity_values[0].append(ncc(spu_attr, norm_attr))
+                    target_sensitivity_values_visual[0].append(ncc(spu_attr_visible, norm_attr_visible))
+                    target_sensitivity_values_ssim_raw[0].append(ssim(spu_attr.squeeze(0), norm_attr.squeeze(0), data_range=2))
+                    target_sensitivity_values_ssim[0].append(ssim(spu_attr_visible, norm_attr_visible, data_range=1))
 
                     # Flip Ratio
                     mask = torch.from_numpy(sparse_mask).to(self.device) 
@@ -1161,7 +1169,9 @@ class task_switch_solver(object):
                     flip_ratio_values[0].append(prediction)
 
                     # Model randomization
-                    ncc_random_values[0].append(ncc(spu_attr_random_sign, spu_attr_sign))
+                    #ncc_random_values[0].append(ncc(spu_attr_random_sign, spu_attr_sign))
+                    if randomize: 
+                        pass
                     # Complexity
                     complexity_values[0].append(complexity(spu_attr_visible))
                     # Compactness
@@ -1174,12 +1184,25 @@ class task_switch_solver(object):
             mean_sensitivity = np.mean(np.asarray(sensitivity_values), axis=1) 
             mean_ncc = 1-(np.mean( ((np.asarray(target_sensitivity_values)+1) / 2), axis=1))
             mean_ncc_original = np.mean(np.asarray(target_sensitivity_values), axis=1)
+
+
+            mean_ncc_visual = 1 - np.mean(np.asarray(target_sensitivity_values_visual), axis=1)
+            mean_ncc_original_visual = np.mean(np.asarray(target_sensitivity_values_visual), axis=1)
+
+            mean_ssim = np.mean(np.asarray(target_sensitivity_values_ssim), axis=1)
+            mean_ssim_raw = np.mean(np.asarray(target_sensitivity_values_ssim_raw), axis=1)
+            
             mean_flip_ratio = np.mean((np.asarray(flip_ratio_values)-1)*-1, axis=1)
-            mean_ncc_random = 1-np.mean(np.asarray(ncc_random_values), axis=1)
-            mean_ncc_random_original = np.mean(np.asarray(ncc_random_values), axis=1)
+            #mean_ncc_random = 1-np.mean(np.asarray(ncc_random_values), axis=1)
+            #mean_ncc_random_original = np.mean(np.asarray(ncc_random_values), axis=1)
             mean_complexity = np.mean(np.asarray(complexity_values), axis=1)
             mean_compactness = np.mean(np.asarray(compactness_values), axis=1)
             mean_sensitivity_user = np.mean(np.asarray(sensitivity_values_user), axis=1)
+
+            if randomize:
+                mean_ncc_random = 1-np.mean(np.abs(np.asarray(ncc_random_values)), axis=1)
+                mean_ncc_random_original = np.mean(np.asarray(ncc_random_values), axis=1)
+                mean_random_ssim = np.mean(np.asarray(ncc_random_values_ssim), axis=1)
             #########################################
 
             ###########  LOGGING  ###########
@@ -1196,20 +1219,42 @@ class task_switch_solver(object):
             np.savetxt(path, mean_flip_ratio)
             path = os.path.join(self.result_dir, name+'_complete_model.txt')
             np.savetxt(path, mean_sensitivity)
+
             path = os.path.join(self.result_dir, name+'_contrastive_model.txt')
             np.savetxt(path, mean_ncc)
             path = os.path.join(self.result_dir, name+'_contrative_model_original.txt')
             np.savetxt(path, mean_ncc_original)
-            path = os.path.join(self.result_dir, name+'_dependent_model.txt')
-            np.savetxt(path, mean_ncc_random)
-            path = os.path.join(self.result_dir, name+'_dependent_model_original.txt')
-            np.savetxt(path, mean_ncc_random_original)
+
+            path = os.path.join(self.result_dir, name+'_contrastive_model_visual.txt')
+            np.savetxt(path, mean_ncc_visual)
+            path = os.path.join(self.result_dir, name+'_contrative_model_original_visual.txt')
+            np.savetxt(path, mean_ncc_original_visual)
+
+            path = os.path.join(self.result_dir, name+'_contrastive_model_ssim_raw.txt')
+            np.savetxt(path, mean_ssim_raw)
+            path = os.path.join(self.result_dir, name+'_contrastive_model_ssim.txt')
+            np.savetxt(path, mean_ssim)
+
+            #path = os.path.join(self.result_dir, name+'_dependent_model.txt')
+            #np.savetxt(path, mean_ncc_random)
+            #path = os.path.join(self.result_dir, name+'_dependent_model_original.txt')
+            #np.savetxt(path, mean_ncc_random_original)
+
             path = os.path.join(self.result_dir, name+'_complete_user.txt')
             np.savetxt(path, mean_sensitivity_user)
             path = os.path.join(self.result_dir, name+'_complex_user.txt')
             np.savetxt(path, mean_complexity)
             path = os.path.join(self.result_dir, name+'_compact_user.txt')
             np.savetxt(path, mean_compactness)
+
+            if randomize:
+                path = os.path.join(self.result_dir, name+'_dependent_model.txt')
+                np.savetxt(path, mean_ncc_random)
+                path = os.path.join(self.result_dir, name+'_dependent_model_original.txt')
+                np.savetxt(path, mean_ncc_random_original)
+                path = os.path.join(self.result_dir, name+'_dependent_model_ssim.txt')
+                np.savetxt(path, mean_random_ssim)
+
 
             ####### Spider Plot ########
             r = []
