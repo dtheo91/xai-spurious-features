@@ -1232,7 +1232,7 @@ class resnet_solver(object):
                                 if np.isinf(random_attr[a]).any():
                                     print(f"Infs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
 
-                                if explainer.name == "LRP":
+                                if explainer.name == "LRP" or explainer.name == "Guided GradCam":
                                     # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
                                     random_attr[a][np.isnan(random_attr[a])] = 0
                                     random_attr[a][np.isinf(random_attr[a])] = np.finfo(np.float32).max
