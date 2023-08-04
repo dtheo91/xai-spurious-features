@@ -1232,6 +1232,12 @@ class resnet_solver(object):
                                 if np.isinf(random_attr[a]).any():
                                     print(f"Infs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
 
+                                if explainer.name == "LRP":
+                                    # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
+                                    random_attr[a][np.isnan(random_attr[a])] = 0
+                                    random_attr[a][np.isinf(random_attr[a])] = np.finfo(np.float32).max
+                                    random_attr[a][np.isneginf(random_attr[a])] = np.finfo(np.float32).min
+
                                 ncc_random = ncc(spu_attr_visible, random_attr[a])
                                 ncc_random_values[l][a].append(ncc_random)
                                 print(f"NCC: Name: {explainer.name}, Layer {self.layer_names[a]}: {ncc_random}")
