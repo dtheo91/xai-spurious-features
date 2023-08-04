@@ -1227,8 +1227,18 @@ class resnet_solver(object):
                                 #ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
                             #else:
                             for a in range(len(random_attr)):
-                                ncc_random_values[l][a].append(ncc(spu_attr_visible, random_attr[a]))
-                                ncc_random_values_ssim[l][a].append(ssim(spu_attr_visible, random_attr[a], data_range=1))
+                                if np.isnan(random_attr[a]).any():
+                                    print(f"NaNs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
+                                if np.isinf(random_attr[a]).any():
+                                    print(f"Infs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
+
+                                ncc_random = ncc(spu_attr_visible, random_attr[a])
+                                ncc_random_values[l][a].append(ncc_random)
+                                print(f"Name: {explainer.name}, Layer {self.layer_names[a]}: {ncc_random}")
+
+                                ssim_random = ssim(spu_attr_visible, random_attr[a], data_range=1)
+                                ncc_random_values_ssim[l][a].append(ssim_random)
+                                print(f"Name: {explainer.name}, Layer {self.layer_names[a]}: {ssim_random}")
                             #ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
 
                         # Complexity
