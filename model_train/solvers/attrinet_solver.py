@@ -122,6 +122,7 @@ class task_switch_solver(object):
             self.center_losses, self.optimizer_centloss = self.init_centerlosses()
 
             self.net_g_random = None
+            self.layers = None
             self.layer_names = None
 
         if self.mode == "test":
@@ -1086,16 +1087,75 @@ class task_switch_solver(object):
                     #####################################
                     spu_attr = to_numpy(self.get_attributes(spu_img, 0)).squeeze(0)
                     norm_attr = to_numpy(self.get_attributes(norm_img, 0)).squeeze(0)
-                    spu_attr_random = to_numpy(self.get_attributes(spu_img, 0)).squeeze(0)
+                    if randomize:
+                        random_attr = []
+                        self.create_random_model()
+                        self.net_g_random.eval()
+                        for a in range(6):
+                            # TODO: RANDOMIZE LAYERS
+                            if a == 0:
+                                self.net_g_random.conv1.weight.uniform_(-1,1)
+                            if a == 1:
+                                self.net_g_random.up1.style1.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.up1.transconv1.weight.uniform_(-1,1)
+                                self.net_g_random.up2.style1.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.up2.transconv1.weight.uniform_(-1,1)
+                            if a == 2: 
+                                self.net_g_random.bn_layer0.style1.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.bn_layer0.style2.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.bn_layer0.conv1.weight.uniform_(-1,1)
+                                self.net_g_random.bn_layer0.conv2.weight.uniform_(-1,1)
+
+                                self.net_g_random.bn_layer1.style1.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.bn_layer1.style2.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.bn_layer1.conv1.weight.uniform_(-1,1)
+                                self.net_g_random.bn_layer1.conv2.weight.uniform_(-1,1)
+
+                                self.net_g_random.bn_layer2.style1.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.bn_layer2.style2.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.bn_layer2.conv1.weight.uniform_(-1,1)
+                                self.net_g_random.bn_layer2.conv2.weight.uniform_(-1,1)
+
+                                self.net_g_random.bn_layer3.style1.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.bn_layer3.style2.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.bn_layer3.conv1.weight.uniform_(-1,1)
+                                self.net_g_random.bn_layer3.conv2.weight.uniform_(-1,1)
+
+                                self.net_g_random.bn_layer4.style1.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.bn_layer4.style2.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.bn_layer4.conv1.weight.uniform_(-1,1)
+                                self.net_g_random.bn_layer4.conv2.weight.uniform_(-1,1)
+
+                                self.net_g_random.bn_layer5.style1.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.bn_layer5.style2.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.bn_layer5.conv1.weight.uniform_(-1,1)
+                                self.net_g_random.bn_layer5.conv2.weight.uniform_(-1,1)
+                            if a == 3:
+                                self.net_g_random.down1.style1.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.down1.conv1.weight.uniform_(-1,1)
+                                self.net_g_random.down2.style1.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.down2.conv1.weight.uniform_(-1,1)
+                            if a == 4:
+                                self.net_g_random.layer0.style1.transform.linear.bias.uniform_(-1,1)
+                                self.net_g_random.layer0.conv1.weight.uniform_(-1,1)
+                            if a == 5:
+                                for p in [1,3,5,7,9,11,13,15]:
+                                    self.net_g_random.fcs.mapping[p].linear.bias.detach().uniform_(-1,1)
+                            random_attr.append(to_numpy(self.get_attributes_random(spu_img, 0)).squeeze(0))
                     #########################################
 
                     spu_attr_sign = np.abs(spu_attr)
                     norm_attr_sign = np.abs(norm_attr)
-                    spu_attr_random_sign = np.abs(spu_attr_random)
+                    if randomize:
+                        for a in range(len(random_attr)):
+                            random_attr[a] = np.abs(random_attr[a])
 
                     ######## Create Visual and Masks ########
                     spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                     norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+                    if randomize:
+                        for a in range(len(random_attr)):
+                            random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=None, smooth=None)
                     sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels)
 
                     visible_mask = create_visible_mask(spu_attr_visible, threshold=visual_threshold)
@@ -1123,6 +1183,19 @@ class task_switch_solver(object):
                         axes4.set_xticks([])
                         axes4.set_yticks([])
                         fig_single2.savefig(os.path.join(self.output_dir, f'Attri-Net_{type}_{iterations}_norm.png'), bbox_inches='tight')
+
+                        if randomize:
+                            fig_single_random, axes5 = plt.subplots()
+                            for a in range(len(random_attr)):
+                                axes5.imshow(spu_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                                axes5.imshow(random_attr[a], 
+                                        vmin=-1, vmax=1, 
+                                        cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
+                                        alpha=0.8
+                                        )
+                                axes5.set_xticks([])
+                                axes5.set_yticks([])
+                                fig_single_random.savefig(os.path.join(self.output_dir, f'Attri-Net_{type}_{iterations}_random_{self.layer_names[a]}.png'), bbox_inches='tight')
 
                         plot_attributions(axes, 0, iterations, spu_img, spu_attr_visible, 
                                             norm_img, norm_attr_visible, "Attri-Net")
@@ -1171,7 +1244,14 @@ class task_switch_solver(object):
                     # Model randomization
                     #ncc_random_values[0].append(ncc(spu_attr_random_sign, spu_attr_sign))
                     if randomize: 
-                        pass
+                        for a in range(len(random_attr)):
+                            ncc_random = ncc(spu_attr_visible, random_attr[a])
+                            ncc_random_values[0][a].append(ncc_random)
+                            #print(f"NCC: Name: {explainer.name}, Layer {self.layer_names[a]}: {ncc_random}")
+
+                            ssim_random = ssim(spu_attr_visible, random_attr[a], data_range=1)
+                            ncc_random_values_ssim[0][a].append(ssim_random)
+                            #print(f"SSIM: Name: {explainer.name}, Layer {self.layer_names[a]}: {ssim_random}")
                     # Complexity
                     complexity_values[0].append(complexity(spu_attr_visible))
                     # Compactness
