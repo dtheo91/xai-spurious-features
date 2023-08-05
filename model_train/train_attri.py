@@ -69,8 +69,8 @@ def main(args):
     ######################### Setup Wandb ###################################################################################
     if args.use_wandb:
         os.environ["WANDB__SERVICE_WAIT"] = "300"
-        os.environ["WANDB_DIR"] = '/mnt/qb/work/baumgartner/bkc446/test/wandb'
-        os.environ['WANDB_CONFIG_DIR'] = '/mnt/qb/work/baumgartner/bkc446/test/wandb/.config'
+        os.environ["WANDB_DIR"] = '../wandb'
+        os.environ['WANDB_CONFIG_DIR'] = '../wandb/.config'
         if args.wandb_id is not None:
             wandb.init(id=args.wandb_id, resume='allow', project="master_thesis")
 
