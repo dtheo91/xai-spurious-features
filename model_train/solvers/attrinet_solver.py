@@ -1245,11 +1245,11 @@ class task_switch_solver(object):
                     if randomize: 
                         for a in range(len(random_attr)):
                             ncc_random = ncc(spu_attr_visible, random_attr[a])
-                            ncc_random_values[0][a].append(ncc_random)
+                            ncc_random_values[a].append(ncc_random)
                             #print(f"NCC: Name: {explainer.name}, Layer {self.layer_names[a]}: {ncc_random}")
 
                             ssim_random = ssim(spu_attr_visible, random_attr[a], data_range=1)
-                            ncc_random_values_ssim[0][a].append(ssim_random)
+                            ncc_random_values_ssim[a].append(ssim_random)
                             #print(f"SSIM: Name: {explainer.name}, Layer {self.layer_names[a]}: {ssim_random}")
                     # Complexity
                     complexity_values[0].append(complexity(spu_attr_visible))
