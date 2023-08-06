@@ -900,7 +900,6 @@ class resnet_solver(object):
             # For plotting
             figsize = (10, 10)
             self.explanation_mode(self.model, active=True)
-            self.explanation_mode(self.model_randomize, active=True)
         elif name == "bagnet":
             figsize = (10, 10)
             colormap_spider = {'Bagnet': 'dodgerblue'}
@@ -995,8 +994,8 @@ class resnet_solver(object):
                         # Randomization process
                         if randomize:
                             self.create_random_model()
-                            #replace_relu(self.model_randomize, 'model')
-                            # Randomize model
+                            if name == "bcos-resnet":
+                                self.explanation_mode(self.model_randomize, active=True)
                             random_attr = []
                             if self.which_model == "resnet" or self.which_model == "bagnet":
                                 for j, layer in enumerate(self.layers):
