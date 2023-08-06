@@ -122,7 +122,7 @@ class task_switch_solver(object):
             self.center_losses, self.optimizer_centloss = self.init_centerlosses()
 
             self.net_g_random = None
-            self.layers = None
+            #self.layers = None
             self.layer_names = None
 
         if self.mode == "test":
@@ -858,8 +858,7 @@ class task_switch_solver(object):
         - None
         """
         self.net_g_random = copy.deepcopy(self.net_g)
-        self.layers = [self.model_randomize.attention[0], self.model_randomize.conv_last, self.model_randomize.layer4, self.model_randomize.layer3, self.model_randomize.layer2, self.model_randomize.layer1, self.model_randomize.conv1] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
-        self.layer_names = ["attention", "conv_last", "layer4", "layer3", "layer2", "layer1", "conv1"]
+        self.layer_names = ["conv1", "up", "bn_layers", "down", "layer0", "task_embedding_layers"]
 
     def get_attributes(self, input, label_idx):
         """
@@ -1344,7 +1343,10 @@ class task_switch_solver(object):
                 r.append(mean_compactness[i].item())
                 r.append(mean_complexity[i].item())
                 r.append(mean_sensitivity_user[i].item())
-                r.append(mean_ncc_random[i].item())
+                if randomize:
+                    r.append(np.mean(mean_ncc_random).item())
+                else:
+                    r.append(0)
 
             CATEGORIES = []
             CATEGORIES_SINGLE = ['Faithful', 'Contrastive', "Compact", "Simple", "Complete", 'Model Dependent']
