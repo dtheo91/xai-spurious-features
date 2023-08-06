@@ -1084,7 +1084,7 @@ class resnet_solver(object):
 
                             elif self.which_model == "calm":
                                 for j, layer in enumerate(self.layers):
-                                    if j == 0 or j == 1 or j==5:
+                                    if j == 0 or j == 1 or j==6:
                                         layer.weight.detach().uniform_(-1,1)
                                     else:
                                         for block in layer:
