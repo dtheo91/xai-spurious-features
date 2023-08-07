@@ -614,7 +614,7 @@ class resnet_solver(object):
 
         if which_explainer == 'gradient_methods':
             self.explainers = [InputGradient_explainer(self.model), 
-                                InputGradient_explainer(self.model, noise=True, nt_samples=50, nt_type="smoothgrad"),
+                                InputGradient_explainer(self.model, noise=True, nt_samples=10, nt_type="smoothgrad"),
                                 InputXGradient_explainer(self.model),
                                 GuidedBackprop_explainer(self.model), 
                                 LRP_explainer(self.model),
