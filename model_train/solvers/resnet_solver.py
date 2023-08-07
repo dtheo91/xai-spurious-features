@@ -1276,7 +1276,7 @@ class resnet_solver(object):
 
             if randomize:
                 mean_ncc_random = 1-np.mean(np.abs(np.asarray(ncc_random_values)), axis=2)
-                mean_ncc_random_original = np.mean(np.asarray(ncc_random_values), axis=2)
+                mean_ncc_random_original = np.mean(np.abs(np.asarray(ncc_random_values)), axis=2)
                 mean_random_ssim = np.mean(np.asarray(ncc_random_values_ssim), axis=2)
             #########################################
 
