@@ -1033,13 +1033,14 @@ class resnet_solver(object):
                                             explainer_random = self.random_explainers[l](self.model_randomize, layer=self.model_randomize.layer4[-1])
                                         else:
                                             explainer_random = self.random_explainers[l](self.model_randomize)
-                                            if explainer.name == "LRP":
-                                                # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
-                                                spu_attr_random[np.isnan(spu_attr_random)] = 0
-                                                spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
-                                                spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
 
                                         spu_attr_random = get_attribution(explainer_random, spu_img, target_label_spu_random)
+
+                                        if explainer.name == "LRP" or explainer.name == "Guided GradCam":
+                                            # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
+                                            spu_attr_random[np.isnan(spu_attr_random)] = 0
+                                            spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
+                                            spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
 
                                     random_attr.append(spu_attr_random)
 
@@ -1099,6 +1100,13 @@ class resnet_solver(object):
 
                                     explainer_random = self.random_explainers[l](self.model_randomize)
                                     spu_attr_random = get_attribution(explainer_random, spu_img, target_label_spu_random)
+
+                                    if explainer.name == "Calm":
+                                        # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
+                                        spu_attr_random[np.isnan(spu_attr_random)] = 0
+                                        spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
+                                        spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
+
                                     random_attr.append(spu_attr_random)
 
 
@@ -1229,7 +1237,7 @@ class resnet_solver(object):
                             #else:
 
                             for a in range(len(random_attr)):
-                                if explainer.name == "LRP" or explainer.name == "Guided GradCam":
+                                if explainer.name == "LRP" or explainer.name == "Guided GradCam" or explainer.name == "Calm":
                                     # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
                                     random_attr[a][np.isnan(random_attr[a])] = 0
                                     random_attr[a][np.isinf(random_attr[a])] = np.finfo(np.float32).max
