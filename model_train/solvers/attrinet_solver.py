@@ -1006,7 +1006,7 @@ class task_switch_solver(object):
             confounder = create_stripe()
             ratio = 0.03125 # Equivalent to taking 3200 pixels from 320x320 pixels
             num_pixels = 3200
-        if type == "obstruction":
+        if type == "dark":
             confounder = create_obstruction()
             ratio = 0.0765625 # Equivalent to taking 7840 pixels from 320x320 pixels
             num_pixels = 7840
