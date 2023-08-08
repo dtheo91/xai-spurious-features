@@ -820,7 +820,7 @@ class resnet_solver(object):
             confounder = create_stripe()
             ratio = 0.03125 # Equivalent to taking 3200 pixels from 320x320 pixels
             num_pixels_signal = 3200
-        if type == "obstruction":
+        if type == "dark":
             confounder = create_obstruction()
             ratio = 0.0765625 # Equivalent to taking 7840 pixels from 320x320 pixels
             num_pixels_signal = 7840
@@ -835,7 +835,7 @@ class resnet_solver(object):
             if type == "stripe":
                 num_superpixels = 40
                 num_pixels = 40*400
-            if type == "obstruction":
+            if type == "dark":
                 num_superpixels = 27
                 num_pixels_super = 27*400
         if name == "cam_methods" or name == "cam" or name == "calm":
@@ -846,7 +846,7 @@ class resnet_solver(object):
             if type == "stripe":
                 num_superpixels = 20
                 num_pixels_super = 20 * 1024
-            if type == "obstruction":
+            if type == "dark":
                 num_superpixels = 13
                 num_pixels_super = 13 * 1024
 
