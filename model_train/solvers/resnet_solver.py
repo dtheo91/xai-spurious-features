@@ -834,7 +834,7 @@ class resnet_solver(object):
                 num_pixels_super = 5*400
             if type == "stripe":
                 num_superpixels = 40
-                num_pixels = 40*400
+                num_pixels_super = 40*400
             if type == "dark":
                 num_superpixels = 27
                 num_pixels_super = 27*400

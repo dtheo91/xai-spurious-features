@@ -127,7 +127,7 @@ def expanded_confounder_grid(type, size=16):
     Generates an expanded confounder mask grid based on the given type and size.
 
     Parameters:
-    - type (str): The type of confounder grid to generate. Valid values are "tag", "stripe", or "obstruction".
+    - type (str): The type of confounder grid to generate. Valid values are "tag", "stripe", or "dark".
     - size (int): The size of the grid. Default is 16.
 
     Returns:
@@ -161,7 +161,7 @@ def expanded_confounder_grid(type, size=16):
             row_indices, col_indices = np.where(np.isin(grid, [0, 10, 20, 30, 40, 50, 60, 70, 80, 90,
                                                    9, 19, 29, 39, 49, 59, 69, 79, 89, 99,]))
             mask[row_indices, col_indices] = 1
-    if type == "obstruction":
+    if type == "dark":
         if size == 16:
             grid = create_grid(size)
             mask = np.zeros((320, 320), dtype=int)
