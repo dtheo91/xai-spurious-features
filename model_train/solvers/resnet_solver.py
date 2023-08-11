@@ -586,7 +586,7 @@ class resnet_solver(object):
         """
         if self.which_model == "calm":
             self.model_randomize = copy.deepcopy(self.model)
-            self.layer_names = ["conv_last/attention", "layer4", "layer3", "layer2", "layer1", "conv1"]
+            self.layer_names = ["conv_last_attention", "layer4", "layer3", "layer2", "layer1", "conv1"]
 
         elif self.which_model == "cam":
             self.model_randomize = copy.deepcopy(self.model)
@@ -999,54 +999,54 @@ class resnet_solver(object):
                                     if j == 1:
                                         for h in range(3):
                                             self.model_randomize.layer4[h].conv1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer4[h].conv2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer4[h].conv3.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
                                             if h == 0:
                                                 self.model_randomize.layer4[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
+                                                #self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
 
                                     if j == 2:
                                         for h in range(6):
                                             self.model_randomize.layer3[h].conv1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer3[h].conv2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer3[h].conv3.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
                                             if h == 0:
                                                 self.model_randomize.layer3[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
+                                                #self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
 
                                     if j == 3:
                                         for h in range(4):
                                             self.model_randomize.layer2[h].conv1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer2[h].conv2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer2[h].conv3.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
                                             if h == 0:
                                                 self.model_randomize.layer2[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
+                                                #self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
 
                                     if j == 4:
                                         for h in range(3):
                                             self.model_randomize.layer1[h].conv1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer1[h].conv2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer1[h].conv3.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
                                             if h == 0:
                                                 self.model_randomize.layer1[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
+                                                #self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
 
                                     if j == 5:
                                         self.model_randomize.conv1.weight.detach().uniform_(-1,1)
-                                        self.model_randomize.bn1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.bn1.weight.detach().uniform_(-1,1)
 
                                     self.model_randomize.eval()
                                     self.model_randomize.zero_grad()
@@ -1137,54 +1137,54 @@ class resnet_solver(object):
                                     if j == 1:
                                         for h in range(3):
                                             self.model_randomize.layer4[h].conv1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer4[h].conv2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer4[h].conv3.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
                                             if h == 0:
                                                 self.model_randomize.layer4[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
+                                                #self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
 
                                     if j == 2:
                                         for h in range(6):
                                             self.model_randomize.layer3[h].conv1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer3[h].conv2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer3[h].conv3.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
                                             if h == 0:
                                                 self.model_randomize.layer3[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
+                                                #self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
 
                                     if j == 3:
                                         for h in range(4):
                                             self.model_randomize.layer2[h].conv1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer2[h].conv2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer2[h].conv3.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
                                             if h == 0:
                                                 self.model_randomize.layer2[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
+                                                #self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
 
                                     if j == 4:
                                         for h in range(3):
                                             self.model_randomize.layer1[h].conv1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer1[h].conv2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer1[h].conv3.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
                                             if h == 0:
                                                 self.model_randomize.layer1[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
+                                                #self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
 
                                     if j == 5:
                                         self.model_randomize.conv1.weight.detach().uniform_(-1,1)
-                                        self.model_randomize.bn1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.bn1.weight.detach().uniform_(-1,1)
 
                                     self.model_randomize.eval()
                                     self.model_randomize.zero_grad()
@@ -1203,54 +1203,54 @@ class resnet_solver(object):
                                     if j == 1: 
                                         for h in range(3):
                                             self.model_randomize.layer4[h].conv1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer4[h].conv2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer4[h].conv3.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
                                             if h == 0:
                                                 self.model_randomize.layer4[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
+                                                #self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
 
                                     if j == 2:
                                         for h in range(6):
                                             self.model_randomize.layer3[h].conv1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer3[h].conv2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer3[h].conv3.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
                                             if h == 0:
                                                 self.model_randomize.layer3[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
+                                                #self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
 
                                     if j == 3:
                                         for h in range(4):
                                             self.model_randomize.layer2[h].conv1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer2[h].conv2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer2[h].conv3.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
                                             if h == 0:
                                                 self.model_randomize.layer2[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
+                                                #self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
 
                                     if j == 4:
                                         for h in range(3):
                                             self.model_randomize.layer1[h].conv1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer1[h].conv2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
                                             self.model_randomize.layer1[h].conv3.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
                                             if h == 0:
                                                 self.model_randomize.layer1[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
+                                                #self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
 
                                     if j == 5:
                                         self.model_randomize.conv1.weight.detach().uniform_(-1,1)
-                                        self.model_randomize.bn1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.bn1.weight.detach().uniform_(-1,1)
 
                                     self.model_randomize.eval()
                                     self.model_randomize.zero_grad()
