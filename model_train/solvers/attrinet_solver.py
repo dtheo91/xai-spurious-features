@@ -858,7 +858,7 @@ class task_switch_solver(object):
         - None
         """
         self.net_g_random = copy.deepcopy(self.net_g)
-        self.layer_names = ["conv1", "up", "bn_layers", "down", "layer0", "task_embedding_layers"]
+        self.layer_names = ["conv1", "up", "bn_layers2", "bn_layers1", "down", "layer0"]
 
     def get_attributes(self, input, label_idx):
         """
@@ -1091,7 +1091,6 @@ class task_switch_solver(object):
                         self.create_random_model()
                         self.net_g_random.eval()
                         for a in range(6):
-                            # TODO: RANDOMIZE LAYERS
                             if a == 0:
                                 self.net_g_random.conv1.weight.uniform_(-1,1)
                             if a == 1:
@@ -1099,7 +1098,7 @@ class task_switch_solver(object):
                                 self.net_g_random.up1.transconv1.weight.uniform_(-1,1)
                                 self.net_g_random.up2.style1.transform.linear.bias.uniform_(-1,1)
                                 self.net_g_random.up2.transconv1.weight.uniform_(-1,1)
-                            if a == 2: 
+                            if a == 3: 
                                 self.net_g_random.bn_layer0.style1.transform.linear.bias.uniform_(-1,1)
                                 self.net_g_random.bn_layer0.style2.transform.linear.bias.uniform_(-1,1)
                                 self.net_g_random.bn_layer0.conv1.weight.uniform_(-1,1)
@@ -1114,7 +1113,7 @@ class task_switch_solver(object):
                                 self.net_g_random.bn_layer2.style2.transform.linear.bias.uniform_(-1,1)
                                 self.net_g_random.bn_layer2.conv1.weight.uniform_(-1,1)
                                 self.net_g_random.bn_layer2.conv2.weight.uniform_(-1,1)
-
+                            if a == 2:
                                 self.net_g_random.bn_layer3.style1.transform.linear.bias.uniform_(-1,1)
                                 self.net_g_random.bn_layer3.style2.transform.linear.bias.uniform_(-1,1)
                                 self.net_g_random.bn_layer3.conv1.weight.uniform_(-1,1)
@@ -1129,17 +1128,17 @@ class task_switch_solver(object):
                                 self.net_g_random.bn_layer5.style2.transform.linear.bias.uniform_(-1,1)
                                 self.net_g_random.bn_layer5.conv1.weight.uniform_(-1,1)
                                 self.net_g_random.bn_layer5.conv2.weight.uniform_(-1,1)
-                            if a == 3:
+                            if a == 4:
                                 self.net_g_random.down1.style1.transform.linear.bias.uniform_(-1,1)
                                 self.net_g_random.down1.conv1.weight.uniform_(-1,1)
                                 self.net_g_random.down2.style1.transform.linear.bias.uniform_(-1,1)
                                 self.net_g_random.down2.conv1.weight.uniform_(-1,1)
-                            if a == 4:
+                            if a == 5:
                                 self.net_g_random.layer0.style1.transform.linear.bias.uniform_(-1,1)
                                 self.net_g_random.layer0.conv1.weight.uniform_(-1,1)
-                            if a == 5:
-                                for p in [1,3,5,7,9,11,13,15]:
-                                    self.net_g_random.fcs.mapping[p].linear.bias.detach().uniform_(-1,1)
+                            #if a == 5:
+                            #    for p in [1,3,5,7,9,11,13,15]:
+                             #       self.net_g_random.fcs.mapping[p].linear.bias.detach().uniform_(-1,1)
                             random_attr.append(to_numpy(self.get_attributes_random(spu_img, 0)).squeeze(0))
                     #########################################
 

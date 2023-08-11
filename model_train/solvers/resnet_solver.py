@@ -99,7 +99,6 @@ class resnet_solver(object):
         self.exp_name = exp_configs.exp_name
         self.which_model = exp_configs.which_model
         self.model_randomize = None
-        self.layers = None
         self.layer_names = None
         self.grid = None
 
@@ -587,18 +586,14 @@ class resnet_solver(object):
         """
         if self.which_model == "calm":
             self.model_randomize = copy.deepcopy(self.model)
-            self.layers = [self.model_randomize.attention[0], self.model_randomize.conv_last, self.model_randomize.layer4, self.model_randomize.layer3, self.model_randomize.layer2, self.model_randomize.layer1, self.model_randomize.conv1] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
-            self.layer_names = ["attention", "conv_last", "layer4", "layer3", "layer2", "layer1", "conv1"]
-
+            self.layer_names = ["conv_last/attention", "layer4", "layer3", "layer2", "layer1", "conv1"]
 
         elif self.which_model == "cam":
             self.model_randomize = copy.deepcopy(self.model)
-            self.layers = [self.model_randomize.conv_last, self.model_randomize.layer4, self.model_randomize.layer3, self.model_randomize.layer2, self.model_randomize.layer1, self.model_randomize.conv1] #model_randomize.layer4, model_randomize.layer3 model_randomize.layer2, model_randomize.layer1, model_randomize.conv1
             self.layer_names = ["conv_last", "layer4", "layer3", "layer2", "layer1", "conv1"]
 
         elif self.which_model == "resnet" or self.which_model == "bagnet" or self.which_model == "bcos-resnet":
             self.model_randomize = copy.deepcopy(self.model)
-            self.layers = [self.model_randomize.fc, self.model_randomize.layer4, self.model_randomize.layer3, self.model_randomize.layer2, self.model_randomize.layer1, self.model_randomize.conv1]
             self.layer_names = ["fc", "layer4", "layer3", "layer2", "layer1", "conv1"]
 
 
@@ -862,8 +857,8 @@ class resnet_solver(object):
         sensitivity_values_user = [[] for _ in range(len(self.explainers))] # User
 
         if randomize:
-            ncc_random_values = [[ [] for _ in range(len(self.layers)) ] for _ in range(len(self.explainers))] # Model
-            ncc_random_values_ssim = [[ [] for _ in range(len(self.layers)) ] for _ in range(len(self.explainers))] # Model
+            ncc_random_values = [[ [] for _ in range(len(self.layer_names)) ] for _ in range(len(self.explainers))] # Model
+            ncc_random_values_ssim = [[ [] for _ in range(len(self.layer_names)) ] for _ in range(len(self.explainers))] # Model
 
         # Setup Dataloaders
         data_loader_cont = iter(self.test_loader)
@@ -918,7 +913,6 @@ class resnet_solver(object):
         iterations = 0
         with torch.no_grad():
             while iterations < num_samples:
-
                 ######### Sampling Policy #########
                 spu_data = next(data_loader_cont)
                 norm_data = next(data_loader_norm)
@@ -994,22 +988,65 @@ class resnet_solver(object):
                         # Randomization process
                         if randomize:
                             self.create_random_model()
-                            if name == "bcos-resnet":
-                                self.explanation_mode(self.model_randomize, active=True)
                             random_attr = []
                             if self.which_model == "resnet" or self.which_model == "bagnet":
-                                for j, layer in enumerate(self.layers):
-                                    if j == 0 or j == 5:
-                                        layer.weight.detach().uniform_(-1,1)
-                                        if j == 0:
-                                            layer.bias.detach().uniform_(-1,1)
-                                    else:
-                                        for block in layer:
-                                            block.conv1.weight.detach().uniform_(-1,1)
-                                            block.conv2.weight.detach().uniform_(-1,1)
-                                            block.conv3.weight.detach().uniform_(-1,1)
-                                            if block.downsample:
-                                                block.downsample[0].weight.detach().uniform_(-1,1)
+                                for j in range(6):
+
+                                    if j == 0:
+                                        self.model_randomize.fc.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.fc.bias.detach().uniform_(-1,1)
+
+                                    if j == 1:
+                                        for h in range(3):
+                                            self.model_randomize.layer4[h].conv1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].conv2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].conv3.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer4[h].downsample[0].weight.detach().uniform_(-1,1)
+                                                self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
+
+                                    if j == 2:
+                                        for h in range(6):
+                                            self.model_randomize.layer3[h].conv1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].conv2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].conv3.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer3[h].downsample[0].weight.detach().uniform_(-1,1)
+                                                self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
+
+                                    if j == 3:
+                                        for h in range(4):
+                                            self.model_randomize.layer2[h].conv1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].conv2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].conv3.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer2[h].downsample[0].weight.detach().uniform_(-1,1)
+                                                self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
+
+                                    if j == 4:
+                                        for h in range(3):
+                                            self.model_randomize.layer1[h].conv1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].conv2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].conv3.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer1[h].downsample[0].weight.detach().uniform_(-1,1)
+                                                self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
+
+                                    if j == 5:
+                                        self.model_randomize.conv1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.bn1.weight.detach().uniform_(-1,1)
 
                                     self.model_randomize.eval()
                                     self.model_randomize.zero_grad()
@@ -1045,36 +1082,109 @@ class resnet_solver(object):
                                     random_attr.append(spu_attr_random)
 
                             elif self.which_model == "bcos-resnet":
-                                    for j, layer in enumerate(self.layers):
-                                        if j == 0 or j == 5:
-                                            layer.linear.weight.detach().uniform_(-1,1)
-                                        else:
-                                            for block in layer:
-                                                block.conv1.linear.weight.detach().uniform_(-1,1)
-                                                block.conv2.linear.weight.detach().uniform_(-1,1)
-                                                block.conv3.linear.weight.detach().uniform_(-1,1)
-                                                if block.downsample:
-                                                    block.downsample[0].linear.weight.detach().uniform_(-1,1)
+                                for j in range(6):
 
-                                        self.model_randomize.eval()
-                                        self.model_randomize.zero_grad()
+                                    if j == 0:
+                                        self.model_randomize.fc.linear.weight.detach().uniform_(-1,1)
 
-                                        explainer_random = self.random_explainers[l](self.model_randomize)
-                                        spu_attr_random = get_attribution(explainer_random, spu_img_ext, target_label_spu_random)
-                                        spu_attr_random = np.expand_dims(np.mean(spu_attr_random, axis=0), axis=0)
-                                        random_attr.append(spu_attr_random)
+                                    if j == 1:
+                                        for h in range(3):
+                                            self.model_randomize.layer4[h].conv1.linear.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].conv2.linear.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].conv3.linear.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer4[h].downsample[0].linear.weight.detach().uniform_(-1,1)
+
+                                    if j == 2:
+                                        for h in range(6):
+                                            self.model_randomize.layer3[h].conv1.linear.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].conv2.linear.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].conv3.linear.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer3[h].downsample[0].linear.weight.detach().uniform_(-1,1)
+
+                                    if j == 3:
+                                        for h in range(4):
+                                            self.model_randomize.layer2[h].conv1.linear.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].conv2.linear.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].conv3.linear.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer2[h].downsample[0].linear.weight.detach().uniform_(-1,1)
+
+                                    if j == 4:
+                                        for h in range(3):
+                                            self.model_randomize.layer1[h].conv1.linear.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].conv2.linear.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].conv3.linear.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer1[h].downsample[0].linear.weight.detach().uniform_(-1,1)
+
+                                    if j == 5:
+                                        self.model_randomize.conv1.linear.weight.detach().uniform_(-1,1)
+
+                                    self.explanation_mode(self.model_randomize, active=True)
+                                    explainer_random = self.random_explainers[l](self.model_randomize)
+                                    spu_attr_random = get_attribution(explainer_random, spu_img_ext, target_label_spu_random)
+                                    spu_attr_random = np.expand_dims(np.mean(spu_attr_random, axis=0), axis=0)
+                                    random_attr.append(spu_attr_random)
 
                             elif self.which_model == "cam":
-                                for j, layer in enumerate(self.layers):
-                                    if j == 0 or j == 5:
-                                        layer.weight.detach().uniform_(-1,1)
-                                    else:
-                                        for block in layer:
-                                            block.conv1.weight.detach().uniform_(-1,1)
-                                            block.conv2.weight.detach().uniform_(-1,1)
-                                            block.conv3.weight.detach().uniform_(-1,1)
-                                            if block.downsample:
-                                                block.downsample[0].weight.detach().uniform_(-1,1)
+                                for j in range(6):
+
+                                    if j == 0:
+                                        self.model_randomize.conv_last.weight.detach().uniform_(-1,1)
+
+                                    if j == 1:
+                                        for h in range(3):
+                                            self.model_randomize.layer4[h].conv1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].conv2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].conv3.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer4[h].downsample[0].weight.detach().uniform_(-1,1)
+                                                self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
+
+                                    if j == 2:
+                                        for h in range(6):
+                                            self.model_randomize.layer3[h].conv1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].conv2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].conv3.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer3[h].downsample[0].weight.detach().uniform_(-1,1)
+                                                self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
+
+                                    if j == 3:
+                                        for h in range(4):
+                                            self.model_randomize.layer2[h].conv1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].conv2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].conv3.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer2[h].downsample[0].weight.detach().uniform_(-1,1)
+                                                self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
+
+                                    if j == 4:
+                                        for h in range(3):
+                                            self.model_randomize.layer1[h].conv1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].conv2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].conv3.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer1[h].downsample[0].weight.detach().uniform_(-1,1)
+                                                self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
+
+                                    if j == 5:
+                                        self.model_randomize.conv1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.bn1.weight.detach().uniform_(-1,1)
 
                                     self.model_randomize.eval()
                                     self.model_randomize.zero_grad()
@@ -1084,16 +1194,63 @@ class resnet_solver(object):
                                     random_attr.append(spu_attr_random)
 
                             elif self.which_model == "calm":
-                                for j, layer in enumerate(self.layers):
-                                    if j == 0 or j == 1 or j==6:
-                                        layer.weight.detach().uniform_(-1,1)
-                                    else:
-                                        for block in layer:
-                                            block.conv1.weight.detach().uniform_(-1,1)
-                                            block.conv2.weight.detach().uniform_(-1,1)
-                                            block.conv3.weight.detach().uniform_(-1,1)
-                                            if block.downsample:
-                                                block.downsample[0].weight.detach().uniform_(-1,1)
+                                for j in range(6):
+
+                                    if j == 0:
+                                        self.model_randomize.conv_last.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.attention[0].weight.detach().uniform_(-1,1)
+
+                                    if j == 1: 
+                                        for h in range(3):
+                                            self.model_randomize.layer4[h].conv1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].conv2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].conv3.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer4[h].downsample[0].weight.detach().uniform_(-1,1)
+                                                self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
+
+                                    if j == 2:
+                                        for h in range(6):
+                                            self.model_randomize.layer3[h].conv1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].conv2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].conv3.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer3[h].downsample[0].weight.detach().uniform_(-1,1)
+                                                self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
+
+                                    if j == 3:
+                                        for h in range(4):
+                                            self.model_randomize.layer2[h].conv1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].conv2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].conv3.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer2[h].downsample[0].weight.detach().uniform_(-1,1)
+                                                self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
+
+                                    if j == 4:
+                                        for h in range(3):
+                                            self.model_randomize.layer1[h].conv1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].conv2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].conv3.weight.detach().uniform_(-1,1)
+                                            self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
+                                            if h == 0:
+                                                self.model_randomize.layer1[h].downsample[0].weight.detach().uniform_(-1,1)
+                                                self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
+
+                                    if j == 5:
+                                        self.model_randomize.conv1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.bn1.weight.detach().uniform_(-1,1)
 
                                     self.model_randomize.eval()
                                     self.model_randomize.zero_grad()
@@ -1101,11 +1258,10 @@ class resnet_solver(object):
                                     explainer_random = self.random_explainers[l](self.model_randomize)
                                     spu_attr_random = get_attribution(explainer_random, spu_img, target_label_spu_random)
 
-                                    if explainer.name == "Calm":
-                                        # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
-                                        spu_attr_random[np.isnan(spu_attr_random)] = 0
-                                        spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
-                                        spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
+                                    # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
+                                    spu_attr_random[np.isnan(spu_attr_random)] = 0
+                                    spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
+                                    spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
 
                                     random_attr.append(spu_attr_random)
 
