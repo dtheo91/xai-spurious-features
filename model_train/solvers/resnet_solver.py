@@ -24,7 +24,7 @@ from utils.attribution_utils import ncc, cs, complexity, compactness, flip_ratio
 
 # Explanations
 from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GuidedBackprop_explainer, LRP_explainer, InputXGradient_explainer, DeepLift_explainer
-from posthoc_explanations.explainers import GCam_explainer, GuidedGCam_explainer, Cam_explainer, Calm_explainer
+from posthoc_explanations.explainers import GCam_explainer, GuidedGCam_explainer, Cam_explainer, Calm_explainer, GradCampp_explainer, GuidedGCampp_explainer
 from posthoc_explanations.explainers import ShapleyValues_explainer, Lime_explainer, Occlusion_explainer
 from posthoc_explanations.explainers import gif_explainer, BCOS_explainer, BAGNET_explainer
 from posthoc_explanations.DeepTaylor import model_flattening, ActivationStoringNet, DTD
@@ -604,7 +604,7 @@ class resnet_solver(object):
         This method initializes the explainers based on the specified explainer type.
 
         Parameters:
-        - which_explainer (str): The type of explainer to set. Options: 'gradient_methods', 'cam_methods', 'perturbation_methods', 'contrastive'.
+        - which_explainer (str): The type of explainer to set. Options: 'gradient_methods', 'cam_methods', 'perturbation_methods', 'contrastive', 'cam_methods_pp'.
         """
 
         if which_explainer == 'gradient_methods':
@@ -634,6 +634,15 @@ class resnet_solver(object):
             
             self.random_explainers = [GCam_explainer,
                                         GuidedGCam_explainer
+                                        ]
+            
+        if which_explainer == 'cam_methods_pp':
+            self.explainers = [GradCampp_explainer(self.model, layer="layer4"),
+                               GuidedGCampp_explainer(self.model, layer="layer4")
+                                    ]
+            
+            self.random_explainers = [GradCampp_explainer,
+                                        GuidedGCampp_explainer
                                         ]
             
         if which_explainer == "perturbation_methods":
@@ -833,7 +842,7 @@ class resnet_solver(object):
             if type == "dark":
                 num_superpixels = 27
                 num_pixels_super = 27*400
-        if name == "cam_methods" or name == "cam" or name == "calm":
+        if name == "cam_methods" or name == "cam" or name == "calm" or name == "cam_methods_pp":
             expanded_confounder = expanded_confounder_grid(type=type, size=10)
             if type == "tag":
                 num_superpixels = 8
@@ -882,6 +891,10 @@ class resnet_solver(object):
             colormap_spider = {'GradCam': 'dodgerblue', 'Guided GradCam': 'gold'}
             # For plotting
             figsize = (10, 10)
+        elif name == "cam_methods_pp":
+            colormap_spider = {'GradCam++': 'dodgerblue', 'Guided GradCam++': 'gold'}
+            # For plotting
+            figsize = (10, 10)
         elif name == "cam":
             colormap_spider = {'Cam': 'dodgerblue'}
             # For plotting
@@ -911,626 +924,627 @@ class resnet_solver(object):
         fig_single2, axes4 = plt.subplots()
 
         iterations = 0
-        with torch.no_grad():
-            while iterations < num_samples:
-                ######### Sampling Policy #########
+        while iterations < num_samples:
+            ######### Sampling Policy #########
+            spu_data = next(data_loader_cont)
+            norm_data = next(data_loader_norm)
+
+            while int(spu_data['label'].item()) != 0 & int(spu_data['contaim_label'].item()) != 1:
                 spu_data = next(data_loader_cont)
                 norm_data = next(data_loader_norm)
 
-                while int(spu_data['label'].item()) != 0 & int(spu_data['contaim_label'].item()) != 1:
-                    spu_data = next(data_loader_cont)
-                    norm_data = next(data_loader_norm)
+            spu_img = spu_data['img'].to(self.device)
+            norm_img = norm_data['img'].to(self.device)
 
-                spu_img = spu_data['img'].to(self.device)
-                norm_img = norm_data['img'].to(self.device)
+            if self.which_model == "bcos-resnet":
+                spu_img_ext = extend_channels(spu_img).to(self.device)
+                norm_img_ext = extend_channels(norm_img).to(self.device)
 
-                if self.which_model == "bcos-resnet":
-                    spu_img_ext = extend_channels(spu_img).to(self.device)
-                    norm_img_ext = extend_channels(norm_img).to(self.device)
+                logits_spu = self.model(spu_img_ext)
+                logits_norm = self.model(norm_img_ext)
+            else:
+                logits_spu = self.model(spu_img)
+                logits_norm = self.model(norm_img)
 
-                    logits_spu = self.model(spu_img_ext)
-                    logits_norm = self.model(norm_img_ext)
+                if self.which_model == "cam":
+                    logits_spu = logits_spu["logits"]
+                    logits_norm = logits_norm["logits"]
+
+            if self.softmax:
+                target_label_spu = 1
+                target_label_norm = 0
+                target_label_spu_random = 1
+                num_output = 2
+                if self.which_model == "calm":
+                    spu_y_pred_output = logits_spu["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities (pretty much too lazy to rename logits_spu)
+                    norm_y_pred_output = logits_norm["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities
                 else:
-                    logits_spu = self.model(spu_img)
-                    logits_norm = self.model(norm_img)
+                    #spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
+                    #norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
+                    spu_y_pred_output = torch.softmax(logits_spu, dim=1)[:, 1]
+                    norm_y_pred_output = torch.softmax(logits_norm, dim=1)[:, 1]
+            else:
+                target_label_spu = 0
+                target_label_norm = 0
+                target_label_spu_random = 0
+                num_output = 1
 
-                    if self.which_model == "cam":
-                        logits_spu = logits_spu["logits"]
-                        logits_norm = logits_norm["logits"]
+                spu_y_pred_output = torch.sigmoid(logits_spu)
+                norm_y_pred_output = torch.sigmoid(logits_norm)
 
-                if self.softmax:
-                    target_label_spu = 1
-                    target_label_norm = 0
-                    target_label_spu_random = 1
-                    num_output = 2
-                    if self.which_model == "calm":
-                        spu_y_pred_output = logits_spu["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities (pretty much too lazy to rename logits_spu)
-                        norm_y_pred_output = logits_norm["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities
+            if spu_y_pred_output.item() >= self.threshold.item():
+                spu_y_pred = 1
+            else:
+                spu_y_pred = 0
+
+            if norm_y_pred_output.item() >= self.threshold.item():
+                norm_y_pred = 1
+            else:
+                norm_y_pred = 0
+
+            if spu_y_pred == 1 and norm_y_pred==0:
+                for l, explainer in enumerate(self.explainers):
+                    ####### Get Attributions ########
+                    if explainer.name == "DeepTaylor":
+                        spu_attr = get_attribution_DTD(explainer, spu_img.cpu(), act_store_model, num_output)
+                        norm_attr = get_attribution_DTD(explainer, norm_img.cpu(), act_store_model, num_output)
+                    elif name == "bcos-resnet":
+                        spu_attr = get_attribution(explainer, spu_img_ext, target_label_spu )
+                        norm_attr = get_attribution(explainer, norm_img_ext, target_label_norm)
+                        spu_attr = np.expand_dims(np.mean(spu_attr, axis=0), axis=0)
+                        norm_attr = np.expand_dims(np.mean(norm_attr, axis=0), axis=0)
                     else:
-                        #spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
-                        #norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
-                        spu_y_pred_output = torch.softmax(logits_spu, dim=1)[:, 1]
-                        norm_y_pred_output = torch.softmax(logits_norm, dim=1)[:, 1]
-                else:
-                    target_label_spu = 0
-                    target_label_norm = 0
-                    target_label_spu_random = 0
-                    num_output = 1
+                        spu_attr = get_attribution(explainer, spu_img, target_label_spu)
+                        norm_attr = get_attribution(explainer, norm_img, target_label_norm)
+                        
+                    # Randomization process
+                    if randomize:
+                        self.create_random_model()
+                        random_attr = []
+                        if self.which_model == "resnet" or self.which_model == "bagnet":
+                            for j in range(6):
 
-                    spu_y_pred_output = torch.sigmoid(logits_spu)
-                    norm_y_pred_output = torch.sigmoid(logits_norm)
+                                if j == 0:
+                                    self.model_randomize.fc.weight.detach().uniform_(-1,1)
+                                    self.model_randomize.fc.bias.detach().uniform_(-1,1)
 
-                if spu_y_pred_output.item() >= self.threshold.item():
-                    spu_y_pred = 1
-                else:
-                    spu_y_pred = 0
+                                if j == 1:
+                                    for h in range(3):
+                                        self.model_randomize.layer4[h].conv1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer4[h].conv2.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer4[h].conv3.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer4[h].downsample[0].weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
 
-                if norm_y_pred_output.item() >= self.threshold.item():
-                    norm_y_pred = 1
-                else:
-                    norm_y_pred = 0
+                                if j == 2:
+                                    for h in range(6):
+                                        self.model_randomize.layer3[h].conv1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer3[h].conv2.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer3[h].conv3.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer3[h].downsample[0].weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
 
-                if spu_y_pred == 1 and norm_y_pred==0:
-                    for l, explainer in enumerate(self.explainers):
-                        ####### Get Attributions ########
-                        if explainer.name == "DeepTaylor":
-                            spu_attr = get_attribution_DTD(explainer, spu_img.cpu(), act_store_model, num_output)
-                            norm_attr = get_attribution_DTD(explainer, norm_img.cpu(), act_store_model, num_output)
-                        elif name == "bcos-resnet":
-                            spu_attr = get_attribution(explainer, spu_img_ext, target_label_spu )
-                            norm_attr = get_attribution(explainer, norm_img_ext, target_label_norm)
-                            spu_attr = np.expand_dims(np.mean(spu_attr, axis=0), axis=0)
-                            norm_attr = np.expand_dims(np.mean(norm_attr, axis=0), axis=0)
-                        else:
-                            spu_attr = get_attribution(explainer, spu_img, target_label_spu)
-                            norm_attr = get_attribution(explainer, norm_img, target_label_norm)
-                            
-                        # Randomization process
-                        if randomize:
-                            self.create_random_model()
-                            random_attr = []
-                            if self.which_model == "resnet" or self.which_model == "bagnet":
-                                for j in range(6):
+                                if j == 3:
+                                    for h in range(4):
+                                        self.model_randomize.layer2[h].conv1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer2[h].conv2.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer2[h].conv3.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer2[h].downsample[0].weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
 
-                                    if j == 0:
-                                        self.model_randomize.fc.weight.detach().uniform_(-1,1)
-                                        self.model_randomize.fc.bias.detach().uniform_(-1,1)
+                                if j == 4:
+                                    for h in range(3):
+                                        self.model_randomize.layer1[h].conv1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer1[h].conv2.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer1[h].conv3.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer1[h].downsample[0].weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
 
-                                    if j == 1:
-                                        for h in range(3):
-                                            self.model_randomize.layer4[h].conv1.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].conv2.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].conv3.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer4[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                #self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
+                                if j == 5:
+                                    self.model_randomize.conv1.weight.detach().uniform_(-1,1)
+                                    #self.model_randomize.bn1.weight.detach().uniform_(-1,1)
 
-                                    if j == 2:
-                                        for h in range(6):
-                                            self.model_randomize.layer3[h].conv1.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].conv2.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].conv3.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer3[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                #self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
+                                self.model_randomize.eval()
+                                self.model_randomize.zero_grad()
 
-                                    if j == 3:
-                                        for h in range(4):
-                                            self.model_randomize.layer2[h].conv1.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].conv2.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].conv3.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer2[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                #self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
-
-                                    if j == 4:
-                                        for h in range(3):
-                                            self.model_randomize.layer1[h].conv1.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].conv2.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].conv3.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer1[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                #self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
-
-                                    if j == 5:
-                                        self.model_randomize.conv1.weight.detach().uniform_(-1,1)
-                                        #self.model_randomize.bn1.weight.detach().uniform_(-1,1)
-
-                                    self.model_randomize.eval()
-                                    self.model_randomize.zero_grad()
-
-                                    if explainer.name == "DeepTaylor":
-                                        model_dtd_random = copy.deepcopy(self.model_randomize)
-                                        model_dtd_random.cpu()  
-                                        module_list_random = model_flattening(model_dtd_random)
-                                        act_store_model_random = ActivationStoringNet(module_list_random)
-                                        spu_attr_random = get_attribution_DTD(explainer, spu_img.cpu(), act_store_model_random, num_output)
+                                if explainer.name == "DeepTaylor":
+                                    model_dtd_random = copy.deepcopy(self.model_randomize)
+                                    model_dtd_random.cpu()  
+                                    module_list_random = model_flattening(model_dtd_random)
+                                    act_store_model_random = ActivationStoringNet(module_list_random)
+                                    spu_attr_random = get_attribution_DTD(explainer, spu_img.cpu(), act_store_model_random, num_output)
+                                else:
+                                    if explainer.name == "SmoothGrad":
+                                        explainer_random = self.random_explainers[l](self.model_randomize, noise=True, nt_samples=10, nt_type="smoothgrad")
+                                    elif explainer.name == "Lime":
+                                        explainer_random = self.random_explainers[l](self.model_randomize, "own", self.grid, device=self.device)
+                                    elif explainer.name == "Shap":
+                                        explainer_random = self.random_explainers[l](self.model_randomize, "own", self.grid, device=self.device)
+                                    elif self.which_model == "bagnet":
+                                        explainer_random = self.random_explainers[l](self.model_randomize, 33, device=self.device)
+                                    elif name == "cam_methods":
+                                        explainer_random = self.random_explainers[l](self.model_randomize, layer=self.model_randomize.layer4[-1])
+                                    elif name == "cam_methods_pp":
+                                        explainer_random = self.random_explainers[l](self.model_randomize, layer="layer4")
                                     else:
-                                        if explainer.name == "SmoothGrad":
-                                            explainer_random = self.random_explainers[l](self.model_randomize, noise=True, nt_samples=10, nt_type="smoothgrad")
-                                        elif explainer.name == "Lime":
-                                            explainer_random = self.random_explainers[l](self.model_randomize, "own", self.grid, device=self.device)
-                                        elif explainer.name == "Shap":
-                                            explainer_random = self.random_explainers[l](self.model_randomize, "own", self.grid, device=self.device)
-                                        elif self.which_model == "bagnet":
-                                            explainer_random = self.random_explainers[l](self.model_randomize, 33, device=self.device)
-                                        elif name == "cam_methods":
-                                            explainer_random = self.random_explainers[l](self.model_randomize, layer=self.model_randomize.layer4[-1])
-                                        else:
-                                            explainer_random = self.random_explainers[l](self.model_randomize)
+                                        explainer_random = self.random_explainers[l](self.model_randomize)
 
-                                        spu_attr_random = get_attribution(explainer_random, spu_img, target_label_spu_random)
-
-                                        if explainer.name == "LRP" or explainer.name == "Guided GradCam":
-                                            # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
-                                            spu_attr_random[np.isnan(spu_attr_random)] = 0
-                                            spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
-                                            spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
-
-                                    random_attr.append(spu_attr_random)
-
-                            elif self.which_model == "bcos-resnet":
-                                for j in range(6):
-
-                                    if j == 0:
-                                        self.model_randomize.fc.linear.weight.detach().uniform_(-1,1)
-
-                                    if j == 1:
-                                        for h in range(3):
-                                            self.model_randomize.layer4[h].conv1.linear.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].conv2.linear.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].conv3.linear.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer4[h].downsample[0].linear.weight.detach().uniform_(-1,1)
-
-                                    if j == 2:
-                                        for h in range(6):
-                                            self.model_randomize.layer3[h].conv1.linear.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].conv2.linear.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].conv3.linear.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer3[h].downsample[0].linear.weight.detach().uniform_(-1,1)
-
-                                    if j == 3:
-                                        for h in range(4):
-                                            self.model_randomize.layer2[h].conv1.linear.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].conv2.linear.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].conv3.linear.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer2[h].downsample[0].linear.weight.detach().uniform_(-1,1)
-
-                                    if j == 4:
-                                        for h in range(3):
-                                            self.model_randomize.layer1[h].conv1.linear.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].conv2.linear.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].conv3.linear.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer1[h].downsample[0].linear.weight.detach().uniform_(-1,1)
-
-                                    if j == 5:
-                                        self.model_randomize.conv1.linear.weight.detach().uniform_(-1,1)
-
-                                    self.explanation_mode(self.model_randomize, active=True)
-                                    explainer_random = self.random_explainers[l](self.model_randomize)
-                                    spu_attr_random = get_attribution(explainer_random, spu_img_ext, target_label_spu_random)
-                                    spu_attr_random = np.expand_dims(np.mean(spu_attr_random, axis=0), axis=0)
-                                    random_attr.append(spu_attr_random)
-
-                            elif self.which_model == "cam":
-                                for j in range(6):
-
-                                    if j == 0:
-                                        self.model_randomize.conv_last.weight.detach().uniform_(-1,1)
-
-                                    if j == 1:
-                                        for h in range(3):
-                                            self.model_randomize.layer4[h].conv1.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].conv2.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].conv3.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer4[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                #self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
-
-                                    if j == 2:
-                                        for h in range(6):
-                                            self.model_randomize.layer3[h].conv1.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].conv2.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].conv3.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer3[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                #self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
-
-                                    if j == 3:
-                                        for h in range(4):
-                                            self.model_randomize.layer2[h].conv1.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].conv2.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].conv3.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer2[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                #self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
-
-                                    if j == 4:
-                                        for h in range(3):
-                                            self.model_randomize.layer1[h].conv1.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].conv2.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].conv3.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer1[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                #self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
-
-                                    if j == 5:
-                                        self.model_randomize.conv1.weight.detach().uniform_(-1,1)
-                                        #self.model_randomize.bn1.weight.detach().uniform_(-1,1)
-
-                                    self.model_randomize.eval()
-                                    self.model_randomize.zero_grad()
-
-                                    explainer_random = self.random_explainers[l](self.model_randomize)
-                                    spu_attr_random = get_attribution(explainer_random, spu_img, target_label_spu_random)
-                                    random_attr.append(spu_attr_random)
-
-                            elif self.which_model == "calm":
-                                for j in range(6):
-
-                                    if j == 0:
-                                        self.model_randomize.conv_last.weight.detach().uniform_(-1,1)
-                                        self.model_randomize.attention[0].weight.detach().uniform_(-1,1)
-
-                                    if j == 1: 
-                                        for h in range(3):
-                                            self.model_randomize.layer4[h].conv1.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].conv2.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer4[h].conv3.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer4[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                #self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
-
-                                    if j == 2:
-                                        for h in range(6):
-                                            self.model_randomize.layer3[h].conv1.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].conv2.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer3[h].conv3.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer3[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                #self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
-
-                                    if j == 3:
-                                        for h in range(4):
-                                            self.model_randomize.layer2[h].conv1.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].conv2.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer2[h].conv3.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer2[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                #self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
-
-                                    if j == 4:
-                                        for h in range(3):
-                                            self.model_randomize.layer1[h].conv1.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].conv2.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
-                                            self.model_randomize.layer1[h].conv3.weight.detach().uniform_(-1,1)
-                                            #self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
-                                            if h == 0:
-                                                self.model_randomize.layer1[h].downsample[0].weight.detach().uniform_(-1,1)
-                                                #self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
-
-                                    if j == 5:
-                                        self.model_randomize.conv1.weight.detach().uniform_(-1,1)
-                                        #self.model_randomize.bn1.weight.detach().uniform_(-1,1)
-
-                                    self.model_randomize.eval()
-                                    self.model_randomize.zero_grad()
-
-                                    explainer_random = self.random_explainers[l](self.model_randomize)
                                     spu_attr_random = get_attribution(explainer_random, spu_img, target_label_spu_random)
 
-                                    # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
-                                    spu_attr_random[np.isnan(spu_attr_random)] = 0
-                                    spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
-                                    spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
+                                    if explainer.name == "LRP" or explainer.name == "Guided GradCam" or explainer.name == "Guided GradCam++":
+                                        # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
+                                        spu_attr_random[np.isnan(spu_attr_random)] = 0
+                                        spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
+                                        spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
 
-                                    random_attr.append(spu_attr_random)
+                                random_attr.append(spu_attr_random)
+
+                        elif self.which_model == "bcos-resnet":
+                            for j in range(6):
+
+                                if j == 0:
+                                    self.model_randomize.fc.linear.weight.detach().uniform_(-1,1)
+
+                                if j == 1:
+                                    for h in range(3):
+                                        self.model_randomize.layer4[h].conv1.linear.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer4[h].conv2.linear.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer4[h].conv3.linear.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer4[h].downsample[0].linear.weight.detach().uniform_(-1,1)
+
+                                if j == 2:
+                                    for h in range(6):
+                                        self.model_randomize.layer3[h].conv1.linear.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer3[h].conv2.linear.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer3[h].conv3.linear.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer3[h].downsample[0].linear.weight.detach().uniform_(-1,1)
+
+                                if j == 3:
+                                    for h in range(4):
+                                        self.model_randomize.layer2[h].conv1.linear.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer2[h].conv2.linear.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer2[h].conv3.linear.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer2[h].downsample[0].linear.weight.detach().uniform_(-1,1)
+
+                                if j == 4:
+                                    for h in range(3):
+                                        self.model_randomize.layer1[h].conv1.linear.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer1[h].conv2.linear.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer1[h].conv3.linear.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer1[h].downsample[0].linear.weight.detach().uniform_(-1,1)
+
+                                if j == 5:
+                                    self.model_randomize.conv1.linear.weight.detach().uniform_(-1,1)
+
+                                self.explanation_mode(self.model_randomize, active=True)
+                                explainer_random = self.random_explainers[l](self.model_randomize)
+                                spu_attr_random = get_attribution(explainer_random, spu_img_ext, target_label_spu_random)
+                                spu_attr_random = np.expand_dims(np.mean(spu_attr_random, axis=0), axis=0)
+                                random_attr.append(spu_attr_random)
+
+                        elif self.which_model == "cam":
+                            for j in range(6):
+
+                                if j == 0:
+                                    self.model_randomize.conv_last.weight.detach().uniform_(-1,1)
+
+                                if j == 1:
+                                    for h in range(3):
+                                        self.model_randomize.layer4[h].conv1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer4[h].conv2.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer4[h].conv3.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer4[h].downsample[0].weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
+
+                                if j == 2:
+                                    for h in range(6):
+                                        self.model_randomize.layer3[h].conv1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer3[h].conv2.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer3[h].conv3.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer3[h].downsample[0].weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
+
+                                if j == 3:
+                                    for h in range(4):
+                                        self.model_randomize.layer2[h].conv1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer2[h].conv2.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer2[h].conv3.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer2[h].downsample[0].weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
+
+                                if j == 4:
+                                    for h in range(3):
+                                        self.model_randomize.layer1[h].conv1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer1[h].conv2.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer1[h].conv3.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer1[h].downsample[0].weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
+
+                                if j == 5:
+                                    self.model_randomize.conv1.weight.detach().uniform_(-1,1)
+                                    #self.model_randomize.bn1.weight.detach().uniform_(-1,1)
+
+                                self.model_randomize.eval()
+                                self.model_randomize.zero_grad()
+
+                                explainer_random = self.random_explainers[l](self.model_randomize)
+                                spu_attr_random = get_attribution(explainer_random, spu_img, target_label_spu_random)
+                                random_attr.append(spu_attr_random)
+
+                        elif self.which_model == "calm":
+                            for j in range(6):
+
+                                if j == 0:
+                                    self.model_randomize.conv_last.weight.detach().uniform_(-1,1)
+                                    self.model_randomize.attention[0].weight.detach().uniform_(-1,1)
+
+                                if j == 1: 
+                                    for h in range(3):
+                                        self.model_randomize.layer4[h].conv1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer4[h].bn1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer4[h].conv2.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer4[h].bn2.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer4[h].conv3.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer4[h].bn3.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer4[h].downsample[0].weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer4[h].downsample[1].weight.detach().uniform_(-1,1)   
+
+                                if j == 2:
+                                    for h in range(6):
+                                        self.model_randomize.layer3[h].conv1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer3[h].bn1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer3[h].conv2.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer3[h].bn2.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer3[h].conv3.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer3[h].bn3.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer3[h].downsample[0].weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer3[h].downsample[1].weight.detach().uniform_(-1,1)    
+
+                                if j == 3:
+                                    for h in range(4):
+                                        self.model_randomize.layer2[h].conv1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer2[h].bn1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer2[h].conv2.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer2[h].bn2.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer2[h].conv3.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer2[h].bn3.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer2[h].downsample[0].weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer2[h].downsample[1].weight.detach().uniform_(-1,1)    
+
+                                if j == 4:
+                                    for h in range(3):
+                                        self.model_randomize.layer1[h].conv1.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer1[h].bn1.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer1[h].conv2.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer1[h].bn2.weight.detach().uniform_(-1,1)
+                                        self.model_randomize.layer1[h].conv3.weight.detach().uniform_(-1,1)
+                                        #self.model_randomize.layer1[h].bn3.weight.detach().uniform_(-1,1)
+                                        if h == 0:
+                                            self.model_randomize.layer1[h].downsample[0].weight.detach().uniform_(-1,1)
+                                            #self.model_randomize.layer1[h].downsample[1].weight.detach().uniform_(-1,1)   
+
+                                if j == 5:
+                                    self.model_randomize.conv1.weight.detach().uniform_(-1,1)
+                                    #self.model_randomize.bn1.weight.detach().uniform_(-1,1)
+
+                                self.model_randomize.eval()
+                                self.model_randomize.zero_grad()
+
+                                explainer_random = self.random_explainers[l](self.model_randomize)
+                                spu_attr_random = get_attribution(explainer_random, spu_img, target_label_spu_random)
+
+                                # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
+                                spu_attr_random[np.isnan(spu_attr_random)] = 0
+                                spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
+                                spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
+
+                                random_attr.append(spu_attr_random)
 
 
-                        #########################################
-                        if name == "gradient_methods" or name == "bcos-resnet": 
-                            spu_attr_sign = np.abs(spu_attr)
-                            norm_attr_sign = np.abs(norm_attr)
-                            if randomize:
-                                for a in range(len(random_attr)):
-                                    random_attr[a] = np.abs(random_attr[a])
-                                #spu_attr_random_sign = np.abs(spu_attr_random)
-                        elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm" or name == "bagnet":
-                            spu_attr_sign = np.clip(spu_attr, 0, None)
-                            norm_attr_sign = np.clip(norm_attr, 0, None)
-                            if randomize:
-                                for a in range(len(random_attr)):
-                                    random_attr[a] = np.clip(random_attr[a], 0, None)
-                                #spu_attr_random_sign = np.clip(spu_attr_random, 0, None)
-                        ######## Create Visual and Masks ########
-                        if name == "gradient_methods" or name == "bcos-resnet":
-                            spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
-                            norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
-                            if randomize:
-                                for a in range(len(random_attr)):
-                                    random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=99.0, smooth=5.0)
-                            sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
-                        elif explainer.name == "Rise":
-                            pass
-                        elif name == "bagnet":
-                            spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=None)
-                            norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=None)
-                            if randomize:
-                                for a in range(len(random_attr)):
-                                    random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=99.0, smooth=None)
-                            sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
-                        elif name == "perturbation_methods":
-                            spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
-                            norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
-                            if randomize:
-                                for a in range(len(random_attr)):
-                                    random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=None, smooth=None)
-                            sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_super) #create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
-                        elif explainer.name == "Guided GradCam":
-                            spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
-                            norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
-                            if randomize:
-                                for a in range(len(random_attr)):
-                                    random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=99.0, smooth=5.0)
-                            sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
-                        elif name == "cam_methods" or name == "cam" or name=="calm":
-                            spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
-                            norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
-                            if randomize:
-                                for a in range(len(random_attr)):
-                                    random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=None, smooth=None)
-                            sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_super) #create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
-
-                        visible_mask = create_visible_mask(spu_attr_visible, threshold=visual_threshold)
-                        #########################################
-
-                        ######## Plot Images #########
-                        if iterations < 3: 
-                            axes3.imshow(spu_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
-                            axes3.imshow(spu_attr_visible, 
-                                    vmin=-1, vmax=1, 
-                                    cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
-                                    alpha=0.8
-                                    )
-                            axes3.set_xticks([])
-                            axes3.set_yticks([])
-                            fig_single.savefig(os.path.join(self.output_dir, f'{explainer.name}_{type}_{iterations}.png'), bbox_inches='tight')
-
-                            axes4.imshow(norm_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
-                            axes4.imshow(norm_attr_visible, 
-                                    vmin=-1, vmax=1, 
-                                    cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
-                                    alpha=0.8
-                                    )
-                            axes4.set_xticks([])
-                            axes4.set_yticks([])
-                            fig_single2.savefig(os.path.join(self.output_dir, f'{explainer.name}_{type}_{iterations}_norm.png'), bbox_inches='tight')
-
-                            # 4. Single Images Figure
-                            if randomize:
-                                fig_single_random, axes5 = plt.subplots()
-                                for a in range(len(random_attr)):
-                                    axes5.imshow(spu_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
-                                    axes5.imshow(random_attr[a], 
-                                            vmin=-1, vmax=1, 
-                                            cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
-                                            alpha=0.8
-                                            )
-                                    axes5.set_xticks([])
-                                    axes5.set_yticks([])
-                                    fig_single_random.savefig(os.path.join(self.output_dir, f'{explainer.name}_{type}_{iterations}_random_{self.layer_names[a]}.png'), bbox_inches='tight')
-
-                            plot_attributions(axes, l, iterations, spu_img, spu_attr_visible, 
-                                              norm_img, norm_attr_visible, explainer.name)
-                            plot_masks(axes2, l, iterations, spu_img, sparse_mask, visible_mask, explainer.name)
-                        #########################################
-
-                        ####### Calculate Metrics ########        
-                        # Confounder Sensitivity
-                        sensitivity_values[l].append(cs(sparse_mask, confounder))
-                        # Confounder Sensitivity User 
-                        sensitivity_values_user[l].append(cs(visible_mask, confounder))
-                        # Target Sensitivity
-                        #if explainer.name == "LRP": #Values too large for NCC
-                        #    target_sensitivity_values[l].append(ncc(normalize(spu_attr), normalize(norm_attr)))
-                        #else:
-                        target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
-                        target_sensitivity_values_visual[l].append(ncc(spu_attr_visible, norm_attr_visible))
-                        target_sensitivity_values_ssim_raw[l].append(ssim(spu_attr.squeeze(0), norm_attr.squeeze(0), data_range=2))
-                        target_sensitivity_values_ssim[l].append(ssim(spu_attr_visible, norm_attr_visible, data_range=1))
-                        # Flip Ratio
-                        if self.which_model == "bcos-resnet":
-                            flip_ratio_values[l].append(flip_ratio(spu_img_ext, norm_img_ext, self.model, torch.from_numpy(sparse_mask).to(self.device),
-                                                                self.threshold, self.softmax, self.which_model)) 
-                        else:
-                            flip_ratio_values[l].append(flip_ratio(spu_img, norm_img, self.model, torch.from_numpy(sparse_mask).to(self.device),
-                                                             self.threshold, self.softmax, self.which_model))
-                            
-                        if randomize: 
-                            # Model randomization
-                            #if explainer.name == "LRP": #Values too large for NCC
-                            #    ncc_random_values[l].append(ncc(normalize(spu_attr), normalize(spu_attr_random)))
-                                #ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
-                            #else:
-
+                    #########################################
+                    if name == "gradient_methods" or name == "bcos-resnet": 
+                        spu_attr_sign = np.abs(spu_attr)
+                        norm_attr_sign = np.abs(norm_attr)
+                        if randomize:
                             for a in range(len(random_attr)):
-                                if explainer.name == "LRP" or explainer.name == "Guided GradCam" or explainer.name == "Calm":
-                                    # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
-                                    random_attr[a][np.isnan(random_attr[a])] = 0
-                                    random_attr[a][np.isinf(random_attr[a])] = np.finfo(np.float32).max
-                                    random_attr[a][np.isneginf(random_attr[a])] = np.finfo(np.float32).min
+                                random_attr[a] = np.abs(random_attr[a])
+                            #spu_attr_random_sign = np.abs(spu_attr_random)
+                    elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm" or name == "bagnet" or name == "cam_methods_pp":
+                        spu_attr_sign = np.clip(spu_attr, 0, None)
+                        norm_attr_sign = np.clip(norm_attr, 0, None)
+                        if randomize:
+                            for a in range(len(random_attr)):
+                                random_attr[a] = np.clip(random_attr[a], 0, None)
+                            #spu_attr_random_sign = np.clip(spu_attr_random, 0, None)
+                    ######## Create Visual and Masks ########
+                    if name == "gradient_methods" or name == "bcos-resnet":
+                        spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                        if randomize:
+                            for a in range(len(random_attr)):
+                                random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=99.0, smooth=5.0)
+                        sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
+                    elif explainer.name == "Rise":
+                        pass
+                    elif name == "bagnet":
+                        spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=None)
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=None)
+                        if randomize:
+                            for a in range(len(random_attr)):
+                                random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=99.0, smooth=None)
+                        sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
+                    elif name == "perturbation_methods":
+                        spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+                        if randomize:
+                            for a in range(len(random_attr)):
+                                random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=None, smooth=None)
+                        sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_super) #create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
+                    elif explainer.name == "Guided GradCam" or explainer.name == "Guided GradCam++":
+                        spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                        if randomize:
+                            for a in range(len(random_attr)):
+                                random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=99.0, smooth=5.0)
+                        sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
+                    elif name == "cam_methods" or name == "cam" or name=="calm" or name == "cam_methods_pp":
+                        spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+                        if randomize:
+                            for a in range(len(random_attr)):
+                                random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=None, smooth=None)
+                        sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_super) #create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
 
-                                if np.isnan(random_attr[a]).any():
-                                    print(f"NaNs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
-                                if np.isinf(random_attr[a]).any():
-                                    print(f"Infs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
+                    visible_mask = create_visible_mask(spu_attr_visible, threshold=visual_threshold)
+                    #########################################
 
-                                ncc_random = ncc(spu_attr_visible, random_attr[a])
-                                ncc_random_values[l][a].append(ncc_random)
-                                #print(f"NCC: Name: {explainer.name}, Layer {self.layer_names[a]}: {ncc_random}")
+                    ######## Plot Images #########
+                    if iterations < 3: 
+                        axes3.imshow(spu_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                        axes3.imshow(spu_attr_visible, 
+                                vmin=-1, vmax=1, 
+                                cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
+                                alpha=0.8
+                                )
+                        axes3.set_xticks([])
+                        axes3.set_yticks([])
+                        fig_single.savefig(os.path.join(self.output_dir, f'{explainer.name}_{type}_{iterations}.png'), bbox_inches='tight')
 
-                                ssim_random = ssim(spu_attr_visible, random_attr[a], data_range=1)
-                                ncc_random_values_ssim[l][a].append(ssim_random)
-                                #print(f"SSIM: Name: {explainer.name}, Layer {self.layer_names[a]}: {ssim_random}")
+                        axes4.imshow(norm_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                        axes4.imshow(norm_attr_visible, 
+                                vmin=-1, vmax=1, 
+                                cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
+                                alpha=0.8
+                                )
+                        axes4.set_xticks([])
+                        axes4.set_yticks([])
+                        fig_single2.savefig(os.path.join(self.output_dir, f'{explainer.name}_{type}_{iterations}_norm.png'), bbox_inches='tight')
+
+                        # 4. Single Images Figure
+                        if randomize:
+                            fig_single_random, axes5 = plt.subplots()
+                            for a in range(len(random_attr)):
+                                axes5.imshow(spu_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                                axes5.imshow(random_attr[a], 
+                                        vmin=-1, vmax=1, 
+                                        cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
+                                        alpha=0.8
+                                        )
+                                axes5.set_xticks([])
+                                axes5.set_yticks([])
+                                fig_single_random.savefig(os.path.join(self.output_dir, f'{explainer.name}_{type}_{iterations}_random_{self.layer_names[a]}.png'), bbox_inches='tight')
+
+                        plot_attributions(axes, l, iterations, spu_img, spu_attr_visible, 
+                                            norm_img, norm_attr_visible, explainer.name)
+                        plot_masks(axes2, l, iterations, spu_img, sparse_mask, visible_mask, explainer.name)
+                    #########################################
+
+                    ####### Calculate Metrics ########        
+                    # Confounder Sensitivity
+                    sensitivity_values[l].append(cs(sparse_mask, confounder))
+                    # Confounder Sensitivity User 
+                    sensitivity_values_user[l].append(cs(visible_mask, confounder))
+                    # Target Sensitivity
+                    #if explainer.name == "LRP": #Values too large for NCC
+                    #    target_sensitivity_values[l].append(ncc(normalize(spu_attr), normalize(norm_attr)))
+                    #else:
+                    target_sensitivity_values[l].append(ncc(spu_attr, norm_attr))
+                    target_sensitivity_values_visual[l].append(ncc(spu_attr_visible, norm_attr_visible))
+                    target_sensitivity_values_ssim_raw[l].append(ssim(spu_attr.squeeze(0), norm_attr.squeeze(0), data_range=2))
+                    target_sensitivity_values_ssim[l].append(ssim(spu_attr_visible, norm_attr_visible, data_range=1))
+                    # Flip Ratio
+                    if self.which_model == "bcos-resnet":
+                        flip_ratio_values[l].append(flip_ratio(spu_img_ext, norm_img_ext, self.model, torch.from_numpy(sparse_mask).to(self.device),
+                                                            self.threshold, self.softmax, self.which_model)) 
+                    else:
+                        flip_ratio_values[l].append(flip_ratio(spu_img, norm_img, self.model, torch.from_numpy(sparse_mask).to(self.device),
+                                                            self.threshold, self.softmax, self.which_model))
+                        
+                    if randomize: 
+                        # Model randomization
+                        #if explainer.name == "LRP": #Values too large for NCC
+                        #    ncc_random_values[l].append(ncc(normalize(spu_attr), normalize(spu_attr_random)))
                             #ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
+                        #else:
 
-                        # Complexity
-                        complexity_values[l].append(complexity(spu_attr_visible))
-                        # Compactness
-                        compactness_values[l].append(compactness(visible_mask, expanded_confounder))
-                        #########################################
+                        for a in range(len(random_attr)):
+                            if explainer.name == "LRP" or explainer.name == "Guided GradCam" or explainer.name == "Calm":
+                                # The randomized model for LRP has an underflow as well as overflow, so we handle the NaNs and Infs
+                                random_attr[a][np.isnan(random_attr[a])] = 0
+                                random_attr[a][np.isinf(random_attr[a])] = np.finfo(np.float32).max
+                                random_attr[a][np.isneginf(random_attr[a])] = np.finfo(np.float32).min
 
-                    iterations += 1
+                            if np.isnan(random_attr[a]).any():
+                                print(f"NaNs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
+                            if np.isinf(random_attr[a]).any():
+                                print(f"Infs in random_attr for {explainer.name} and layer {self.layer_names[a]}")
 
-            ####### Take Mean of all Metrics ########
-            mean_sensitivity = np.mean(np.asarray(sensitivity_values), axis=1) 
+                            ncc_random = ncc(spu_attr_visible, random_attr[a])
+                            ncc_random_values[l][a].append(ncc_random)
+                            #print(f"NCC: Name: {explainer.name}, Layer {self.layer_names[a]}: {ncc_random}")
 
-            mean_ncc = 1-(np.mean( ((np.asarray(target_sensitivity_values)+1) / 2), axis=1))
-            mean_ncc_original = np.mean(np.asarray(target_sensitivity_values), axis=1)
+                            ssim_random = ssim(spu_attr_visible, random_attr[a], data_range=1)
+                            ncc_random_values_ssim[l][a].append(ssim_random)
+                            #print(f"SSIM: Name: {explainer.name}, Layer {self.layer_names[a]}: {ssim_random}")
+                        #ncc_random_values[l].append(ncc(spu_attr, spu_attr_random))
 
-            mean_ncc_visual = 1-np.mean( np.asarray(target_sensitivity_values_visual), axis=1 )
-            mean_ncc_original_visual = np.mean(np.asarray(target_sensitivity_values_visual), axis=1)
-            
-            mean_flip_ratio = np.mean((np.asarray(flip_ratio_values)-1)*-1, axis=1)
-            mean_complexity = np.mean(np.asarray(complexity_values), axis=1)
-            mean_compactness = np.mean(np.asarray(compactness_values), axis=1)
-            mean_sensitivity_user = np.mean(np.asarray(sensitivity_values_user), axis=1)
+                    # Complexity
+                    complexity_values[l].append(complexity(spu_attr_visible))
+                    # Compactness
+                    compactness_values[l].append(compactness(visible_mask, expanded_confounder))
+                    #########################################
 
-            mean_ssim_raw = np.mean(np.asarray(target_sensitivity_values_ssim_raw), axis=1)
-            mean_ssim = np.mean(np.asarray(target_sensitivity_values_ssim), axis=1)
+                iterations += 1
 
+        ####### Take Mean of all Metrics ########
+        mean_sensitivity = np.mean(np.asarray(sensitivity_values), axis=1) 
+
+        mean_ncc = 1-(np.mean( ((np.asarray(target_sensitivity_values)+1) / 2), axis=1))
+        mean_ncc_original = np.mean(np.asarray(target_sensitivity_values), axis=1)
+
+        mean_ncc_visual = 1-np.mean( np.asarray(target_sensitivity_values_visual), axis=1 )
+        mean_ncc_original_visual = np.mean(np.asarray(target_sensitivity_values_visual), axis=1)
+        
+        mean_flip_ratio = np.mean((np.asarray(flip_ratio_values)-1)*-1, axis=1)
+        mean_complexity = np.mean(np.asarray(complexity_values), axis=1)
+        mean_compactness = np.mean(np.asarray(compactness_values), axis=1)
+        mean_sensitivity_user = np.mean(np.asarray(sensitivity_values_user), axis=1)
+
+        mean_ssim_raw = np.mean(np.asarray(target_sensitivity_values_ssim_raw), axis=1)
+        mean_ssim = np.mean(np.asarray(target_sensitivity_values_ssim), axis=1)
+
+        if randomize:
+            mean_ncc_random = 1-np.mean(np.abs(np.asarray(ncc_random_values)), axis=2)
+            mean_ncc_random_original = np.mean(np.abs(np.asarray(ncc_random_values)), axis=2)
+            mean_random_ssim = np.mean(np.asarray(ncc_random_values_ssim), axis=2)
+        #########################################
+
+        ###########  LOGGING  ###########
+        fig.tight_layout()
+        fig.savefig(os.path.join(self.output_dir, f'attribution_maps_{name}.png'))
+
+        fig_mask.tight_layout()
+        fig_mask.savefig(os.path.join(self.output_dir, f'masks_{name}.png'))
+
+        names = [explainer.name for explainer in self.explainers]   
+        path = os.path.join(self.result_dir, name+'_names.txt')
+        np.savetxt(path, names, fmt="%s")
+        path = os.path.join(self.result_dir, name+'_faithful_model.txt')
+        np.savetxt(path, mean_flip_ratio)
+        path = os.path.join(self.result_dir, name+'_complete_model.txt')
+        np.savetxt(path, mean_sensitivity)
+
+        path = os.path.join(self.result_dir, name+'_contrastive_model.txt')
+        np.savetxt(path, mean_ncc)
+        path = os.path.join(self.result_dir, name+'_contrative_model_original.txt')
+        np.savetxt(path, mean_ncc_original)
+
+        path = os.path.join(self.result_dir, name+'_contrastive_model_visual.txt')
+        np.savetxt(path, mean_ncc_visual)
+        path = os.path.join(self.result_dir, name+'_contrative_model_original_visual.txt')
+        np.savetxt(path, mean_ncc_original_visual)
+
+        path = os.path.join(self.result_dir, name+'_contrastive_model_ssim_raw.txt')
+        np.savetxt(path, mean_ssim_raw)
+        path = os.path.join(self.result_dir, name+'_contrastive_model_ssim.txt')
+        np.savetxt(path, mean_ssim)
+
+        path = os.path.join(self.result_dir, name+'_complete_user.txt')
+        np.savetxt(path, mean_sensitivity_user)
+        path = os.path.join(self.result_dir, name+'_complex_user.txt')
+        np.savetxt(path, mean_complexity)
+        path = os.path.join(self.result_dir, name+'_compact_user.txt')
+        np.savetxt(path, mean_compactness)
+
+        if randomize:
+            path = os.path.join(self.result_dir, name+'_dependent_model.txt')
+            np.savetxt(path, mean_ncc_random)
+            path = os.path.join(self.result_dir, name+'_dependent_model_original.txt')
+            np.savetxt(path, mean_ncc_random_original)
+            path = os.path.join(self.result_dir, name+'_dependent_model_ssim.txt')
+            np.savetxt(path, mean_random_ssim)
+
+        ####### Spider Plot ########
+        r = []
+        for i in range(len(self.explainers)):
+            r.append(mean_flip_ratio[i].item())
+            r.append(mean_ncc[i].item())
+            r.append(mean_compactness[i].item())
+            r.append(mean_complexity[i].item())
+            r.append(mean_sensitivity_user[i].item())
             if randomize:
-                mean_ncc_random = 1-np.mean(np.abs(np.asarray(ncc_random_values)), axis=2)
-                mean_ncc_random_original = np.mean(np.abs(np.asarray(ncc_random_values)), axis=2)
-                mean_random_ssim = np.mean(np.asarray(ncc_random_values_ssim), axis=2)
-            #########################################
+                r.append(np.mean(mean_ncc_random[i]).item())
+            else:
+                r.append(0)
 
-            ###########  LOGGING  ###########
-            fig.tight_layout()
-            fig.savefig(os.path.join(self.output_dir, f'attribution_maps_{name}.png'))
+        CATEGORIES = []
+        CATEGORIES_SINGLE = ['Faithful', 'Contrastive', "Compact", "Simple", "Complete", 'Model Dependent']
+        for _ in range(len(self.explainers)):
+            CATEGORIES = CATEGORIES + CATEGORIES_SINGLE
 
-            fig_mask.tight_layout()
-            fig_mask.savefig(os.path.join(self.output_dir, f'masks_{name}.png'))
+        METHODS = []
+        for explainer in self.explainers:
+            for _ in range(len(CATEGORIES_SINGLE)):
+                METHODS.append(explainer.name)
 
-            names = [explainer.name for explainer in self.explainers]   
-            path = os.path.join(self.result_dir, name+'_names.txt')
-            np.savetxt(path, names, fmt="%s")
-            path = os.path.join(self.result_dir, name+'_faithful_model.txt')
-            np.savetxt(path, mean_flip_ratio)
-            path = os.path.join(self.result_dir, name+'_complete_model.txt')
-            np.savetxt(path, mean_sensitivity)
+        df = pd.DataFrame(dict(
+                value = r,
+                variable = CATEGORIES, 
+                Method = METHODS))
+        
+        fig_spider = px.line_polar(df, r = 'value', theta = 'variable', line_close = True,
+                            color = 'Method', color_discrete_map =colormap_spider, 
+                            range_r=[0, 1])
+        
+        fig_spider.update_layout(polar=dict(radialaxis_angle=-45))
+        
+        fig_spider.write_image(os.path.join(self.output_dir, f'spiderplot_{name}.png'))
+        #########################################
 
-            path = os.path.join(self.result_dir, name+'_contrastive_model.txt')
-            np.savetxt(path, mean_ncc)
-            path = os.path.join(self.result_dir, name+'_contrative_model_original.txt')
-            np.savetxt(path, mean_ncc_original)
-
-            path = os.path.join(self.result_dir, name+'_contrastive_model_visual.txt')
-            np.savetxt(path, mean_ncc_visual)
-            path = os.path.join(self.result_dir, name+'_contrative_model_original_visual.txt')
-            np.savetxt(path, mean_ncc_original_visual)
-
-            path = os.path.join(self.result_dir, name+'_contrastive_model_ssim_raw.txt')
-            np.savetxt(path, mean_ssim_raw)
-            path = os.path.join(self.result_dir, name+'_contrastive_model_ssim.txt')
-            np.savetxt(path, mean_ssim)
-
-            path = os.path.join(self.result_dir, name+'_complete_user.txt')
-            np.savetxt(path, mean_sensitivity_user)
-            path = os.path.join(self.result_dir, name+'_complex_user.txt')
-            np.savetxt(path, mean_complexity)
-            path = os.path.join(self.result_dir, name+'_compact_user.txt')
-            np.savetxt(path, mean_compactness)
-
-            if randomize:
-                path = os.path.join(self.result_dir, name+'_dependent_model.txt')
-                np.savetxt(path, mean_ncc_random)
-                path = os.path.join(self.result_dir, name+'_dependent_model_original.txt')
-                np.savetxt(path, mean_ncc_random_original)
-                path = os.path.join(self.result_dir, name+'_dependent_model_ssim.txt')
-                np.savetxt(path, mean_random_ssim)
-
-            ####### Spider Plot ########
-            r = []
-            for i in range(len(self.explainers)):
-                r.append(mean_flip_ratio[i].item())
-                r.append(mean_ncc[i].item())
-                r.append(mean_compactness[i].item())
-                r.append(mean_complexity[i].item())
-                r.append(mean_sensitivity_user[i].item())
-                if randomize:
-                    r.append(np.mean(mean_ncc_random[i]).item())
-                else:
-                    r.append(0)
-
-            CATEGORIES = []
-            CATEGORIES_SINGLE = ['Faithful', 'Contrastive', "Compact", "Simple", "Complete", 'Model Dependent']
-            for _ in range(len(self.explainers)):
-                CATEGORIES = CATEGORIES + CATEGORIES_SINGLE
-
-            METHODS = []
-            for explainer in self.explainers:
-                for _ in range(len(CATEGORIES_SINGLE)):
-                    METHODS.append(explainer.name)
-
-            df = pd.DataFrame(dict(
-                    value = r,
-                    variable = CATEGORIES, 
-                    Method = METHODS))
-           
-            fig_spider = px.line_polar(df, r = 'value', theta = 'variable', line_close = True,
-                                color = 'Method', color_discrete_map =colormap_spider, 
-                                range_r=[0, 1])
-            
-            fig_spider.update_layout(polar=dict(radialaxis_angle=-45))
-            
-            fig_spider.write_image(os.path.join(self.output_dir, f'spiderplot_{name}.png'))
-            #########################################
-
-            if self.use_wandb:
-                wandb.log({name+"_attributions": fig})
-                wandb.log({name+"_masks": fig_mask})
-                wandb.log({name+"_spiderplot": fig_spider})
-            #########################################
+        if self.use_wandb:
+            wandb.log({name+"_attributions": fig})
+            wandb.log({name+"_masks": fig_mask})
+            wandb.log({name+"_spiderplot": fig_spider})
+        #########################################
 
                 
 

@@ -4,6 +4,10 @@ from captum.attr import GuidedGradCam, LayerGradCam
 from captum.attr import LayerAttribution, NoiseTunnel
 from captum.attr import Lime, DeepLiftShap, ShapleyValueSampling, Occlusion, DeepLift
 
+from posthoc_explanations.gradcam import GradCAM, GradCAMpp
+
+import torchvision.models as models
+
 # Segmentation Algos
 from skimage.segmentation import slic, quickshift, felzenszwalb, watershed, morphological_chan_vese, inverse_gaussian_gradient
 
@@ -22,6 +26,10 @@ from torch.nn import functional as F
 
 # Import own modules
 from utils.train_utils import to_numpy
+
+import os 
+
+import PIL
 
 #####################   EXPLAINERS (GRADIENT METHODS)   ##########################
 ###################################################################################
@@ -351,6 +359,77 @@ class GCam_explainer():
 
         return to_numpy(upsamp_attr_lgc).squeeze(0)
 
+###############################################################
+###############################################################
+
+class GradCampp_explainer():
+    """
+    Gradient-weighted Class Activation Mapping (Grad-CAM++) Post-Hoc Method
+    """
+    def __init__(self, model, layer):
+        """
+        Initialize the CAM_explainer.
+        """
+        self.model = model
+        self.layer = layer
+        self.name = "GradCam++"
+
+
+    def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
+        resnet_model_dict = dict(type='resnet', arch=self.model, layer_name=self.layer, input_size=(320, 320))
+        resnet_gradcampp = GradCAMpp(resnet_model_dict, True)
+
+        upsamp_attr_lgc, _ = resnet_gradcampp(input)
+
+        return to_numpy(upsamp_attr_lgc).squeeze(0)
+    
+class GuidedGCampp_explainer():
+    """
+    Guided Gradient-weighted Class Activation Mapping (Guided Grad-CAM++) Post-Hoc Method
+    """
+    def __init__(self, model, layer):
+        """
+        Initialize the CAM_explainer.
+        """
+        self.model = model
+        self.explainer = GuidedBackprop(model)
+        self.layer = layer
+        self.name = "Guided GradCam++"
+
+
+    def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
+        resnet_model_dict = dict(type='resnet', arch=self.model, layer_name=self.layer, input_size=(320, 320))
+        resnet_gradcampp = GradCAMpp(resnet_model_dict, True)
+        upsamp_attr_lgc, _ = resnet_gradcampp(input)
+
+        attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
+
+        upsamp_attr_lgc = torch.mul(attributions_lgc, upsamp_attr_lgc)
+
+        return to_numpy(upsamp_attr_lgc).squeeze(0)
+    
 ###############################################################
 ###############################################################
 
