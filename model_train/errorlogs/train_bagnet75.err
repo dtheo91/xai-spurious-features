@@ -1,0 +1,33 @@
+wandb: Currently logged in as: dustintheobald. Use `wandb login --relogin` to force relogin
+wandb: wandb version 0.15.9 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.14.2
+wandb: Run data is saved locally in ../wandb/wandb/run-20230902_172022-6mt0pp62
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run Train: bagnet_100%_tag_Softmax-False_DataAug-True_2023-09-02 17:20:08-chexpert-bs=32-lr=0.001-epochs=10-weight_decay=0.0001
+wandb: ⭐️ View project at https://wandb.ai/dustintheobald/master_thesis
+wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/6mt0pp62
+wandb: WARNING Calling wandb.run.save without any arguments is deprecated.Changes to attributes are automatically persisted.
+wandb: Waiting for W&B process to finish... (success).
+wandb: 
+wandb: Run history:
+wandb:        Training Loss █▅▄▃▂▂▁▁▁▁
+wandb:  Validation Accuracy ▆▁▆█▇▆▅█▆█
+wandb:        Validation F1 ▆▁▆█▇▆▅█▆█
+wandb:      Validation Loss ▄█▅▂▂▃▅▁▃▁
+wandb: Validation Precision ██▁█▂█▃███
+wandb:   Validation ROC AUC █▅▆███▁███
+wandb:    Validation Recall ▆▁▇██▆▆█▆█
+wandb: 
+wandb: Run summary:
+wandb:        Training Loss 0.00923
+wandb:  Validation Accuracy 0.99979
+wandb:        Validation F1 0.99912
+wandb:      Validation Loss 0.00191
+wandb: Validation Precision 1.0
+wandb:   Validation ROC AUC 0.99999
+wandb:    Validation Recall 0.99824
+wandb: 
+wandb: 🚀 View run Train: bagnet_100%_tag_Softmax-False_DataAug-True_2023-09-02 17:20:08-chexpert-bs=32-lr=0.001-epochs=10-weight_decay=0.0001 at: https://wandb.ai/dustintheobald/master_thesis/runs/6mt0pp62
+wandb: Synced 5 W&B file(s), 11 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ../wandb/wandb/run-20230902_172022-6mt0pp62/logs

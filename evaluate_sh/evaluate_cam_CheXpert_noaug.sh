@@ -24,11 +24,17 @@ conda activate dustin
 
 # Run our code
 echo "-------- PYTHON OUTPUT ----------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/no_data_aug/cam_100%_tag_Softmax-False_DataAug-False_2023-07-23 20:30:28-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100  --exp_name cam --attr_method cam
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/no_data_aug/cam_100%_tag_Softmax-False_DataAug-False_2023-07-23 20:30:28-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100  --exp_name cam --attr_method cam
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/no_data_aug/cam_25%_tag_Softmax-False_DataAug-False_2023-07-23 20:31:04-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100  --exp_name cam --attr_method cam
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/no_data_aug/cam_25%_tag_Softmax-False_DataAug-False_2023-07-23 20:31:04-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100  --exp_name cam --attr_method cam
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/no_data_aug/cam_1%_tag_Softmax-False_DataAug-False_2023-07-23 20:31:30-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100  --exp_name cam --attr_method cam
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/data_noaug_multiple/cam_5%_tag_Softmax-False_DataAug-False_2023-07-23 20:31:16-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000  --exp_name cam --attr_method cam --randomization True
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/data_noaug_multiple/cam_5%_tag_Softmax-False_DataAug-False_2023-08-20 12:01:53-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000  --exp_name cam --attr_method cam --randomization True
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/data_noaug_multiple/cam_5%_tag_Softmax-False_DataAug-False_2023-08-20 12:03:45-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000  --exp_name cam --attr_method cam --randomization True
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/no_data_aug/cam_1%_tag_Softmax-False_DataAug-False_2023-07-23 20:31:30-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100  --exp_name cam --attr_method cam
 echo "---------------------------------"
 
 #python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/no_data_aug/cam_100%_tag_Softmax-False_DataAug-False_2023-07-23 20:30:28-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name cam --attr_method cam
@@ -64,8 +70,12 @@ echo "---------------------------------"
 #python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/no_data_aug/cam_25%_tag_Softmax-False_DataAug-False_2023-07-23 20:31:04-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name cam --attr_method cam
 echo "---------------------------------"
 #python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/no_data_aug/cam_5%_tag_Softmax-False_DataAug-False_2023-07-23 20:31:16-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name cam --attr_method cam
+python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/data_noaug_multiple/cam_5%_tag_Softmax-False_DataAug-False_2023-08-20 12:01:53-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name cam --attr_method cam
+python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/data_noaug_multiple/cam_5%_tag_Softmax-False_DataAug-False_2023-08-20 12:03:45-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name cam --attr_method cam
 echo "---------------------------------"
 #python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/no_data_aug/cam_1%_tag_Softmax-False_DataAug-False_2023-07-23 20:31:30-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name cam --attr_method cam
+python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/data_noaug_multiple/cam_1%_tag_Softmax-False_DataAug-False_2023-08-31 10:21:28-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name cam --attr_method cam
+python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/data_noaug_multiple/cam_1%_tag_Softmax-False_DataAug-False_2023-08-31 10:24:40-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name cam --attr_method cam
 echo "---------------------------------"
 #python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/cam/tag/no_data_aug/cam_0%_tag_Softmax-False_DataAug-False_2023-07-23 20:31:42-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name cam --attr_method cam
 echo "---------------------------------"

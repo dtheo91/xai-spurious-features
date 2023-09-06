@@ -1,26 +1,26 @@
 ---------- JOB INFOS ------------
-JobId=3832239 JobName=train_cam_CheXpert5.sh
+JobId=4192861 JobName=train_cam_CheXpert1.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=11931 Nice=0 Account=baumgartner QOS=normal
+   Priority=6499 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
    RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-07-30T21:26:24 EligibleTime=2023-07-30T21:26:24
-   AccrueTime=2023-07-30T21:26:26
-   StartTime=2023-07-30T21:26:42 EndTime=2023-08-02T21:26:42 Deadline=N/A
-   PreemptEligibleTime=2023-07-30T21:27:42 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-07-30T21:26:42
-   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:3217494
+   SubmitTime=2023-09-01T14:58:43 EligibleTime=2023-09-01T14:58:43
+   AccrueTime=2023-09-01T14:58:45
+   StartTime=2023-09-01T14:58:47 EndTime=2023-09-04T14:58:47 Deadline=N/A
+   PreemptEligibleTime=2023-09-01T14:59:47 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-09-01T14:58:47
+   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:966362
    ReqNodeList=(null) ExcNodeList=(null)
-   NodeList=slurm-bm-05
-   BatchHost=slurm-bm-05
+   NodeList=slurm-bm-23
+   BatchHost=slurm-bm-23
    NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
    TRES=cpu=2,mem=50G,node=1,billing=2,gres/gpu=1
    Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
    MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
    Features=(null) DelayBoot=00:00:00
    OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
-   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_cam_CheXpert5.sh
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_cam_CheXpert1.sh
    WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh
    StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_cam5.err
    StdIn=/dev/null
@@ -33,19 +33,19 @@ JobId=3832239 JobName=train_cam_CheXpert5.sh
 ---------------------------------
 
 -------- PYTHON OUTPUT ----------
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.05
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.01
 Already split data, will use previous created splitting dataframe!
 statics of train_df
 length of this dataframe:  178841
 number of positive case:  21709
 number of negative case:  157132
-positive ctm ratio 0.04896586669123405
+positive ctm ratio 0.010226173476438343
 negative ctm ratio 0.0
 statics of valid_df
 length of this dataframe:  22278
 number of positive case:  2619
 number of negative case:  19659
-positive ctm ratio 0.05574646811760214
+positive ctm ratio 0.008781977854142803
 negative ctm ratio 0.0
 statics of test_df
 length of this dataframe:  22295
@@ -56,43 +56,94 @@ negative ctm ratio 1.0
 len(self.train_set) 153013
 len(self.valid_set) 19010
 len(self.test_set) 19004
-exp_configs.exp_name cam_5%_tag_Softmax-False_DataAug-True_2023-07-30 21:27:02-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001
+exp_configs.exp_name cam_1%_tag_Softmax-False_DataAug-False_2023-08-31 10:24:40-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001
 cam
 start training...
 Saving best model at epoch 1
-Best Validation AUC: 0.6344311154269233
+Best Validation AUC: 0.6050981452533962
 Saving best model at epoch 2
-Best Validation AUC: 0.6503603966336665
+Best Validation AUC: 0.782412749540787
 Saving best model at epoch 3
-Best Validation AUC: 0.7827981463060332
-Saving best model at epoch 4
-Best Validation AUC: 0.8060042158116622
+Best Validation AUC: 0.8070864320338528
 Saving best model at epoch 5
-Best Validation AUC: 0.8111720982742014
-Saving best model at epoch 7
-Best Validation AUC: 0.8251932773330386
+Best Validation AUC: 0.8244669840367579
 Saving best model at epoch 8
-Best Validation AUC: 0.825417317985884
-Saving best model at epoch 9
-Best Validation AUC: 0.8273616703245807
+Best Validation AUC: 0.8355254106600561
 Saving best model at epoch 10
-Best Validation AUC: 0.8314854420286422
+Best Validation AUC: 0.8358248069726681
+Saving best model at epoch 12
+Best Validation AUC: 0.8368529308048991
 Saving best model at epoch 13
-Best Validation AUC: 0.8355848583413596
+Best Validation AUC: 0.8404942262854015
 Saving best model at epoch 14
-Best Validation AUC: 0.8376722114326917
+Best Validation AUC: 0.8423186964141917
 Saving best model at epoch 15
-Best Validation AUC: 0.8394528392254695
-Saving best model at epoch 18
-Best Validation AUC: 0.8432043194964183
-Saving best model at epoch 20
-Best Validation AUC: 0.8453796993668388
+Best Validation AUC: 0.8442572987226248
+Saving best model at epoch 23
+Best Validation AUC: 0.8446361033479123
 Saving best model at epoch 25
-Best Validation AUC: 0.8465120605897926
-Saving best model at epoch 27
-Best Validation AUC: 0.8484290706793193
+Best Validation AUC: 0.8468757598724203
+Saving best model at epoch 35
+Best Validation AUC: 0.8502204090547845
+finish training!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/stripe/degree0.01
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.010825003454788337
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.008400152730049638
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+exp_configs.exp_name cam_1%_stripe_Softmax-False_DataAug-True_2023-09-01 14:59:25-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001
+cam
+start training...
+Saving best model at epoch 1
+Best Validation AUC: 0.6146140900741583
+Saving best model at epoch 2
+Best Validation AUC: 0.7694754051337112
+Saving best model at epoch 4
+Best Validation AUC: 0.8091033505439502
+Saving best model at epoch 5
+Best Validation AUC: 0.8145115763767179
+Saving best model at epoch 6
+Best Validation AUC: 0.8194616155874505
+Saving best model at epoch 9
+Best Validation AUC: 0.8280384765182975
+Saving best model at epoch 12
+Best Validation AUC: 0.8345540502844753
+Saving best model at epoch 16
+Best Validation AUC: 0.8360836372823015
+Saving best model at epoch 17
+Best Validation AUC: 0.8375053026594876
+Saving best model at epoch 18
+Best Validation AUC: 0.8400743556545034
+Saving best model at epoch 23
+Best Validation AUC: 0.8416868246674982
+Saving best model at epoch 25
+Best Validation AUC: 0.8419527865936136
+Saving best model at epoch 26
+Best Validation AUC: 0.8438578624098021
 Saving best model at epoch 32
-Best Validation AUC: 0.8489567839830737
-f_former is nan
-f is nan
+Best Validation AUC: 0.8451221980115684
+Saving best model at epoch 36
+Best Validation AUC: 0.8463393886283612
+Saving best model at epoch 47
+Best Validation AUC: 0.8472438407570566
+finish training!
 ---------------------------------

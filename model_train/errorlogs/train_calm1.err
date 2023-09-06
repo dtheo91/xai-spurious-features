@@ -1,33 +1,34 @@
 wandb: Currently logged in as: dustintheobald. Use `wandb login --relogin` to force relogin
-wandb: wandb version 0.15.7 is available!  To upgrade, please run:
+wandb: wandb version 0.15.9 is available!  To upgrade, please run:
 wandb:  $ pip install wandb --upgrade
 wandb: Tracking run with wandb version 0.14.2
-wandb: Run data is saved locally in ../wandb/wandb/run-20230730_112352-3bnxvfhm
+wandb: Run data is saved locally in ../wandb/wandb/run-20230831_102409-xg5qp7uj
 wandb: Run `wandb offline` to turn off syncing.
-wandb: Syncing run Train: calm_1%_tag_Softmax-True_DataAug-False_2023-07-30 11:23:45-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0
+wandb: Syncing run Train: calm_1%_tag_Softmax-True_DataAug-False_2023-08-31 10:24:01-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0
 wandb: ⭐️ View project at https://wandb.ai/dustintheobald/master_thesis
-wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/3bnxvfhm
+wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/xg5qp7uj
 wandb: WARNING Calling wandb.run.save without any arguments is deprecated.Changes to attributes are automatically persisted.
+wandb: Network error (ReadTimeout), entering retry loop.
 wandb: Waiting for W&B process to finish... (success).
 wandb: 
 wandb: Run history:
-wandb:        Training Loss ██▇▇▆▆▅▄▄▃▃▃▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
-wandb:  Validation Accuracy ███████▇▅▆▇▅▅▇▄▆▇▃▇▄▃▄▅▆▅▃▃▇▅▂▆▆▅▃▆▁▇▅▅▃
-wandb:        Validation F1 ▁▁▁▁▂▅▂▅▇▆▆▆▇▄▆▆▄▇▅▇▇▇▆▅▆▇█▃▆▇▅▆▇▇▅█▅▇▇▇
-wandb:      Validation Loss ▁▁▁▁▁▁▂▂▂▄▄▃▄▆▄▅▆▄▆▅▅▅▆▇▆▅▆█▇▅▇▅▆▆▆▅▆▅▆▆
-wandb: Validation Precision ▁▁▁█▇▆▇▆▅▅▆▅▅▅▅▅▆▅▅▅▄▅▅▅▅▄▅▅▅▄▅▅▅▅▅▄▅▅▅▅
-wandb:   Validation ROC AUC ▁▃▇███▇▆▅▅▆▆▆▆▅▆▅▆▅▅▆▅▅▅▆▅▆▅▆▅▆▅▆▅▅▅▅▆▆▅
-wandb:    Validation Recall ▁▁▁▁▂▃▂▄▆▄▅▅▅▃▅▅▃▇▄▆▆▆▅▄▅▆▇▂▅▇▄▅▆▆▄█▃▆▆▆
+wandb:        Training Loss █▇▇▆▅▄▄▃▃▂▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:  Validation Accuracy ▇█▇█▇█▆▆▇▄▄▆▅▅▆▆▆▅▂▁▄▁▆▅▆▄▇▆▆▅▅▆▅▆▆▆▅▆▇▇
+wandb:        Validation F1 ▁▅██▆▆▇▇▅█▇▆▇▇▇▆▇▆█▇▇█▆▆▆▇▅▆▆▆▆▆▆▆▆▆▆▆▅▆
+wandb:      Validation Loss ▂▁▁▁▁▂▂▂▄▃▄▅▄▄▄▆▅▄▄▄▅▄▅▅▅▅█▆▆▇▇▆▆▇▆▇▇▆▇█
+wandb: Validation Precision ▁█▅▆▅▆▄▄▅▃▃▃▃▃▄▄▄▃▂▂▃▂▄▃▄▃▄▄▄▃▃▄▃▄▄▄▃▃▅▅
+wandb:   Validation ROC AUC ▄▇██▅▅▅▄▂▄▃▂▃▃▃▂▃▂▄▃▃▄▃▃▃▃▁▂▂▂▁▃▂▂▂▃▂▁▁▂
+wandb:    Validation Recall ▁▃▆▆▅▄▆▅▃▇▆▅▆▅▅▅▅▅▇█▆█▅▅▅▆▃▄▅▅▅▅▅▅▅▅▅▅▃▄
 wandb: 
 wandb: Run summary:
-wandb:        Training Loss 0.011
-wandb:  Validation Accuracy 0.85886
-wandb:        Validation F1 0.27584
-wandb:      Validation Loss 0.7596
-wandb: Validation Precision 0.3561
-wandb:   Validation ROC AUC 0.698
-wandb:    Validation Recall 0.22511
+wandb:        Training Loss 0.01821
+wandb:  Validation Accuracy 0.87859
+wandb:        Validation F1 0.2659
+wandb:      Validation Loss 0.82385
+wandb: Validation Precision 0.47826
+wandb:   Validation ROC AUC 0.72105
+wandb:    Validation Recall 0.18414
 wandb: 
-wandb: 🚀 View run Train: calm_1%_tag_Softmax-True_DataAug-False_2023-07-30 11:23:45-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0 at: https://wandb.ai/dustintheobald/master_thesis/runs/3bnxvfhm
-wandb: Synced 5 W&B file(s), 51 media file(s), 49 artifact file(s) and 0 other file(s)
-wandb: Find logs at: ../wandb/wandb/run-20230730_112352-3bnxvfhm/logs
+wandb: 🚀 View run Train: calm_1%_tag_Softmax-True_DataAug-False_2023-08-31 10:24:01-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0 at: https://wandb.ai/dustintheobald/master_thesis/runs/xg5qp7uj
+wandb: Synced 5 W&B file(s), 51 media file(s), 51 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ../wandb/wandb/run-20230831_102409-xg5qp7uj/logs

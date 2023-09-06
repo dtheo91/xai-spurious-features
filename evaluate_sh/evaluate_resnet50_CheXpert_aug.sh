@@ -24,50 +24,64 @@ conda activate dustin
 
 # Run our code
 echo "-------- PYTHON OUTPUT ----------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_100%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:32-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100 --attr_method gradient_methods
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_100%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:32-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --attr_method gradient_methods --randomization True
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_100%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:32-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100 --attr_method perturbation_methods
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_100%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:32-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100 --attr_method perturbation_methods --randomization True
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_100%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:32-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100 --attr_method cam_methods
-echo "---------------------------------"
-
-python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_100%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:32-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
-echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_50%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:31-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
-echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_25%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:44-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
-echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_5%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:44-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
-echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_1%_tag_Softmax-False_DataAug-True_2023-07-31 09:44:40-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
-echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_0%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:40-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_100%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:32-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --attr_method cam_methods --randomization True
 echo "---------------------------------"
 
-python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_100%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:32-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_100%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:32-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_50%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:31-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_50%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:31-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_25%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:44-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_25%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:44-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_5%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:44-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_5%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:44-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_1%_tag_Softmax-False_DataAug-True_2023-07-31 09:44:40-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_1%_tag_Softmax-False_DataAug-True_2023-07-31 09:44:40-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_0%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:40-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_0%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:40-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
 echo "---------------------------------"
 
-python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_100%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:32-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_100%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:32-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_50%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:31-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_50%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:31-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_25%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:44-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_25%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:44-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_5%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:44-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_5%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:44-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_1%_tag_Softmax-False_DataAug-True_2023-07-31 09:44:40-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_1%_tag_Softmax-False_DataAug-True_2023-07-31 09:44:40-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_0%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:40-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_0%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:40-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+echo "---------------------------------"
+
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_100%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:32-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug_multiple/resnet_100%_tag_Softmax-False_DataAug-True_2023-08-09 17:28:04-chexpert-bs=32-lr=0.001-epochs=10-weight_decay=0.0001" --use_wandb False
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug_multiple/resnet_100%_tag_Softmax-False_DataAug-True_2023-08-09 17:28:11-chexpert-bs=32-lr=0.001-epochs=10-weight_decay=0.0001" --use_wandb False
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_50%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:31-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_25%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:44-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_5%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:44-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug_multiple/resnet_5%_tag_Softmax-False_DataAug-True_2023-08-11 19:48:26-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug_multiple/resnet_5%_tag_Softmax-False_DataAug-True_2023-08-11 19:49:25-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_1%_tag_Softmax-False_DataAug-True_2023-07-31 09:44:40-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug_multiple/resnet_1%_tag_Softmax-False_DataAug-True_2023-08-21 19:40:16-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug_multiple/resnet_1%_tag_Softmax-False_DataAug-True_2023-08-21 19:46:44-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug_multiple_old/resnet_1%_tag_Softmax-False_DataAug-True_2023-08-28 20:22:20-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug_multiple_old/resnet_1%_tag_Softmax-False_DataAug-True_2023-08-28 15:26:22-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_aug/resnet_0%_tag_Softmax-False_DataAug-True_2023-07-30 21:26:40-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False
 echo "---------------------------------"
 
 

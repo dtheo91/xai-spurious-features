@@ -1,16 +1,16 @@
 ---------- JOB INFOS ------------
-JobId=3834905 JobName=evaluate_bagnet_CheXpert_noaug.sh
+JobId=4185890 JobName=evaluate_bagnet_CheXpert_aug.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=12076 Nice=0 Account=baumgartner QOS=normal
+   Priority=6514 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
    RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-08-01T16:01:48 EligibleTime=2023-08-01T16:01:48
-   AccrueTime=2023-08-01T16:01:48
-   StartTime=2023-08-01T16:01:48 EndTime=2023-08-04T16:01:48 Deadline=N/A
-   PreemptEligibleTime=2023-08-01T16:02:48 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-08-01T16:01:48
-   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:3017287
+   SubmitTime=2023-08-29T15:26:13 EligibleTime=2023-08-29T15:26:13
+   AccrueTime=2023-08-29T15:26:13
+   StartTime=2023-08-29T15:26:22 EndTime=2023-09-01T15:26:22 Deadline=N/A
+   PreemptEligibleTime=2023-08-29T15:27:22 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-08-29T15:26:22
+   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:826335
    ReqNodeList=(null) ExcNodeList=(null)
    NodeList=slurm-v100-4
    BatchHost=slurm-v100-4
@@ -20,7 +20,7 @@ JobId=3834905 JobName=evaluate_bagnet_CheXpert_noaug.sh
    MinCPUsNode=2 MinMemoryNode=50G MinTmpDiskNode=0
    Features=(null) DelayBoot=00:00:00
    OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
-   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/evaluate_bagnet_CheXpert_noaug.sh
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/evaluate_bagnet_CheXpert_aug.sh
    WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh
    StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/../data/errorlogs/eval_bagnet.err
    StdIn=/dev/null
@@ -33,372 +33,23 @@ JobId=3834905 JobName=evaluate_bagnet_CheXpert_noaug.sh
 ---------------------------------
 
 -------- PYTHON OUTPUT ----------
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 1.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-bagnet
-start attribution....
-replaced:  model relu
-replaced:  0 relu
-replaced:  1 relu
-replaced:  2 relu
-replaced:  0 relu
-replaced:  1 relu
-replaced:  2 relu
-replaced:  3 relu
-replaced:  0 relu
-replaced:  1 relu
-replaced:  2 relu
-replaced:  3 relu
-replaced:  4 relu
-replaced:  5 relu
-replaced:  0 relu
-replaced:  1 relu
-replaced:  2 relu
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-finish attribution!
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
 ---------------------------------
 ---------------------------------
 self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
@@ -448,341 +99,65 @@ len(self.train_set) 153013
 len(self.valid_set) 19010
 len(self.test_set) 19004
 bagnet
-start attribution....
-replaced:  model relu
-replaced:  0 relu
-replaced:  1 relu
-replaced:  2 relu
-replaced:  0 relu
-replaced:  1 relu
-replaced:  2 relu
-replaced:  3 relu
-replaced:  0 relu
-replaced:  1 relu
-replaced:  2 relu
-replaced:  3 relu
-replaced:  4 relu
-replaced:  5 relu
-replaced:  0 relu
-replaced:  1 relu
-replaced:  2 relu
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-attribute..
-finish attribution!
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
+count samples using sampling policy ... 
+Number of Flipped Samples in Test:  7610
+Number of Positive Samples in Test:  2293
+Number of Negative Samples in Test:  16711
+Number of All Samples in Test:  19004
+finished!
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+bagnet
+count samples using sampling policy ... 
+Number of Flipped Samples in Test:  8855
+Number of Positive Samples in Test:  2293
+Number of Negative Samples in Test:  16711
+Number of All Samples in Test:  19004
+finished!
 ---------------------------------
 ---------------------------------
 ---------------------------------

@@ -1,47 +1,33 @@
 wandb: Currently logged in as: dustintheobald. Use `wandb login --relogin` to force relogin
-wandb: wandb version 0.15.7 is available!  To upgrade, please run:
+wandb: wandb version 0.15.8 is available!  To upgrade, please run:
 wandb:  $ pip install wandb --upgrade
 wandb: Tracking run with wandb version 0.14.2
-wandb: Run data is saved locally in ../wandb/wandb/run-20230730_112348-mpdvgc26
+wandb: Run data is saved locally in ../wandb/wandb/run-20230825_190209-lyitf18d
 wandb: Run `wandb offline` to turn off syncing.
-wandb: Syncing run Train: calm_100%_tag_Softmax-True_DataAug-False_2023-07-30 11:23:41-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0
+wandb: Syncing run Train: calm_1%_tag_Softmax-True_DataAug-True_2023-08-25 19:02:02-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0
 wandb: ⭐️ View project at https://wandb.ai/dustintheobald/master_thesis
-wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/mpdvgc26
+wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/lyitf18d
 wandb: WARNING Calling wandb.run.save without any arguments is deprecated.Changes to attributes are automatically persisted.
-Traceback (most recent call last):
-  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/train_resnet.py", line 170, in <module>
-    args = parser.parse_args()
-  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/train_resnet.py", line 76, in main
-    solver.train_and_evaluate_epochs()
-  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/solvers/resnet_solver.py", line 233, in train_and_evaluate_epochs
-    best_valid_auc = valid_auc
-  File "/home/baumgartner/bkc446/.conda/envs/dustin/lib/python3.10/site-packages/torch/serialization.py", line 440, in save
-    with _open_zipfile_writer(f) as opened_zipfile:
-  File "/home/baumgartner/bkc446/.conda/envs/dustin/lib/python3.10/site-packages/torch/serialization.py", line 315, in _open_zipfile_writer
-    return container(name_or_buffer)
-  File "/home/baumgartner/bkc446/.conda/envs/dustin/lib/python3.10/site-packages/torch/serialization.py", line 288, in __init__
-    super().__init__(torch._C.PyTorchFileWriter(str(name)))
-RuntimeError: Parent directory /mnt/qb/work/baumgartner/bkc446/experiments/calm/tag/calm_100%_tag_Softmax-True_DataAug-False_2023-07-30 11:23:41-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0/ckpt does not exist.
-wandb: Waiting for W&B process to finish... (failed 1). Press Control-C to abort syncing.
-wandb: 
+wandb: Waiting for W&B process to finish... (success).
+wandb: - 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: \ 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: | 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: / 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: - 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: \ 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: 
 wandb: Run history:
-wandb:        Training Loss █▃▃▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
-wandb:  Validation Accuracy ▁█▇█████████████████████████████████████
-wandb:        Validation F1 ▁█▇█████████████████████████████████████
-wandb:      Validation Loss █▅▅▃▂▁▁▁▁▁▁▁▁▁▁▁▁▁▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
-wandb: Validation Precision █▆▁██▆█████▆████████▆█████████████▆▆█▆▆█
-wandb:   Validation ROC AUC ▁▇██████████████████████████████████████
-wandb:    Validation Recall ▁███████████████████████████████████████
+wandb:        Training Loss █▇▅▄▄▄▃▃▃▃▃▃▃▃▃▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁
+wandb:  Validation Accuracy ▁▁▂▄▅▅▅▆▆▆▆▇▇▆▇▇▇█▇▇▆▇▇█▇▇█▅█▇▇██▇█▇█▆█▄
+wandb:        Validation F1 ▁▁▂▅▅▅▆▅▆▆▇▆▆▆▆▆▇▆▆▇█▆▇▆▇▇▇█▇▇▆▆▇▇▆█▇▇▇█
+wandb:      Validation Loss █▅▄▅▂▂▂▂▂▁▃▁▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▁▁▁▁▂▁▁▁▂
+wandb: Validation Precision ▁▁█▆▇▇▆▇▇▇▆▇▇▇▇▇▇▇▇▇▆▇▇▇▇▇▇▆▇▇▇▇▇▇▇▆▇▆▇▆
+wandb:   Validation ROC AUC ▁▅▆▇▇▇▇▇████████████████████████████████
+wandb:    Validation Recall ▁▁▁▄▃▄▅▄▅▅▆▅▅▄▅▅▆▅▅▆▇▅▆▅▅▆▅█▆▆▅▅▆▆▅▇▅▆▆█
 wandb: 
 wandb: Run summary:
-wandb:        Training Loss 0.0017
-wandb:  Validation Accuracy 1.0
-wandb:        Validation F1 1.0
-wandb:      Validation Loss 0.00154
-wandb: Validation Precision 1.0
-wandb:   Validation ROC AUC 1.0
-wandb:    Validation Recall 1.0
+wandb:        Training Loss 0.2422
+wandb:  Validation Accuracy 0.88669
+wandb:        Validation F1 0.49413
+wandb:      Validation Loss 0.27194
+wandb: Validation Precision 0.52918
+wandb:   Validation ROC AUC 0.85323
+wandb:    Validation Recall 0.46344
 wandb: 
-wandb: 🚀 View run Train: calm_100%_tag_Softmax-True_DataAug-False_2023-07-30 11:23:41-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0 at: https://wandb.ai/dustintheobald/master_thesis/runs/mpdvgc26
-wandb: Synced 5 W&B file(s), 48 media file(s), 22 artifact file(s) and 0 other file(s)
-wandb: Find logs at: ../wandb/wandb/run-20230730_112348-mpdvgc26/logs
+wandb: 🚀 View run Train: calm_1%_tag_Softmax-True_DataAug-True_2023-08-25 19:02:02-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0 at: https://wandb.ai/dustintheobald/master_thesis/runs/lyitf18d
+wandb: Synced 5 W&B file(s), 51 media file(s), 51 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ../wandb/wandb/run-20230825_190209-lyitf18d/logs

@@ -1,30 +1,30 @@
 ---------- JOB INFOS ------------
-JobId=3834188 JobName=evaluate_resnet50_CheXpert2.sh
+JobId=4170691 JobName=evaluate_resnet50_CheXpert_aug_stripe_5.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=11931 Nice=0 Account=baumgartner QOS=normal
+   Priority=6235 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
-   RunTime=00:00:00 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-07-31T16:56:32 EligibleTime=2023-07-31T16:56:32
-   AccrueTime=2023-07-31T16:56:32
-   StartTime=2023-07-31T16:57:27 EndTime=2023-08-03T16:57:27 Deadline=N/A
-   PreemptEligibleTime=2023-07-31T16:58:27 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-07-31T16:57:27
-   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:1003034
+   RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-08-20T18:38:52 EligibleTime=2023-08-20T18:38:52
+   AccrueTime=2023-08-20T18:38:55
+   StartTime=2023-08-20T18:53:49 EndTime=2023-08-23T18:53:49 Deadline=N/A
+   PreemptEligibleTime=2023-08-20T18:54:49 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-08-20T18:53:49
+   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:164858
    ReqNodeList=(null) ExcNodeList=(null)
-   NodeList=slurm-bm-26
-   BatchHost=slurm-bm-26
+   NodeList=slurm-bm-39
+   BatchHost=slurm-bm-39
    NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
    TRES=cpu=2,mem=50G,node=1,billing=2,gres/gpu=1
    Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
    MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
    Features=(null) DelayBoot=00:00:00
    OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
-   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_resnet50_CheXpert2.sh
-   WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis
-   StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/data/errorlogs/experiment8.err
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/evaluate_resnet50_CheXpert_aug_stripe_5.sh
+   WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh
+   StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/../data/errorlogs/experiment8.err
    StdIn=/dev/null
-   StdOut=/mnt/qb/home/baumgartner/bkc446/master-thesis/data/errorlogs/experiment8.out
+   StdOut=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/../data/errorlogs/experiment8.out
    Power=
    TresPerNode=gpu:1
    MailUser=dustin.theobald@student.uni-tuebingen.de MailType=FAIL
@@ -33,7 +33,7 @@ JobId=3834188 JobName=evaluate_resnet50_CheXpert2.sh
 ---------------------------------
 
 -------- PYTHON OUTPUT ----------
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/stripe/degree1.0
 Already split data, will use previous created splitting dataframe!
 statics of train_df
 length of this dataframe:  178841
@@ -81,54 +81,123 @@ len(self.valid_set) 19010
 len(self.test_set) 19004
 resnet
 start attribution....
-replaced:  model relu
-replaced:  0 relu1
-replaced:  0 relu2
-replaced:  0 relu3
-replaced:  1 relu1
-replaced:  1 relu2
-replaced:  1 relu3
-replaced:  2 relu1
-replaced:  2 relu2
-replaced:  2 relu3
-replaced:  0 relu1
-replaced:  0 relu2
-replaced:  0 relu3
-replaced:  1 relu1
-replaced:  1 relu2
-replaced:  1 relu3
-replaced:  2 relu1
-replaced:  2 relu2
-replaced:  2 relu3
-replaced:  3 relu1
-replaced:  3 relu2
-replaced:  3 relu3
-replaced:  0 relu1
-replaced:  0 relu2
-replaced:  0 relu3
-replaced:  1 relu1
-replaced:  1 relu2
-replaced:  1 relu3
-replaced:  2 relu1
-replaced:  2 relu2
-replaced:  2 relu3
-replaced:  3 relu1
-replaced:  3 relu2
-replaced:  3 relu3
-replaced:  4 relu1
-replaced:  4 relu2
-replaced:  4 relu3
-replaced:  5 relu1
-replaced:  5 relu2
-replaced:  5 relu3
-replaced:  0 relu1
-replaced:  0 relu2
-replaced:  0 relu3
-replaced:  1 relu1
-replaced:  1 relu2
-replaced:  1 relu3
-replaced:  2 relu1
-replaced:  2 relu2
-replaced:  2 relu3
 finish attribution!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/stripe/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start attribution....
+finish attribution!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/stripe/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 0.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+resnet
+start attribution....
+finish attribution!
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
 ---------------------------------

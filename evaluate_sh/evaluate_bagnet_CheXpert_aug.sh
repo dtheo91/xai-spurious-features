@@ -24,50 +24,57 @@ conda activate dustin
 
 # Run our code
 echo "-------- PYTHON OUTPUT ----------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_100%_tag_Softmax-False_DataAug-False_2023-07-28 12:23:22-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb True --num_attr_samples 100 --exp_name bagnet --attr_method bagnet
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_100%_tag_Softmax-False_DataAug-True_2023-08-02 17:01:48-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --exp_name bagnet --attr_method bagnet
+#echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_25%_tag_Softmax-False_DataAug-True_2023-08-02 17:01:49-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --exp_name bagnet --attr_method bagnet
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_25%_tag_Softmax-False_DataAug-False_2023-07-25 15:03:18-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb True --num_attr_samples 100 --exp_name bagnet --attr_method bagnet
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_5%_tag_Softmax-False_DataAug-True_2023-08-12 16:15:08-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --exp_name bagnet --attr_method bagnet --randomization True
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_1%_tag_Softmax-False_DataAug-False_2023-07-21 09:38:09-chexpert-bs=32-lr=0.001-epochs=30-weight_decay=0.0001" --use_wandb True --num_attr_samples 100 --exp_name bagnet --attr_method bagnet 
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_5%_tag_Softmax-False_DataAug-True_2023-08-24 15:38:18-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --exp_name bagnet --attr_method bagnet --randomization True
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_5%_tag_Softmax-False_DataAug-True_2023-08-24 22:34:04-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --exp_name bagnet --attr_method bagnet --randomization True
 echo "---------------------------------"
-
-python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_100%_tag_Softmax-False_DataAug-False_2023-07-28 12:23:22-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name bagnet --attr_method bagnet
-echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_50%_tag_Softmax-False_DataAug-False_2023-07-27 14:13:04-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name bagnet --attr_method bagnet 
-echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_25%_tag_Softmax-False_DataAug-False_2023-07-25 15:03:18-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name bagnet --attr_method bagnet 
-echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_5%_tag_Softmax-False_DataAug-False_2023-07-24 08:49:01-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name bagnet --attr_method bagnet 
-echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_1%_tag_Softmax-False_DataAug-False_2023-07-21 09:38:09-chexpert-bs=32-lr=0.001-epochs=30-weight_decay=0.0001" --use_wandb False --exp_name bagnet --attr_method bagnet 
-echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_0%_tag_Softmax-False_DataAug-False_2023-07-23 20:40:10-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name bagnet --attr_method bagnet 
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_1%_tag_Softmax-False_DataAug-True_2023-08-02 21:55:38-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100 --exp_name bagnet --attr_method bagnet 
 echo "---------------------------------"
 
-python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_100%_tag_Softmax-False_DataAug-False_2023-07-28 12:23:22-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
+#python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_100%_tag_Softmax-False_DataAug-True_2023-08-02 17:01:48-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name bagnet --attr_method bagnet
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_50%_tag_Softmax-False_DataAug-False_2023-07-27 14:13:04-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
+#python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_50%_tag_Softmax-False_DataAug-True_2023-08-12 16:15:48-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name bagnet --attr_method bagnet 
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_25%_tag_Softmax-False_DataAug-False_2023-07-25 15:03:18-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
+#python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_25%_tag_Softmax-False_DataAug-True_2023-08-02 17:01:49-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name bagnet --attr_method bagnet 
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_5%_tag_Softmax-False_DataAug-False_2023-07-24 08:49:01-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
+#python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_5%_tag_Softmax-False_DataAug-True_2023-08-12 16:15:08-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name bagnet --attr_method bagnet 
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_1%_tag_Softmax-False_DataAug-False_2023-07-21 09:38:09-chexpert-bs=32-lr=0.001-epochs=30-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet
+#python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_1%_tag_Softmax-False_DataAug-True_2023-08-02 21:55:38-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name bagnet --attr_method bagnet 
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_0%_tag_Softmax-False_DataAug-False_2023-07-23 20:40:10-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet
+#python3 ../model_train/train_resnet.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_0%_tag_Softmax-False_DataAug-True_2023-08-12 16:13:47-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --exp_name bagnet --attr_method bagnet 
 echo "---------------------------------"
 
-python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_100%_tag_Softmax-False_DataAug-False_2023-07-28 12:23:22-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
+#python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_100%_tag_Softmax-False_DataAug-True_2023-08-02 17:01:48-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_50%_tag_Softmax-False_DataAug-False_2023-07-27 14:13:04-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
+#python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_50%_tag_Softmax-False_DataAug-True_2023-08-12 16:15:48-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_25%_tag_Softmax-False_DataAug-False_2023-07-25 15:03:18-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
+#python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_25%_tag_Softmax-False_DataAug-True_2023-08-02 17:01:49-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_5%_tag_Softmax-False_DataAug-False_2023-07-24 08:49:01-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
+#python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_5%_tag_Softmax-False_DataAug-True_2023-08-12 16:15:08-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_1%_tag_Softmax-False_DataAug-False_2023-07-21 09:38:09-chexpert-bs=32-lr=0.001-epochs=30-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet
+#python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_1%_tag_Softmax-False_DataAug-True_2023-08-02 21:55:38-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_0%_tag_Softmax-False_DataAug-False_2023-07-23 20:40:10-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet
+#python3 ../model_train/train_resnet.py  --mode test_norm --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_0%_tag_Softmax-False_DataAug-True_2023-08-12 16:13:47-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet
+echo "---------------------------------"
+
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_100%_tag_Softmax-False_DataAug-True_2023-08-02 17:01:48-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_50%_tag_Softmax-False_DataAug-True_2023-08-12 16:15:48-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_25%_tag_Softmax-False_DataAug-True_2023-08-02 17:01:49-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_5%_tag_Softmax-False_DataAug-True_2023-08-12 16:15:08-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
+python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_5%_tag_Softmax-False_DataAug-True_2023-08-24 15:38:18-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
+python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_5%_tag_Softmax-False_DataAug-True_2023-08-24 22:34:04-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet 
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_1%_tag_Softmax-False_DataAug-True_2023-08-02 21:55:38-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet
+echo "---------------------------------"
+#python3 ../model_train/train_resnet.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/data_aug/bagnet_0%_tag_Softmax-False_DataAug-True_2023-08-12 16:13:47-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False  --exp_name bagnet --attr_method bagnet
 echo "---------------------------------"
 
 # Deactivate environment again

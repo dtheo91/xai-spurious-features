@@ -1,26 +1,26 @@
 ---------- JOB INFOS ------------
-JobId=3831338 JobName=train_calm_CheXpert25.sh
+JobId=4181808 JobName=train_calm_CheXpert1.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=11931 Nice=0 Account=baumgartner QOS=normal
+   Priority=6360 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
    RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-07-30T11:23:12 EligibleTime=2023-07-30T11:23:12
-   AccrueTime=2023-07-30T11:23:12
-   StartTime=2023-07-30T11:23:12 EndTime=2023-08-02T11:23:12 Deadline=N/A
-   PreemptEligibleTime=2023-07-30T11:24:12 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-07-30T11:23:12
-   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:2454743
+   SubmitTime=2023-08-25T18:58:06 EligibleTime=2023-08-25T18:58:06
+   AccrueTime=2023-08-25T18:58:06
+   StartTime=2023-08-25T18:58:42 EndTime=2023-08-28T18:58:42 Deadline=N/A
+   PreemptEligibleTime=2023-08-25T18:59:42 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-08-25T18:58:42
+   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:2479669
    ReqNodeList=(null) ExcNodeList=(null)
-   NodeList=slurm-bm-37
-   BatchHost=slurm-bm-37
+   NodeList=slurm-bm-28
+   BatchHost=slurm-bm-28
    NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
    TRES=cpu=2,mem=50G,node=1,billing=2,gres/gpu=1
    Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
    MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
    Features=(null) DelayBoot=00:00:00
    OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
-   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_calm_CheXpert25.sh
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_calm_CheXpert1.sh
    WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh
    StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_calm25.err
    StdIn=/dev/null
@@ -33,19 +33,19 @@ JobId=3831338 JobName=train_calm_CheXpert25.sh
 ---------------------------------
 
 -------- PYTHON OUTPUT ----------
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.25
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.01
 Already split data, will use previous created splitting dataframe!
 statics of train_df
 length of this dataframe:  178841
 number of positive case:  21709
 number of negative case:  157132
-positive ctm ratio 0.2521074208853471
+positive ctm ratio 0.010226173476438343
 negative ctm ratio 0.0
 statics of valid_df
 length of this dataframe:  22278
 number of positive case:  2619
 number of negative case:  19659
-positive ctm ratio 0.25925925925925924
+positive ctm ratio 0.008781977854142803
 negative ctm ratio 0.0
 statics of test_df
 length of this dataframe:  22295
@@ -56,16 +56,40 @@ negative ctm ratio 1.0
 len(self.train_set) 153013
 len(self.valid_set) 19010
 len(self.test_set) 19004
-exp_configs.exp_name calm_25%_tag_Softmax-True_DataAug-False_2023-07-30 11:23:41-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0
+exp_configs.exp_name calm_1%_tag_Softmax-True_DataAug-True_2023-08-25 18:59:08-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0
 calm
 start training...
 Saving best model at epoch 1
-Best Validation AUC: 0.8092372328275412
+Best Validation AUC: 0.7482822146432349
 Saving best model at epoch 2
-Best Validation AUC: 0.8412889673103542
+Best Validation AUC: 0.790555134500708
 Saving best model at epoch 3
-Best Validation AUC: 0.8516966141927064
+Best Validation AUC: 0.8125274343549177
 Saving best model at epoch 4
-Best Validation AUC: 0.8546130242790752
+Best Validation AUC: 0.8250474739340734
+Saving best model at epoch 5
+Best Validation AUC: 0.8370417081142534
+Saving best model at epoch 6
+Best Validation AUC: 0.8398651308691099
+Saving best model at epoch 7
+Best Validation AUC: 0.8446913667966673
+Saving best model at epoch 8
+Best Validation AUC: 0.8447932357538726
+Saving best model at epoch 9
+Best Validation AUC: 0.8465896925773293
+Saving best model at epoch 10
+Best Validation AUC: 0.8531257532934383
+Saving best model at epoch 13
+Best Validation AUC: 0.8546143400754742
+Saving best model at epoch 14
+Best Validation AUC: 0.8550722635382291
+Saving best model at epoch 16
+Best Validation AUC: 0.8586731245953927
+Saving best model at epoch 17
+Best Validation AUC: 0.859535787030458
+Saving best model at epoch 29
+Best Validation AUC: 0.8607296091032058
+Saving best model at epoch 36
+Best Validation AUC: 0.861975773556703
 finish training!
 ---------------------------------

@@ -32,16 +32,20 @@ findfont: Font family 'Comic Sans MS' not found.
 findfont: Font family 'Comic Sans MS' not found.
 findfont: Font family 'Comic Sans MS' not found.
 findfont: Font family 'Comic Sans MS' not found.
-Traceback (most recent call last):
-  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/../model_train/train_resnet.py", line 171, in <module>
-    main(args)
-  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/../model_train/train_resnet.py", line 103, in main
-    solver.evaluate_attribution(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, 
-  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/solvers/resnet_solver.py", line 1066, in evaluate_attribution
-    sparse_mask = create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
-  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/utils/attribution_utils.py", line 346, in create_calibrated_sparse_mask
-    threshold_value = sorted_values[num_superpixels]
-IndexError: index 4 is out of bounds for dimension 0 with size 2
+findfont: Font family 'Comic Sans MS' not found.
+findfont: Font family 'Comic Sans MS' not found.
+findfont: Font family 'Comic Sans MS' not found.
+findfont: Font family 'Comic Sans MS' not found.
+findfont: Font family 'Comic Sans MS' not found.
+findfont: Font family 'Comic Sans MS' not found.
+findfont: Font family 'Comic Sans MS' not found.
+findfont: Font family 'Comic Sans MS' not found.
+findfont: Font family 'Comic Sans MS' not found.
+findfont: Font family 'Comic Sans MS' not found.
+findfont: Font family 'Comic Sans MS' not found.
+findfont: Font family 'Comic Sans MS' not found.
+findfont: Font family 'Comic Sans MS' not found.
+findfont: Font family 'Comic Sans MS' not found.
 findfont: Font family 'Comic Sans MS' not found.
 findfont: Font family 'Comic Sans MS' not found.
 findfont: Font family 'Comic Sans MS' not found.

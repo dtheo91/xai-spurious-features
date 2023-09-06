@@ -1,47 +1,11 @@
 wandb: Currently logged in as: dustintheobald. Use `wandb login --relogin` to force relogin
-wandb: wandb version 0.15.7 is available!  To upgrade, please run:
+wandb: wandb version 0.15.9 is available!  To upgrade, please run:
 wandb:  $ pip install wandb --upgrade
 wandb: Tracking run with wandb version 0.14.2
-wandb: Run data is saved locally in ../wandb/wandb/run-20230728_122336-kgtbm0xl
+wandb: Run data is saved locally in ../wandb/wandb/run-20230903_131303-khvmohb5
 wandb: Run `wandb offline` to turn off syncing.
-wandb: Syncing run Train: bagnet_100%_tag_Softmax-False_DataAug-False_2023-07-28 12:23:22-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001
+wandb: Syncing run Train: bagnet_1%_tag_Softmax-False_DataAug-True_2023-09-03 13:12:51-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001
 wandb: ⭐️ View project at https://wandb.ai/dustintheobald/master_thesis
-wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/kgtbm0xl
+wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/khvmohb5
 wandb: WARNING Calling wandb.run.save without any arguments is deprecated.Changes to attributes are automatically persisted.
-Traceback (most recent call last):
-  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/train_resnet.py", line 170, in <module>
-    main(args)
-  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/train_resnet.py", line 76, in main
-    solver.train_and_evaluate_epochs()
-  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/solvers/resnet_solver.py", line 233, in train_and_evaluate_epochs
-    torch.save(self.model.state_dict(), '{:}/best_classifier.pth'.format(self.ckpt_dir))
-  File "/home/baumgartner/bkc446/.conda/envs/dustin/lib/python3.10/site-packages/torch/serialization.py", line 440, in save
-    with _open_zipfile_writer(f) as opened_zipfile:
-  File "/home/baumgartner/bkc446/.conda/envs/dustin/lib/python3.10/site-packages/torch/serialization.py", line 315, in _open_zipfile_writer
-    return container(name_or_buffer)
-  File "/home/baumgartner/bkc446/.conda/envs/dustin/lib/python3.10/site-packages/torch/serialization.py", line 288, in __init__
-    super().__init__(torch._C.PyTorchFileWriter(str(name)))
-RuntimeError: Parent directory /mnt/qb/work/baumgartner/bkc446/experiments/bagnet/tag/bagnet_100%_tag_Softmax-False_DataAug-False_2023-07-28 12:23:22-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001/ckpt does not exist.
-wandb: Waiting for W&B process to finish... (failed 1). Press Control-C to abort syncing.
-wandb: - 0.020 MB of 0.020 MB uploaded (0.000 MB deduped)wandb: \ 0.020 MB of 0.020 MB uploaded (0.000 MB deduped)wandb: | 0.020 MB of 0.020 MB uploaded (0.000 MB deduped)wandb: / 0.020 MB of 0.020 MB uploaded (0.000 MB deduped)wandb: - 0.020 MB of 0.020 MB uploaded (0.000 MB deduped)wandb: \ 0.020 MB of 0.020 MB uploaded (0.000 MB deduped)wandb: | 0.020 MB of 0.020 MB uploaded (0.000 MB deduped)wandb: / 0.020 MB of 0.020 MB uploaded (0.000 MB deduped)wandb: - 0.020 MB of 0.020 MB uploaded (0.000 MB deduped)wandb: 
-wandb: Run history:
-wandb:        Training Loss █▅▃▂▂▂▁▁▁▁▁▁▁▁▁▂▁▁▁▁▁▁▁▁▁▂
-wandb:  Validation Accuracy █▄▁▆██████████████████▁███
-wandb:        Validation F1 █▅▁▇██████████████████▁███
-wandb:      Validation Loss ▁▂█▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▄▁▁▁
-wandb: Validation Precision ██▁███████████████████████
-wandb:   Validation ROC AUC █▃▃▁██████████████████▇███
-wandb:    Validation Recall █▄▁▆██████████████████▁███
-wandb: 
-wandb: Run summary:
-wandb:        Training Loss 0.00178
-wandb:  Validation Accuracy 0.99995
-wandb:        Validation F1 0.99978
-wandb:      Validation Loss 0.00032
-wandb: Validation Precision 0.99956
-wandb:   Validation ROC AUC 1.0
-wandb:    Validation Recall 1.0
-wandb: 
-wandb: 🚀 View run Train: bagnet_100%_tag_Softmax-False_DataAug-False_2023-07-28 12:23:22-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001 at: https://wandb.ai/dustintheobald/master_thesis/runs/kgtbm0xl
-wandb: Synced 5 W&B file(s), 27 media file(s), 28 artifact file(s) and 0 other file(s)
-wandb: Find logs at: ../wandb/wandb/run-20230728_122336-kgtbm0xl/logs
+wandb: Network error (ConnectionError), entering retry loop.

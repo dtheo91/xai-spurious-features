@@ -24,11 +24,11 @@ conda activate dustin
 
 # Run our code
 echo "-------- PYTHON OUTPUT ----------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/no_data_aug/resnet_25%_tag_Softmax-False_DataAug-False_2023-07-23 20:27:19-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100 --attr_method gradient_methods
+python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_nooaug_multiple/resnet_5%_tag_Softmax-False_DataAug-False_2023-07-23 20:27:36-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --attr_method gradient_methods --randomization True
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/no_data_aug/resnet_25%_tag_Softmax-False_DataAug-False_2023-07-23 20:27:19-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100 --attr_method perturbation_methods
+python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_nooaug_multiple/resnet_5%_tag_Softmax-False_DataAug-False_2023-07-23 20:27:36-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100 --attr_method perturbation_methods --randomization True
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/no_data_aug/resnet_25%_tag_Softmax-False_DataAug-False_2023-07-23 20:27:19-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100 --attr_method cam_methods
+python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_nooaug_multiple/resnet_5%_tag_Softmax-False_DataAug-False_2023-07-23 20:27:36-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --attr_method cam_methods --randomization True
 echo "---------------------------------"
 
 

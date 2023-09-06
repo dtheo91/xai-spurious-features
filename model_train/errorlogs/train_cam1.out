@@ -1,19 +1,19 @@
 ---------- JOB INFOS ------------
-JobId=3832240 JobName=train_cam_CheXpert1.sh
+JobId=4192867 JobName=train_cam_CheXpert1.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=11931 Nice=0 Account=baumgartner QOS=normal
+   Priority=6499 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
-   RunTime=00:00:00 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-07-30T21:26:26 EligibleTime=2023-07-30T21:26:26
-   AccrueTime=2023-07-30T21:26:26
-   StartTime=2023-07-30T21:26:51 EndTime=2023-08-02T21:26:51 Deadline=N/A
-   PreemptEligibleTime=2023-07-30T21:27:51 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-07-30T21:26:51
-   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:3217494
+   RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-09-01T15:03:42 EligibleTime=2023-09-01T15:03:42
+   AccrueTime=2023-09-01T15:03:42
+   StartTime=2023-09-01T15:03:42 EndTime=2023-09-04T15:03:42 Deadline=N/A
+   PreemptEligibleTime=2023-09-01T15:04:42 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-09-01T15:03:42
+   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:966362
    ReqNodeList=(null) ExcNodeList=(null)
-   NodeList=slurm-bm-60
-   BatchHost=slurm-bm-60
+   NodeList=slurm-bm-07
+   BatchHost=slurm-bm-07
    NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
    TRES=cpu=2,mem=50G,node=1,billing=2,gres/gpu=1
    Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
@@ -33,3 +33,121 @@ JobId=3832240 JobName=train_cam_CheXpert1.sh
 ---------------------------------
 
 -------- PYTHON OUTPUT ----------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.01
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.010226173476438343
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.008781977854142803
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+exp_configs.exp_name cam_1%_tag_Softmax-False_DataAug-False_2023-08-31 10:21:28-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001
+cam
+start training...
+Saving best model at epoch 1
+Best Validation AUC: 0.6183343201806326
+Saving best model at epoch 2
+Best Validation AUC: 0.7741909694261548
+Saving best model at epoch 3
+Best Validation AUC: 0.8016497981568325
+Saving best model at epoch 4
+Best Validation AUC: 0.8151619876946721
+Saving best model at epoch 5
+Best Validation AUC: 0.8269773919862736
+Saving best model at epoch 7
+Best Validation AUC: 0.8273061700324739
+Saving best model at epoch 9
+Best Validation AUC: 0.8286814404286338
+Saving best model at epoch 11
+Best Validation AUC: 0.8368304438444413
+Saving best model at epoch 13
+Best Validation AUC: 0.837830238580203
+Saving best model at epoch 16
+Best Validation AUC: 0.839160087684672
+Saving best model at epoch 17
+Best Validation AUC: 0.8418106016347454
+Saving best model at epoch 20
+Best Validation AUC: 0.8432800435791767
+Saving best model at epoch 25
+Best Validation AUC: 0.8439722314327969
+Saving best model at epoch 29
+Best Validation AUC: 0.8501986984142023
+finish training!
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/stripe/degree0.01
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.010825003454788337
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.008400152730049638
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+exp_configs.exp_name cam_1%_stripe_Softmax-False_DataAug-True_2023-09-01 15:04:11-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001
+cam
+start training...
+Saving best model at epoch 1
+Best Validation AUC: 0.5871378138832309
+Saving best model at epoch 2
+Best Validation AUC: 0.783654098179464
+Saving best model at epoch 3
+Best Validation AUC: 0.7971149716577455
+Saving best model at epoch 4
+Best Validation AUC: 0.8129187785198869
+Saving best model at epoch 5
+Best Validation AUC: 0.8244737867041405
+Saving best model at epoch 7
+Best Validation AUC: 0.8271435902294223
+Saving best model at epoch 8
+Best Validation AUC: 0.8305476870930899
+Saving best model at epoch 9
+Best Validation AUC: 0.8318960362949278
+Saving best model at epoch 10
+Best Validation AUC: 0.8352624750656583
+Saving best model at epoch 11
+Best Validation AUC: 0.835818977994621
+Saving best model at epoch 13
+Best Validation AUC: 0.838468755098711
+Saving best model at epoch 18
+Best Validation AUC: 0.8389047837093879
+Saving best model at epoch 20
+Best Validation AUC: 0.841636850720267
+Saving best model at epoch 21
+Best Validation AUC: 0.8422784462023485
+Saving best model at epoch 32
+Best Validation AUC: 0.8436109400575792
+Saving best model at epoch 33
+Best Validation AUC: 0.8458615834820185
+Saving best model at epoch 41
+Best Validation AUC: 0.8477823567492458
+finish training!
+---------------------------------

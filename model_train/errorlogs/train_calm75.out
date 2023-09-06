@@ -1,0 +1,109 @@
+---------- JOB INFOS ------------
+JobId=4181863 JobName=train_calm_CheXpert1.sh
+   UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
+   Priority=6360 Nice=0 Account=baumgartner QOS=normal
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:02 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-08-25T18:59:58 EligibleTime=2023-08-25T18:59:58
+   AccrueTime=2023-08-25T19:00:00
+   StartTime=2023-08-25T19:00:42 EndTime=2023-08-28T19:00:42 Deadline=N/A
+   PreemptEligibleTime=2023-08-25T19:01:42 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-08-25T19:00:42
+   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:2479669
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=slurm-bm-39
+   BatchHost=slurm-bm-39
+   NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
+   TRES=cpu=2,mem=50G,node=1,billing=2,gres/gpu=1
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_calm_CheXpert1.sh
+   WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh
+   StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_calm75.err
+   StdIn=/dev/null
+   StdOut=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_calm75.out
+   Power=
+   TresPerNode=gpu:1
+   MailUser=dustin.theobald@student.uni-tuebingen.de MailType=FAIL
+   NtasksPerTRES:0
+
+---------------------------------
+
+-------- PYTHON OUTPUT ----------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/dark/degree0.01
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.008844258141784514
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.010691103474608629
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+exp_configs.exp_name calm_1%_dark_Softmax-True_DataAug-True_2023-08-25 19:01:11-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0
+calm
+start training...
+Saving best model at epoch 1
+Best Validation AUC: 0.5637204011600061
+Saving best model at epoch 2
+Best Validation AUC: 0.6386860851899221
+Saving best model at epoch 3
+Best Validation AUC: 0.672378551992379
+Saving best model at epoch 4
+Best Validation AUC: 0.7375444344443919
+Saving best model at epoch 5
+Best Validation AUC: 0.7789097179458839
+Saving best model at epoch 6
+Best Validation AUC: 0.7971187348354465
+Saving best model at epoch 7
+Best Validation AUC: 0.8109783472544592
+Saving best model at epoch 8
+Best Validation AUC: 0.8177586066242455
+Saving best model at epoch 9
+Best Validation AUC: 0.825698398412623
+Saving best model at epoch 10
+Best Validation AUC: 0.8309595576818827
+Saving best model at epoch 11
+Best Validation AUC: 0.8343542597592619
+Saving best model at epoch 12
+Best Validation AUC: 0.8389546523929072
+Saving best model at epoch 13
+Best Validation AUC: 0.83900037631777
+Saving best model at epoch 14
+Best Validation AUC: 0.8406791088374149
+Saving best model at epoch 15
+Best Validation AUC: 0.8430258711887957
+Saving best model at epoch 16
+Best Validation AUC: 0.8480592003115806
+Saving best model at epoch 17
+Best Validation AUC: 0.8488208622150643
+Saving best model at epoch 18
+Best Validation AUC: 0.852498776309349
+Saving best model at epoch 25
+Best Validation AUC: 0.8555345028131726
+Saving best model at epoch 27
+Best Validation AUC: 0.856705456344507
+Saving best model at epoch 30
+Best Validation AUC: 0.858756138190201
+Saving best model at epoch 45
+Best Validation AUC: 0.8599438154937658
+Saving best model at epoch 49
+Best Validation AUC: 0.86010323738546
+finish training!
+---------------------------------
