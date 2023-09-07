@@ -661,7 +661,7 @@ class Rise_explainer():
         maskspath = '/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/posthoc_explanations/masks.npy'
 
         if not os.path.isfile(maskspath):
-            self.explainer.generate_masks(N=1000, s=6, p1=0.1, savepath=maskspath)
+            self.explainer.generate_masks(N=5, s=6, p1=0.1, savepath=maskspath)
         else:
             self.explainer.load_masks(maskspath)
             print('Masks are loaded.')
