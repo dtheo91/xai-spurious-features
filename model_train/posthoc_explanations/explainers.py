@@ -658,7 +658,8 @@ class Rise_explainer():
         self.explainer = RISE(model, (320,320), self.device, 250)
         self.name = "RISE"
 
-        maskspath = 'posthoc_explanations/masks.npy'
+        maskspath = '/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/posthoc_explanations/masks.npy'
+        
         if not os.path.isfile(maskspath):
             self.explainer.generate_masks(N=6000, s=8, p1=0.1, savepath=maskspath)
         else:
