@@ -660,7 +660,7 @@ class Rise_explainer():
 
         #maskspath = "posthoc_explanations/masks.npy"
         maskspath = '/mnt/qb/work/baumgartner/bkc446/datasets/masks.npy'
-        self.explainer.generate_masks(N=100, s=8, p1=0.1, savepath=maskspath)
+        self.explainer.generate_masks(N=500, s=8, p1=0.1, savepath=maskspath)
 
 
     def get_attributions(self, input, target_label_idx):
