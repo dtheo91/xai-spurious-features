@@ -655,12 +655,12 @@ class Rise_explainer():
         else: 
             self.device = torch.device("cpu")
 
-        self.explainer = RISE(model, (320,320), self.device, 8)
+        self.explainer = RISE(model, (320,320), self.device, 100)
         self.name = "RISE"
 
         #maskspath = "posthoc_explanations/masks.npy"
         maskspath = '/mnt/qb/work/baumgartner/bkc446/datasets/masks.npy'
-        self.explainer.generate_masks(N=150, s=8, p1=0.1, savepath=maskspath)
+        self.explainer.generate_masks(N=150, s=8, p1=0.4, savepath=maskspath)
 
 
     def get_attributions(self, input, target_label_idx):
@@ -675,6 +675,10 @@ class Rise_explainer():
         - attributions (numpy.ndarray): The computed attributions as a NumPy array.
         """
         attributions = self.explainer(input)
+
+        print(attributions.shape)
+
+        print( np.unique(np.clip(to_numpy(attributions), 0, None)) )
 
         #print(f"SHAPE: {attributions.shape}")
         return to_numpy(attributions)#.squeeze(0)

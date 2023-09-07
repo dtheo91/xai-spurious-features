@@ -55,7 +55,7 @@ class RISE(nn.Module):
         CL = p.size(1)
         sal = torch.matmul(p.data.transpose(0, 1), self.masks.view(N, H * W))
         sal = sal.view((CL, H, W))
-        sal = sal / N / self.p1
+        #sal = sal / N / self.p1
         return sal
     
     
