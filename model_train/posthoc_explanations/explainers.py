@@ -655,13 +655,13 @@ class Rise_explainer():
         else: 
             self.device = torch.device("cpu")
 
-        self.explainer = RISE(model, (320,320), self.device, 250)
+        self.explainer = RISE(model, (320,320), self.device, 100)
         self.name = "RISE"
 
         maskspath = '/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/posthoc_explanations/masks.npy'
-        
+
         if not os.path.isfile(maskspath):
-            self.explainer.generate_masks(N=6000, s=8, p1=0.1, savepath=maskspath)
+            self.explainer.generate_masks(N=1000, s=8, p1=0.1, savepath=maskspath)
         else:
             self.explainer.load_masks(maskspath)
             print('Masks are loaded.')
