@@ -1011,7 +1011,6 @@ class resnet_solver(object):
                         random_attr = []
                         if self.which_model == "resnet" or self.which_model == "bagnet":
                             for j in range(6):
-                                print(j)
 
                                 if j == 0:
                                     self.model_randomize.fc.weight.detach().uniform_(-1,1)
@@ -1452,7 +1451,7 @@ class resnet_solver(object):
                     # Compactness
                     compactness_values[l].append(compactness(visible_mask, expanded_confounder))
                     #########################################
-
+                print(iterations)
                 iterations += 1
 
         ####### Take Mean of all Metrics ########
