@@ -371,9 +371,9 @@ class GradCampp_explainer():
         """
         Initialize the CAM_explainer.
         """
-        self.model = model
-        self.layer = layer
         self.name = "GradCam++"
+        resnet_model_dict = dict(type='resnet', arch=model, layer_name=layer, input_size=(320, 320))
+        self.resnet_gradcampp = GradCAMpp(resnet_model_dict, False)
 
 
     def get_attributions(self, input, target_label_idx):
@@ -388,12 +388,7 @@ class GradCampp_explainer():
         Returns:
         - attributions (numpy.ndarray): The computed attributions as a NumPy array.
         """
-        resnet_model_dict = dict(type='resnet', arch=self.model, layer_name=self.layer, input_size=(320, 320))
-        resnet_gradcampp = GradCAMpp(resnet_model_dict, False)
-
-        upsamp_attr_lgc, _ = resnet_gradcampp(input)
-
-
+        upsamp_attr_lgc, _ = self.resnet_gradcampp(input)
         return to_numpy(upsamp_attr_lgc).squeeze(0)
     
 class GuidedGCampp_explainer():
@@ -404,10 +399,11 @@ class GuidedGCampp_explainer():
         """
         Initialize the CAM_explainer.
         """
-        self.model = model
         self.explainer = GuidedBackprop(model)
-        self.layer = layer
         self.name = "Guided GradCam++"
+
+        resnet_model_dict = dict(type='resnet', arch=model, layer_name=layer, input_size=(320, 320))
+        self.resnet_gradcampp = GradCAMpp(resnet_model_dict, False)
 
 
     def get_attributions(self, input, target_label_idx):
@@ -422,12 +418,8 @@ class GuidedGCampp_explainer():
         Returns:
         - attributions (numpy.ndarray): The computed attributions as a NumPy array.
         """
-        resnet_model_dict = dict(type='resnet', arch=self.model, layer_name=self.layer, input_size=(320, 320))
-        resnet_gradcampp = GradCAMpp(resnet_model_dict, False)
-        upsamp_attr_lgc, _ = resnet_gradcampp(input)
-
+        upsamp_attr_lgc, _ = self.resnet_gradcampp(input)
         attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
-
         upsamp_attr_lgc = torch.mul(attributions_lgc, upsamp_attr_lgc)
 
         return to_numpy(upsamp_attr_lgc).squeeze(0)
