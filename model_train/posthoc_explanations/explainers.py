@@ -393,6 +393,8 @@ class GradCampp_explainer():
 
         upsamp_attr_lgc, _ = resnet_gradcampp(input)
 
+        print(upsamp_attr_lgc)
+
         return to_numpy(upsamp_attr_lgc).squeeze(0)
     
 class GuidedGCampp_explainer():
@@ -660,7 +662,7 @@ class Rise_explainer():
 
         #maskspath = "posthoc_explanations/masks.npy"
         maskspath = '/mnt/qb/work/baumgartner/bkc446/datasets/masks.npy'
-        self.explainer.generate_masks(N=150, s=8, p1=0.3, savepath=maskspath)
+        self.explainer.generate_masks(N=150, s=8, p1=0.5, savepath=maskspath)
 
 
     def get_attributions(self, input, target_label_idx):
