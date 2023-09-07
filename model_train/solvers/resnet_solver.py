@@ -1449,7 +1449,6 @@ class resnet_solver(object):
                     compactness_values[l].append(compactness(visible_mask, expanded_confounder))
                     #########################################
 
-                print(iterations)
                 iterations += 1
 
         ####### Take Mean of all Metrics ########
