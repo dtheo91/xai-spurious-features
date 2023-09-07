@@ -389,11 +389,10 @@ class GradCampp_explainer():
         - attributions (numpy.ndarray): The computed attributions as a NumPy array.
         """
         resnet_model_dict = dict(type='resnet', arch=self.model, layer_name=self.layer, input_size=(320, 320))
-        resnet_gradcampp = GradCAMpp(resnet_model_dict, True)
+        resnet_gradcampp = GradCAMpp(resnet_model_dict, False)
 
         upsamp_attr_lgc, _ = resnet_gradcampp(input)
 
-        print(upsamp_attr_lgc)
 
         return to_numpy(upsamp_attr_lgc).squeeze(0)
     
@@ -424,7 +423,7 @@ class GuidedGCampp_explainer():
         - attributions (numpy.ndarray): The computed attributions as a NumPy array.
         """
         resnet_model_dict = dict(type='resnet', arch=self.model, layer_name=self.layer, input_size=(320, 320))
-        resnet_gradcampp = GradCAMpp(resnet_model_dict, True)
+        resnet_gradcampp = GradCAMpp(resnet_model_dict, False)
         upsamp_attr_lgc, _ = resnet_gradcampp(input)
 
         attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
@@ -657,12 +656,12 @@ class Rise_explainer():
         else: 
             self.device = torch.device("cpu")
 
-        self.explainer = RISE(model, (320,320), self.device, 250)
+        self.explainer = RISE(model, (320,320), self.device, 500)
         self.name = "RISE"
 
         #maskspath = "posthoc_explanations/masks.npy"
         maskspath = '/mnt/qb/work/baumgartner/bkc446/datasets/masks.npy'
-        self.explainer.generate_masks(N=150, s=8, p1=0.5, savepath=maskspath)
+        self.explainer.generate_masks(N=150, s=8, p1=0.35, savepath=maskspath)
 
 
     def get_attributions(self, input, target_label_idx):
@@ -677,10 +676,6 @@ class Rise_explainer():
         - attributions (numpy.ndarray): The computed attributions as a NumPy array.
         """
         attributions = self.explainer(input)
-
-        print(attributions.shape)
-
-        print( np.unique(np.clip(to_numpy(attributions), 0, None)) )
 
         #print(f"SHAPE: {attributions.shape}")
         return to_numpy(attributions)#.squeeze(0)
