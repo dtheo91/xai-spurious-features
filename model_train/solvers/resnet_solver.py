@@ -1331,7 +1331,7 @@ class resnet_solver(object):
                                 random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=None, smooth=None)
                         sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_super) #create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
                     elif name == "rise":
-                        spu_attr_visible = spu_attr_sign.squeeze(0) #create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
+                        spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                         norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
                         if randomize:
                             for a in range(len(random_attr)):
@@ -1360,7 +1360,7 @@ class resnet_solver(object):
                     if iterations < 3: 
                         axes3.imshow(spu_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
                         axes3.imshow(spu_attr_visible, 
-                                vmin=-1, vmax=spu_attr_visible.max(),
+                                vmin=-1, vmax=1,
                                 cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
                                 alpha=0.8
                                 )
