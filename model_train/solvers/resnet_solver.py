@@ -638,11 +638,9 @@ class resnet_solver(object):
             
         if which_explainer == 'cam_methods_pp':
             self.explainers = [GradCampp_explainer(self.model, layer="layer4"),
-                               GuidedGCampp_explainer(self.model, layer="layer4")
                                     ]
             
             self.random_explainers = [GradCampp_explainer,
-                                        GuidedGCampp_explainer
                                         ]
             
         if which_explainer == 'rise':
