@@ -658,13 +658,9 @@ class Rise_explainer():
         self.explainer = RISE(model, (320,320), self.device, 1)
         self.name = "RISE"
 
-        maskspath = '/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/posthoc_explanations/masks.npy'
+        maskspath = '/mnt/qb/work/baumgartner/bkc446/datasets/masks.npy'
+        self.explainer.generate_masks(N=5, s=6, p1=0.1, savepath=maskspath)
 
-        if not os.path.isfile(maskspath):
-            self.explainer.generate_masks(N=5, s=6, p1=0.1, savepath=maskspath)
-        else:
-            self.explainer.load_masks(maskspath)
-            print('Masks are loaded.')
 
     def get_attributions(self, input, target_label_idx):
         """
