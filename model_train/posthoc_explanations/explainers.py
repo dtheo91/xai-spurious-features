@@ -658,8 +658,9 @@ class Rise_explainer():
         self.explainer = RISE(model, (320,320), self.device, 1)
         self.name = "RISE"
 
-        maskspath = '/mnt/qb/work/baumgartner/bkc446/datasets/masks.npy'
-        self.explainer.generate_masks(N=5, s=6, p1=0.1, savepath=maskspath)
+        maskspath = "posthoc_explanations/masks.npy"
+        #maskspath = '/mnt/qb/work/baumgartner/bkc446/datasets/masks.npy'
+        self.explainer.generate_masks(N=1000, s=6, p1=0.1, savepath=maskspath)
 
 
     def get_attributions(self, input, target_label_idx):
@@ -674,7 +675,9 @@ class Rise_explainer():
         - attributions (numpy.ndarray): The computed attributions as a NumPy array.
         """
         attributions = self.explainer(input)
-        return to_numpy(attributions).squeeze(0)
+
+        #print(f"SHAPE: {attributions.shape}")
+        return to_numpy(attributions)#.squeeze(0)
     
 
 #####################   EXPLAINERS (Counterfactual)   ############################################### 

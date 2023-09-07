@@ -1320,13 +1320,21 @@ class resnet_solver(object):
                             for a in range(len(random_attr)):
                                 random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=99.0, smooth=None)
                         sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
-                    elif name == "perturbation_methods" or name == "rise":
+                    elif name == "perturbation_methods":
                         spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                         norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
                         if randomize:
                             for a in range(len(random_attr)):
                                 random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=None, smooth=None)
                         sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_super) #create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
+                    elif name == "rise":
+                        spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+                        if randomize:
+                            for a in range(len(random_attr)):
+                                random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=None, smooth=None)
+                        sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
+                        #sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_super)
                     elif explainer.name == "Guided GradCam" or explainer.name == "Guided GradCam++":
                         spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
                         norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
@@ -1441,6 +1449,7 @@ class resnet_solver(object):
                     compactness_values[l].append(compactness(visible_mask, expanded_confounder))
                     #########################################
 
+                print(iterations)
                 iterations += 1
 
         ####### Take Mean of all Metrics ########
