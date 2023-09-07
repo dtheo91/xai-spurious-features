@@ -1287,8 +1287,8 @@ class resnet_solver(object):
 
                                 random_attr.append(spu_attr_random)
 
-                    del explainer_random
-                    del self.model_randomize
+                        del explainer_random
+                        del self.model_randomize
 
 
                     #########################################
