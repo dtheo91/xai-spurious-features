@@ -26,7 +26,7 @@ from utils.attribution_utils import ncc, cs, complexity, compactness, flip_ratio
 from posthoc_explanations.explainers import InputGradient_explainer, IntegratedGradient_explainer, GuidedBackprop_explainer, LRP_explainer, InputXGradient_explainer, DeepLift_explainer
 from posthoc_explanations.explainers import GCam_explainer, GuidedGCam_explainer, Cam_explainer, Calm_explainer, GradCampp_explainer, GuidedGCampp_explainer
 from posthoc_explanations.explainers import ShapleyValues_explainer, Lime_explainer, Occlusion_explainer
-from posthoc_explanations.explainers import gif_explainer, BCOS_explainer, BAGNET_explainer
+from posthoc_explanations.explainers import gif_explainer, BCOS_explainer, BAGNET_explainer, Rise_explainer
 from posthoc_explanations.DeepTaylor import model_flattening, ActivationStoringNet, DTD
 
 # Util for explanations
@@ -645,12 +645,16 @@ class resnet_solver(object):
                                         GuidedGCampp_explainer
                                         ]
             
+        if which_explainer == 'rise':
+            self.explainers = [Rise_explainer(self.model, device=self.device)]
+            self.random_explainers = [Rise_explainer]
+            
         if which_explainer == "perturbation_methods":
             self.grid = create_grid()
             self.explainers = [Lime_explainer(self.model, "own", self.grid, device=self.device),
                                 Occlusion_explainer(self.model),
                                 ShapleyValues_explainer(self.model, "own", self.grid, device=self.device)
-                                ] #TODO: add RISE
+                                ]
             
             self.random_explainers = [Lime_explainer,
                                        Occlusion_explainer,
@@ -829,7 +833,7 @@ class resnet_solver(object):
             ratio = 0.0765625 # Equivalent to taking 7840 pixels from 320x320 pixels
             num_pixels_signal = 7840
 
-        if name == "gradient_methods" or name == "bcos-resnet" or name == "bagnet":
+        if name == "gradient_methods" or name == "bcos-resnet" or name == "bagnet" or name == "rise":
             expanded_confounder = expanded_confounder_pixel(confounder)
         if name == "perturbation_methods":
             expanded_confounder = expanded_confounder_grid(type=type, size=16)
@@ -895,6 +899,10 @@ class resnet_solver(object):
             colormap_spider = {'GradCam++': 'dodgerblue', 'Guided GradCam++': 'gold'}
             # For plotting
             figsize = (10, 10)
+        elif name == "rise":
+            colormap_spider = {'RISE': 'dodgerblue'}
+            # For plotting
+            figsize = (10, 10)            
         elif name == "cam":
             colormap_spider = {'Cam': 'dodgerblue'}
             # For plotting
@@ -1082,6 +1090,8 @@ class resnet_solver(object):
                                         explainer_random = self.random_explainers[l](self.model_randomize, layer=self.model_randomize.layer4[-1])
                                     elif name == "cam_methods_pp":
                                         explainer_random = self.random_explainers[l](self.model_randomize, layer="layer4")
+                                    elif name == "rise":
+                                        explainer_random = self.random_explainers[l](self.model_randomize, device=self.device)
                                     else:
                                         explainer_random = self.random_explainers[l](self.model_randomize)
 
@@ -1288,7 +1298,7 @@ class resnet_solver(object):
                             for a in range(len(random_attr)):
                                 random_attr[a] = np.abs(random_attr[a])
                             #spu_attr_random_sign = np.abs(spu_attr_random)
-                    elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm" or name == "bagnet" or name == "cam_methods_pp":
+                    elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm" or name == "bagnet" or name == "cam_methods_pp" or name == "rise":
                         spu_attr_sign = np.clip(spu_attr, 0, None)
                         norm_attr_sign = np.clip(norm_attr, 0, None)
                         if randomize:
@@ -1303,8 +1313,6 @@ class resnet_solver(object):
                             for a in range(len(random_attr)):
                                 random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=99.0, smooth=5.0)
                         sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
-                    elif explainer.name == "Rise":
-                        pass
                     elif name == "bagnet":
                         spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=None)
                         norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=None)
@@ -1312,7 +1320,7 @@ class resnet_solver(object):
                             for a in range(len(random_attr)):
                                 random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=99.0, smooth=None)
                         sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
-                    elif name == "perturbation_methods":
+                    elif name == "perturbation_methods" or name == "rise":
                         spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
                         norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
                         if randomize:

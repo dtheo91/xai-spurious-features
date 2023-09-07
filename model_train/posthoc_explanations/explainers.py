@@ -5,6 +5,7 @@ from captum.attr import LayerAttribution, NoiseTunnel
 from captum.attr import Lime, DeepLiftShap, ShapleyValueSampling, Occlusion, DeepLift
 
 from posthoc_explanations.gradcam import GradCAM, GradCAMpp
+from posthoc_explanations.rise import RISE
 
 import torchvision.models as models
 
@@ -637,7 +638,46 @@ class Occlusion_explainer():
 ###############################################################
 ###############################################################
 
-# TODO: Implement RISE
+class Rise_explainer():
+    """
+    RISE Post-Hoc Method
+    """
+    def __init__(self, model, device=None):
+        """
+        Initialize the Rise_explainer.
+
+        Parameters:
+        - model (torch.nn.Module): The model for which attributions are computed.
+        - device (torch.device): Optional. The device to use for computations. If None, defaults to CPU. Default is None.
+        """
+        if device is not None:
+            self.device = device
+        else: 
+            self.device = torch.device("cpu")
+
+        self.explainer = RISE(model, (320,320), self.device, 250)
+        self.name = "RISE"
+
+        maskspath = 'posthoc_explanations/masks.npy'
+        if not os.path.isfile(maskspath):
+            self.explainer.generate_masks(N=6000, s=8, p1=0.1, savepath=maskspath)
+        else:
+            self.explainer.load_masks(maskspath)
+            print('Masks are loaded.')
+
+    def get_attributions(self, input, target_label_idx):
+        """
+        Compute the attributions for the given input tensor and target label index.
+
+        Parameters:
+        - input (torch.Tensor): The input tensor for which to compute attributions.
+        - target_label_idx (int): The index of the target label.
+
+        Returns:
+        - attributions (numpy.ndarray): The computed attributions as a NumPy array.
+        """
+        attributions = self.explainer(input)
+        return to_numpy(attributions).squeeze(0)
     
 
 #####################   EXPLAINERS (Counterfactual)   ############################################### 
