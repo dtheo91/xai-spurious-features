@@ -655,7 +655,7 @@ class Rise_explainer():
         else: 
             self.device = torch.device("cpu")
 
-        self.explainer = RISE(model, (320,320), self.device, 2)
+        self.explainer = RISE(model, (320,320), self.device, 1)
         self.name = "RISE"
 
         maskspath = '/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/posthoc_explanations/masks.npy'
