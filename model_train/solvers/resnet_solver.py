@@ -1769,10 +1769,10 @@ class resnet_solver(object):
                     np.save(os.path.join(directory,f'{explainer.name}_{type}_{iterations}_attribution_pos.npy'), spu_attr_visible)
                     np.save(os.path.join(directory,f'{explainer.name}_{type}_{iterations}_attribution_neg.npy'), norm_attr_visible)
 
-                    np.save(os.path.join(directory,f'{explainer.name}_{type}_{iterations}_image_pos.npy'), spu_img.cpu().numpy())
-                    np.save(os.path.join(directory,f'{explainer.name}_{type}_{iterations}_image_neg.npy'), norm_img.cpu().numpy())
+                    np.save(os.path.join(directory,f'{explainer.name}_{type}_{iterations}_image_pos.npy'), spu_img.detach().cpu().numpy())
+                    np.save(os.path.join(directory,f'{explainer.name}_{type}_{iterations}_image_neg.npy'), norm_img.detach().cpu().numpy())
 
-                    axes1.imshow(spu_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                    axes1.imshow(spu_img.detach().cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
                     axes1.imshow(spu_attr_visible, 
                             vmin=-1, vmax=1,
                             cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
@@ -1782,7 +1782,7 @@ class resnet_solver(object):
                     axes1.set_yticks([])
                     fig_single.savefig(os.path.join(directory, f'{explainer.name}_{type}_{iterations}_pos.png'), bbox_inches='tight')
 
-                    axes2.imshow(norm_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                    axes2.imshow(norm_img.detach().cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
                     axes2.imshow(norm_attr_visible, 
                             vmin=-1, vmax=1, 
                             cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
