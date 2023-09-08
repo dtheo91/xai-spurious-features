@@ -196,7 +196,9 @@ class GradCAMpp(GradCAM):
             score = logit[:, logit.max(1)[-1]].squeeze()
         else:
             score = logit[:, class_idx].squeeze() 
-            
+
+
+        print(f"retain_graph: {retain_graph}")  
         self.model_arch.zero_grad()
         score.backward(retain_graph=retain_graph)
         gradients = self.gradients['value'] # dS/dA
@@ -217,5 +219,8 @@ class GradCAMpp(GradCAM):
         saliency_map = F.upsample(saliency_map, size=(320, 320), mode='nearest')
         saliency_map_min, saliency_map_max = saliency_map.min(), saliency_map.max()
         saliency_map = (saliency_map-saliency_map_min).div(saliency_map_max-saliency_map_min).data
+
+        del logit
+        del score
 
         return saliency_map
