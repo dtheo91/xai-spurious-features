@@ -389,6 +389,8 @@ class GradCampp_explainer():
         - attributions (numpy.ndarray): The computed attributions as a NumPy array.
         """
         upsamp_attr_lgc, _ = self.resnet_gradcampp(input)
+
+        print(upsamp_attr_lgc.get_device())
         return to_numpy(upsamp_attr_lgc).squeeze(0)
     
 class GuidedGCampp_explainer():
