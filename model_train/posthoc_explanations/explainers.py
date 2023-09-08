@@ -375,6 +375,8 @@ class GradCampp_explainer():
         resnet_model_dict = dict(type='resnet', arch=model, layer_name=layer, input_size=(320, 320))
         self.resnet_gradcampp = GradCAMpp(resnet_model_dict, False)
 
+        del rensnet_model_dict
+
 
     def get_attributions(self, input, target_label_idx):
         """
@@ -389,9 +391,11 @@ class GradCampp_explainer():
         - attributions (numpy.ndarray): The computed attributions as a NumPy array.
         """
         upsamp_attr_lgc, _ = self.resnet_gradcampp(input)
+        #print(upsamp_attr_lgc.get_device())
+        attribution = to_numpy(upsamp_attr_lgc).squeeze(0)
+        del upsamp_attr_lgc
 
-        print(upsamp_attr_lgc.get_device())
-        return to_numpy(upsamp_attr_lgc).squeeze(0)
+        return attribution
     
 class GuidedGCampp_explainer():
     """
