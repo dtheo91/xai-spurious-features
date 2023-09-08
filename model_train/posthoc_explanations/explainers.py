@@ -390,7 +390,7 @@ class GradCampp_explainer():
         Returns:
         - attributions (numpy.ndarray): The computed attributions as a NumPy array.
         """
-        upsamp_attr_lgc, _ = self.resnet_gradcampp(input)
+        upsamp_attr_lgc = self.resnet_gradcampp(input)
         #print(upsamp_attr_lgc.get_device())
         attribution = to_numpy(upsamp_attr_lgc).squeeze(0)
         del upsamp_attr_lgc
@@ -654,7 +654,7 @@ class Rise_explainer():
         else: 
             self.device = torch.device("cpu")
 
-        self.explainer = RISE(model, (320,320), self.device, 1000)
+        self.explainer = RISE(model, (320,320), self.device, 2000)
         self.name = "RISE"
 
         #maskspath = "posthoc_explanations/masks.npy"

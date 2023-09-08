@@ -98,16 +98,16 @@ class GradCAM(object):
         target_layer.register_forward_hook(forward_hook)
         target_layer.register_backward_hook(backward_hook)
 
-        if verbose:
-            try:
-                input_size = model_dict['input_size']
-            except KeyError:
-                print("please specify size of input image in model_dict. e.g. {'input_size':(224, 224)}")
-                pass
-            else:
-                device = 'cuda' if next(self.model_arch.parameters()).is_cuda else 'cpu'
-                self.model_arch(torch.zeros(1, 1, *(input_size), device=device))
-                print('saliency_map size :', self.activations['value'].shape[2:])
+        #if verbose:
+         #   try:
+          #      input_size = model_dict['input_size']
+          #  except KeyError:
+           #     print("please specify size of input image in model_dict. e.g. {'input_size':(224, 224)}")
+          #      pass
+          #  else:
+          #      device = 'cuda' if next(self.model_arch.parameters()).is_cuda else 'cpu'
+          #      self.model_arch(torch.zeros(1, 1, *(input_size), device=device))
+          #      print('saliency_map size :', self.activations['value'].shape[2:])
 
 
     def forward(self, input, class_idx=None, retain_graph=False):
@@ -144,7 +144,7 @@ class GradCAM(object):
         saliency_map_min, saliency_map_max = saliency_map.min(), saliency_map.max()
         saliency_map = (saliency_map - saliency_map_min).div(saliency_map_max - saliency_map_min).data
 
-        return saliency_map, logit
+        return saliency_map
 
     def __call__(self, input, class_idx=None, retain_graph=False):
         return self.forward(input, class_idx, retain_graph)
@@ -218,4 +218,4 @@ class GradCAMpp(GradCAM):
         saliency_map_min, saliency_map_max = saliency_map.min(), saliency_map.max()
         saliency_map = (saliency_map-saliency_map_min).div(saliency_map_max-saliency_map_min).data
 
-        return saliency_map, logit
+        return saliency_map
