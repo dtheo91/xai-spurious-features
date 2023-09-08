@@ -375,7 +375,7 @@ class GradCampp_explainer():
         resnet_model_dict = dict(type='resnet', arch=model, layer_name=layer, input_size=(320, 320))
         self.resnet_gradcampp = GradCAMpp(resnet_model_dict, False)
 
-        del rensnet_model_dict
+        del resnet_model_dict
 
 
     def get_attributions(self, input, target_label_idx):
