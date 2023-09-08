@@ -1101,6 +1101,7 @@ class resnet_solver(object):
                                         spu_attr_random[np.isinf(spu_attr_random)] = np.finfo(np.float32).max
                                         spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
 
+                                print(self.random_explainers)
                                 random_attr.append(spu_attr_random)
 
                         elif self.which_model == "bcos-resnet":
