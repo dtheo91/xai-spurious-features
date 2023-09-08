@@ -1105,9 +1105,9 @@ class resnet_solver(object):
                                         spu_attr_random[np.isneginf(spu_attr_random)] = np.finfo(np.float32).min
 
                                 
-                                if name == "cam_methods_pp":
-                                    explainer_random.resnet_gradcampp.target_layer.remove()
-                                    del explainer_random.resnet_gradcampp
+                                #if name == "cam_methods_pp":
+                                #    explainer_random.resnet_gradcampp.target_layer.remove()
+                                 #   del explainer_random.resnet_gradcampp
                                 del explainer_random
                                 random_attr.append(spu_attr_random)
 
