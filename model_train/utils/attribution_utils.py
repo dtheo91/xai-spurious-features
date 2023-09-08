@@ -241,7 +241,7 @@ def get_attribution_DTD(explainer, img, act_store_model, num_output):
     - spu_attr_random: The DTD attributions calculated using the explainer for spu_img with random_explainer.
     """
     module_stack, output = act_store_model(img)
-    attr = explainer(module_stack, output, num_output, "resnet").squeeze(0).numpy()
+    attr = explainer(module_stack, output, num_output, "resnet").squeeze(0).detach().numpy()
     return attr
 
 ###########################################
