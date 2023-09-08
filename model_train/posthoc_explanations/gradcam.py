@@ -198,7 +198,7 @@ class GradCAMpp(GradCAM):
             score = logit[:, class_idx].squeeze() 
 
         self.model_arch.zero_grad()
-        score.backward(retain_graph=retain_graph)
+        score.backward()
         gradients = self.gradients['value'] # dS/dA
         activations = self.activations['value'] # A
         b, k, u, v = gradients.size()
