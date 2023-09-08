@@ -650,7 +650,7 @@ class Rise_explainer():
         else: 
             self.device = torch.device("cpu")
 
-        self.explainer = RISE(model, (320,320), self.device, 250)
+        self.explainer = RISE(model, (320,320), self.device, 1000)
         self.name = "RISE"
 
         #maskspath = "posthoc_explanations/masks.npy"
