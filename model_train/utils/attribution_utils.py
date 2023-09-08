@@ -480,7 +480,13 @@ def compactness(mask, confounder):
 
     hitts = np.logical_and(mask, confounder) 
     noise = mask-hitts 
-    return ( 1 - (np.sum(noise) / np.sum(mask)) )
+
+    sum_mask = np.sum(mask)
+
+    if sum_mask == 0:
+        return 0    
+    else:
+        return ( 1 - (np.sum(noise) / sum_mask) )
 
 def remove_important_pixels(img, mask, ratio):
     # Calculate the threshold value based on the 2% most important values of the mask
