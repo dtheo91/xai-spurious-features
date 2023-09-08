@@ -93,10 +93,10 @@ class GradCAM(object):
 
 
         if 'resnet' in model_type.lower():
-            target_layer = find_resnet_layer(self.model_arch, layer_name)
+            self.target_layer = find_resnet_layer(self.model_arch, layer_name)
 
-        target_layer.register_forward_hook(forward_hook)
-        target_layer.register_backward_hook(backward_hook)
+        self.target_layer.register_forward_hook(forward_hook)
+        self.target_layer.register_backward_hook(backward_hook)
 
         #if verbose:
          #   try:
@@ -129,7 +129,7 @@ class GradCAM(object):
             score = logit[:, class_idx].squeeze()
 
         self.model_arch.zero_grad()
-        score.backward(retain_graph=retain_graph)
+        score.backward()
         gradients = self.gradients['value']
         activations = self.activations['value']
         b, k, u, v = gradients.size()
@@ -197,8 +197,6 @@ class GradCAMpp(GradCAM):
         else:
             score = logit[:, class_idx].squeeze() 
 
-
-        print(f"retain_graph: {retain_graph}")  
         self.model_arch.zero_grad()
         score.backward(retain_graph=retain_graph)
         gradients = self.gradients['value'] # dS/dA
