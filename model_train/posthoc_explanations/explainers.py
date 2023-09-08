@@ -424,7 +424,7 @@ class GuidedGCampp_explainer():
         Returns:
         - attributions (numpy.ndarray): The computed attributions as a NumPy array.
         """
-        upsamp_attr_lgc, _ = self.resnet_gradcampp(input)
+        upsamp_attr_lgc = self.resnet_gradcampp(input)
         attributions_lgc = self.explainer.attribute(input, target=target_label_idx)
         upsamp_attr_lgc = torch.mul(attributions_lgc, upsamp_attr_lgc)
 
