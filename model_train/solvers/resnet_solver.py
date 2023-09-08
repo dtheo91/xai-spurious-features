@@ -942,41 +942,42 @@ class resnet_solver(object):
             spu_img = spu_data['img'].to(self.device)
             norm_img = norm_data['img'].to(self.device)
 
-            if self.which_model == "bcos-resnet":
-                spu_img_ext = extend_channels(spu_img).to(self.device)
-                norm_img_ext = extend_channels(norm_img).to(self.device)
+            with torch.no_grad():
+                if self.which_model == "bcos-resnet":
+                    spu_img_ext = extend_channels(spu_img).to(self.device)
+                    norm_img_ext = extend_channels(norm_img).to(self.device)
 
-                logits_spu = self.model(spu_img_ext)
-                logits_norm = self.model(norm_img_ext)
-            else:
-                logits_spu = self.model(spu_img)
-                logits_norm = self.model(norm_img)
-
-                if self.which_model == "cam":
-                    logits_spu = logits_spu["logits"]
-                    logits_norm = logits_norm["logits"]
-
-            if self.softmax:
-                target_label_spu = 1
-                target_label_norm = 0
-                target_label_spu_random = 1
-                num_output = 2
-                if self.which_model == "calm":
-                    spu_y_pred_output = logits_spu["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities (pretty much too lazy to rename logits_spu)
-                    norm_y_pred_output = logits_norm["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities
+                    logits_spu = self.model(spu_img_ext)
+                    logits_norm = self.model(norm_img_ext)
                 else:
-                    #spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
-                    #norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
-                    spu_y_pred_output = torch.softmax(logits_spu, dim=1)[:, 1]
-                    norm_y_pred_output = torch.softmax(logits_norm, dim=1)[:, 1]
-            else:
-                target_label_spu = 0
-                target_label_norm = 0
-                target_label_spu_random = 0
-                num_output = 1
+                    logits_spu = self.model(spu_img)
+                    logits_norm = self.model(norm_img)
 
-                spu_y_pred_output = torch.sigmoid(logits_spu)
-                norm_y_pred_output = torch.sigmoid(logits_norm)
+                    if self.which_model == "cam":
+                        logits_spu = logits_spu["logits"]
+                        logits_norm = logits_norm["logits"]
+
+                if self.softmax:
+                    target_label_spu = 1
+                    target_label_norm = 0
+                    target_label_spu_random = 1
+                    num_output = 2
+                    if self.which_model == "calm":
+                        spu_y_pred_output = logits_spu["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities (pretty much too lazy to rename logits_spu)
+                        norm_y_pred_output = logits_norm["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities
+                    else:
+                        #spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
+                        #norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
+                        spu_y_pred_output = torch.softmax(logits_spu, dim=1)[:, 1]
+                        norm_y_pred_output = torch.softmax(logits_norm, dim=1)[:, 1]
+                else:
+                    target_label_spu = 0
+                    target_label_norm = 0
+                    target_label_spu_random = 0
+                    num_output = 1
+
+                    spu_y_pred_output = torch.sigmoid(logits_spu)
+                    norm_y_pred_output = torch.sigmoid(logits_norm)
 
             if spu_y_pred_output.item() >= self.threshold.item():
                 spu_y_pred = 1
