@@ -102,7 +102,7 @@ def main(args):
         solver.set_explainer(args.attr_method)
         solver.evaluate_attribution(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, 
                                    name=args.attr_method, type=args.contamination_type, font_path=args.font_path, visual_threshold=args.visual_threshold, randomize=args.randomization)
-        print('finish attribution!')
+        print('finished attribution!')
 
     if args.mode == "count_samples":
         args.mode = "test"
@@ -113,6 +113,16 @@ def main(args):
         solver.attribution_samples(norm_dataloader=test_loaders_tag0)
         print('finished!')
 
+    if args.mode == "create_images":
+        args.mode = "test"
+        solver = resnet_solver(args, data_loader=data_loader)
+        if args.use_wandb and args.wandb_id is None: 
+            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Attribution: " + args.attr_method + "-Samples: " + str(args.num_attr_samples) + "-" + solver.model_path)
+        print('start creating images....')
+        solver.set_explainer(args.attr_method)
+        solver.create_images(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, 
+                                   name=args.attr_method, type=args.contamination_type, font_path=args.font_path, visual_threshold=args.visual_threshold)
+        print('finished creating!')      
 
 def str2bool(v):
     """

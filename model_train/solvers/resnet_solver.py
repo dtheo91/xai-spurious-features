@@ -137,6 +137,7 @@ class resnet_solver(object):
             self.model_path = exp_configs.test_model_path
             self.result_dir = self.model_path + "/results"
             self.output_dir = self.model_path + "/output"
+            self.image_dir = self.model_path + "/images"
             self.valid_loader = data_loader['valid']
             self.test_loader = data_loader['test']
             self.model = self.init_model()
@@ -1569,6 +1570,230 @@ class resnet_solver(object):
             wandb.log({name+"_masks": fig_mask})
             wandb.log({name+"_spiderplot": fig_spider})
         #########################################
+
+
+    def create_images(self, num_samples, norm_dataloader, name, type, font_path, visual_threshold):
+        """
+        Evaluate attribution methods on a set of samples.
+
+        Parameters:
+            num_samples (int): Number of samples to evaluate.
+            norm_dataloader (DataLoader): DataLoader for zero contaminated samples.
+            name (str): Name of the evaluation method.
+            type (str): Type of the Contamination.
+            font_path (str): Path to the font file.
+
+        Returns:
+            None
+        """
+        if not os.path.exists(self.image_dir):
+            os.makedirs(self.image_dir)
+
+        # Setup Model 
+        replace_relu(self.model, 'model')
+        self.model.eval()
+        self.model.zero_grad()
+
+        model_dtd = copy.deepcopy(self.model)
+        model_dtd.cpu()
+
+        if type == "tag":
+            confounder = create_tag(font_path)   
+            ratio =  0.00427734375 #0.01953125 #0.00427734375 # Equivalent to taking 438 pixels from 320x320 pixels 
+            num_pixels_signal = 438 
+        if type == "stripe":
+            confounder = create_stripe()
+            ratio = 0.03125 # Equivalent to taking 3200 pixels from 320x320 pixels
+            num_pixels_signal = 3200
+        if type == "dark":
+            confounder = create_obstruction()
+            ratio = 0.0765625 # Equivalent to taking 7840 pixels from 320x320 pixels
+            num_pixels_signal = 7840
+
+        if name == "gradient_methods" or name == "bcos-resnet" or name == "bagnet" or name == "rise":
+            expanded_confounder = expanded_confounder_pixel(confounder)
+        if name == "perturbation_methods":
+            expanded_confounder = expanded_confounder_grid(type=type, size=16)
+            if type == "tag":
+                num_superpixels = 5
+                num_pixels_super = 5*400
+            if type == "stripe":
+                num_superpixels = 40
+                num_pixels_super = 40*400
+            if type == "dark":
+                num_superpixels = 27
+                num_pixels_super = 27*400
+        if name == "cam_methods" or name == "cam" or name == "calm" or name == "cam_methods_pp":
+            expanded_confounder = expanded_confounder_grid(type=type, size=10)
+            if type == "tag":
+                num_superpixels = 8
+                num_pixels_super = 8 * 1024
+            if type == "stripe":
+                num_superpixels = 20
+                num_pixels_super = 20 * 1024
+            if type == "dark":
+                num_superpixels = 13
+                num_pixels_super = 13 * 1024
+
+        # Setup Dataloaders
+        data_loader_cont = iter(self.test_loader)
+        data_loader_norm = iter(norm_dataloader)
+
+        if name == "gradient_methods":
+            ########## For DeepTaylor Decomposition ##########
+            module_list = model_flattening(model_dtd)
+            act_store_model = ActivationStoringNet(module_list)
+            ##################################################
+        elif name == "bcos-resnet":
+            self.explanation_mode(self.model, active=True)
+
+        fig_single, axes1 = plt.subplots() # overlaped img and attr positive
+        fig_single2, axes2 = plt.subplots() # overlaped img and attr negative
+
+        iterations = 0
+        while iterations < num_samples:
+            ######### Sampling Policy #########
+            spu_data = next(data_loader_cont)
+            norm_data = next(data_loader_norm)
+
+            while int(spu_data['label'].item()) != 0 & int(spu_data['contaim_label'].item()) != 1:
+                spu_data = next(data_loader_cont)
+                norm_data = next(data_loader_norm)
+
+            spu_img = spu_data['img'].to(self.device)
+            norm_img = norm_data['img'].to(self.device)
+
+            with torch.no_grad():
+                if self.which_model == "bcos-resnet":
+                    spu_img_ext = extend_channels(spu_img).to(self.device)
+                    norm_img_ext = extend_channels(norm_img).to(self.device)
+
+                    logits_spu = self.model(spu_img_ext)
+                    logits_norm = self.model(norm_img_ext)
+                else:
+                    logits_spu = self.model(spu_img)
+                    logits_norm = self.model(norm_img)
+
+                    if self.which_model == "cam":
+                        logits_spu = logits_spu["logits"]
+                        logits_norm = logits_norm["logits"]
+
+                if self.softmax:
+                    target_label_spu = 1
+                    target_label_norm = 0
+                    target_label_spu_random = 1
+                    num_output = 2
+                    if self.which_model == "calm":
+                        spu_y_pred_output = logits_spu["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities (pretty much too lazy to rename logits_spu)
+                        norm_y_pred_output = logits_norm["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities
+                    else:
+                        #spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
+                        #norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
+                        spu_y_pred_output = torch.softmax(logits_spu, dim=1)[:, 1]
+                        norm_y_pred_output = torch.softmax(logits_norm, dim=1)[:, 1]
+                else:
+                    target_label_spu = 0
+                    target_label_norm = 0
+                    target_label_spu_random = 0
+                    num_output = 1
+
+                    spu_y_pred_output = torch.sigmoid(logits_spu)
+                    norm_y_pred_output = torch.sigmoid(logits_norm)
+
+            if spu_y_pred_output.item() >= self.threshold.item():
+                spu_y_pred = 1
+            else:
+                spu_y_pred = 0
+
+            if norm_y_pred_output.item() >= self.threshold.item():
+                norm_y_pred = 1
+            else:
+                norm_y_pred = 0
+
+            if spu_y_pred == 1 and norm_y_pred==0:
+                for l, explainer in enumerate(self.explainers):
+                    directory = os.path.join(self.image_dir, explainer.name)
+                    if not os.path.exists(directory):
+                        os.makedirs(directory)
+                    ####### Get Attributions ########
+                    if explainer.name == "DeepTaylor":
+                        spu_attr = get_attribution_DTD(explainer, spu_img.cpu(), act_store_model, num_output)
+                        norm_attr = get_attribution_DTD(explainer, norm_img.cpu(), act_store_model, num_output)
+                    elif name == "bcos-resnet":
+                        spu_attr = get_attribution(explainer, spu_img_ext, target_label_spu )
+                        norm_attr = get_attribution(explainer, norm_img_ext, target_label_norm)
+                        spu_attr = np.expand_dims(np.mean(spu_attr, axis=0), axis=0)
+                        norm_attr = np.expand_dims(np.mean(norm_attr, axis=0), axis=0)
+                    else:
+                        spu_attr = get_attribution(explainer, spu_img, target_label_spu)
+                        norm_attr = get_attribution(explainer, norm_img, target_label_norm)
+                        
+                    #########################################
+                    if name == "gradient_methods" or name == "bcos-resnet": 
+                        spu_attr_sign = np.abs(spu_attr)
+                        norm_attr_sign = np.abs(norm_attr)
+                    elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm" or name == "bagnet" or name == "cam_methods_pp" or name == "rise":
+                        spu_attr_sign = np.clip(spu_attr, 0, None)
+                        norm_attr_sign = np.clip(norm_attr, 0, None)
+                    ######## Create Visual and Masks ########
+                    if name == "gradient_methods" or name == "bcos-resnet":
+                        spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                        sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
+                    elif name == "bagnet":
+                        spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=None)
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=None)
+                        sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
+                    elif name == "perturbation_methods":
+                        spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+                        sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_super) #create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
+                    elif name == "rise":
+                        spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+                        sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
+                        #sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_super)
+                    elif explainer.name == "Guided GradCam" or explainer.name == "Guided GradCam++":
+                        spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                        sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
+                    elif name == "cam_methods" or name == "cam" or name=="calm" or name == "cam_methods_pp":
+                        spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+                        sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_super) #create_calibrated_sparse_mask(spu_attr_sign, num_superpixels=num_superpixels-1)
+
+                    visible_mask = create_visible_mask(spu_attr_visible, threshold=visual_threshold)
+                    #########################################
+
+                    ######## Plot Images #########
+                    np.save(os.path.join(directory,f'{explainer.name}_{type}_{iterations}_attribution_pos.npy'), spu_attr_visible)
+                    np.save(os.path.join(directory,f'{explainer.name}_{type}_{iterations}_attribution_neg.npy'), norm_attr_visible)
+
+                    np.save(os.path.join(directory,f'{explainer.name}_{type}_{iterations}_image_pos.npy'), spu_img.cpu().numpy())
+                    np.save(os.path.join(directory,f'{explainer.name}_{type}_{iterations}_image_neg.npy'), norm_img.cpu().numpy())
+
+                    axes1.imshow(spu_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                    axes1.imshow(spu_attr_visible, 
+                            vmin=-1, vmax=1,
+                            cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
+                            alpha=0.8
+                            )
+                    axes1.set_xticks([])
+                    axes1.set_yticks([])
+                    fig_single.savefig(os.path.join(directory, f'{explainer.name}_{type}_{iterations}_pos.png'), bbox_inches='tight')
+
+                    axes2.imshow(norm_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                    axes2.imshow(norm_attr_visible, 
+                            vmin=-1, vmax=1, 
+                            cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
+                            alpha=0.8
+                            )
+                    axes2.set_xticks([])
+                    axes2.set_yticks([])
+                    fig_single2.savefig(os.path.join(directory, f'{explainer.name}_{type}_{iterations}_neg.png'), bbox_inches='tight')
+                    #########################################
+
+                iterations += 1
 
                 
 
