@@ -1364,7 +1364,7 @@ class resnet_solver(object):
 
                     ######## Plot Images #########
                     if iterations < 3: 
-                        axes3.imshow(spu_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                        axes3.imshow(spu_img.detach().cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
                         axes3.imshow(spu_attr_visible, 
                                 vmin=-1, vmax=1,
                                 cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
@@ -1374,7 +1374,7 @@ class resnet_solver(object):
                         axes3.set_yticks([])
                         fig_single.savefig(os.path.join(self.output_dir, f'{explainer.name}_{type}_{iterations}.png'), bbox_inches='tight')
 
-                        axes4.imshow(norm_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                        axes4.imshow(norm_img.detach().cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
                         axes4.imshow(norm_attr_visible, 
                                 vmin=-1, vmax=1, 
                                 cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
@@ -1388,7 +1388,7 @@ class resnet_solver(object):
                         if randomize:
                             fig_single_random, axes5 = plt.subplots()
                             for a in range(len(random_attr)):
-                                axes5.imshow(spu_img.cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                                axes5.imshow(spu_img.detach().cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
                                 axes5.imshow(random_attr[a], 
                                         vmin=-1, vmax=1, 
                                         cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
