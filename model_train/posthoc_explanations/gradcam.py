@@ -218,6 +218,8 @@ class GradCAMpp(GradCAM):
         saliency_map_min, saliency_map_max = saliency_map.min(), saliency_map.max()
         saliency_map = (saliency_map-saliency_map_min).div(saliency_map_max-saliency_map_min).data
 
+        logit = logit.detach()
+        score = score.detach()
         del logit
         del score
 
