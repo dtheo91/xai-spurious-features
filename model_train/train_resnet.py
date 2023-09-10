@@ -132,7 +132,7 @@ def main(args):
         print('start creating images....')
         solver.set_explainer(args.attr_method)
         solver.create_images_positives(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, 
-                                   name=args.attr_method, type=args.contamination_type)
+                                   name=args.attr_method)
         print('finished creating!')      
 
 def str2bool(v):

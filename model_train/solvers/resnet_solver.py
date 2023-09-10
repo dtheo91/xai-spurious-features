@@ -1795,7 +1795,7 @@ class resnet_solver(object):
 
                 iterations += 1
     
-    def create_images_positives(self, num_samples, norm_dataloader, name, type):
+    def create_images_positives(self, num_samples, norm_dataloader, name):
         """
         Evaluate attribution methods on a set of samples.
 
@@ -1914,8 +1914,8 @@ class resnet_solver(object):
                     #########################################
 
                     ######## Plot Images #########
-                    np.save(os.path.join(directory,f'{explainer.name}_{type}_{iterations}_attribution_pos.npy'), norm_attr_visible)
-                    np.save(os.path.join(directory,f'{explainer.name}_{type}_{iterations}_image_pos.npy'), norm_img.detach().cpu().numpy())
+                    np.save(os.path.join(directory,f'{explainer.name}_{iterations}_attribution_pos.npy'), norm_attr_visible)
+                    np.save(os.path.join(directory,f'{explainer.name}_{iterations}_image_pos.npy'), norm_img.detach().cpu().numpy())
 
                     axes1.imshow(norm_img.detach().cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
                     axes1.imshow(norm_attr_visible, 
@@ -1925,7 +1925,7 @@ class resnet_solver(object):
                             )
                     axes1.set_xticks([])
                     axes1.set_yticks([])
-                    fig_single.savefig(os.path.join(directory, f'{explainer.name}_{type}_{iterations}_pos.png'), bbox_inches='tight')
+                    fig_single.savefig(os.path.join(directory, f'{explainer.name}_{iterations}_pos.png'), bbox_inches='tight')
                     #########################################
 
                 iterations += 1
