@@ -124,6 +124,17 @@ def main(args):
                                    name=args.attr_method, type=args.contamination_type, font_path=args.font_path, visual_threshold=args.visual_threshold)
         print('finished creating!')      
 
+    if args.mode == "create_images_positives":
+        args.mode = "test"
+        solver = resnet_solver(args, data_loader=data_loader)
+        if args.use_wandb and args.wandb_id is None: 
+            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Attribution: " + args.attr_method + "-Samples: " + str(args.num_attr_samples) + "-" + solver.model_path)
+        print('start creating images....')
+        solver.set_explainer(args.attr_method)
+        solver.create_images_positives(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, 
+                                   name=args.attr_method, type=args.contamination_type)
+        print('finished creating!')      
+
 def str2bool(v):
     """
     Convert a string representation of a boolean value to its corresponding boolean value.
@@ -143,7 +154,7 @@ if __name__ == "__main__":
     # Experiment configuration.
     parser.add_argument('--exp_name', type=str, default='resnet', choices=['resnet', 'bcos-resnet', 'bagnet', 'cam', 'calm'])
     parser.add_argument('--containment_details', type=str, default='100%', choices=["100%", "75%", "50%", "25%", "10%", "5%", "1%", "0%"])
-    parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'test_norm', 'attribution', 'count_samples', 'create_images'])
+    parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'test_norm', 'attribution', 'count_samples', 'create_images', 'create_images_positives'])
     parser.add_argument('--use_softmax', type=str2bool, default=False)
     parser.add_argument('--data_aug_train', type=str2bool, default=False)
     parser.add_argument('--contamination_type', type=str, default="tag", choices=["tag", "stripe", "dark"])

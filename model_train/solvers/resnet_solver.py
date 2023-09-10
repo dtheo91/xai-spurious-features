@@ -1794,6 +1794,141 @@ class resnet_solver(object):
                     #########################################
 
                 iterations += 1
+    
+    def create_images_positives(self, num_samples, norm_dataloader, name, type):
+        """
+        Evaluate attribution methods on a set of samples.
+
+        Parameters:
+            num_samples (int): Number of samples to evaluate.
+            norm_dataloader (DataLoader): DataLoader for zero contaminated samples.
+            name (str): Name of the evaluation method.
+            type (str): Type of the Contamination.
+            font_path (str): Path to the font file.
+
+        Returns:
+            None
+        """
+        if not os.path.exists(self.image_dir):
+            os.makedirs(self.image_dir)
+
+        # Setup Model 
+        replace_relu(self.model, 'model')
+        self.model.eval()
+        self.model.zero_grad()
+
+        model_dtd = copy.deepcopy(self.model)
+        model_dtd.cpu()
+
+        # Setup Dataloaders
+        data_loader_norm = iter(norm_dataloader)
+
+        if name == "gradient_methods":
+            ########## For DeepTaylor Decomposition ##########
+            module_list = model_flattening(model_dtd)
+            act_store_model = ActivationStoringNet(module_list)
+            ##################################################
+        elif name == "bcos-resnet":
+            self.explanation_mode(self.model, active=True)
+
+        fig_single, axes1 = plt.subplots() # overlaped img and attr positive
+
+        iterations = 0
+        while iterations < num_samples:
+            ######### Sampling Policy #########
+            norm_data = next(data_loader_norm)
+
+            while int(norm_data['label'].item()) != 1 :
+                norm_data = next(data_loader_norm)
+
+            norm_img = norm_data['img'].to(self.device)
+
+            with torch.no_grad():
+                if self.which_model == "bcos-resnet":
+                    norm_img_ext = extend_channels(norm_img).to(self.device)
+                    logits_norm = self.model(norm_img_ext)
+                else:
+                    logits_norm = self.model(norm_img)
+
+                    if self.which_model == "cam":
+                        logits_norm = logits_norm["logits"]
+
+                if self.softmax:
+                    target_label_spu = 1
+                    target_label_norm = 0
+                    target_label_spu_random = 1
+                    num_output = 2
+                    if self.which_model == "calm":
+                        norm_y_pred_output = logits_norm["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities
+                    else:
+                        #spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
+                        #norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
+                        norm_y_pred_output = torch.softmax(logits_norm, dim=1)[:, 1]
+                else:
+                    target_label_spu = 0
+                    target_label_norm = 0
+                    target_label_spu_random = 0
+                    num_output = 1
+
+                    norm_y_pred_output = torch.sigmoid(logits_norm)
+
+            if norm_y_pred_output.item() >= self.threshold.item():
+                norm_y_pred = 1
+            else:
+                norm_y_pred = 0
+
+            if norm_y_pred==1:
+                for l, explainer in enumerate(self.explainers):
+                    directory = os.path.join(self.image_dir, explainer.name)
+                    if not os.path.exists(directory):
+                        os.makedirs(directory)
+                    ####### Get Attributions ########
+                    if explainer.name == "DeepTaylor":
+                        norm_attr = get_attribution_DTD(explainer, norm_img.cpu(), act_store_model, num_output)
+                    elif name == "bcos-resnet":
+                        norm_attr = get_attribution(explainer, norm_img_ext, target_label_norm)
+                        norm_attr = np.expand_dims(np.mean(norm_attr, axis=0), axis=0)
+                    else:
+                        norm_attr = get_attribution(explainer, norm_img, target_label_norm)
+                        
+                    #########################################
+                    if name == "gradient_methods" or name == "bcos-resnet": 
+                        norm_attr_sign = np.abs(norm_attr)
+                    elif name == "perturbation_methods" or name == "cam_methods" or name == "cam" or name=="calm" or name == "bagnet" or name == "cam_methods_pp" or name == "rise":
+                        norm_attr_sign = np.clip(norm_attr, 0, None)
+                    ######## Create Visual and Masks ########
+                    if name == "gradient_methods" or name == "bcos-resnet":
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                    elif name == "bagnet":
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=None)
+                    elif name == "perturbation_methods":
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+                    elif name == "rise":
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+                        #sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_super)
+                    elif explainer.name == "Guided GradCam" or explainer.name == "Guided GradCam++":
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=99.0, smooth=5.0)
+                    elif name == "cam_methods" or name == "cam" or name=="calm" or name == "cam_methods_pp":
+                        norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+
+                    #########################################
+
+                    ######## Plot Images #########
+                    np.save(os.path.join(directory,f'{explainer.name}_{type}_{iterations}_attribution_pos.npy'), norm_attr_visible)
+                    np.save(os.path.join(directory,f'{explainer.name}_{type}_{iterations}_image_pos.npy'), norm_img.detach().cpu().numpy())
+
+                    axes1.imshow(norm_img.detach().cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                    axes1.imshow(norm_attr_visible, 
+                            vmin=-1, vmax=1,
+                            cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
+                            alpha=0.8
+                            )
+                    axes1.set_xticks([])
+                    axes1.set_yticks([])
+                    fig_single.savefig(os.path.join(directory, f'{explainer.name}_{type}_{iterations}_pos.png'), bbox_inches='tight')
+                    #########################################
+
+                iterations += 1
 
                 
 
