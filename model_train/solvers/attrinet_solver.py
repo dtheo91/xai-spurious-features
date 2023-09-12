@@ -889,7 +889,32 @@ class task_switch_solver(object):
         attrs = self.get_attributes(inputs, label_idx)
         pred_logits = classifier(attrs)
         prob = torch.sigmoid(pred_logits)
-        return prob
+        return prob, pred_logits
+    
+    def to_numpy(tensor):
+        if not isinstance(tensor, torch.Tensor):
+            return tensor
+        return tensor.detach().cpu().numpy()
+
+    def reshape_weights(weights_1d):
+        len = max(weights_1d.shape)
+        len_sqrt = int(np.sqrt(len))
+        weights_2d = weights_1d.reshape((len_sqrt, len_sqrt))
+        return weights_2d
+
+    def upsample_weights(weights_2d, target_size):
+        print(weights_2d.shape)
+        source_size = weights_2d.shape[0]
+        up_ratio = int(target_size/source_size)
+        upsampled_weights = np.kron(weights_2d, np.ones((up_ratio, up_ratio)))
+        return upsampled_weights
+
+    def get_weightedmap(self, mask, lgs): # lgs is the logistic regression classifier
+        weights = self.to_numpy(lgs.linear.weight.data)
+        weights = self.reshape_weights(weights)
+        weights = self.upsample_weights(weights, target_size=320)
+        weightedmap = np.multiply(to_numpy(mask.squeeze()), weights)
+        return weightedmap
     
     def attribution_samples(self, norm_dataloader):
         """
@@ -942,8 +967,8 @@ class task_switch_solver(object):
                     spu_img = spu_data['img'].to(self.device)
                     norm_img = norm_data['img'].to(self.device)
 
-                    spu_y_pred_output = self.get_probs(spu_img, 0)
-                    norm_y_pred_output = self.get_probs(norm_img, 0)
+                    spu_y_pred_output, _ = self.get_probs(spu_img, 0)
+                    norm_y_pred_output, _ = self.get_probs(norm_img, 0)
 
                     if spu_y_pred_output.item() > self.threshold.item():
                         spu_y_pred = 1
@@ -1061,8 +1086,8 @@ class task_switch_solver(object):
                 spu_img = spu_data['img'].to(self.device)
                 norm_img = norm_data['img'].to(self.device)
 
-                spu_y_pred_output = self.get_probs(spu_img, 0)
-                norm_y_pred_output = self.get_probs(norm_img, 0)
+                spu_y_pred_output, logits = self.get_probs(spu_img, 0)
+                norm_y_pred_output, logits = self.get_probs(norm_img, 0)
 
                 #target_label_spu = 0
                 #target_label_norm = 0
@@ -1084,8 +1109,10 @@ class task_switch_solver(object):
 
                 if spu_y_pred == 1 and norm_y_pred==0:
                     #####################################
-                    spu_attr = to_numpy(self.get_attributes(spu_img, 0)).squeeze(0)
-                    norm_attr = to_numpy(self.get_attributes(norm_img, 0)).squeeze(0)
+                    spu_attr = to_numpy(self.get_attributes(spu_img, 0)) #.squeeze(0)
+                    norm_attr = to_numpy(self.get_attributes(norm_img, 0)) #.squeeze(0)
+                    spu_attr = self.get_weightedmap(spu_attr, logits)
+                    norm_attr = self.get_weightedmap(norm_attr, logits)
                     if randomize:
                         random_attr = []
                         self.create_random_model()
@@ -1232,7 +1259,7 @@ class task_switch_solver(object):
                     #plt.imshow(image, cmap="gray")
                     #plt.title("Removal")
                     #plt.show()
-                    output = self.get_probs(image.unsqueeze(0).unsqueeze(0), 0)
+                    output, _ = self.get_probs(image.unsqueeze(0).unsqueeze(0), 0)
                     if output.item() > self.threshold.item():
                         prediction = 1
                     else:
