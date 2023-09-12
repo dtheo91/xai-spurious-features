@@ -889,7 +889,7 @@ class task_switch_solver(object):
         attrs = self.get_attributes(inputs, label_idx)
         pred_logits = classifier(attrs)
         prob = torch.sigmoid(pred_logits)
-        return prob, pred_logits
+        return prob, classifier
     
     def to_numpy(tensor):
         if not isinstance(tensor, torch.Tensor):
@@ -1086,8 +1086,8 @@ class task_switch_solver(object):
                 spu_img = spu_data['img'].to(self.device)
                 norm_img = norm_data['img'].to(self.device)
 
-                spu_y_pred_output, logits = self.get_probs(spu_img, 0)
-                norm_y_pred_output, logits = self.get_probs(norm_img, 0)
+                spu_y_pred_output, lgs = self.get_probs(spu_img, 0)
+                norm_y_pred_output, lgs = self.get_probs(norm_img, 0)
 
                 #target_label_spu = 0
                 #target_label_norm = 0
@@ -1109,10 +1109,10 @@ class task_switch_solver(object):
 
                 if spu_y_pred == 1 and norm_y_pred==0:
                     #####################################
-                    spu_attr = to_numpy(self.get_attributes(spu_img, 0)) #.squeeze(0)
-                    norm_attr = to_numpy(self.get_attributes(norm_img, 0)) #.squeeze(0)
-                    spu_attr = self.get_weightedmap(spu_attr, logits)
-                    norm_attr = self.get_weightedmap(norm_attr, logits)
+                    spu_attr = self.get_attributes(spu_img, 0) #.squeeze(0)
+                    norm_attr = self.get_attributes(norm_img, 0) #.squeeze(0)
+                    spu_attr = self.get_weightedmap(spu_attr, lgs)
+                    norm_attr = self.get_weightedmap(norm_attr, lgs)
                     if randomize:
                         random_attr = []
                         self.create_random_model()
