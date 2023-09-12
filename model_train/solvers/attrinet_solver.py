@@ -890,27 +890,23 @@ class task_switch_solver(object):
         pred_logits = classifier(attrs)
         prob = torch.sigmoid(pred_logits)
         return prob, classifier
-    
-    def to_numpy(tensor):
-        if not isinstance(tensor, torch.Tensor):
-            return tensor
-        return tensor.detach().cpu().numpy()
 
-    def reshape_weights(weights_1d):
+    def reshape_weights(self, weights_1d):
         len = max(weights_1d.shape)
         len_sqrt = int(np.sqrt(len))
         weights_2d = weights_1d.reshape((len_sqrt, len_sqrt))
         return weights_2d
 
-    def upsample_weights(weights_2d, target_size):
-        print(weights_2d.shape)
+    def upsample_weights(self, weights_2d, target_size):
+        #print(weights_2d.shape)
         source_size = weights_2d.shape[0]
         up_ratio = int(target_size/source_size)
         upsampled_weights = np.kron(weights_2d, np.ones((up_ratio, up_ratio)))
         return upsampled_weights
 
     def get_weightedmap(self, mask, lgs): # lgs is the logistic regression classifier
-        weights = self.to_numpy(lgs.linear.weight.data)
+        #print(lgs.linear.weight.data)
+        weights = to_numpy(lgs.linear.weight.data)
         weights = self.reshape_weights(weights)
         weights = self.upsample_weights(weights, target_size=320)
         weightedmap = np.multiply(to_numpy(mask.squeeze()), weights)
@@ -1103,16 +1099,16 @@ class task_switch_solver(object):
                 else:
                     norm_y_pred = 0
 
-                print(f"spu_y_pred: {spu_y_pred}")
-                print(f"norm_y_pred: {norm_y_pred}")
-                print(f"threshold: {self.threshold.item()}")
+                #print(f"spu_y_pred: {spu_y_pred}")
+                #print(f"norm_y_pred: {norm_y_pred}")
+                #print(f"threshold: {self.threshold.item()}")
 
                 if spu_y_pred == 1 and norm_y_pred==0:
                     #####################################
                     spu_attr = self.get_attributes(spu_img, 0) #.squeeze(0)
                     norm_attr = self.get_attributes(norm_img, 0) #.squeeze(0)
-                    spu_attr = self.get_weightedmap(spu_attr, lgs)
-                    norm_attr = self.get_weightedmap(norm_attr, lgs)
+                    spu_attr = np.expand_dims(self.get_weightedmap(spu_attr, lgs), axis=0)
+                    norm_attr = np.expand_dims(self.get_weightedmap(norm_attr, lgs), axis=0)
                     if randomize:
                         random_attr = []
                         self.create_random_model()
