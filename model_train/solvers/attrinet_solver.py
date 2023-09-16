@@ -134,6 +134,7 @@ class task_switch_solver(object):
             self.model_path = exp_configs.test_model_path
             self.result_dir = self.model_path + "/results"
             self.output_dir = self.model_path + "/output"
+            self.image_dir = self.model_path + "/images"
 
             # Create latent code for self.TRAIN_DISEASES tasks
             self.latent_z_task = self.create_task_code()
@@ -1105,10 +1106,10 @@ class task_switch_solver(object):
 
                 if spu_y_pred == 1 and norm_y_pred==0:
                     #####################################
-                    spu_attr = self.get_attributes(spu_img, 0) #.squeeze(0)
-                    norm_attr = self.get_attributes(norm_img, 0) #.squeeze(0)
-                    spu_attr = np.expand_dims(self.get_weightedmap(spu_attr, lgs), axis=0)
-                    norm_attr = np.expand_dims(self.get_weightedmap(norm_attr, lgs), axis=0)
+                    spu_attr = to_numpy(self.get_attributes(spu_img, 0)).squeeze(0)
+                    norm_attr = to_numpy(self.get_attributes(norm_img, 0)).squeeze(0)
+                    #spu_attr = np.expand_dims(self.get_weightedmap(spu_attr, lgs), axis=0)
+                    #norm_attr = np.expand_dims(self.get_weightedmap(norm_attr, lgs), axis=0)
                     if randomize:
                         random_attr = []
                         self.create_random_model()
@@ -1398,3 +1399,152 @@ class task_switch_solver(object):
                 wandb.log({name+"_masks": fig_mask})
                 wandb.log({name+"_spiderplot": fig_spider})
             #########################################
+
+    def create_images_positives(self, num_samples, norm_dataloader):
+        """
+        Create Positive Images for non contaminated model
+        """
+        # Setup Model 
+        self.set_mode(mode='eval')
+
+        # Setup Dataloaders
+        data_loader_norm = iter(norm_dataloader)
+
+        fig_single, axes1 = plt.subplots()
+
+        directory = self.image_dir
+        if not os.path.exists(directory):
+            os.makedirs(directory)
+
+        iterations = 0
+        with torch.no_grad():
+            while iterations < num_samples:
+                ######### Sampling Policy #########
+                norm_data = next(data_loader_norm)
+
+                while int(norm_data['label'].item()) != 1:
+                    norm_data = next(data_loader_norm)
+
+                norm_img = norm_data['img'].to(self.device)
+
+                norm_y_pred_output, lgs = self.get_probs(norm_img, 0)
+
+                if norm_y_pred_output.item() >= self.threshold.item():
+                    norm_y_pred = 1
+                else:
+                    norm_y_pred = 0
+
+
+                if norm_y_pred==1:
+                    #####################################
+                    norm_attr = to_numpy(self.get_attributes(norm_img, 0)).squeeze(0)
+
+                    norm_attr_sign = np.abs(norm_attr)
+
+                    ######## Create Visual and Masks ########
+                    norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+
+                    ######## Plot Images #########
+                    np.save(os.path.join(directory,f'Attri-Net_{iterations}_attribution_pos.npy'), norm_attr_visible)
+                    np.save(os.path.join(directory,f'Attri-Net_{iterations}_image_pos.npy'), norm_img.detach().cpu().numpy())
+
+                    axes1.imshow(norm_img.detach().cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                    axes1.imshow(norm_attr_visible, 
+                            vmin=-1, vmax=1,
+                            cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
+                            alpha=0.8
+                            )
+                    axes1.set_xticks([])
+                    axes1.set_yticks([])
+                    fig_single.savefig(os.path.join(directory, f'Attri-Net_{iterations}_pos.png'), bbox_inches='tight')
+                    #########################################
+
+    def create_images(self, num_samples, norm_dataloader, name, type):
+        """
+        Create Sample Images
+        """
+        # Setup Model 
+        self.set_mode(mode='eval')
+
+        directory = self.image_dir
+        if not os.path.exists(directory):
+            os.makedirs(directory)
+
+        # Setup Dataloaders
+        data_loader_cont = iter(self.test_loader)
+        data_loader_norm = iter(norm_dataloader)
+
+        fig_single, axes1 = plt.subplots() # overlaped img and attr positive
+        fig_single2, axes2 = plt.subplots() # overlaped img and attr negative
+
+        iterations = 0
+        with torch.no_grad():
+            while iterations < num_samples:
+                print(iterations)
+                ######### Sampling Policy #########
+                spu_data = next(data_loader_cont)
+                norm_data = next(data_loader_norm)
+
+                while int(spu_data['label'].item()) != 0 & int(spu_data['contaim_label'].item()) != 1:
+                    spu_data = next(data_loader_cont)
+                    norm_data = next(data_loader_norm)
+
+                spu_img = spu_data['img'].to(self.device)
+                norm_img = norm_data['img'].to(self.device)
+
+                spu_y_pred_output, lgs = self.get_probs(spu_img, 0)
+                norm_y_pred_output, lgs = self.get_probs(norm_img, 0)
+
+                if spu_y_pred_output.item() >= self.threshold.item():
+                    spu_y_pred = 1
+                else:
+                    spu_y_pred = 0
+
+                if norm_y_pred_output.item() >= self.threshold.item():
+                    norm_y_pred = 1
+                else:
+                    norm_y_pred = 0
+
+                if spu_y_pred == 1 and norm_y_pred==0:
+                    #####################################
+                    spu_attr = to_numpy(self.get_attributes(spu_img, 0)).squeeze(0)
+                    norm_attr = to_numpy(self.get_attributes(norm_img, 0)).squeeze(0)
+
+                    spu_attr_sign = np.abs(spu_attr)
+                    norm_attr_sign = np.abs(norm_attr)
+
+                    ######## Create Visual and Masks ########
+                    spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
+                    norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
+
+
+                    ######## Plot Images #########
+                    np.save(os.path.join(directory,f'Attri-Net_{type}_{iterations}_attribution_pos.npy'), spu_attr_visible)
+                    np.save(os.path.join(directory,f'Attri-Net_{type}_{iterations}_attribution_neg.npy'), norm_attr_visible)
+
+                    np.save(os.path.join(directory,f'Attri-Net_{type}_{iterations}_image_pos.npy'), spu_img.detach().cpu().numpy())
+                    np.save(os.path.join(directory,f'Attri-Net_{type}_{iterations}_image_neg.npy'), norm_img.detach().cpu().numpy())
+
+                    axes1.imshow(spu_img.detach().cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                    axes1.imshow(spu_attr_visible, 
+                            vmin=-1, vmax=1,
+                            cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
+                            alpha=0.8
+                            )
+                    axes1.set_xticks([])
+                    axes1.set_yticks([])
+                    fig_single.savefig(os.path.join(directory, f'Attri-Net_{type}_{iterations}_pos.png'), bbox_inches='tight')
+
+                    axes2.imshow(norm_img.detach().cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
+                    axes2.imshow(norm_attr_visible, 
+                            vmin=-1, vmax=1, 
+                            cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
+                            alpha=0.8
+                            )
+                    axes2.set_xticks([])
+                    axes2.set_yticks([])
+                    fig_single2.savefig(os.path.join(directory, f'Attri-Net_{type}_{iterations}_neg.png'), bbox_inches='tight')
+                    #########################################
+
+
+
