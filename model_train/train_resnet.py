@@ -117,7 +117,7 @@ def main(args):
         args.mode = "test"
         solver = resnet_solver(args, data_loader=data_loader)
         if args.use_wandb and args.wandb_id is None: 
-            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Attribution: " + args.attr_method + "-Samples: " + str(args.num_attr_samples) + "-" + solver.model_path)
+            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Create: " + args.attr_method + "-Samples: " + str(args.num_attr_samples) + "-" + solver.model_path)
         print('start creating images....')
         solver.set_explainer(args.attr_method)
         solver.create_images(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, 
@@ -128,7 +128,7 @@ def main(args):
         args.mode = "test"
         solver = resnet_solver(args, data_loader=data_loader)
         if args.use_wandb and args.wandb_id is None: 
-            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Attribution: " + args.attr_method + "-Samples: " + str(args.num_attr_samples) + "-" + solver.model_path)
+            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Create: " + args.attr_method + "-Samples: " + str(args.num_attr_samples) + "-" + solver.model_path)
         print('start creating images....')
         solver.set_explainer(args.attr_method)
         solver.create_images_positives(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, 

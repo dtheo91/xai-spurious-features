@@ -1419,6 +1419,7 @@ class task_switch_solver(object):
         iterations = 0
         with torch.no_grad():
             while iterations < num_samples:
+                print(iterations)
                 ######### Sampling Policy #########
                 norm_data = next(data_loader_norm)
 
@@ -1459,7 +1460,9 @@ class task_switch_solver(object):
                     fig_single.savefig(os.path.join(directory, f'Attri-Net_{iterations}_pos.png'), bbox_inches='tight')
                     #########################################
 
-    def create_images(self, num_samples, norm_dataloader, name, type):
+                    iterations+=1
+
+    def create_images(self, num_samples, norm_dataloader, type):
         """
         Create Sample Images
         """
@@ -1545,6 +1548,8 @@ class task_switch_solver(object):
                     axes2.set_yticks([])
                     fig_single2.savefig(os.path.join(directory, f'Attri-Net_{type}_{iterations}_neg.png'), bbox_inches='tight')
                     #########################################
+
+                    iterations+=1
 
 
 

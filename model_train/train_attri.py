@@ -130,6 +130,25 @@ def main(args):
         solver.attribution_samples(norm_dataloader=test_loaders_tag0)
         print('finished!')
 
+    if args.mode == "create_images":
+        args.mode = "test"
+        solver = task_switch_solver(args, data_loader=data_loader)
+        if args.use_wandb and args.wandb_id is None: 
+            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Create: " + args.attr_method + "-Samples: " + str(args.num_attr_samples) + "-" + solver.model_path)
+        print('start creating images....')
+        solver.create_images(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, 
+                                type=args.contamination_type)
+        print('finished creating!')      
+
+    if args.mode == "create_images_positives":
+        args.mode = "test"
+        solver = task_switch_solver(args, data_loader=data_loader)
+        if args.use_wandb and args.wandb_id is None: 
+            wandb.init(id = wandb.util.generate_id(), project="master_thesis", name="Create: " + args.attr_method + "-Samples: " + str(args.num_attr_samples) + "-" + solver.model_path)
+        print('start creating images....')
+        solver.create_images_positives(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0)
+        print('finished creating!')   
+
 def str2bool(v):
     """
     Convert a string representation of a boolean value to its corresponding boolean value.
@@ -151,7 +170,7 @@ if __name__ == "__main__":
     parser.add_argument('--debug', type=str2bool, default=False,
                         help='if true, will automatically set d_iters = 1, set savefrequency=1, easy to run all train step for functional test')
     parser.add_argument('--exp_name', type=str, default='attri-net')
-    parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'test_norm', 'attribution', 'count_samples'])
+    parser.add_argument('--mode', type=str, default='train', choices=['train', 'test', 'test_norm', 'attribution', 'count_samples', 'create_images', 'create_images_positives'])
     parser.add_argument('--containment_details', type=str, default='100%', choices=["100%", "75%", "50%", "25%", "10%", "5%", "1%", "0%"])
     parser.add_argument('--data_aug_train', type=str2bool, default=True)
     parser.add_argument('--contamination_type', type=str, default="tag", choices=["tag", "stripe", "dark"])
