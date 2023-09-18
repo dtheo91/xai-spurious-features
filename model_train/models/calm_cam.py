@@ -184,7 +184,8 @@ class UniversalProcess(object):
         """
         if 'CALM' in self.attribution_method:
             joint_likelihood = self._joint_likelihood(f, f_former)
-            likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True) + 1e-10
+            #likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True) + 1e-10
+            likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True)
             #print(f"max likelihood: {torch.max(likelihood)}")
             #print(f"min likelihood: {torch.min(likelihood)}")
             if torch.isnan(likelihood).any():
@@ -232,7 +233,8 @@ class UniversalProcess(object):
         #print(f"min z sum: {torch.min(z.sum(dim=[2, 3], keepdim=True))}")
         #print(f"max z sum: {torch.max(z.sum(dim=[2, 3], keepdim=True))}")
         #print(f"z sum: {z.sum(dim=[2, 3], keepdim=True)}")
-        z = z / (z.sum(dim=[2, 3], keepdim=True).detach() + 1e-10)
+        #z = z / (z.sum(dim=[2, 3], keepdim=True).detach() + 1e-10)
+        z = z / z.sum(dim=[2, 3], keepdim=True).detach()
         #print(f"max z: {torch.max(z)}")
         #print(f"min z: {torch.min(z)}")
         if is_log:
