@@ -210,15 +210,11 @@ def get_attribution(explainer, img, target_label):
     Retrieves attributions for different images using the specified explainers.
 
     Parameters:
-    - explainer: The explainer object used to calculate attributions for the spu_img and norm_img.
-    - random_explainer: The explainer object used to calculate attributions for the spu_img.
-    - spu_img: The image for which attributions will be calculated using the explainer and random_explainer.
-    - norm_img: The image for which attributions will be calculated using the explainer.
+    - explainer: The explainer object used to calculate attributions for the img.
+    - img: The image for which attributions will be calculated using the explainer.
 
     Returns:
-    - spu_attr: The attributions calculated using the explainer for the spu_img.
-    - norm_attr: The attributions calculated using the explainer for the norm_img.
-    - spu_attr_random: The attributions calculated using the random_explainer for the spu_img.
+    - attr: The attributions calculated using the explainer for the img.
     """
     attr = explainer.get_attributions(img, target_label)
 
@@ -230,15 +226,12 @@ def get_attribution_DTD(explainer, img, act_store_model, num_output):
 
     Parameters:
     - explainer: The explainer object used to calculate DTD attributions.
-    - spu_img: The image for which DTD attributions will be calculated using the explainer and act_store_model.
+    - img: The image for which DTD attributions will be calculated using the explainer and act_store_model.
     - norm_img: The image for which DTD attributions will be calculated using the explainer and act_store_model.
     - act_store_model: The activation storage model used to obtain module stack and output for spu_img and norm_img.
-    - act_store_model_random: The activation storage model used to obtain module stack and output for spu_img.
 
     Returns:
-    - spu_attr: The DTD attributions calculated using the explainer for spu_img.
-    - norm_attr: The DTD attributions calculated using the explainer for norm_img.
-    - spu_attr_random: The DTD attributions calculated using the explainer for spu_img with random_explainer.
+    - attr: The DTD attributions calculated using the explainer for spu_img.
     """
     module_stack, output = act_store_model(img)
     attr = explainer(module_stack, output, num_output, "resnet").squeeze(0).detach().numpy()

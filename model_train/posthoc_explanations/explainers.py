@@ -939,7 +939,7 @@ class Calm_explainer():
         #attributions_lgc = self.model(input, return_cam="vanilla-saliency", labels=torch.ones(1,1, dtype=torch.int64 )).unsqueeze(0)
         attributions_lgc = self.model(input, return_cam="jointll", labels=label)
         
-        print(attributions_lgc.shape)
+        #print(attributions_lgc.shape)
         upsamp_attr_lgc = LayerAttribution.interpolate(attributions_lgc, input.shape[2:], interpolate_mode="nearest")
 
         return to_numpy(upsamp_attr_lgc).squeeze(0)

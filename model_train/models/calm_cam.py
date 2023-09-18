@@ -2,6 +2,10 @@ import torch
 import torch.nn.functional as F
 import torch.nn as nn
 
+
+#### Attribution ####
+#####################
+
 def add_subclass_maps(cams, labels, superclass, mean=False, minmax=False):
     """
     Calculate and aggregate subclass maps for each input.
@@ -51,7 +55,6 @@ def cam_saliency(cams):
             score_map /= score_map.max()
             output[i] += score_map
     return output
-
 
 class UniversalProcess(object):
     def __init__(self, attribution_method):
@@ -184,17 +187,16 @@ class UniversalProcess(object):
         """
         if 'CALM' in self.attribution_method:
             joint_likelihood = self._joint_likelihood(f, f_former)
+
             #likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True) + 1e-10
             likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True)
-            #print(f"max likelihood: {torch.max(likelihood)}")
-            #print(f"min likelihood: {torch.min(likelihood)}")
+
             if torch.isnan(likelihood).any():
                 print(f"NAN in likelihood: {torch.isnan(likelihood).any()}")
             if torch.isinf(likelihood).any():
                 print(f"INF in likelihood: {torch.isinf(likelihood).any()}")
             likelihood = likelihood.log() if is_log else likelihood
-            #print(f"max log likelihood: {torch.max(likelihood)}")
-            #print(f"min log likelihood: {torch.min(likelihood)}")
+
             if torch.isnan(likelihood).any():
                 print(f"NAN in log likelihood: {torch.isnan(likelihood).any()}")
             if torch.isinf(likelihood).any():
@@ -221,27 +223,12 @@ class UniversalProcess(object):
         Returns:
         - Tensor: The prior distribution over latent variables p(z|x).
         """
-        #print(f"max f_former: {torch.max(f_former)}")
-        #print(f"min f_former: {torch.min(f_former)}")
         z = self.attention(f_former)
-        #print(f"max z: {torch.max(z)}")
-        #print(f"min z: {torch.min(z)}")
         batch_size, _, height, width = z.size()
-        #print(f"nan in z: {torch.isnan(z).any()}")
-        #print(f"nan in sum z: {torch.isnan(z.sum(dim=[2, 3], keepdim=True)).any()}")
-        #print(f"inf in z sum: {torch.isinf(z.sum(dim=[2, 3], keepdim=True)).any()}")
-        #print(f"min z sum: {torch.min(z.sum(dim=[2, 3], keepdim=True))}")
-        #print(f"max z sum: {torch.max(z.sum(dim=[2, 3], keepdim=True))}")
-        #print(f"z sum: {z.sum(dim=[2, 3], keepdim=True)}")
-        #z = z / (z.sum(dim=[2, 3], keepdim=True).detach() + 1e-10)
-        z = z / z.sum(dim=[2, 3], keepdim=True).detach()
-        #print(f"max z: {torch.max(z)}")
-        #print(f"min z: {torch.min(z)}")
+        z = z / (z.sum(dim=[2, 3], keepdim=True).detach() + 1e-10)
         if is_log:
             z[z < 1e-8] += 1e-8
             z = z.log()
-            #print(f"max log z: {torch.max(z)}")
-            #print(f"min log z: {torch.min(z)}")
 
         return z
 
@@ -272,8 +259,6 @@ class UniversalProcess(object):
         Returns:
         - Tensor: The conditional likelihood distribution p(y|x,z).
         """
-        #print(f"Input to conditional likelihood: {f}")
-        #print(f"is_log: {is_log}")
         conditional_likelihood = F.log_softmax(f, dim=1) if is_log \
             else F.softmax(f, dim=1)
         return conditional_likelihood
@@ -290,29 +275,36 @@ class UniversalProcess(object):
         Returns:
         - Tensor: The joint likelihood distribution p(y,z|x).
         """
-        #print(f"Input to joint likelihood MAXIMUM: {torch.max(f)}")
-        #print(f"Input to joint likelihood MINIMUM: {torch.min(f)}")
         conditional_likelihood = self._conditional_likelihood(f, is_log)
-        #print(f"Conditional likelihood: {conditional_likelihood}")
+
         if torch.isnan(conditional_likelihood).any():
             print("Conditional likelihood is nan")
         if torch.isinf(conditional_likelihood).any():
             print("Conditional likelihood is inf")
+
         latent_prior = self._latent_prior(None, f_former, is_log)
+
         if torch.isnan(latent_prior).any():
             print("Latent prior is nan")
         if torch.isinf(latent_prior).any():
             print("Latent prior is inf")
-        #print(f"Latent prior: {latent_prior}")
+
         joint_likelihood = conditional_likelihood + latent_prior \
             if is_log else \
             conditional_likelihood * latent_prior
-        #print(f"Joint likelihood: {joint_likelihood}")
+
         if torch.isnan(joint_likelihood).any():
             print("Joint likelihood is nan")
         if torch.isinf(joint_likelihood).any():
             print("Joint likelihood is inf")
+
         return joint_likelihood
+
+######################################################
+######################################################
+
+### Helper functions for ResNet model construction ###
+######################################################
 
 def initialize_weights(modules, init_mode):
     """
@@ -409,6 +401,14 @@ class Bottleneck(nn.Module):
         out = self.relu(out)
 
         return out
+    
+
+######################################################
+######################################################
+
+
+## Resnet model ##
+##################
 
 class ResNet(nn.Module):
     def __init__(self, block, layers, num_classes=1,
@@ -592,3 +592,6 @@ def calm_resnet50(pretrained=False, pretrained_path=None, **kwargs):
     """
     model = ResNet(Bottleneck, [3, 4, 6, 3], **kwargs)
     return model
+
+######################################################
+######################################################
