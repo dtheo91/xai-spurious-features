@@ -481,17 +481,9 @@ class ResNet(nn.Module):
         x = self.layer1(x)
         x = self.layer2(x)
         x = self.layer3(x)
+
         f_former = self.layer4(x)
-        if torch.isnan(f_former).any():
-            print("f_former is nan")
-        if torch.isinf(f_former).any():
-            print("f_former is inf")
         f = self.conv_last(f_former)
-        if torch.isnan(f).any():
-            print("f is nan")
-        if torch.isinf(f).any():
-            print("f is inf")
-        #print(f"Conv last: {f}")
 
         if return_cam:
             f = f.detach()
