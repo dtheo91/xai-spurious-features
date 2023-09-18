@@ -199,11 +199,11 @@ class resnet_solver(object):
         elif self.which_model == "calm":
             if self.softmax:
                 if len(self.TRAIN_DISEASES) == 1:
-                    model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1, attribution_method='CALM-ML')
+                    model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES)+1, attribution_method='CALM-EM')
                 else:
-                    model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES), attribution_method='CALM-ML')
+                    model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES), attribution_method='CALM-EM')
             else:
-                model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES), attribution_method='CALM-ML')
+                model = calm_resnet50(pretrained=False, num_classes=len(self.TRAIN_DISEASES), attribution_method='CALM-EM')
             model.conv1 = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
             model = model.to(self.device)
             return model
@@ -299,7 +299,7 @@ class resnet_solver(object):
         total = 0
         total_norm = 0
         # Train model
-        #i = 0
+        
         for batch in data_loader:
             # Move data to device
             if torch.backends.mps.is_available():
@@ -315,43 +315,14 @@ class resnet_solver(object):
             else:
                 data = data.to(self.device)
 
-            #for i in range(target.shape[0]):
-            #    if target[i] == 1: 
-             #       plt.imshow(data[i].squeeze(0), cmap="gray")
-             #       plt.show()
-
             # Zero the parameter gradients
             self.optimizer.zero_grad()
             # Forward pass
             output = self.model(data)
             # Calculate loss
             if self.which_model == "calm":
-                #print(f"data: {data}")
-                # print model parameters
-                #for name, param in self.model.named_parameters():
-                    # check for exploding gradients 
-                 #   if param.requires_grad:
-                        #total_norm += param.data.norm(2).item() ** 2
-                       # if torch.isnan(param.data).any():
-                        #    print("INF!")
-                         #   print(name, param.data)
-                       # if torch.isinf(param.data).any():
-                        #    print("INF!")
-                          #  print(name, param.data)
-                #total_norm = total_norm ** (1. / 2)
-
-                #print(f"total norm: {total_norm}")
-                        
-                #print(f"output: {output['features']}")
-                #print(f"target: {target}")
-                #print(f"Not a Number in data: {torch.isnan(data).any()}")
-                #print(f"Finity in data: {torch.isinf(data).any()}")
-                features = output["features"] #torch.nan_to_num(output["features"], nan=0.5)
-                #print(f"Not a Number in features: {torch.isnan(features).any()}")
-                #print(f"Finity in features: {torch.isinf(features).any()}")
+                features = output["features"]
                 loss = self.criterion(features, target)
-                #print(f"loss: {loss}")
-                #print("---"*5)
             else:
                 if self.which_model == "cam":
                     output = output["logits"]
@@ -364,9 +335,7 @@ class resnet_solver(object):
             total_loss += loss.item() * self.batch_size
             total += self.batch_size
             data_loader.set_postfix(loss=total_loss / total)
-            #if i == 10:
-            #    break
-            #i+=1
+
         # log metrics to wandb
         if self.use_wandb: 
             wandb.log({"Training Loss": total_loss / total})
