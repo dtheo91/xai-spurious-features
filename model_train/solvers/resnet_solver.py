@@ -968,6 +968,7 @@ class resnet_solver(object):
                     if self.which_model == "calm":
                         spu_y_pred_output = logits_spu["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities (pretty much too lazy to rename logits_spu)
                         norm_y_pred_output = logits_norm["probs"][:, 1] # Here logits_spu contains logits, probabilities and log probablities, so we index the probabilities
+                        #print(logits_spu["probs"])
                     else:
                         #spu_y_pred = torch.max(torch.softmax(logits_spu, dim=1),dim=1).indices.item()
                         #norm_y_pred = torch.max(torch.softmax(logits_norm, dim=1), dim=1).indices.item()
@@ -1351,8 +1352,10 @@ class resnet_solver(object):
                             for a in range(len(random_attr)):
                                 random_attr[a] = create_visual(random_attr[a].squeeze(0), clip=99.0, smooth=5.0)
                         sparse_mask = create_sparse_mask(spu_attr_sign, cutoff = num_pixels_signal)
-                    elif name == "cam_methods" or name == "cam" or name=="calm" or name == "cam_methods_pp":
+                    elif name == "cam_methods" or name == "cam" or name == "cam_methods_pp" or name == "calm":
                         spu_attr_visible = create_visual(spu_attr_sign.squeeze(0), clip=None, smooth=None)
+                        #spu_attr_visible -= np.min(spu_attr_visible)
+                        #spu_attr_visible /= np.max(spu_attr_visible)
                         norm_attr_visible = create_visual(norm_attr_sign.squeeze(0), clip=None, smooth=None)
                         if randomize:
                             for a in range(len(random_attr)):
@@ -1366,7 +1369,7 @@ class resnet_solver(object):
                     if iterations < 3: 
                         axes3.imshow(spu_img.detach().cpu().squeeze(0).squeeze(0), alpha=1, cmap="gray")
                         axes3.imshow(spu_attr_visible, 
-                                vmin=-1, vmax=1,
+                                vmin=-1 , vmax=1,
                                 cmap=LinearSegmentedColormap.from_list("redwhiteblue", ["#ef8a62", "#f7f7f7", "#67a9cf"]),
                                 alpha=0.8
                                 )
