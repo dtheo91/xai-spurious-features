@@ -135,7 +135,7 @@ if __name__ == "__main__":
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
     val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False)
 
-    device =  torch.device("mps")
+    device =  torch.device("cuda")
     model = calm_resnet50(pretrained=True, num_classes=200, attribution_method='CALM-ML').to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-3, weight_decay=1e-4)
     criterion = torch.nn.NLLLoss()
