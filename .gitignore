@@ -146,6 +146,7 @@ data/contaminate.ipynb
 data/contaminate2.ipynb
 .DS_Store
 data/.DS_Store
+data/dataset
 
 train_all_2080.sh
 train_resnet50.sh
@@ -236,6 +237,7 @@ model_train/test15.ipynb
 model_train/test16.ipynb
 model_train/test17.ipynb
 model_train/test18.ipynb
+model_train/cub_dataset.ipynb
 model_train/test_aucs.ipynb
 model_train/confounder_images.ipynb
 model_train/posthoc_explanations/old_explainers.py
