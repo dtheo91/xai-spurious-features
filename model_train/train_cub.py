@@ -37,7 +37,7 @@ def train(model, data_loader, optimizer, criterion, device, batch_size=32):
     total = 0
 
     # Train model
-    for data, target in tqdm(data_loader):
+    for data, target in tqdm(data_loader, disable=True):
         # Move data to device
         data = data.to(device)
         target = target.to(device)
@@ -90,7 +90,7 @@ def evaluate(model, data_loader, criterion, device, batch_size):
     # Evaluate model
     #i = 0
     with torch.no_grad():
-        for data, target in tqdm(data_loader):
+        for data, target in tqdm(data_loader, disable=True):
             # Move data to device
             data = data.to(device)
             target = target.to(device)
