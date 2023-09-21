@@ -124,7 +124,7 @@ if __name__ == "__main__":
         transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
     ])
 
-    batch_size = 128
+    batch_size = 64
     dataset = CustomDataset('/mnt/qb/work/baumgartner/bkc446/datasets/dataset/CUB_200_2011/images', transform=transform)
 
     train_size = int(0.8 * len(dataset))
