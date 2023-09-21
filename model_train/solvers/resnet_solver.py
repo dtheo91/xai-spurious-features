@@ -982,8 +982,8 @@ class resnet_solver(object):
                         self.create_random_model()
                         random_attr = []
                         if self.which_model == "resnet" or self.which_model == "bagnet":
-                            neg = -1
-                            pos = 1
+                            neg = -0.1
+                            pos = 0.1
                             for j in range(6):
 
                                 if j == 0:
