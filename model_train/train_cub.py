@@ -124,7 +124,7 @@ if __name__ == "__main__":
         transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
     ])
 
-    batch_size = 32
+    batch_size = 128
     dataset = CustomDataset('/mnt/qb/work/baumgartner/bkc446/datasets/dataset/CUB_200_2011/images', transform=transform)
 
     train_size = int(0.8 * len(dataset))
@@ -137,7 +137,7 @@ if __name__ == "__main__":
 
     device =  torch.device("cuda")
     model = calm_resnet50(pretrained=True, num_classes=200, attribution_method='CALM-ML').to(device)
-    optimizer = torch.optim.Adam(model.parameters(), lr=1e-3, weight_decay=1e-4)
+    optimizer = torch.optim.Adam(model.parameters(), lr=1e-2, weight_decay=1e-4)
     criterion = torch.nn.NLLLoss()
 
     loss_plot = []
