@@ -11,6 +11,15 @@ import matplotlib.pyplot as plt
 ############################################################################################################
 # Helper Functions
 
+def string_contains_any(string, substring_list):
+    """
+    Checks if a string contains any of the substrings in a list.
+    """
+    for substring in substring_list:
+        if substring in string:
+            return True
+    return False
+
 def print_network(model):
     """
     Prints the network architecture and the number of parameters in the model.

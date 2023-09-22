@@ -188,8 +188,8 @@ class UniversalProcess(object):
         if 'CALM' in self.attribution_method:
             joint_likelihood = self._joint_likelihood(f, f_former)
 
-            likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True) + 1e-10
-            #likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True)
+            #likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True) + 1e-10
+            likelihood = joint_likelihood.sum(dim=[2, 3], keepdim=True)
 
             if torch.isnan(likelihood).any():
                 print(f"NAN in likelihood: {torch.isnan(likelihood).any()}")
@@ -225,8 +225,8 @@ class UniversalProcess(object):
         """
         z = self.attention(f_former)
         batch_size, _, height, width = z.size()
-        #z = z / z.sum(dim=[2, 3], keepdim=True).detach() #+ 1e-10)
-        z = z / (z.sum(dim=[2, 3], keepdim=True).detach() + 1e-10)
+        z = z / z.sum(dim=[2, 3], keepdim=True).detach() #+ 1e-10)
+        #z = z / (z.sum(dim=[2, 3], keepdim=True).detach() + 1e-10)
         if is_log:
             z[z < 1e-8] += 1e-8
             z = z.log()

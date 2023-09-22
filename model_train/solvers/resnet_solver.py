@@ -36,6 +36,8 @@ from utils.attribution_utils import create_visual, create_visible_mask, plot_att
 from utils.attribution_utils import plot_masks
 from utils.attribution_utils import create_grid
 
+from utils.training_utils import string_contains_any
+
 import copy
 import plotly.express as px
 import pandas as pd
@@ -130,7 +132,10 @@ class resnet_solver(object):
             self.test_loader = data_loader['test']
             # Initialize model.
             self.model = self.init_model()
-            self.optimizer = torch.optim.Adam(self.model.parameters(), lr=self.lr, weight_decay=self.weight_decay)
+            if self.which_model == "calm":
+                self.optimizer = self._set_optimizer()
+            else:
+                self.optimizer = torch.optim.Adam(self.model.parameters(), lr=self.lr, weight_decay=self.weight_decay)
             self.result_dir = exp_configs.result_dir
 
         if exp_configs.mode == "test":
@@ -207,6 +212,27 @@ class resnet_solver(object):
             model.conv1 = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
             model = model.to(self.device)
             return model
+
+    def _set_optimizer(self):
+        param_features = []
+        param_classifiers = []
+
+        for name, parameter in model.named_parameters():
+            if string_contains_any(
+                    name,
+                    ['conv1', 'layer1', 'layer2', 'layer3']):
+                param_features.append(parameter)
+            else:
+                param_classifiers.append(parameter)
+
+        optimizer = torch.optim.SGD([
+            {'params': param_features, 'lr': self.lr},
+            {'params': param_classifiers,
+            'lr': self.lr * 10}],
+            momentum=0.9,
+            weight_decay=self.weight_decay,
+            nesterov=True)
+        return optimizer
 
     def load_model(self):
         """
