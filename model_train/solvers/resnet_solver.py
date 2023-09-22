@@ -217,7 +217,7 @@ class resnet_solver(object):
         param_features = []
         param_classifiers = []
 
-        for name, parameter in model.named_parameters():
+        for name, parameter in self.model.named_parameters():
             if string_contains_any(
                     name,
                     ['conv1', 'layer1', 'layer2', 'layer3']):
