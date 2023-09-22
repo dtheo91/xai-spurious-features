@@ -36,7 +36,7 @@ from utils.attribution_utils import create_visual, create_visible_mask, plot_att
 from utils.attribution_utils import plot_masks
 from utils.attribution_utils import create_grid
 
-from utils.training_utils import string_contains_any
+from utils.train_utils import string_contains_any
 
 import copy
 import plotly.express as px
