@@ -144,6 +144,7 @@ data/FreeMonoBold.ttf
 data/test.ipynb
 data/contaminate.ipynb
 data/contaminate2.ipynb
+data/evaluation_grid.png
 .DS_Store
 data/.DS_Store
 data/dataset
