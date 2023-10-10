@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/../model_train/train_resnet.py", line 172, in <module>
+    main(args)
+  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/../model_train/train_resnet.py", line 103, in main
+    solver.evaluate_attribution(num_samples=args.num_attr_samples, norm_dataloader=test_loaders_tag0, 
+  File "/mnt/qb/home/baumgartner/bkc446/master-thesis/model_train/solvers/resnet_solver.py", line 1109, in evaluate_attribution
+    explainer_random.resnet_gradcampp.target_layer.remove()
+  File "/home/baumgartner/bkc446/.conda/envs/dustin/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1614, in __getattr__
+    raise AttributeError("'{}' object has no attribute '{}'".format(
+AttributeError: 'Sequential' object has no attribute 'remove'

@@ -1,21 +1,21 @@
 ---------- JOB INFOS ------------
-JobId=4184284 JobName=evaluate_resnet50_CheXpert25_noaug.sh
+JobId=4281941 JobName=evaluate_resnet50_CheXpert25_noaug.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=6360 Nice=0 Account=baumgartner QOS=normal
+   Priority=12335 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
    RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-08-26T18:52:44 EligibleTime=2023-08-26T18:52:44
-   AccrueTime=2023-08-26T18:52:45
-   StartTime=2023-08-26T18:52:53 EndTime=2023-08-29T18:52:53 Deadline=N/A
-   PreemptEligibleTime=2023-08-26T18:53:53 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-08-26T18:52:53
-   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:851275
+   SubmitTime=2023-09-21T20:30:34 EligibleTime=2023-09-21T20:30:34
+   AccrueTime=2023-09-21T20:30:35
+   StartTime=2023-09-21T20:30:39 EndTime=2023-09-24T20:30:39 Deadline=N/A
+   PreemptEligibleTime=2023-09-21T20:31:39 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-09-21T20:30:39
+   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:1735189
    ReqNodeList=(null) ExcNodeList=(null)
-   NodeList=slurm-bm-28
-   BatchHost=slurm-bm-28
+   NodeList=slurm-v100-5
+   BatchHost=slurm-v100-5
    NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
-   TRES=cpu=2,mem=50G,node=1,billing=2,gres/gpu=1
+   TRES=cpu=2,mem=50G,node=1,billing=7,gres/gpu=1
    Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
    MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
    Features=(null) DelayBoot=00:00:00
@@ -81,8 +81,107 @@ len(self.valid_set) 19010
 len(self.test_set) 19004
 resnet
 start attribution....
-finish attribution!
----------------------------------
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+finished attribution!
 self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
 Already split data, will use previous created splitting dataframe!
 statics of train_df
@@ -131,8 +230,107 @@ len(self.valid_set) 19010
 len(self.test_set) 19004
 resnet
 start attribution....
-finish attribution!
----------------------------------
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+finished attribution!
 self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
 Already split data, will use previous created splitting dataframe!
 statics of train_df
@@ -181,5 +379,107 @@ len(self.valid_set) 19010
 len(self.test_set) 19004
 resnet
 start attribution....
-finish attribution!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+finished attribution!
+---------------------------------
+---------------------------------
 ---------------------------------

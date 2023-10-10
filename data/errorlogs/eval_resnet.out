@@ -1,26 +1,26 @@
 ---------- JOB INFOS ------------
-JobId=4199840 JobName=evaluate_resnet50_CheXpert_noaug.sh
+JobId=4215304 JobName=evaluate_resnet50_CheXpert_aug.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=6508 Nice=0 Account=baumgartner QOS=normal
+   Priority=7066 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
-   RunTime=00:00:00 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-09-04T10:07:39 EligibleTime=2023-09-04T10:07:39
-   AccrueTime=2023-09-04T10:07:39
-   StartTime=2023-09-04T10:07:47 EndTime=2023-09-07T10:07:47 Deadline=N/A
-   PreemptEligibleTime=2023-09-04T10:08:47 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-09-04T10:07:47
-   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:3651191
+   RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-09-08T13:43:55 EligibleTime=2023-09-08T13:43:55
+   AccrueTime=2023-09-08T13:43:56
+   StartTime=2023-09-08T13:44:28 EndTime=2023-09-11T13:44:28 Deadline=N/A
+   PreemptEligibleTime=2023-09-08T13:45:28 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-09-08T13:44:28
+   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:3438607
    ReqNodeList=(null) ExcNodeList=(null)
-   NodeList=slurm-bm-58
-   BatchHost=slurm-bm-58
+   NodeList=slurm-v100-4
+   BatchHost=slurm-v100-4
    NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
-   TRES=cpu=2,mem=50G,node=1,billing=2,gres/gpu=1
+   TRES=cpu=2,mem=50G,node=1,billing=7,gres/gpu=1
    Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
    MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
    Features=(null) DelayBoot=00:00:00
    OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
-   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/evaluate_resnet50_CheXpert_noaug.sh
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/evaluate_resnet50_CheXpert_aug.sh
    WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh
    StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/../data/errorlogs/eval_resnet.err
    StdIn=/dev/null
@@ -36,19 +36,6 @@ JobId=4199840 JobName=evaluate_resnet50_CheXpert_noaug.sh
 ---------------------------------
 ---------------------------------
 ---------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
 self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
 Already split data, will use previous created splitting dataframe!
 statics of train_df
@@ -96,171 +83,29 @@ len(self.train_set) 153013
 len(self.valid_set) 19010
 len(self.test_set) 19004
 resnet
-count samples using sampling policy ... 
-Number of Flipped Samples in Test:  13340
-Number of Positive Samples in Test:  2293
-Number of Negative Samples in Test:  16711
-Number of All Samples in Test:  19004
-finished!
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 1.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-resnet
-count samples using sampling policy ... 
-Number of Flipped Samples in Test:  12279
-Number of Positive Samples in Test:  2293
-Number of Negative Samples in Test:  16711
-Number of All Samples in Test:  19004
-finished!
+start attribution....
 ---------------------------------
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 1.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-resnet
-count samples using sampling policy ... 
-Number of Flipped Samples in Test:  12533
-Number of Positive Samples in Test:  2293
-Number of Negative Samples in Test:  16711
-Number of All Samples in Test:  19004
-finished!
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 1.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-resnet
-count samples using sampling policy ... 
-Number of Flipped Samples in Test:  12698
-Number of Positive Samples in Test:  2293
-Number of Negative Samples in Test:  16711
-Number of All Samples in Test:  19004
-finished!
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
 ---------------------------------
 ---------------------------------

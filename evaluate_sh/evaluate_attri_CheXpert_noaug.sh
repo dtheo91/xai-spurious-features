@@ -24,11 +24,17 @@ conda activate dustin
 
 # Run our code
 echo "-------- PYTHON OUTPUT ----------"
-python3 ../model_train/train_attri.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_100%_tag_DataAug-False_2023-07-23 20:38:06--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False --num_attr_samples 100
+#python3 ../model_train/train_attri.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_100%_tag_DataAug-False_2023-07-23 20:38:06--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False --num_attr_samples 100
 echo "---------------------------------"
-python3 ../model_train/train_attri.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_25%_tag_DataAug-False_2023-07-23 20:38:21--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False --num_attr_samples 100
+#python3 ../model_train/train_attri.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_25%_tag_DataAug-False_2023-07-23 20:38:21--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False --num_attr_samples 100
+echo "---------------------------------"
+python3 ../model_train/train_attri.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_5%_tag_DataAug-False_2023-07-23 20:38:34--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False --num_attr_samples 1000
+python3 ../model_train/train_attri.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_5%_tag_DataAug-False_2023-09-06 16:05:31--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False --num_attr_samples 1000
+python3 ../model_train/train_attri.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_5%_tag_DataAug-False_2023-09-08 18:30:02--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False --num_attr_samples 1000
 echo "---------------------------------"
 python3 ../model_train/train_attri.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_1%_tag_DataAug-False_2023-07-22 10:19:20--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False --num_attr_samples 100
+python3 ../model_train/train_attri.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_1%_tag_DataAug-False_2023-09-08 18:30:42--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False --num_attr_samples 100
+python3 ../model_train/train_attri.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_1%_tag_DataAug-False_2023-09-08 18:32:43--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False --num_attr_samples 100
 echo "---------------------------------"
 
 #python3 ../model_train/train_attri.py  --mode test --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_100%_tag_DataAug-False_2023-07-23 20:38:06--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False 
@@ -64,8 +70,12 @@ echo "---------------------------------"
 #python3 ../model_train/train_attri.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_25%_tag_DataAug-False_2023-07-23 20:38:21--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False
 echo "---------------------------------"
 #python3 ../model_train/train_attri.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_5%_tag_DataAug-False_2023-07-23 20:38:34--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False
+#python3 ../model_train/train_attri.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_5%_tag_DataAug-False_2023-09-06 16:05:31--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False
+#python3 ../model_train/train_attri.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_5%_tag_DataAug-False_2023-09-08 18:30:02--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False
 echo "---------------------------------"
 #python3 ../model_train/train_attri.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_1%_tag_DataAug-False_2023-07-22 10:19:20--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False
+#python3 ../model_train/train_attri.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_1%_tag_DataAug-False_2023-09-08 18:30:42--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False
+#python3 ../model_train/train_attri.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_1%_tag_DataAug-False_2023-09-08 18:32:43--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False
 echo "---------------------------------"
 #python3 ../model_train/train_attri.py  --mode count_samples --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/attri-net/tag/no_data_aug/attri-net_0%_tag_DataAug-False_2023-07-23 20:38:53--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01" --use_wandb False
 echo "---------------------------------"

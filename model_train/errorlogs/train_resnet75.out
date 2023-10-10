@@ -1,19 +1,19 @@
 ---------- JOB INFOS ------------
-JobId=4172944 JobName=train_resnet50_CheXpert1.sh
+JobId=4326526 JobName=train_resnet50_CheXpert1.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=6387 Nice=0 Account=baumgartner QOS=normal
+   Priority=14273 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
-   RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-08-22T12:35:55 EligibleTime=2023-08-22T12:35:55
-   AccrueTime=2023-08-22T12:35:55
-   StartTime=2023-08-22T12:36:45 EndTime=2023-08-25T12:36:45 Deadline=N/A
-   PreemptEligibleTime=2023-08-22T12:37:45 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-08-22T12:36:45
-   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:4114312
+   RunTime=00:00:06 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-10-01T10:13:01 EligibleTime=2023-10-01T10:13:01
+   AccrueTime=2023-10-01T10:13:01
+   StartTime=2023-10-01T10:13:01 EndTime=2023-10-04T10:13:01 Deadline=N/A
+   PreemptEligibleTime=2023-10-01T10:14:01 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-10-01T10:13:01
+   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:2189893
    ReqNodeList=(null) ExcNodeList=(null)
-   NodeList=slurm-bm-51
-   BatchHost=slurm-bm-51
+   NodeList=slurm-bm-34
+   BatchHost=slurm-bm-34
    NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
    TRES=cpu=2,mem=50G,node=1,billing=2,gres/gpu=1
    Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
@@ -56,36 +56,40 @@ negative ctm ratio 1.0
 len(self.train_set) 153013
 len(self.valid_set) 19010
 len(self.test_set) 19004
-exp_configs.exp_name resnet_1%_dark_Softmax-False_DataAug-True_2023-08-22 12:37:24-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001
+exp_configs.exp_name resnet_1%_dark_Softmax-False_DataAug-True_2023-10-01 10:13:32-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001
 resnet
 start training...
 Saving best model at epoch 1
-Best Validation AUC: 0.5830716214295865
+Best Validation AUC: 0.6281997010510582
 Saving best model at epoch 2
-Best Validation AUC: 0.6247477618303255
+Best Validation AUC: 0.79078345149185
 Saving best model at epoch 3
-Best Validation AUC: 0.7905719766946142
+Best Validation AUC: 0.8126590271527744
 Saving best model at epoch 4
-Best Validation AUC: 0.8200592897857356
+Best Validation AUC: 0.8174818420096946
+Saving best model at epoch 5
+Best Validation AUC: 0.8247006563192438
 Saving best model at epoch 6
-Best Validation AUC: 0.826812377959884
+Best Validation AUC: 0.8258596755772399
 Saving best model at epoch 7
-Best Validation AUC: 0.8340322317485882
-Saving best model at epoch 10
-Best Validation AUC: 0.8348545255501346
-Saving best model at epoch 11
-Best Validation AUC: 0.8369593918915362
-Saving best model at epoch 12
-Best Validation AUC: 0.84333012279012
+Best Validation AUC: 0.8323284990973636
+Saving best model at epoch 8
+Best Validation AUC: 0.8363509018468519
 Saving best model at epoch 13
-Best Validation AUC: 0.8445405370554582
-Saving best model at epoch 14
-Best Validation AUC: 0.8458974520918531
-Saving best model at epoch 21
-Best Validation AUC: 0.8467479302522644
-Saving best model at epoch 22
-Best Validation AUC: 0.8487750330264896
+Best Validation AUC: 0.8397032879120417
+Saving best model at epoch 16
+Best Validation AUC: 0.8404037258090834
+Saving best model at epoch 18
+Best Validation AUC: 0.8428033568597729
+Saving best model at epoch 23
+Best Validation AUC: 0.8441844036021242
+Saving best model at epoch 26
+Best Validation AUC: 0.845114276917247
+Saving best model at epoch 28
+Best Validation AUC: 0.845142395486292
 Saving best model at epoch 32
-Best Validation AUC: 0.8530555423975915
+Best Validation AUC: 0.8454990815741135
+Saving best model at epoch 48
+Best Validation AUC: 0.8457918857467671
 finish training!
 ---------------------------------

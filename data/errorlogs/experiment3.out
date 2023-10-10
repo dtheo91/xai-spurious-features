@@ -1,26 +1,26 @@
 ---------- JOB INFOS ------------
-JobId=4197681 JobName=evaluate_attri_CheXpert_aug_dark.sh
+JobId=4274658 JobName=evaluate_resnet50_CheXpert_aug_5.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=6808 Nice=0 Account=baumgartner QOS=normal
+   Priority=12192 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
-   RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-09-03T08:19:10 EligibleTime=2023-09-03T08:19:10
-   AccrueTime=2023-09-03T08:19:11
-   StartTime=2023-09-03T09:24:32 EndTime=2023-09-06T09:24:32 Deadline=N/A
-   PreemptEligibleTime=2023-09-03T09:25:32 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-09-03T09:24:32
-   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:674373
+   RunTime=00:00:06 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-09-21T10:09:52 EligibleTime=2023-09-21T10:09:52
+   AccrueTime=2023-09-21T10:09:52
+   StartTime=2023-09-21T10:09:57 EndTime=2023-09-24T10:09:57 Deadline=N/A
+   PreemptEligibleTime=2023-09-21T10:10:57 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-09-21T10:09:57
+   Partition=gpu-2080ti AllocNode:Sid=bg-slurmb-1:3467217
    ReqNodeList=(null) ExcNodeList=(null)
-   NodeList=slurm-v100-5
-   BatchHost=slurm-v100-5
-   NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=2 ReqB:S:C:T=0:0:*:*
-   TRES=cpu=2,mem=50G,node=1,billing=7,gres/gpu=1
+   NodeList=slurm-bm-07
+   BatchHost=slurm-bm-07
+   NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
+   TRES=cpu=2,mem=50G,node=1,billing=2,gres/gpu=1
    Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
-   MinCPUsNode=2 MinMemoryNode=50G MinTmpDiskNode=0
+   MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
    Features=(null) DelayBoot=00:00:00
    OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
-   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/evaluate_attri_CheXpert_aug_dark.sh
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/evaluate_resnet50_CheXpert_aug_5.sh
    WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh
    StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/evaluate_sh/../data/errorlogs/experiment3.err
    StdIn=/dev/null
@@ -33,7 +33,9 @@ JobId=4197681 JobName=evaluate_attri_CheXpert_aug_dark.sh
 ---------------------------------
 
 -------- PYTHON OUTPUT ----------
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/dark/degree1.0
+---------------------------------
+---------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
 Already split data, will use previous created splitting dataframe!
 statics of train_df
 length of this dataframe:  178841
@@ -79,4024 +81,1010 @@ negative ctm ratio 0.0
 len(self.train_set) 153013
 len(self.valid_set) 19010
 len(self.test_set) 19004
-Device: cuda
-Initialize networks.
-loading the best model...
+resnet
 start attribution....
 0
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 1
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 2
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 3
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 4
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 5
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 6
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 7
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 8
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 9
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 10
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 11
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 12
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 13
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 14
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 15
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 16
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 17
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 18
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 19
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 20
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 21
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 22
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 23
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 24
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 25
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 26
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 27
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 28
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 29
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 30
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 31
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 32
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 33
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 34
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 35
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 36
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 37
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 38
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 39
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 40
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 41
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 42
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 43
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 44
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 45
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 46
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 47
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 48
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 49
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 50
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 51
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 52
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 53
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 54
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 55
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 56
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 57
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 58
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 59
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 60
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 61
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 62
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 63
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 64
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 65
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 66
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 67
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 68
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 69
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 70
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 71
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 72
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 73
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 74
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 75
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 76
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 77
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 78
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 79
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 80
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 81
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 82
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 83
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 84
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 85
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 86
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 87
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 88
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 89
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 90
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 91
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 92
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 93
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 94
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 95
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 96
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 97
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 98
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 99
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 100
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 101
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 102
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 103
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 104
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 105
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 106
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 107
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 108
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 109
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 110
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 111
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 112
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 113
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 114
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 115
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 116
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 117
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 118
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 119
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 120
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 121
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 122
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 123
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 124
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 125
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 126
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 127
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 128
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 129
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 130
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 131
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 132
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 133
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 134
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 135
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 136
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 137
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 138
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 139
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 140
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 141
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 142
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 143
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 144
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 145
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 146
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 147
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 148
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 149
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 150
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 151
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 152
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 153
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 154
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 155
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 156
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 157
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 158
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 159
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 160
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 161
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 162
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 163
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 164
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 165
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 166
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 167
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 168
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 169
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 170
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 171
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 172
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 173
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 174
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 175
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 176
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 177
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 178
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 179
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 180
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 181
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 182
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 183
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 184
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 185
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 186
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 187
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 188
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 189
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 190
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 191
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 192
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 193
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 194
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 195
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 196
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 197
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 198
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 199
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 200
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 201
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 202
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 203
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 204
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 205
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 206
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 207
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 208
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 209
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 210
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 211
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 212
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 213
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 214
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 215
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 216
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 217
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 218
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 219
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 220
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 221
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 222
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 223
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 224
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 225
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 226
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 227
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 228
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 229
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 230
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 231
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 232
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 233
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 234
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 235
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 236
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 237
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 238
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 239
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 240
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 241
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 242
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 243
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 244
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 245
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 246
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 247
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 248
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 249
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 250
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 251
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 252
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 253
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 254
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 255
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 256
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 257
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 258
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 259
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 260
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 261
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 262
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 263
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 264
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 265
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 266
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 267
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 268
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 269
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 270
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 271
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 272
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 273
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 274
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 275
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 276
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 277
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 278
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 279
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 280
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 281
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 282
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 283
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 284
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 285
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 286
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 287
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 288
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 289
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 290
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 291
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 292
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 293
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 294
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 295
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 296
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 297
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 298
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 299
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 300
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 301
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 302
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 303
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.5308817625045776
-303
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 304
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 305
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 306
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 307
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 308
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 309
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 310
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 311
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 312
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 313
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 314
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 315
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 316
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 317
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 318
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 319
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 320
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 321
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 322
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 323
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 324
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 325
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 326
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 327
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 328
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 329
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 330
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 331
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 332
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 333
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 334
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 335
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 336
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 337
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 338
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 339
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 340
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 341
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 342
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 343
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 344
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 345
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 346
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 347
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 348
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 349
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 350
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 351
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 352
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 353
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 354
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 355
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 356
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 357
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 358
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 359
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 360
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 361
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 362
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 363
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 364
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 365
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 366
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 367
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 368
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 369
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 370
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 371
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 372
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 373
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 374
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 375
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 376
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 377
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 378
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 379
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 380
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 381
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 382
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 383
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 384
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 385
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 386
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 387
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 388
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 389
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 390
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 391
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 392
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 393
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 394
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 395
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 396
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 397
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 398
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 399
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 400
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 401
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 402
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 403
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 404
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 405
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 406
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 407
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 408
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 409
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 410
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 411
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 412
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 413
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 414
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 415
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 416
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 417
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 418
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 419
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 420
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 421
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 422
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 423
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 424
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 425
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 426
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 427
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 428
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 429
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 430
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 431
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 432
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 433
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 434
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 435
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 436
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 437
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 438
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 439
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 440
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 441
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 442
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 443
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 444
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 445
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 446
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 447
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 448
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 449
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 450
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 451
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 452
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 453
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 454
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 455
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 456
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 457
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 458
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 459
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 460
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 461
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 462
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 463
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 464
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 465
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 466
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 467
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 468
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 469
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 470
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 471
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 472
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 473
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 474
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 475
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 476
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 477
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 478
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 479
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 480
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 481
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 482
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 483
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 484
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 485
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 486
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 487
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 488
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 489
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 490
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 491
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 492
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 493
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 494
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 495
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 496
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 497
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 498
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 499
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 500
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 501
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 502
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 503
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 504
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 505
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 506
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 507
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 508
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 509
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 510
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 511
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 512
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 513
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 514
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 515
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 516
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 517
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 518
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 519
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 520
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 521
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 522
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 523
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 524
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 525
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 526
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 527
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 528
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 529
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 530
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 531
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 532
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 533
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 534
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 535
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 536
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 537
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 538
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 539
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 540
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 541
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 542
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 543
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 544
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 545
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 546
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 547
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 548
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 549
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 550
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 551
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 552
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 553
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 554
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 555
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 556
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 557
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 558
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 559
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 560
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 561
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 562
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 563
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 564
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 565
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 566
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 567
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 568
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 569
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 570
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 571
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 572
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 573
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 574
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 575
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 576
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 577
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 578
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 579
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 580
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 581
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 582
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 583
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 584
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 585
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 586
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 587
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 588
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 589
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 590
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 591
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 592
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 593
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 594
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 595
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 596
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 597
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 598
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 599
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 600
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 601
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 602
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 603
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 604
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 605
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 606
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 607
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 608
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 609
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 610
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 611
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 612
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 613
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 614
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 615
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 616
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 617
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 618
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 619
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 620
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 621
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 622
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 623
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 624
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 625
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 626
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 627
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 628
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 629
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 630
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 631
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 632
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 633
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 634
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 635
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 636
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 637
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 638
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.5308817625045776
-638
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 639
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 640
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 641
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 642
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 643
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 644
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 645
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 646
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 647
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 648
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 649
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 650
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 651
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 652
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 653
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 654
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 655
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 656
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 657
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 658
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 659
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 660
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 661
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 662
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 663
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 664
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 665
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 666
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 667
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 668
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 669
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 670
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 671
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 672
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 673
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 674
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 675
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 676
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 677
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 678
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 679
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 680
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 681
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 682
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 683
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 684
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 685
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 686
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 687
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 688
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 689
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 690
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 691
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 692
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 693
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 694
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 695
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 696
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 697
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 698
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 699
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 700
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 701
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 702
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 703
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 704
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 705
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 706
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 707
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 708
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 709
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 710
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 711
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 712
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 713
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 714
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 715
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 716
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 717
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 718
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 719
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 720
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 721
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 722
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 723
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 724
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 725
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 726
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 727
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 728
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 729
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 730
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 731
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 732
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 733
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 734
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 735
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 736
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 737
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 738
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 739
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 740
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 741
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 742
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 743
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 744
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 745
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 746
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 747
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 748
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 749
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 750
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 751
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 752
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 753
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 754
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 755
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 756
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 757
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 758
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 759
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 760
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 761
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 762
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 763
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 764
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 765
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 766
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 767
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 768
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 769
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 770
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 771
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 772
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 773
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 774
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 775
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 776
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 777
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 778
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 779
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 780
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 781
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 782
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 783
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 784
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 785
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 786
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 787
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 788
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 789
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 790
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 791
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 792
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 793
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 794
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 795
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 796
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 797
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 798
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 799
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 800
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 801
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 802
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 803
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 804
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 805
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 806
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 807
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 808
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 809
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 810
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 811
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 812
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 813
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 814
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 815
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 816
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 817
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 818
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 819
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 820
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 821
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 822
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 823
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 824
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 825
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 826
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 827
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 828
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 829
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 830
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 831
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 832
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 833
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 834
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 835
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 836
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 837
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 838
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 839
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 840
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 841
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 842
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.5308817625045776
-842
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 843
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 844
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 845
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 846
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 847
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 848
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 849
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 850
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 851
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 852
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 853
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 854
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 855
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 856
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 857
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 858
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 859
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 860
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 861
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 862
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 863
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 864
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 865
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 866
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 867
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 868
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 869
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 870
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 871
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 872
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 873
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 874
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 875
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 876
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 877
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 878
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 879
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 880
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 881
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 882
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 883
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 884
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 885
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 886
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 887
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 888
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 889
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 890
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 891
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 892
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 893
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 894
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 895
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 896
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 897
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 898
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 899
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 900
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 901
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 902
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 903
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 904
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 905
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 906
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 907
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 908
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 909
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 910
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 911
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 912
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 913
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 914
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 915
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 916
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 917
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 918
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 919
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 920
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 921
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 922
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 923
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 924
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 925
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 926
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 927
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 928
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 929
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 930
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 931
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 932
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 933
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 934
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 935
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 936
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 937
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 938
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 939
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 940
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 941
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 942
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 943
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 944
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 945
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 946
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 947
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 948
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 949
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 950
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 951
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 952
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 953
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 954
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 955
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 956
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 957
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 958
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 959
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 960
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 961
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 962
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 963
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 964
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 965
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 966
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 967
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 968
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 969
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 970
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 971
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 972
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 973
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 974
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 975
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 976
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 977
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 978
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 979
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 980
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 981
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 982
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 983
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 984
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 985
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 986
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 987
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 988
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 989
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 990
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 991
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 992
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 993
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 994
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 995
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 996
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 997
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 998
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
 999
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.5308817625045776
-finish attribution!
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/dark/degree1.0
+finished attribution!
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
 Already split data, will use previous created splitting dataframe!
 statics of train_df
 length of this dataframe:  178841
@@ -4142,4035 +1130,1010 @@ negative ctm ratio 0.0
 len(self.train_set) 153013
 len(self.valid_set) 19010
 len(self.test_set) 19004
-Device: cuda
-Initialize networks.
-loading the best model...
+resnet
 start attribution....
 0
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 1
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 2
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 3
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 4
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 5
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 6
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 7
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 8
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 9
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 10
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 11
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 12
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 13
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 14
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 15
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 16
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 17
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 18
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 19
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 20
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 21
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 22
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 23
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 24
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 25
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 26
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 27
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 28
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 29
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 30
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 31
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 32
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 33
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 34
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 35
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 36
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 37
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 38
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 39
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 40
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 41
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 42
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 43
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 44
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 45
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 46
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 47
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 48
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 49
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 50
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 51
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 52
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 53
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 54
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 55
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 56
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 57
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 58
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 59
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 60
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 61
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 62
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 63
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 64
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 65
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 66
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 67
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 68
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 69
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 70
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 71
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 72
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 73
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 74
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 75
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 76
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 77
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 78
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 79
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 80
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 81
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 82
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 83
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 84
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 85
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 86
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 87
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 88
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 89
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 90
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 91
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 92
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 93
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 94
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 95
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 96
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 97
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 98
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 99
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 100
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 101
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 102
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 103
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 104
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 105
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 106
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 107
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 108
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 109
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 110
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 111
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 112
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 113
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 114
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 115
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 116
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 117
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 118
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 119
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 120
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 121
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 122
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 123
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 124
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 125
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 126
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 127
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 128
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 129
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 130
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 131
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 132
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 133
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 134
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 135
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 136
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 137
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 138
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 139
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 140
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 141
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 142
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 143
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 144
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 145
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 146
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 147
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 148
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 149
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 150
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 151
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 152
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 153
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 154
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 155
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 156
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 157
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 158
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 159
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 160
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 161
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 162
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 163
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 164
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 165
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 166
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 167
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 168
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 169
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 170
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 171
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 172
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 173
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 174
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 175
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 176
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 177
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 178
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 179
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 180
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 181
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 182
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 183
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 184
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 185
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 186
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 187
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 188
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 189
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 190
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 191
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 192
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 193
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 194
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 195
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 196
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 197
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 198
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 199
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 200
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 201
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 202
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 203
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 204
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 205
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 206
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 207
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 208
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 209
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 210
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 211
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 212
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 213
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 214
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 215
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 216
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 217
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 218
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 219
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 220
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 221
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 222
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 223
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 224
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 225
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 226
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 227
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 228
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 229
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 230
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 231
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 232
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 233
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 234
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 235
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 236
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 237
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 238
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 239
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 240
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 241
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 242
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 243
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 244
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 245
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 246
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 247
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 248
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 249
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 250
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 251
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 252
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 253
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 254
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 255
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 256
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 257
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 258
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 259
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 260
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 261
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 262
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 263
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 264
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 265
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 266
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 267
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 268
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 269
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 270
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 271
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 272
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 273
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 274
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 275
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 276
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 277
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 278
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 279
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 280
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 281
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 282
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 283
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 284
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 285
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 286
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 287
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 288
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 289
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 290
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 291
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 292
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 293
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 294
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 295
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 296
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 297
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 298
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 299
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 300
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 301
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 302
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 303
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.28940317034721375
-303
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 304
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 305
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 306
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 307
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 308
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 309
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 310
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 311
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 312
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 313
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 314
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 315
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 316
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 317
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 318
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 319
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 320
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 321
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 322
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 323
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 324
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 325
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 326
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 327
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 328
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 329
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 330
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 331
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 332
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 333
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 334
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 335
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 336
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 337
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 338
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 339
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 340
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 341
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 342
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 343
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 344
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 345
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 346
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 347
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 348
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 349
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 350
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 351
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 352
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 353
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 354
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 355
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 356
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 357
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 358
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 359
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 360
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 361
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 362
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 363
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 364
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 365
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 366
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 367
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 368
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 369
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 370
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 371
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 372
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 373
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 374
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 375
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 376
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 377
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 378
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.28940317034721375
-378
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 379
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 380
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 381
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 382
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 383
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 384
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 385
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 386
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 387
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 388
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 389
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 390
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 391
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 392
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 393
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 394
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 395
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 396
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 397
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 398
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 399
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 400
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 401
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 402
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 403
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 404
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 405
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 406
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 407
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 408
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 409
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 410
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 411
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 412
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 413
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 414
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 415
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 416
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 417
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 418
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 419
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 420
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 421
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 422
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 423
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 424
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 425
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 426
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 427
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 428
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 429
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 430
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 431
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 432
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 433
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 434
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 435
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 436
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 437
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 438
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 439
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 440
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 441
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 442
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 443
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 444
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 445
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 446
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 447
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 448
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 449
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 450
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 451
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 452
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 453
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 454
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 455
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 456
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 457
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 458
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 459
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 460
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 461
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 462
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 463
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 464
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 465
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 466
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 467
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 468
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 469
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 470
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 471
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 472
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 473
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 474
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 475
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 476
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 477
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 478
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 479
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 480
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 481
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 482
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 483
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 484
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 485
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 486
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 487
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 488
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 489
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 490
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 491
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 492
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 493
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 494
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 495
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 496
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 497
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 498
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 499
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 500
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 501
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 502
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 503
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 504
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 505
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 506
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 507
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 508
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 509
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 510
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 511
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 512
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 513
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 514
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 515
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 516
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 517
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 518
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 519
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 520
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 521
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 522
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 523
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 524
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 525
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 526
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 527
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 528
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 529
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 530
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 531
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 532
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 533
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 534
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 535
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 536
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 537
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 538
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 539
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 540
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 541
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 542
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 543
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 544
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 545
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 546
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 547
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 548
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 549
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 550
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 551
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 552
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 553
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 554
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 555
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 556
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 557
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 558
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 559
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 560
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 561
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 562
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 563
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 564
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 565
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 566
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 567
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 568
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 569
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 570
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 571
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 572
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 573
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 574
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 575
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 576
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 577
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 578
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 579
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 580
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 581
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 582
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 583
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 584
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 585
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 586
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 587
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 588
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 589
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 590
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 591
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 592
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 593
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 594
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 595
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 596
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 597
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 598
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 599
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 600
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 601
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 602
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 603
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 604
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 605
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 606
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 607
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 608
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 609
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 610
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 611
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 612
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 613
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 614
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 615
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 616
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 617
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 618
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 619
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 620
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 621
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 622
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 623
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 624
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 625
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 626
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 627
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 628
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 629
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 630
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 631
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 632
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 633
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 634
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 635
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 636
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 637
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.28940317034721375
-637
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 638
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 639
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 640
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 641
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 642
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 643
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 644
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 645
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 646
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 647
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 648
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 649
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 650
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 651
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 652
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 653
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 654
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 655
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.28940317034721375
-655
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 656
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 657
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 658
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 659
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 660
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 661
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 662
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 663
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 664
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 665
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 666
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 667
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 668
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 669
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 670
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 671
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 672
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 673
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 674
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 675
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 676
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 677
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 678
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 679
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 680
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 681
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 682
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 683
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 684
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 685
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 686
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 687
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 688
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 689
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 690
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 691
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 692
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 693
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 694
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 695
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 696
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 697
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 698
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 699
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 700
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 701
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 702
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 703
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 704
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 705
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 706
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 707
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 708
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 709
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 710
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 711
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 712
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 713
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 714
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 715
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 716
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 717
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 718
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 719
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 720
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 721
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 722
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 723
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 724
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 725
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 726
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 727
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 728
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 729
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 730
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 731
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 732
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 733
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 734
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 735
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 736
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 737
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 738
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 739
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 740
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 741
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 742
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 743
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 744
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 745
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 746
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 747
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 748
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 749
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 750
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 751
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 752
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 753
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 754
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 755
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 756
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 757
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 758
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 759
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 760
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 761
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 762
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 763
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 764
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 765
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 766
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 767
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 768
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 769
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 770
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 771
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 772
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 773
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 774
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 775
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 776
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 777
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 778
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 779
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 780
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 781
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 782
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 783
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 784
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 785
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 786
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 787
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 788
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 789
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 790
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 791
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 792
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 793
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 794
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 795
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 796
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 797
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 798
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 799
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 800
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 801
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 802
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 803
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 804
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 805
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 806
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 807
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 808
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 809
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 810
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 811
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 812
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 813
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 814
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 815
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 816
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 817
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 818
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 819
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 820
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 821
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 822
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 823
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 824
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 825
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 826
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 827
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 828
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 829
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 830
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 831
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 832
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 833
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 834
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 835
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 836
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 837
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 838
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 839
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 840
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.28940317034721375
-840
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 841
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 842
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 843
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 844
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 845
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 846
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 847
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 848
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 849
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 850
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 851
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 852
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 853
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 854
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 855
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 856
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 857
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 858
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 859
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 860
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 861
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 862
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 863
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 864
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 865
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 866
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 867
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 868
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 869
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 870
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 871
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 872
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 873
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 874
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 875
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 876
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 877
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 878
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 879
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 880
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 881
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 882
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 883
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 884
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 885
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 886
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 887
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 888
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 889
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 890
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 891
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 892
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 893
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 894
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 895
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 896
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 897
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 898
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 899
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 900
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 901
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 902
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 903
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 904
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 905
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 906
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 907
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 908
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 909
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 910
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 911
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 912
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 913
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 914
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 915
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 916
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 917
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 918
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 919
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 920
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 921
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 922
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 923
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 924
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 925
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 926
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 927
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 928
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 929
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 930
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 931
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 932
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 933
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 934
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 935
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 936
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 937
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 938
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 939
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 940
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 941
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 942
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 943
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 944
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 945
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 946
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 947
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 948
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 949
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 950
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 951
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 952
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 953
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 954
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 955
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 956
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 957
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 958
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 959
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 960
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 961
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 962
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 963
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 964
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 965
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 966
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 967
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 968
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 969
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 970
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 971
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 972
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 973
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 974
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 975
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 976
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 977
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 978
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 979
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 980
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 981
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 982
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 983
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 984
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 985
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 986
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 987
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 988
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 989
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 990
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 991
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 992
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 993
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 994
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 995
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 996
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 997
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 998
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
 999
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.28940317034721375
-finish attribution!
----------------------------------
----------------------------------
----------------------------------
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/dark/degree1.0
+finished attribution!
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
 Already split data, will use previous created splitting dataframe!
 statics of train_df
 length of this dataframe:  178841
@@ -8216,1674 +2179,1009 @@ negative ctm ratio 0.0
 len(self.train_set) 153013
 len(self.valid_set) 19010
 len(self.test_set) 19004
-Device: cuda
-Initialize networks.
-loading the best model...
+resnet
 start attribution....
 0
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-0
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-0
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 1
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-1
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-1
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-1
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-1
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-1
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-1
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-1
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-1
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-1
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-1
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-1
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-1
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-1
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-1
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 2
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-2
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 3
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-3
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-3
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 4
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 5
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-5
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-5
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 6
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-6
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 7
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-7
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-7
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 8
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-8
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 9
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 10
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-10
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-10
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-10
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-10
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 11
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 12
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 13
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 14
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-14
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 15
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 16
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-16
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-16
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-16
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 17
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-17
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-17
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 18
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-18
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-18
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-18
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-18
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-18
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-18
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 19
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-19
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-19
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-19
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-19
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 20
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 21
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-21
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-21
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-21
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-21
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-21
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-21
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-21
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-21
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-21
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 22
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-22
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-22
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-22
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 23
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 24
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-24
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 25
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-25
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-25
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 26
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-26
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-26
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-26
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-26
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-26
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-26
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-26
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-26
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-26
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 27
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 28
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 29
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-29
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-29
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-29
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-29
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-29
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-29
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-29
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-29
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 30
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-30
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 31
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 32
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 33
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 34
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-34
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 35
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-35
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 36
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-36
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 37
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 38
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 39
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 40
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-40
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 41
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 42
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 43
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 44
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-44
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-44
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-44
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 45
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 46
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 47
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-47
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 48
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 49
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 50
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 51
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-51
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-51
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 52
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 53
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-53
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 54
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 55
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 56
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 57
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 58
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 59
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 60
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 61
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 62
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 63
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-63
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 64
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-64
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-64
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 65
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 66
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 67
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 68
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 69
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-69
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-69
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 70
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 71
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 72
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 73
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-73
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-73
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-73
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-73
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-73
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-73
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-73
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-73
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-73
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-73
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-73
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 74
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 75
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 76
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-76
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 77
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-77
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-77
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-77
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-77
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-77
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-77
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-77
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-77
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-77
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-77
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 78
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-78
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 79
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 80
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 81
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 82
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-82
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 83
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 84
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-84
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-84
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-84
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 85
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 86
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-86
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 87
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-87
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-87
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-87
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 88
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 89
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 90
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 91
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-91
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 92
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 93
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 94
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-94
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-94
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 95
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-95
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-95
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-95
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-95
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-95
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-95
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-95
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-95
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-95
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-95
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-95
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-95
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-95
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-95
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.47038689255714417
-95
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 96
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 97
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 98
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-98
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.47038689255714417
-98
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
 99
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.47038689255714417
-finish attribution!
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/dark/degree1.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 1.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-Device: cuda
-Initialize networks.
-loading the best model...
-start attribution....
-0
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-0
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-0
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-0
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-0
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-0
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-0
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-0
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-0
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-0
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-0
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-0
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-0
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-0
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-0
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-0
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-1
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-2
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-2
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-3
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-4
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-4
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-5
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-6
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-7
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-8
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-8
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-8
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-8
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-9
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-10
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-11
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-12
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-12
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-13
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-14
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-14
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-14
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-14
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-15
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-16
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-17
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-18
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-19
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-19
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-20
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-21
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-21
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-22
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-22
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-23
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-24
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-25
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-26
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-27
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-28
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-29
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-30
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-31
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-32
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-33
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-34
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-35
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-36
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-37
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-38
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-39
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-40
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-41
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-42
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-43
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-44
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-45
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-46
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-47
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-48
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-49
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-50
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-51
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-51
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-52
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-53
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-53
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-54
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-54
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-54
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-55
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-56
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-57
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-57
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-57
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-57
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-57
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-57
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-58
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-58
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-58
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-58
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-59
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-59
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-59
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-59
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-59
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-60
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-60
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-60
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-60
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-61
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-62
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-63
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-64
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-65
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-66
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-66
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-67
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-68
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-69
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-70
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-71
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-71
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-72
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-73
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-74
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-75
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-76
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-76
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-77
-spu_y_pred: 0
-norm_y_pred: 0
-threshold: 0.4502007067203522
-77
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-77
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-77
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-77
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-78
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-79
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-80
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-81
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-82
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-82
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-83
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-84
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-84
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-85
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-86
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-86
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-87
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-88
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-89
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-89
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-90
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-91
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-92
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-93
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-94
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-95
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-96
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-97
-spu_y_pred: 1
-norm_y_pred: 1
-threshold: 0.4502007067203522
-97
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-98
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-99
-spu_y_pred: 1
-norm_y_pred: 0
-threshold: 0.4502007067203522
-finish attribution!
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+230
+231
+232
+233
+234
+235
+236
+237
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+250
+251
+252
+253
+254
+255
+256
+257
+258
+259
+260
+261
+262
+263
+264
+265
+266
+267
+268
+269
+270
+271
+272
+273
+274
+275
+276
+277
+278
+279
+280
+281
+282
+283
+284
+285
+286
+287
+288
+289
+290
+291
+292
+293
+294
+295
+296
+297
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+315
+316
+317
+318
+319
+320
+321
+322
+323
+324
+325
+326
+327
+328
+329
+330
+331
+332
+333
+334
+335
+336
+337
+338
+339
+340
+341
+342
+343
+344
+345
+346
+347
+348
+349
+350
+351
+352
+353
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+376
+377
+378
+379
+380
+381
+382
+383
+384
+385
+386
+387
+388
+389
+390
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402
+403
+404
+405
+406
+407
+408
+409
+410
+411
+412
+413
+414
+415
+416
+417
+418
+419
+420
+421
+422
+423
+424
+425
+426
+427
+428
+429
+430
+431
+432
+433
+434
+435
+436
+437
+438
+439
+440
+441
+442
+443
+444
+445
+446
+447
+448
+449
+450
+451
+452
+453
+454
+455
+456
+457
+458
+459
+460
+461
+462
+463
+464
+465
+466
+467
+468
+469
+470
+471
+472
+473
+474
+475
+476
+477
+478
+479
+480
+481
+482
+483
+484
+485
+486
+487
+488
+489
+490
+491
+492
+493
+494
+495
+496
+497
+498
+499
+500
+501
+502
+503
+504
+505
+506
+507
+508
+509
+510
+511
+512
+513
+514
+515
+516
+517
+518
+519
+520
+521
+522
+523
+524
+525
+526
+527
+528
+529
+530
+531
+532
+533
+534
+535
+536
+537
+538
+539
+540
+541
+542
+543
+544
+545
+546
+547
+548
+549
+550
+551
+552
+553
+554
+555
+556
+557
+558
+559
+560
+561
+562
+563
+564
+565
+566
+567
+568
+569
+570
+571
+572
+573
+574
+575
+576
+577
+578
+579
+580
+581
+582
+583
+584
+585
+586
+587
+588
+589
+590
+591
+592
+593
+594
+595
+596
+597
+598
+599
+600
+601
+602
+603
+604
+605
+606
+607
+608
+609
+610
+611
+612
+613
+614
+615
+616
+617
+618
+619
+620
+621
+622
+623
+624
+625
+626
+627
+628
+629
+630
+631
+632
+633
+634
+635
+636
+637
+638
+639
+640
+641
+642
+643
+644
+645
+646
+647
+648
+649
+650
+651
+652
+653
+654
+655
+656
+657
+658
+659
+660
+661
+662
+663
+664
+665
+666
+667
+668
+669
+670
+671
+672
+673
+674
+675
+676
+677
+678
+679
+680
+681
+682
+683
+684
+685
+686
+687
+688
+689
+690
+691
+692
+693
+694
+695
+696
+697
+698
+699
+700
+701
+702
+703
+704
+705
+706
+707
+708
+709
+710
+711
+712
+713
+714
+715
+716
+717
+718
+719
+720
+721
+722
+723
+724
+725
+726
+727
+728
+729
+730
+731
+732
+733
+734
+735
+736
+737
+738
+739
+740
+741
+742
+743
+744
+745
+746
+747
+748
+749
+750
+751
+752
+753
+754
+755
+756
+757
+758
+759
+760
+761
+762
+763
+764
+765
+766
+767
+768
+769
+770
+771
+772
+773
+774
+775
+776
+777
+778
+779
+780
+781
+782
+783
+784
+785
+786
+787
+788
+789
+790
+791
+792
+793
+794
+795
+796
+797
+798
+799
+800
+801
+802
+803
+804
+805
+806
+807
+808
+809
+810
+811
+812
+813
+814
+815
+816
+817
+818
+819
+820
+821
+822
+823
+824
+825
+826
+827
+828
+829
+830
+831
+832
+833
+834
+835
+836
+837
+838
+839
+840
+841
+842
+843
+844
+845
+846
+847
+848
+849
+850
+851
+852
+853
+854
+855
+856
+857
+858
+859
+860
+861
+862
+863
+864
+865
+866
+867
+868
+869
+870
+871
+872
+873
+874
+875
+876
+877
+878
+879
+880
+881
+882
+883
+884
+885
+886
+887
+888
+889
+890
+891
+892
+893
+894
+895
+896
+897
+898
+899
+900
+901
+902
+903
+904
+905
+906
+907
+908
+909
+910
+911
+912
+913
+914
+915
+916
+917
+918
+919
+920
+921
+922
+923
+924
+925
+926
+927
+928
+929
+930
+931
+932
+933
+934
+935
+936
+937
+938
+939
+940
+941
+942
+943
+944
+945
+946
+947
+948
+949
+950
+951
+952
+953
+954
+955
+956
+957
+958
+959
+960
+961
+962
+963
+964
+965
+966
+967
+968
+969
+970
+971
+972
+973
+974
+975
+976
+977
+978
+979
+980
+981
+982
+983
+984
+985
+986
+987
+988
+989
+990
+991
+992
+993
+994
+995
+996
+997
+998
+999
+finished attribution!
 ---------------------------------
 ---------------------------------
 ---------------------------------
@@ -9897,229 +3195,9 @@ finish attribution!
 ---------------------------------
 ---------------------------------
 ---------------------------------
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/dark/degree1.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 1.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-Device: cuda
-Initialize networks.
-loading the best model...
-count samples using sampling policy ... 
-Number of Flipped Samples in Test:  16680
-Number of Positive Samples in Test:  2293
-Number of Negative Samples in Test:  16711
-Number of All Samples in Test:  19004
-finished!
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/dark/degree1.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 1.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-Device: cuda
-Initialize networks.
-loading the best model...
-count samples using sampling policy ... 
-Number of Flipped Samples in Test:  16664
-Number of Positive Samples in Test:  2293
-Number of Negative Samples in Test:  16711
-Number of All Samples in Test:  19004
-finished!
 ---------------------------------
 ---------------------------------
 ---------------------------------
 ---------------------------------
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/dark/degree1.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 1.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-Device: cuda
-Initialize networks.
-loading the best model...
-count samples using sampling policy ... 
-Number of Flipped Samples in Test:  8389
-Number of Positive Samples in Test:  2293
-Number of Negative Samples in Test:  16711
-Number of All Samples in Test:  19004
-finished!
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/dark/degree1.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 1.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-Device: cuda
-Initialize networks.
-loading the best model...
-count samples using sampling policy ... 
-Number of Flipped Samples in Test:  10787
-Number of Positive Samples in Test:  2293
-Number of Negative Samples in Test:  16711
-Number of All Samples in Test:  19004
-finished!
 ---------------------------------
 ---------------------------------

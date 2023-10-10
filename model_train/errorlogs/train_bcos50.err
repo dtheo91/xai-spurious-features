@@ -1,33 +1,11 @@
 wandb: Currently logged in as: dustintheobald. Use `wandb login --relogin` to force relogin
-wandb: - Waiting for wandb.init()...wandb: \ Waiting for wandb.init()...wandb: wandb version 0.15.9 is available!  To upgrade, please run:
+wandb: wandb version 0.15.11 is available!  To upgrade, please run:
 wandb:  $ pip install wandb --upgrade
 wandb: Tracking run with wandb version 0.14.2
-wandb: Run data is saved locally in ../wandb/wandb/run-20230902_191855-rrs9e7d1
+wandb: Run data is saved locally in ../wandb/wandb/run-20231004_100916-t9n4asx3
 wandb: Run `wandb offline` to turn off syncing.
-wandb: Syncing run Train: bcos-resnet_100%_dark_Softmax-False_DataAug-True_2023-09-02 19:18:41-chexpert-bs=40-lr=1e-05-epochs=5-weight_decay=0.0
+wandb: Syncing run Train: bcos-resnet_5%_stripe_Softmax-False_DataAug-True_2023-10-04 10:09:03-chexpert-bs=40-lr=1e-05-epochs=50-weight_decay=0.0
 wandb: ⭐️ View project at https://wandb.ai/dustintheobald/master_thesis
-wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/rrs9e7d1
+wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/t9n4asx3
 wandb: WARNING Calling wandb.run.save without any arguments is deprecated.Changes to attributes are automatically persisted.
-wandb: Waiting for W&B process to finish... (success).
-wandb: 
-wandb: Run history:
-wandb:        Training Loss █▂▁▁▁
-wandb:  Validation Accuracy ▁▅▃█▄
-wandb:        Validation F1 ▁▅▃█▄
-wandb:      Validation Loss █▃▄▁▄
-wandb: Validation Precision ▁▅▃█▄
-wandb:   Validation ROC AUC ▁▆▇██
-wandb:    Validation Recall ███▅▁
-wandb: 
-wandb: Run summary:
-wandb:        Training Loss 0.00634
-wandb:  Validation Accuracy 0.9939
-wandb:        Validation F1 0.97506
-wandb:      Validation Loss 0.02568
-wandb: Validation Precision 0.95214
-wandb:   Validation ROC AUC 0.99996
-wandb:    Validation Recall 0.99912
-wandb: 
-wandb: 🚀 View run Train: bcos-resnet_100%_dark_Softmax-False_DataAug-True_2023-09-02 19:18:41-chexpert-bs=40-lr=1e-05-epochs=5-weight_decay=0.0 at: https://wandb.ai/dustintheobald/master_thesis/runs/rrs9e7d1
-wandb: Synced 5 W&B file(s), 6 media file(s), 6 artifact file(s) and 0 other file(s)
-wandb: Find logs at: ../wandb/wandb/run-20230902_191855-rrs9e7d1/logs
+slurmstepd: error: *** JOB 4334084 ON slurm-v100-4 CANCELLED AT 2023-10-07T10:08:24 DUE TO TIME LIMIT ***

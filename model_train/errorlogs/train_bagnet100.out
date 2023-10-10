@@ -1,16 +1,16 @@
 ---------- JOB INFOS ------------
-JobId=4197741 JobName=train_bagnet_CheXpert1.sh
+JobId=4339525 JobName=train_bagnet_CheXpert5.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=6651 Nice=0 Account=baumgartner QOS=normal
+   Priority=12395 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
-   RunTime=00:00:00 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-09-03T13:12:08 EligibleTime=2023-09-03T13:12:08
-   AccrueTime=2023-09-03T13:12:08
-   StartTime=2023-09-03T13:12:08 EndTime=2023-09-06T13:12:08 Deadline=N/A
-   PreemptEligibleTime=2023-09-03T13:13:08 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-09-03T13:12:08
-   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:674373
+   RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-10-05T09:02:58 EligibleTime=2023-10-05T09:02:58
+   AccrueTime=2023-10-05T09:02:59
+   StartTime=2023-10-05T09:03:09 EndTime=2023-10-08T09:03:09 Deadline=N/A
+   PreemptEligibleTime=2023-10-05T09:04:09 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-10-05T09:03:09
+   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:2566067
    ReqNodeList=(null) ExcNodeList=(null)
    NodeList=slurm-v100-4
    BatchHost=slurm-v100-4
@@ -20,7 +20,7 @@ JobId=4197741 JobName=train_bagnet_CheXpert1.sh
    MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
    Features=(null) DelayBoot=00:00:00
    OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
-   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_bagnet_CheXpert1.sh
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_bagnet_CheXpert5.sh
    WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh
    StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_bagnet100.err
    StdIn=/dev/null

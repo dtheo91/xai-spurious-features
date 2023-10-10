@@ -1,16 +1,16 @@
 ---------- JOB INFOS ------------
-JobId=4185443 JobName=evaluate_bcos_CheXpert_aug_stripe.sh
+JobId=4326512 JobName=evaluate_bcos_CheXpert_aug_stripe.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=9115 Nice=0 Account=baumgartner QOS=normal
+   Priority=14416 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
-   RunTime=00:00:02 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-08-28T20:52:27 EligibleTime=2023-08-28T20:52:27
-   AccrueTime=2023-08-28T20:52:27
-   StartTime=2023-08-29T14:22:21 EndTime=2023-09-01T14:22:21 Deadline=N/A
-   PreemptEligibleTime=2023-08-29T14:23:21 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-08-29T14:22:21
-   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:3092567
+   RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-10-01T10:03:25 EligibleTime=2023-10-01T10:03:25
+   AccrueTime=2023-10-01T10:03:25
+   StartTime=2023-10-01T10:03:25 EndTime=2023-10-04T10:03:25 Deadline=N/A
+   PreemptEligibleTime=2023-10-01T10:04:25 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-10-01T10:03:25
+   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:2189893
    ReqNodeList=(null) ExcNodeList=(null)
    NodeList=slurm-v100-4
    BatchHost=slurm-v100-4
@@ -42,11 +42,33 @@ JobId=4185443 JobName=evaluate_bcos_CheXpert_aug_stripe.sh
 ---------------------------------
 ---------------------------------
 ---------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
----------------------------------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/stripe/degree1.0
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 1.0
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+bcos-resnet
+start testing....
+Best Test AUC: 0.06202886279757076
+finish test!
 ---------------------------------
 ---------------------------------
 ---------------------------------
@@ -100,65 +122,14 @@ len(self.train_set) 153013
 len(self.valid_set) 19010
 len(self.test_set) 19004
 bcos-resnet
-count samples using sampling policy ... 
-Number of Flipped Samples in Test:  12279
-Number of Positive Samples in Test:  2293
-Number of Negative Samples in Test:  16711
-Number of All Samples in Test:  19004
-finished!
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/stripe/degree1.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 1.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 0.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-bcos-resnet
-count samples using sampling policy ... 
-Number of Flipped Samples in Test:  12324
-Number of Positive Samples in Test:  2293
-Number of Negative Samples in Test:  16711
-Number of All Samples in Test:  19004
-finished!
+start testing....
+Best Test AUC: 0.8549498369226649
+finish test!
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
+---------------------------------
 ---------------------------------
 ---------------------------------
 ---------------------------------

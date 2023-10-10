@@ -1,19 +1,19 @@
 ---------- JOB INFOS ------------
-JobId=4197746 JobName=train_bcos_CheXpert1.sh
+JobId=4234404 JobName=train_bcos_CheXpert1.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=8959 Nice=0 Account=baumgartner QOS=normal
+   Priority=11838 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
    RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-09-03T13:16:37 EligibleTime=2023-09-03T13:16:37
-   AccrueTime=2023-09-03T13:16:37
-   StartTime=2023-09-04T04:48:30 EndTime=2023-09-07T04:48:30 Deadline=N/A
-   PreemptEligibleTime=2023-09-04T04:49:30 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-09-04T04:48:30
-   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:674373
+   SubmitTime=2023-09-13T09:36:18 EligibleTime=2023-09-13T09:36:18
+   AccrueTime=2023-09-13T09:36:18
+   StartTime=2023-09-13T09:36:49 EndTime=2023-09-16T09:36:49 Deadline=N/A
+   PreemptEligibleTime=2023-09-13T09:37:49 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-09-13T09:36:49
+   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:2560046
    ReqNodeList=(null) ExcNodeList=(null)
-   NodeList=slurm-v100-4
-   BatchHost=slurm-v100-4
+   NodeList=slurm-v100-5
+   BatchHost=slurm-v100-5
    NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
    TRES=cpu=2,mem=50G,node=1,billing=7,gres/gpu=1
    Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*

@@ -1,16 +1,16 @@
 ---------- JOB INFOS ------------
-JobId=4197742 JobName=train_bagnet_CheXpert1.sh
+JobId=4270000 JobName=train_bagnet_CheXpert1.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=6651 Nice=0 Account=baumgartner QOS=normal
+   Priority=12356 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
-   RunTime=00:00:00 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-09-03T13:13:04 EligibleTime=2023-09-03T13:13:04
-   AccrueTime=2023-09-03T13:13:04
-   StartTime=2023-09-03T13:13:04 EndTime=2023-09-06T13:13:04 Deadline=N/A
-   PreemptEligibleTime=2023-09-03T13:14:04 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-09-03T13:13:04
-   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:674373
+   RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-09-20T11:09:32 EligibleTime=2023-09-20T11:09:32
+   AccrueTime=2023-09-20T11:09:32
+   StartTime=2023-09-20T11:09:38 EndTime=2023-09-23T11:09:38 Deadline=N/A
+   PreemptEligibleTime=2023-09-20T11:10:38 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-09-20T11:09:38
+   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:3502763
    ReqNodeList=(null) ExcNodeList=(null)
    NodeList=slurm-v100-4
    BatchHost=slurm-v100-4

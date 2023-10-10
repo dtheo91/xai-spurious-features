@@ -24,11 +24,13 @@ conda activate dustin
 
 # Run our code
 echo "-------- PYTHON OUTPUT ----------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_nooaug_multiple/resnet_5%_tag_Softmax-False_DataAug-False_2023-08-20 12:02:46-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --attr_method gradient_methods --randomization True
+python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_noaug_multiple/resnet_5%_tag_Softmax-False_DataAug-False_2023-08-20 12:02:46-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --attr_method cam_methods_pp #--randomization True
+python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_noaug_multiple/resnet_5%_tag_Softmax-False_DataAug-False_2023-07-23 20:27:36-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --attr_method cam_methods_pp #--randomization True
+python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_noaug_multiple/resnet_5%_tag_Softmax-False_DataAug-False_2023-08-20 12:01:08-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --attr_method cam_methods_pp #--randomization True
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_nooaug_multiple/resnet_5%_tag_Softmax-False_DataAug-False_2023-08-20 12:02:46-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100 --attr_method perturbation_methods --randomization True
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_nooaug_multiple/resnet_5%_tag_Softmax-False_DataAug-False_2023-08-20 12:02:46-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 100 --attr_method perturbation_methods --randomization True
 echo "---------------------------------"
-python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_nooaug_multiple/resnet_5%_tag_Softmax-False_DataAug-False_2023-08-20 12:02:46-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --attr_method cam_methods --randomization True
+#python3 ../model_train/train_resnet.py  --mode attribution --test_model_path "/mnt/qb/work/baumgartner/bkc446/experiments/resnet50/tag/data_nooaug_multiple/resnet_5%_tag_Softmax-False_DataAug-False_2023-08-20 12:02:46-chexpert-bs=32-lr=0.001-epochs=50-weight_decay=0.0001" --use_wandb False --num_attr_samples 1000 --attr_method cam_methods --randomization True
 echo "---------------------------------"
 
 

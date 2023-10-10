@@ -24,7 +24,7 @@ conda activate dustin
 
 # Run our code
 echo "-------- PYTHON OUTPUT ----------"
-python3 ../model_train/train_resnet.py --epochs 50 --containment_details "1%" --contamination_type "stripe" --dataset_dir "/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/stripe/degree0.01" --exp_name bagnet --save_path '/mnt/qb/work/baumgartner/bkc446/experiments/bagnet' --data_aug_train True
+python3 ../model_train/train_resnet.py --epochs 50 --containment_details "1%" --contamination_type "tag" --dataset_dir "/mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.01" --exp_name bagnet --save_path '/mnt/qb/work/baumgartner/bkc446/experiments/bagnet' --data_aug_train True
 echo "---------------------------------"
 
 # Deactivate environment again

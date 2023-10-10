@@ -1,33 +1,11 @@
 wandb: Currently logged in as: dustintheobald. Use `wandb login --relogin` to force relogin
-wandb: wandb version 0.15.9 is available!  To upgrade, please run:
+wandb: wandb version 0.15.11 is available!  To upgrade, please run:
 wandb:  $ pip install wandb --upgrade
 wandb: Tracking run with wandb version 0.14.2
-wandb: Run data is saved locally in ../wandb/wandb/run-20230902_184332-nvjlarth
+wandb: Run data is saved locally in ../wandb/wandb/run-20231004_110123-i4apwasi
 wandb: Run `wandb offline` to turn off syncing.
-wandb: Syncing run Train: bcos-resnet_100%_stripe_Softmax-False_DataAug-True_2023-09-02 18:43:19-chexpert-bs=40-lr=1e-05-epochs=5-weight_decay=0.0
+wandb: Syncing run Train: bcos-resnet_5%_dark_Softmax-False_DataAug-True_2023-10-04 11:01:09-chexpert-bs=40-lr=1e-05-epochs=50-weight_decay=0.0
 wandb: ⭐️ View project at https://wandb.ai/dustintheobald/master_thesis
-wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/nvjlarth
+wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/i4apwasi
 wandb: WARNING Calling wandb.run.save without any arguments is deprecated.Changes to attributes are automatically persisted.
-wandb: Waiting for W&B process to finish... (success).
-wandb: 
-wandb: Run history:
-wandb:        Training Loss █▁▁▁▁
-wandb:  Validation Accuracy ▁████
-wandb:        Validation F1 ▁████
-wandb:      Validation Loss █▁▁▂▁
-wandb: Validation Precision ▁████
-wandb:   Validation ROC AUC ▁▁▁▁▁
-wandb:    Validation Recall ▁▁▁▁▁
-wandb: 
-wandb: Run summary:
-wandb:        Training Loss 0.00055
-wandb:  Validation Accuracy 1.0
-wandb:        Validation F1 1.0
-wandb:      Validation Loss 0.0
-wandb: Validation Precision 1.0
-wandb:   Validation ROC AUC 1.0
-wandb:    Validation Recall 1.0
-wandb: 
-wandb: 🚀 View run Train: bcos-resnet_100%_stripe_Softmax-False_DataAug-True_2023-09-02 18:43:19-chexpert-bs=40-lr=1e-05-epochs=5-weight_decay=0.0 at: https://wandb.ai/dustintheobald/master_thesis/runs/nvjlarth
-wandb: Synced 5 W&B file(s), 6 media file(s), 3 artifact file(s) and 0 other file(s)
-wandb: Find logs at: ../wandb/wandb/run-20230902_184332-nvjlarth/logs
+slurmstepd: error: *** JOB 4334476 ON slurm-v100-4 CANCELLED AT 2023-10-07T11:00:57 DUE TO TIME LIMIT ***

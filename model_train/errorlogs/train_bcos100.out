@@ -1,26 +1,26 @@
 ---------- JOB INFOS ------------
-JobId=4193776 JobName=train_bcos_CheXpert100.sh
+JobId=4370102 JobName=train_bcos_CheXpert1.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=7099 Nice=0 Account=baumgartner QOS=normal
+   Priority=13511 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
-   RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-09-01T18:22:59 EligibleTime=2023-09-01T18:22:59
-   AccrueTime=2023-09-01T18:22:59
-   StartTime=2023-09-01T21:30:46 EndTime=2023-09-04T21:30:46 Deadline=N/A
-   PreemptEligibleTime=2023-09-01T21:31:46 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-09-01T21:30:46
-   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:966362
+   RunTime=00:00:23 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-10-09T09:33:43 EligibleTime=2023-10-09T09:33:43
+   AccrueTime=2023-10-09T09:33:43
+   StartTime=2023-10-09T11:38:22 EndTime=2023-10-12T11:38:22 Deadline=N/A
+   PreemptEligibleTime=2023-10-09T11:39:22 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-10-09T11:38:22
+   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:3941394
    ReqNodeList=(null) ExcNodeList=(null)
-   NodeList=slurm-v100-5
-   BatchHost=slurm-v100-5
+   NodeList=slurm-v100-3
+   BatchHost=slurm-v100-3
    NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
    TRES=cpu=2,mem=50G,node=1,billing=7,gres/gpu=1
    Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
    MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
    Features=(null) DelayBoot=00:00:00
    OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
-   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_bcos_CheXpert100.sh
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_bcos_CheXpert1.sh
    WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh
    StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_bcos100.err
    StdIn=/dev/null
@@ -33,39 +33,3 @@ JobId=4193776 JobName=train_bcos_CheXpert100.sh
 ---------------------------------
 
 -------- PYTHON OUTPUT ----------
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree1.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 1.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-exp_configs.exp_name bcos-resnet_100%_tag_Softmax-False_DataAug-True_2023-09-01 21:31:32-chexpert-bs=40-lr=1e-05-epochs=5-weight_decay=0.0
-bcos-resnet
-start training...
-Saving best model at epoch 1
-Best Validation AUC: 0.999910499528945
-Saving best model at epoch 2
-Best Validation AUC: 0.9999567366144033
-Saving best model at epoch 4
-Best Validation AUC: 0.9999752630277001
-Saving best model at epoch 5
-Best Validation AUC: 0.9999962105063711
-finish training!
----------------------------------

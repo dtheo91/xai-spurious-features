@@ -1,33 +1,33 @@
 wandb: Currently logged in as: dustintheobald. Use `wandb login --relogin` to force relogin
-wandb: wandb version 0.15.8 is available!  To upgrade, please run:
+wandb: wandb version 0.15.11 is available!  To upgrade, please run:
 wandb:  $ pip install wandb --upgrade
 wandb: Tracking run with wandb version 0.14.2
-wandb: Run data is saved locally in ../wandb/wandb/run-20230825_190014-q7nwh7q2
+wandb: Run data is saved locally in ../wandb/wandb/run-20230922_165734-whllmp9o
 wandb: Run `wandb offline` to turn off syncing.
-wandb: Syncing run Train: calm_1%_stripe_Softmax-True_DataAug-True_2023-08-25 19:00:06-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0
+wandb: Syncing run Train: calm_100%_tag_Softmax-True_DataAug-True_2023-09-22 16:57:22-chexpert-bs=32-lr=0.001-epochs=3-weight_decay=0.0001
 wandb: ⭐️ View project at https://wandb.ai/dustintheobald/master_thesis
-wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/q7nwh7q2
+wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/whllmp9o
 wandb: WARNING Calling wandb.run.save without any arguments is deprecated.Changes to attributes are automatically persisted.
 wandb: Waiting for W&B process to finish... (success).
-wandb: - 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: \ 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: | 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: / 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: - 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: \ 0.032 MB of 0.032 MB uploaded (0.000 MB deduped)wandb: 
+wandb: - 0.011 MB of 0.011 MB uploaded (0.000 MB deduped)wandb: \ 0.011 MB of 0.011 MB uploaded (0.000 MB deduped)wandb: | 0.011 MB of 0.011 MB uploaded (0.000 MB deduped)wandb: / 0.011 MB of 0.011 MB uploaded (0.000 MB deduped)wandb: - 0.011 MB of 0.011 MB uploaded (0.000 MB deduped)wandb: \ 0.011 MB of 0.011 MB uploaded (0.000 MB deduped)wandb: | 0.011 MB of 0.011 MB uploaded (0.000 MB deduped)wandb: 
 wandb: Run history:
-wandb:        Training Loss █▇▆▅▄▄▄▄▃▃▃▃▃▃▃▃▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁
-wandb:  Validation Accuracy ▁▁▁▁▂▃▄▄▅▅▅▅▆▇▆▆▄▇▇▇▇▇▅▇▆▇▆▄▇▇█▇▆▇▆██▇██
-wandb:        Validation F1 ▁▁▁▁▃▅▄▄▅▅▇▅▅▆▇▆█▆▆▆▆▇█▆█▆██▇▇▇▆█▇█▇▇▇█▇
-wandb:      Validation Loss █▇▅▅▄▃▃▃▃▂▃▂▂▂▂▁▂▂▁▂▂▁▂▁▁▁▂▂▁▁▁▂▂▁▁▁▂▁▁▁
-wandb: Validation Precision █▁▇▅▅▅▆▅▅▆▅▆▆▆▅▅▅▆▅▆▆▅▅▆▅▆▅▅▅▅▆▆▅▅▅▅▆▅▅▅
-wandb:   Validation ROC AUC ▁▃▄▅▆▆▆▇▇▇▇▇▇█▇█████████████████████████
-wandb:    Validation Recall ▁▁▁▁▃▄▃▃▄▃▆▄▄▅▆▅█▅▅▅▅▆█▄▇▅▇█▆▆▅▄█▇█▆▆▆▇▆
+wandb:        Training Loss ▁▆█
+wandb:  Validation Accuracy ▁▆█
+wandb:        Validation F1 ▁▆█
+wandb:      Validation Loss ▁▄█
+wandb: Validation Precision █▁▁
+wandb:   Validation ROC AUC ▁▆█
+wandb:    Validation Recall ▁▆█
 wandb: 
 wandb: Run summary:
-wandb:        Training Loss 0.24904
-wandb:  Validation Accuracy 0.89579
-wandb:        Validation F1 0.40919
-wandb:      Validation Loss 0.26491
-wandb: Validation Precision 0.63343
-wandb:   Validation ROC AUC 0.85638
-wandb:    Validation Recall 0.3022
+wandb:        Training Loss 4.56337
+wandb:  Validation Accuracy 0.99979
+wandb:        Validation F1 0.99912
+wandb:      Validation Loss 4.56348
+wandb: Validation Precision 0.99956
+wandb:   Validation ROC AUC 1.0
+wandb:    Validation Recall 0.99868
 wandb: 
-wandb: 🚀 View run Train: calm_1%_stripe_Softmax-True_DataAug-True_2023-08-25 19:00:06-chexpert-bs=60-lr=1e-05-epochs=50-weight_decay=0.0 at: https://wandb.ai/dustintheobald/master_thesis/runs/q7nwh7q2
-wandb: Synced 5 W&B file(s), 51 media file(s), 51 artifact file(s) and 0 other file(s)
-wandb: Find logs at: ../wandb/wandb/run-20230825_190014-q7nwh7q2/logs
+wandb: 🚀 View run Train: calm_100%_tag_Softmax-True_DataAug-True_2023-09-22 16:57:22-chexpert-bs=32-lr=0.001-epochs=3-weight_decay=0.0001 at: https://wandb.ai/dustintheobald/master_thesis/runs/whllmp9o
+wandb: Synced 5 W&B file(s), 4 media file(s), 4 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ../wandb/wandb/run-20230922_165734-whllmp9o/logs

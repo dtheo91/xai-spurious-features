@@ -1,26 +1,26 @@
 ---------- JOB INFOS ------------
-JobId=4194147 JobName=train_bagnet_CheXpert100.sh
+JobId=4339527 JobName=train_bagnet_CheXpert5.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=7609 Nice=0 Account=baumgartner QOS=normal
+   Priority=12730 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
    RunTime=00:00:01 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-09-02T07:51:07 EligibleTime=2023-09-02T07:51:07
-   AccrueTime=2023-09-02T07:51:08
-   StartTime=2023-09-02T14:17:30 EndTime=2023-09-05T14:17:30 Deadline=N/A
-   PreemptEligibleTime=2023-09-02T14:18:30 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-09-02T14:17:30
-   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:3068200
+   SubmitTime=2023-10-05T09:03:40 EligibleTime=2023-10-05T09:03:40
+   AccrueTime=2023-10-05T09:03:40
+   StartTime=2023-10-05T11:19:21 EndTime=2023-10-08T11:19:21 Deadline=N/A
+   PreemptEligibleTime=2023-10-05T11:20:21 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-10-05T11:19:21
+   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:2566067
    ReqNodeList=(null) ExcNodeList=(null)
-   NodeList=slurm-v100-4
-   BatchHost=slurm-v100-4
+   NodeList=slurm-v100-5
+   BatchHost=slurm-v100-5
    NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
    TRES=cpu=2,mem=50G,node=1,billing=7,gres/gpu=1
    Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
    MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
    Features=(null) DelayBoot=00:00:00
    OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
-   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_bagnet_CheXpert100.sh
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_bagnet_CheXpert5.sh
    WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh
    StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_bagnet50.err
    StdIn=/dev/null
@@ -33,41 +33,3 @@ JobId=4194147 JobName=train_bagnet_CheXpert100.sh
 ---------------------------------
 
 -------- PYTHON OUTPUT ----------
-self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/dark/degree1.0
-Already split data, will use previous created splitting dataframe!
-statics of train_df
-length of this dataframe:  178841
-number of positive case:  21709
-number of negative case:  157132
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of valid_df
-length of this dataframe:  22278
-number of positive case:  2619
-number of negative case:  19659
-positive ctm ratio 1.0
-negative ctm ratio 0.0
-statics of test_df
-length of this dataframe:  22295
-number of positive case:  2672
-number of negative case:  19623
-positive ctm ratio 0.0
-negative ctm ratio 1.0
-len(self.train_set) 153013
-len(self.valid_set) 19010
-len(self.test_set) 19004
-exp_configs.exp_name bagnet_100%_dark_Softmax-False_DataAug-True_2023-09-02 14:18:20-chexpert-bs=32-lr=0.001-epochs=10-weight_decay=0.0001
-bagnet
-start training...
-Saving best model at epoch 1
-Best Validation AUC: 0.9993982073589861
-Saving best model at epoch 2
-Best Validation AUC: 0.9998075253027647
-Saving best model at epoch 3
-Best Validation AUC: 0.9999990526265927
-Saving best model at epoch 7
-Best Validation AUC: 1.0
-Saving best model at epoch 9
-Best Validation AUC: 1.0
-finish training!
----------------------------------
