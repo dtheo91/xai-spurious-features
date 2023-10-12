@@ -8,3 +8,4 @@ wandb: Syncing run Train: bagnet_5%_tag_Softmax-False_DataAug-True_2023-10-09 11
 wandb: ⭐️ View project at https://wandb.ai/dustintheobald/master_thesis
 wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/e3j1g88f
 wandb: WARNING Calling wandb.run.save without any arguments is deprecated.Changes to attributes are automatically persisted.
+slurmstepd: error: *** JOB 4361415 ON slurm-v100-2 CANCELLED AT 2023-10-12T11:34:26 DUE TO TIME LIMIT ***

@@ -1,26 +1,26 @@
 ---------- JOB INFOS ------------
-JobId=4334084 JobName=train_bcos_CheXpert5.sh
+JobId=4370104 JobName=train_bcos_CheXpert1.sh
    UserId=bkc446(4628) GroupId=baumgartner(4031) MCS_label=N/A
-   Priority=12540 Nice=0 Account=baumgartner QOS=normal
+   Priority=25627 Nice=0 Account=baumgartner QOS=normal
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
-   RunTime=00:00:00 TimeLimit=3-00:00:00 TimeMin=N/A
-   SubmitTime=2023-10-04T09:01:56 EligibleTime=2023-10-04T09:01:56
-   AccrueTime=2023-10-04T09:01:56
-   StartTime=2023-10-04T10:08:20 EndTime=2023-10-07T10:08:20 Deadline=N/A
-   PreemptEligibleTime=2023-10-04T10:09:20 PreemptTime=None
-   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-10-04T10:08:20
-   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:3173886
+   RunTime=00:00:12 TimeLimit=3-00:00:00 TimeMin=N/A
+   SubmitTime=2023-10-09T09:34:28 EligibleTime=2023-10-09T09:34:28
+   AccrueTime=2023-10-09T09:34:29
+   StartTime=2023-10-12T11:35:44 EndTime=2023-10-15T11:35:44 Deadline=N/A
+   PreemptEligibleTime=2023-10-12T11:36:44 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2023-10-12T11:35:44
+   Partition=gpu-v100 AllocNode:Sid=bg-slurmb-1:3941394
    ReqNodeList=(null) ExcNodeList=(null)
-   NodeList=slurm-v100-4
-   BatchHost=slurm-v100-4
+   NodeList=slurm-v100-2
+   BatchHost=slurm-v100-2
    NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
    TRES=cpu=2,mem=50G,node=1,billing=7,gres/gpu=1
    Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
    MinCPUsNode=1 MinMemoryNode=50G MinTmpDiskNode=0
    Features=(null) DelayBoot=00:00:00
    OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
-   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_bcos_CheXpert5.sh
+   Command=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/train_bcos_CheXpert1.sh
    WorkDir=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh
    StdErr=/mnt/qb/home/baumgartner/bkc446/master-thesis/train_sh/../model_train/errorlogs/train_bcos50.err
    StdIn=/dev/null

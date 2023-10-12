@@ -8,3 +8,4 @@ wandb: Syncing run Train: bcos-resnet_1%_stripe_Softmax-False_DataAug-True_2023-
 wandb: ⭐️ View project at https://wandb.ai/dustintheobald/master_thesis
 wandb: 🚀 View run at https://wandb.ai/dustintheobald/master_thesis/runs/xqar8u1j
 wandb: WARNING Calling wandb.run.save without any arguments is deprecated.Changes to attributes are automatically persisted.
+slurmstepd: error: *** JOB 4370102 ON slurm-v100-3 CANCELLED AT 2023-10-12T11:38:26 DUE TO TIME LIMIT ***
