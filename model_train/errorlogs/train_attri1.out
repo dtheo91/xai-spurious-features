@@ -33,3 +33,69 @@ JobId=4372419 JobName=train_attri_CheXpert1.sh
 ---------------------------------
 
 -------- PYTHON OUTPUT ----------
+self.dataset_dir /mnt/qb/work/baumgartner/bkc446/datasets/ContaminatedChestXRay/tag/degree0.01
+Already split data, will use previous created splitting dataframe!
+statics of train_df
+length of this dataframe:  178841
+number of positive case:  21709
+number of negative case:  157132
+positive ctm ratio 0.010226173476438343
+negative ctm ratio 0.0
+statics of valid_df
+length of this dataframe:  22278
+number of positive case:  2619
+number of negative case:  19659
+positive ctm ratio 0.008781977854142803
+negative ctm ratio 0.0
+statics of test_df
+length of this dataframe:  22295
+number of positive case:  2672
+number of negative case:  19623
+positive ctm ratio 0.0
+negative ctm ratio 1.0
+len(self.train_set) 153013
+len(self.valid_set) 19010
+len(self.test_set) 19004
+exp_configs.exp_name attri-net_1%_tag_DataAug-True_2023-10-12 12:50:41--chexpert--bs=4--lg_ds=32--l_cri=1.0--l1=100--l2=200--l3=100--l_ctr=0.01
+Device: cuda
+Initialize networks.
+start training...
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-
+validation AUC:  0.6712424235487424
+current best AUC:  0
+AUC of all epochs:  [0.6712424235487424]
+save best models at generator iteration:  1000
