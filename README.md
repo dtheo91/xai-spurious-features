@@ -4,7 +4,7 @@
 While neural networks perform remarkably on various tasks, they often do not generalize well for commonly occurring domain shifts. 
 Due to a model's inborn preference for simple features, also known as shortcut bias, it has a strong proclivity in learning spurious correlations during training. Multiple post-hoc methods and inherent interpretable models were proposed and claim to explain the models decision-making process with mixed evidence on their actual ability to correctly identify spurious cues. We present a thorough evaluation technique on their ability to detect those signals and assess the overall quality of their provided explanations on multiple dimensions. 
 
-![Benchmark Analysis](plots/benchmark_results/spiderplot_posthoc_auc_averaged.png)
+![Benchmark Analysis](plots/benchmark_results/spiderplot_posthoc_aug_averaged.png)
 
 ### How to Download and Contaminate Data
 The Small CheXpert Dataset can be downloaded here: https://www.kaggle.com/datasets/ashery/chexpert 
