@@ -99,3 +99,17 @@ validation AUC:  0.6857976035140999
 current best AUC:  0
 AUC of all epochs:  [0.6857976035140999]
 save best models at generator iteration:  1000
+test_mean_AUC: 0.632182050958163
+Cardiomegaly auc:  0.632182050958163
+validation auc:  0.632182050958163
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - Doing critic update steps (100 steps)
+ - model validation-

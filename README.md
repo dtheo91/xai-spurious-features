@@ -1,10 +1,12 @@
+<link rel="stylesheet" type="text/css" href="plots/styles.css">
+
 ## Are interpretable models better than post-hoc explanation methods in detecting shortcut learning?
 
 ### Abstract
 While neural networks perform remarkably on various tasks, they often do not generalize well for commonly occurring domain shifts. 
 Due to a model's inborn preference for simple features, also known as shortcut bias, it has a strong proclivity in learning spurious correlations during training. Multiple post-hoc methods and inherent interpretable models were proposed and claim to explain the models decision-making process with mixed evidence on their actual ability to correctly identify spurious cues. We present a thorough evaluation technique on their ability to detect those signals and assess the overall quality of their provided explanations on multiple dimensions. 
 
-<img src="plots/benchmark_results/spiderplot_posthoc_aug_averaged.png" alt="Benchmark Analysis" style="border-radius: 30%;">
+<img src="plots/benchmark_results/spiderplot_posthoc_aug_averaged.png" alt="Benchmark Analysis" class="rounded_image">
 
 ### How to Download and Contaminate Data
 The Small CheXpert Dataset can be downloaded here: https://www.kaggle.com/datasets/ashery/chexpert 
