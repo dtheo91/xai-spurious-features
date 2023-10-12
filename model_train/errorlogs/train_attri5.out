@@ -113,3 +113,7 @@ validation auc:  0.632182050958163
  - Doing critic update steps (100 steps)
  - Doing critic update steps (100 steps)
  - model validation-
+validation AUC:  0.7112593123901525
+current best AUC:  0.6857976035140999
+AUC of all epochs:  [0.6857976035140999, 0.7112593123901525]
+save best models at generator iteration:  2000
